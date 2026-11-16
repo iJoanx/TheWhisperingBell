@@ -1,0 +1,15 @@
+special-tile rounding            OK
+half-window strip (A1)           OK
+strip snapped to whole pixels    OK
+ground floor = whole tile (B)    OK
+roof undersides = one texel      OK
+gable red = roof tint            OK
+window ids from green levels     OK
+gable windows light              MISSING
+inputs GreenStripWidth: True, Nrm: True
+GreenStripWidth default = 0.30000001192092896
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\150318_job365.py", line 30, in <module>
+    out.append("material has unsaved changes: %s" % pkg.is_dirty())
+                                                    ^^^^^^^^^^^^
+AttributeError: 'Package' object has no attribute 'is_dirty'

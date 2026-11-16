@@ -1,0 +1,16 @@
+num_vertex_shader_instructions = 166
+num_pixel_shader_instructions = 448
+num_samplers = 4
+num_vertex_texture_samples = 3
+num_pixel_texture_samples = 0
+num_virtual_texture_samples = 0
+num_uv_scalars = 12
+num_interpolator_scalars = 0
+HouseArray filter <TextureFilter.TF_NEAREST: 0>, mips <TextureMipGenSettings.TMGS_NO_MIPMAPS: 13>
+MaskArray filter <TextureFilter.TF_NEAREST: 0>, mips <TextureMipGenSettings.TMGS_NO_MIPMAPS: 13>
+T_WardPalette filter <TextureFilter.TF_BILINEAR: 1>, mips <TextureMipGenSettings.TMGS_NO_MIPMAPS: 13>
+blend_mode = <BlendMode.BLEND_OPAQUE: 0>
+shading_model = <MaterialShadingModel.MSM_DEFAULT_LIT: 1>
+two_sided = False
+used in: []
+material domain lighting: <MaterialShadingModel.MSM_DEFAULT_LIT: 1>

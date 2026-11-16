@@ -1,0 +1,13 @@
+special-tile rounding            OK
+half-window strip (A1)           OK
+strip snapped to whole pixels    OK
+ground floor = whole tile (B)    OK
+roof undersides = one texel      OK
+gable red = roof tint            OK
+window ids from green levels     OK
+gable windows light              MISSING
+inputs GreenStripWidth: True, Nrm: True
+GreenStripWidth default = 0.30000001192092896
+winTile line now: float winTile = (isWall > 0.5 && hid < 0.5 && (slotI < 0.5 || (slotI > 1.5 && slotI < 3.5))) ? 1.0 : 0.0;   // BottomFloor / TopFloor / TopFloorNarrow
+unsaved changes: False
+on-disk package: True

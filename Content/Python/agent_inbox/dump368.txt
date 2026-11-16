@@ -1,0 +1,2 @@
+debug views in: True; gable windows still in: True
+recompiled (not saved)

@@ -1,0 +1,11 @@
+debug 4 colours in: True
+mask array: 308 slices, srgb False, compression <TextureCompressionSettings.TC_VECTOR_DISPLACEMENTMAP: 5>
+  slice 2 (set block 0, slot 2) = /Game/Houses/Source/T_Mask_TopFloor.T_Mask_TopFloor srgb False comp <TextureCompressionSettings.TC_VECTOR_DISPLACEMENTMAP: 5>
+    exported True
+  slice 10 (set block 0, slot 10) = /Game/Houses/Source/T_Mask_GableFlat.T_Mask_GableFlat srgb False comp <TextureCompressionSettings.TC_VECTOR_DISPLACEMENTMAP: 5>
+    exported True
+  slice 57 (set block 5, slot 2) = /Game/Houses/Source/T_Mask_TopFloor.T_Mask_TopFloor srgb False comp <TextureCompressionSettings.TC_VECTOR_DISPLACEMENTMAP: 5>
+  slice 65 (set block 5, slot 10) = /Game/Houses/Source/T_Mask_GableFlat.T_Mask_GableFlat srgb False comp <TextureCompressionSettings.TC_VECTOR_DISPLACEMENTMAP: 5>
+  slice 233 (set block 21, slot 2) = /Game/Houses/Source/T_Mask_TopFloor.T_Mask_TopFloor srgb False comp <TextureCompressionSettings.TC_VECTOR_DISPLACEMENTMAP: 5>
+  slice 241 (set block 21, slot 10) = /Game/Houses/Source/T_Mask_GableFlat.T_Mask_GableFlat srgb False comp <TextureCompressionSettings.TC_VECTOR_DISPLACEMENTMAP: 5>
+recompiled (not saved)
