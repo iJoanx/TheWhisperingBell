@@ -1,0 +1,6 @@
+VTintW: VS custom -> interpolator True, -> pixel custom True
+VTintR: VS custom -> interpolator True, -> pixel custom True
+VFace: VS custom -> interpolator True, -> pixel custom True
+VMisc: VS custom -> interpolator True, -> pixel custom True
+pixel shader instructions now: 396 (was 407), vertex 202 (was 166), interpolators 16
+recompiled (not saved)

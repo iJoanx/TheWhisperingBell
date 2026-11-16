@@ -1,0 +1,2 @@
+BS_Swim samples: [('Treading_Water1', 0.0), ('Swimming1', 1.0)]
+axis: [('SwimAlpha', 0.0, 1.0), ('None', 0.0, 100.0), ('None', 0.0, 100.0)]

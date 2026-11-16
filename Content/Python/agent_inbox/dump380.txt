@@ -1,0 +1,8 @@
+unsaved packages (0): []
+CBP_PC_Hope: MeshOwnerSee_GEN_VARIABLE anim /Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed1.ABP_Unarmed1_C mesh Hope_Manny_Rig_Body
+CBP_PC_Hope: CharacterMesh0 anim /Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed1.ABP_Unarmed1_C mesh Hope_Manny_Rig_Full
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\160130_job380.py", line 18, in <module>
+    par = bp.get_editor_property('parent_class')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' on 'Blueprint'

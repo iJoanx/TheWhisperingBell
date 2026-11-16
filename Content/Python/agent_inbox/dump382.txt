@@ -1,0 +1,109 @@
+class ControlRigBlueprint
+##### GRAPH RigVMModel:: (44 nodes)
+  [RigUnit_BeginExecution] Forwards Solve  
+  [SequenceExecution] Sequence  
+  [ModifyTransforms] Modify Transforms  ItemToModify=((Item=(Type=Bone,Name="IK_foot_L"),Transform=(Rotation=(X=0.000000,Y=0.000000,Z; Weight=1.000000; WeightMinimum=0.000000; WeightMaximum=1.000000; Mode=AdditiveGlobal
+  [PBIK] Full Body IK  Root=pelvis; Effectors=((Bone="foot_l",Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000
+  [GetTransform] Get Transform  Space=GlobalSpace
+  [GetTransform_1] Get Transform  Space=GlobalSpace
+  [ModifyTransforms_1] Modify Transforms  ItemToModify=((Item=(Type=Bone,Name="IK_foot_R"),Transform=(Rotation=(X=0.000000,Y=0.000000,Z; Weight=1.000000; WeightMinimum=0.000000; WeightMaximum=1.000000; Mode=AdditiveGlobal
+  [VariableNode_2] Get ZOffset_L  
+  [VariableNode_3] Get ZOffset_R  
+  [VariableNode_4] Set ZOffset_Pelvis  
+  [VariableNode_5] Get ZOffset_L  
+  [VariableNode_6] Get ZOffset_R  
+  [MathFloatLess] Less  
+  [ModifyTransforms_1_1] Modify Transforms  ItemToModify=((Item=(Type=Bone,Name="pelvis"),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.; Weight=1.000000; WeightMinimum=0.000000; WeightMaximum=1.000000; Mode=AdditiveGlobal
+  [VariableNode_7] Get ZOffset_Pelvis  
+  [VariableNode] Set ZOffset_L_Target  
+  [VariableNode_8] Set ZOffset_R_Target  
+  [VariableNode_1] Get ShouldDoIKTrace  
+  [RerouteNode_2] Execute Context  
+  [VariableNode_9] Set ZOffset_L_Target  
+  [VariableNode_8_1] Set ZOffset_R_Target  
+  [EdGraphNode_Comment_0] Step 1: If Should Do IK Trace is true, do traces on both feet (using custom trace function) and set the Z offset targets from the trace result. If Should Do IK Trace is false, reset targets to 0.  
+  [VariableNode_10] Set ZOffset_L  
+  [VariableNode_11] Set ZOffset_R  
+  [AlphaInterp] Alpha Interpolate  Scale=1.000000; ClampMax=1.000000; bInterpResult=true; InterpSpeedIncreasing=15.000000; InterpSpeedDecreasing=15.000000
+  [RerouteNode_3] Execute Context  
+  [AlphaInterp_1] Alpha Interpolate  Scale=1.000000; ClampMax=1.000000; bInterpResult=true; InterpSpeedIncreasing=15.000000; InterpSpeedDecreasing=15.000000
+  [VariableNode_5_1] Get ZOffset_L  
+  [VariableNode_6_1] Get ZOffset_R  
+  [EdGraphNode_Comment_1] Step 2: Interpolate the Z offsets toward their target values.  
+  [EdGraphNode_Comment_2] Step 4: Add the interpolated Z offsets to the IK foot bones and pelvis. This will move them up or down.  
+  [RerouteNode] Execute Context  
+  [EdGraphNode_Comment_3] Step 5: Use a Full Body IK node to solve the IK, and use the IK foot bones as the effector targets for each foot.  
+  [RerouteNode_1] Execute Context  
+  [VariableNode_12] Get ZOffset_L_Target  
+  [VariableNode_13] Get ZOffset_R_Target  
+  [EdGraphNode_Comment_4] Step 3: Use the lowest foot offset for the pelvis to prevent overextension.  
+  [Branch_RigVMUnitNode] Branch  
+  [If_DISPATCH_RigVMDispatch_If] If  
+  [FootTrace] FootTrace  
+  [FootTrace_1] FootTrace  
+  [SpringInterp] Spring Interpolate  Strength=1.000000; CriticalDamping=1.000000; Force=0.000000; bUseCurrentInput=False; Current=0.000000; TargetVelocityAmount=0.000000; bInitializeFromTarget=False
+  [Multiply] Multiply  
+  [VariableNode_14] Get IKAlpha  
+    link GetTransform_1.Transform -> PBIK.Effectors.1.Transform
+    link GetTransform.Transform -> PBIK.Effectors.0.Transform
+    link VariableNode_5.Value -> MathFloatLess.A
+    link VariableNode_6.Value -> MathFloatLess.B
+    link ModifyTransforms_1.ExecutePin -> ModifyTransforms_1_1.ExecutePin
+    link SequenceExecution.A -> RerouteNode_2.Value
+    link VariableNode_9.ExecuteContext -> VariableNode_8_1.ExecuteContext
+    link AlphaInterp.Result -> VariableNode_10.Value
+    link RerouteNode_3.Value -> VariableNode_10.ExecuteContext
+    link SequenceExecution.B -> RerouteNode_3.Value
+    link VariableNode_10.ExecuteContext -> VariableNode_11.ExecuteContext
+    link AlphaInterp_1.Result -> VariableNode_11.Value
+    link RerouteNode.Value -> ModifyTransforms.ExecutePin
+    link SequenceExecution.C -> RerouteNode.Value
+    link RerouteNode_1.Value -> PBIK.ExecutePin
+    link SequenceExecution.D -> RerouteNode_1.Value
+    link VariableNode_12.Value -> AlphaInterp.Value
+    link VariableNode_13.Value -> AlphaInterp_1.Value
+    link RerouteNode_2.Value -> Branch_RigVMUnitNode.ExecuteContext
+    link VariableNode_1.Value -> Branch_RigVMUnitNode.Condition
+    link Branch_RigVMUnitNode.False -> VariableNode_9.ExecuteContext
+    link VariableNode_5_1.Value -> If_DISPATCH_RigVMDispatch_If.True
+    link VariableNode_6_1.Value -> If_DISPATCH_RigVMDispatch_If.False
+    link RigUnit_BeginExecution.ExecutePin -> SequenceExecution.ExecuteContext
+    link Branch_RigVMUnitNode.True -> FootTrace.ExecuteContext
+    link FootTrace.ExecuteContext -> VariableNode.ExecuteContext
+    link FootTrace.Hit Location.Z -> VariableNode.Value
+    link VariableNode.ExecuteContext -> FootTrace_1.ExecuteContext
+    link FootTrace_1.ExecuteContext -> VariableNode_8.ExecuteContext
+    link FootTrace_1.Hit Location.Z -> VariableNode_8.Value
+    link VariableNode_7.Value -> SpringInterp.Target
+    link ModifyTransforms.ExecutePin -> ModifyTransforms_1.ExecutePin
+    link VariableNode_2.Value -> ModifyTransforms.ItemToModify.0.Transform.Translation.Z
+    link VariableNode_3.Value -> ModifyTransforms_1.ItemToModify.0.Transform.Translation.Z
+    link VariableNode_11.ExecuteContext -> VariableNode_4.ExecuteContext
+    link MathFloatLess.Result -> If_DISPATCH_RigVMDispatch_If.Condition
+    link If_DISPATCH_RigVMDispatch_If.Result -> Multiply.A
+    link Multiply.Result -> VariableNode_4.Value
+    link VariableNode_14.Value -> Multiply.B
+    link SpringInterp.Result -> ModifyTransforms_1_1.ItemToModify.0.Transform.Translation.Z
+##### GRAPH FunctionLibrary:: (1 nodes)
+  [FootTrace] FootTrace  
+##### GRAPH FunctionLibrary::|FootTrace (8 nodes)
+  [Entry] Entry  
+  [Return] Return  
+  [GetTransform] Get Transform  Space=GlobalSpace
+  [GetTransform_1] Get Transform  Space=GlobalSpace
+  [MathVectorAdd] Add  
+  [MathVectorSub] Subtract  
+  [MathFloatAdd] Add  B=5.000000
+  [SphereTraceByTraceChannel_1] Sphere Trace By Trace Channel  TraceChannel=TraceTypeQuery1; Radius=5.000000
+    link GetTransform.Transform.Translation.X -> MathVectorAdd.A.X
+    link GetTransform_1.Transform.Translation.Z -> MathVectorAdd.A.Z
+    link GetTransform.Transform.Translation.X -> MathVectorSub.A.X
+    link GetTransform_1.Transform.Translation.Z -> MathVectorSub.A.Z
+    link GetTransform.Transform.Translation.Y -> MathFloatAdd.A
+    link MathFloatAdd.Result -> MathVectorSub.A.Y
+    link MathFloatAdd.Result -> MathVectorAdd.A.Y
+    link MathVectorAdd.Result -> SphereTraceByTraceChannel_1.Start
+    link MathVectorSub.Result -> SphereTraceByTraceChannel_1.End
+    link Entry.Item -> GetTransform.Item
+    link Entry.ExecuteContext -> Return.ExecuteContext
+    link SphereTraceByTraceChannel_1.HitLocation -> Return.Hit Location

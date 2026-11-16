@@ -1,0 +1,12 @@
+var IsSwimming
+var SwimAlpha
+UpdateSwim called after SetIsSliding
+blend pins in ['BlendPose_0', 'BlendPose_1', 'BlendTime_0', 'BlendTime_1', 'bActiveValue'] out ['Pose']
+bs pins in ['X']
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\222930_job403.py", line 53, in <module>
+    connect(pinname(bsp, ('Pose',), 'out') if False else info(bsp)['output_pins'][0], pinname(bb, ('TruePose', 'True Pose'), 'in'))
+                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\222930_job403.py", line 14, in pinname
+    raise Exception("no pin %s on %s: %s" % (names, r, [p['name'] for p in x['input_pins' if d == 'in' else 'output_pins']]))
+Exception: no pin ('TruePose', 'True Pose') on /Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed1.ABP_Unarmed1:AnimGraph.AnimGraphNode_BlendListByBool_0: ['BlendPose_0', 'BlendPose_1', 'BlendTime_0', 'BlendTime_1', 'bActiveValue']

@@ -1,0 +1,3 @@
+scanned 10665 houses in 21s: 6161 have gables, 827 are barn (kinked gable)
+barn examples: ['SM_Houses_1005', 'SM_Houses_1006', 'SM_Houses_1018', 'SM_Houses_1041', 'SM_Houses_1042', 'SM_Houses_1051', 'SM_Houses_1058', 'SM_Houses_1121', 'SM_Houses_1125', 'SM_Houses_1143', 'SM_Houses_1152', 'SM_Houses_1159']
+plain gable examples (their gable v values): [('SM_Houses_00', [0.0, 1.0]), ('SM_Houses_01', [0.0, 1.0]), ('SM_Houses_02', [0.0, 1.0])]

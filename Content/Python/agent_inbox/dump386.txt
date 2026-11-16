@@ -1,0 +1,19 @@
+multiply struct: /Script/RigVM.RigVMFunction_MathDoubleMul
+fix1 ModifyTransforms: unlinked True, multiply FootAlpha_VariableNode_2, links [True, True, True]
+fix1 ModifyTransforms_1: unlinked True, multiply FootAlpha_VariableNode_3, links [True, True, True]
+fix3 pelvis: unlinked True, clamp PelvisLimit, links [True, True]
+fix3 VariableNode: unlinked True, clamp FootLimit_VariableNode, links [True, True]
+fix3 VariableNode_8: unlinked True, clamp FootLimit_VariableNode_8, links [True, True]
+recompiled (not saved)
+  link VariableNode_2.Value -> FootAlpha_VariableNode_2.A
+  link IKAlpha_VariableNode_2.Value -> FootAlpha_VariableNode_2.B
+  link FootAlpha_VariableNode_2.Result -> ModifyTransforms.ItemToModify.0.Transform.Translation.Z
+  link VariableNode_3.Value -> FootAlpha_VariableNode_3.A
+  link IKAlpha_VariableNode_3.Value -> FootAlpha_VariableNode_3.B
+  link FootAlpha_VariableNode_3.Result -> ModifyTransforms_1.ItemToModify.0.Transform.Translation.Z
+  link Multiply.Result -> PelvisLimit.Value
+  link PelvisLimit.Result -> VariableNode_4.Value
+  link FootTrace.Hit Location.Z -> FootLimit_VariableNode.Value
+  link FootLimit_VariableNode.Result -> VariableNode.Value
+  link FootTrace_1.Hit Location.Z -> FootLimit_VariableNode_8.Value
+  link FootLimit_VariableNode_8.Result -> VariableNode_8.Value

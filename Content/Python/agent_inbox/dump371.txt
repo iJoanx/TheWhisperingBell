@@ -1,0 +1,25 @@
+inputs: ['UV0', 'UV1', 'UV2', 'UV3', 'UV4', 'UV5', 'Arr', 'MaskArr', 'Pal', 'SetsPerWard', 'NumWards', 'ColourStride', 'MaskStride', 'TintStrength', 'EdgeInset', 'HideWindows', 'RedChance', 'GreenChance', 'WindowPairing', 'RedAcrossSeam', 'DebugView', 'Night', 'GreenStripWidth', 'Nrm']
+  UV0 <- MaterialExpressionTextureCoordinate
+  UV1 <- MaterialExpressionTextureCoordinate
+  UV2 <- MaterialExpressionTextureCoordinate
+  UV3 <- MaterialExpressionTextureCoordinate
+  UV4 <- MaterialExpressionTextureCoordinate
+  UV5 <- MaterialExpressionTextureCoordinate
+  Arr <- MaterialExpressionTextureObjectParameter
+  MaskArr <- MaterialExpressionTextureObjectParameter
+  Pal <- MaterialExpressionTextureObjectParameter
+  SetsPerWard <- MaterialExpressionScalarParameter SetsPerWard=4.0
+  NumWards <- MaterialExpressionScalarParameter NumWards=7.0
+  ColourStride <- MaterialExpressionScalarParameter ColourStride=15.0
+  MaskStride <- MaterialExpressionScalarParameter MaskStride=11.0
+  TintStrength <- MaterialExpressionScalarParameter TintStrength=1.0
+  EdgeInset <- MaterialExpressionScalarParameter EdgeInset=1.0
+  HideWindows <- MaterialExpressionScalarParameter HideWindows=1.0
+  RedChance <- MaterialExpressionScalarParameter RedChance=0.25
+  GreenChance <- MaterialExpressionScalarParameter GreenChance=0.25
+  WindowPairing <- MaterialExpressionScalarParameter WindowPairing=1.0
+  RedAcrossSeam <- MaterialExpressionScalarParameter RedAcrossSeam=0.0
+  DebugView <- MaterialExpressionScalarParameter DebugView=0.0
+  Night <- MaterialExpressionOneMinus
+  GreenStripWidth <- MaterialExpressionScalarParameter GreenStripWidth=0.30000001192092896
+  Nrm <- MaterialExpressionVertexNormalWS

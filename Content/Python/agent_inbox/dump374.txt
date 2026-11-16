@@ -1,0 +1,4 @@
+before: ps 396, uv scalars 12, interp 16
+pixel custom: dropped unused inputs ['UV1', 'UV2', 'UV5', 'Pal', 'SetsPerWard', 'NumWards', 'ColourStride', 'MaskStride', 'RedAcrossSeam']
+after: ps 396, vs 200, uv scalars 10, interp 16
+inputs now: ['UV0', 'UV3', 'UV4', 'Arr', 'MaskArr', 'TintStrength', 'EdgeInset', 'HideWindows', 'RedChance', 'GreenChance', 'WindowPairing', 'DebugView', 'Night', 'GreenStripWidth', 'Nrm', 'VTintW', 'VTintR', 'VFace', 'VMisc']

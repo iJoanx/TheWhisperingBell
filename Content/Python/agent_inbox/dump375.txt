@@ -1,0 +1,2 @@
+ps 398 (was 396), vs 202 (was 200), interpolator scalars 10 (was 16), uv scalars 10
+recompiled (not saved)

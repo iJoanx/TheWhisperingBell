@@ -1,0 +1,6 @@
+bsp /Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed1.ABP_Unarmed1:AnimGraph.AnimGraphNode_BlendSpacePlayer_0 ga /Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed1.ABP_Unarmed1:AnimGraph.K2Node_VariableGet_4
+blend times 0.3
+compiled (not saved)
+AnimGraphNode_BlendListByBool_0 [('BlendPose_0', None), ('BlendPose_1', None), ('BlendTime_0', None), ('BlendTime_1', None), ('bActiveValue', None)]
+AnimGraphNode_ControlRig_0 [('Source', None), ('Alpha', None), ('ShouldDoIKTrace', None), ('IKAlpha', None)]
+AnimGraphNode_BlendSpacePlayer_0 [('X', None)]

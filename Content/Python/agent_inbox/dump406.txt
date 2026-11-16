@@ -1,0 +1,77 @@
+/Game/Characters/Mannequins/Rigs/CR_Mannequin_BasicFootIK used by ['/Game/Characters/Golkosh/Blueprints/ABP_GolKosh2', '/Game/Characters/Hope/Blueprints/ABP_PC_Hope', '/Game/Characters/Golkosh/Blueprints/ABP_PC_Golkosh', '/Game/Characters/Mannequins/Animations/ABP_Manny']
+/Game/Animations/Western_Mocap/Demo/Mannequins/Rigs/CR_Mannequin_BasicFootIK used by []
+VariableNode_2 var=ZOffset_L getter=True
+VariableNode_3 var=ZOffset_R getter=True
+VariableNode_4 var=ZOffset_Pelvis getter=False
+VariableNode_5 var=ZOffset_L getter=True
+VariableNode_6 var=ZOffset_R getter=True
+VariableNode_7 var=ZOffset_Pelvis getter=True
+VariableNode var=ZOffset_L_Target getter=False
+VariableNode_8 var=ZOffset_R_Target getter=False
+VariableNode_1 var=ShouldDoIKTrace getter=True
+VariableNode_9 var=ZOffset_L_Target getter=False
+VariableNode_8_1 var=ZOffset_R_Target getter=False
+VariableNode_10 var=ZOffset_L getter=False
+VariableNode_11 var=ZOffset_R getter=False
+VariableNode_5_1 var=ZOffset_L getter=True
+VariableNode_6_1 var=ZOffset_R getter=True
+VariableNode_12 var=ZOffset_L_Target getter=True
+VariableNode_13 var=ZOffset_R_Target getter=True
+=== /Game/Level/Streets/Materials/M_Master_Water blend=<BlendMode.BLEND_OPAQUE: 0> shading=<MaterialShadingModel.MSM_SINGLE_LAYER_WATER: 10> refr=<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>
+  S WaterMurkiness = 0.5
+  S Direction = -0.30000001192092896
+  S Tiling = 4.0
+  S Emission = 0.003000000026077032
+  S Speed = 1.0
+  S Scatter = 0.0
+  V WaterAbsorption = <Struct 'LinearColor' (0x00000253CACB1C60) {r: 0.723055, g: 0.300544, b: 0.278894, a: 1.000000}>
+  V ScatterWater = <Struct 'LinearColor' (0x00000253CACB1D20) {r: 0.563056, g: 0.647406, b: 1.000000, a: 1.000000}>
+  T Water = <Object '/Game/Level/Streets/Materials/WaterRipple.WaterRipple' (0x000002528CBC5A00) Class 'Texture2D'>
+  refs ['/Game/Level/Streets/Materials/M_Master_Water_Inst']
+=== /Game/Level/Streets/Materials/M_Master_Water_Simple blend=<BlendMode.BLEND_OPAQUE: 0> shading=<MaterialShadingModel.MSM_SINGLE_LAYER_WATER: 10> refr=<TranslucencyLightingMode.TLM_VOLUMETRIC_PER_VERTEX_NON_DIRECTIONAL: 2>
+  S Opacity = 0.05000000074505806
+  S WaterMurkiness = 0.5
+  S 2? = 0.25
+  S Emmision = 1.0
+  V WaterAbsorption = <Struct 'LinearColor' (0x00000253CACB1C60) {r: 0.723055, g: 0.300544, b: 0.278894, a: 1.000000}>
+  refs ['/Game/Level/Streets/Materials/MI_Water_Simple_01', '/Game/Level/Streets/Materials/MI_Water_Simple_05']
+=== /Game/Sewers/Materials/M_SewerWaterFlowV2 blend=<BlendMode.BLEND_OPAQUE: 0> shading=<MaterialShadingModel.MSM_DEFAULT_LIT: 1> refr=<TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING: 5>
+  S Roughness = 1.0
+  S CrossingSwirlSecondsY = 31.0
+  S StretchBalance = 0.30000001192092896
+  S TileSize = 200.0
+  S CrossingSwirlRadius = 40.0
+  S Metallic = 0.0
+  S SegLen = 400.0
+  S FlowRefSpeed = 60.0
+  S CrossingDriftSpeed = 0.0
+  S CrossingSwirlSecondsX = 23.0
+  S RippleStrength = 1.0
+  S Specular = 0.0
+  S WaterOpacity = 0.6000000238418579
+  V RippleColor = <Struct 'LinearColor' (0x00000253CACB1C60) {r: 0.320000, g: 0.380000, b: 0.330000, a: 1.000000}>
+  V WaterColor = <Struct 'LinearColor' (0x00000253CAD1C560) {r: 0.020000, g: 0.035000, b: 0.025000, a: 1.000000}>
+  T Ripples = <Object '/Game/Sewers/Textures/T_SewerRipples.T_SewerRipples' (0x00000252D62BEA00) Class 'Texture2D'>
+  refs ['/Game/Sewers/Materials/MI_SewerWaterV2_Opaque']
+=== /Game/Water/M_SewerWaterFlow_SLW blend=<BlendMode.BLEND_OPAQUE: 0> shading=<MaterialShadingModel.MSM_SINGLE_LAYER_WATER: 10> refr=<TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING: 5>
+  S Roughness = 1.0
+  S CrossingSwirlSecondsY = 31.0
+  S StretchBalance = 0.30000001192092896
+  S TileSize = 200.0
+  S CrossingSwirlRadius = 40.0
+  S Metallic = 0.0
+  S SegLen = 400.0
+  S FlowRefSpeed = 60.0
+  S CrossingDriftSpeed = 0.0
+  S CrossingSwirlSecondsX = 23.0
+  S RippleStrength = 1.0
+  S Specular = 0.0
+  S WaterOpacity = 0.6000000238418579
+  S PhaseG = 0.20000000298023224
+  S ColorScaleBehindWater = 0.3499999940395355
+  V RippleColor = <Struct 'LinearColor' (0x00000253CACB1C60) {r: 0.320000, g: 0.380000, b: 0.330000, a: 1.000000}>
+  V WaterColor = <Struct 'LinearColor' (0x00000253CAD1C560) {r: 0.020000, g: 0.035000, b: 0.025000, a: 1.000000}>
+  V ScatteringCoefficients = <Struct 'LinearColor' (0x00000253CACB1C60) {r: 0.100000, g: 0.110000, b: 0.030000, a: 1.000000}>
+  V AbsorptionCoefficients = <Struct 'LinearColor' (0x00000253CAD1C560) {r: 1.200000, g: 1.000000, b: 2.500000, a: 1.000000}>
+  T Ripples = <Object '/Game/Sewers/Textures/T_SewerRipples.T_SewerRipples' (0x00000252D62BEA00) Class 'Texture2D'>
+  refs ['/Game/Water/MI_SewerWater_Underside']

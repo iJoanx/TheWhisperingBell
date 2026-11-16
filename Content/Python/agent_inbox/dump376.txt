@@ -1,0 +1,1 @@
+smoothed 142 tower meshes (opening angle 60 deg)

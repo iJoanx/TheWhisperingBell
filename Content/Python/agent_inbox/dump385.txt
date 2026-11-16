@@ -1,0 +1,2 @@
+spring before {'Strength': '25.000000', 'CriticalDamping': '1.000000'} -> after {'Strength': '1.000000', 'CriticalDamping': '1.000000'} (set ok True)
+recompiled

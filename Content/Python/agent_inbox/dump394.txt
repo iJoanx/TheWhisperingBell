@@ -1,0 +1,2 @@
+M_Houses_Master changes present                {'rounding': False, 'strip A1': True, 'eaves': True, 'eaves face normal': True, 'gable roof tint': True, 'window levels': True, 'gable windows': True, 'vertex packing': True, 'debug 4 colours': False}
+teleport capsule function                      GetTeleportTraceCapsule present: True

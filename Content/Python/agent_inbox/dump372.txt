@@ -1,0 +1,6 @@
+HideWindows -> static switch (default True): True
+WindowPairing -> static switch (default True): True
+EdgeInset -> static switch (default True): True
+DebugView behind DebugViews switch: True
+pixel shader instructions now: 407 (was 448), vertex 166
+recompiled (not saved)

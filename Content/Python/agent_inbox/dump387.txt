@@ -1,0 +1,14 @@
+remove FootAlpha_VariableNode_2: True
+remove FootAlpha_VariableNode_3: True
+remove IKAlpha_VariableNode_2: True
+remove IKAlpha_VariableNode_3: True
+remove PelvisLimit: True
+remove FootLimit_VariableNode: True
+remove FootLimit_VariableNode_8: True
+relink VariableNode_2.Value -> ModifyTransforms.ItemToModify.0.Transform.Translation.Z: True
+relink VariableNode_3.Value -> ModifyTransforms_1.ItemToModify.0.Transform.Translation.Z: True
+relink Multiply.Result -> VariableNode_4.Value: True
+relink FootTrace.Hit Location.Z -> VariableNode.Value: True
+relink FootTrace_1.Hit Location.Z -> VariableNode_8.Value: True
+spring strength ['1.000000']; nodes now 44 (was 44)
+recompiled (not saved)

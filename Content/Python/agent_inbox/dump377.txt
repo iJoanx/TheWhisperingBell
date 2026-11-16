@@ -1,0 +1,2 @@
+WPos connected: True
+ps 408, vs 202

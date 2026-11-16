@@ -1,0 +1,8 @@
+M_Houses_Master changes present                ERROR Material: Property 'Expressions' for attribute 'expressions' on 'Material' is protected and cannot be read
+tower ward patch                               0 of 142 towers still WITHOUT a ward (0 = patch kept)
+tower 135 matches house Irregular_1155         (18, 18)
+house 6187 triangles (44 = chimney removed)    44
+foot IK clamps                                 {'PelvisLimit': True, 'FootLimit_VariableNode': True, 'FootLimit_VariableNode_8': True}
+teleport capsule function                      ERROR editor_toolset.toolsets.blueprint.BlueprintTools is not registered
+wall BP DoorRotations variable                 True
+ABP_Hope_Al still exists                       False

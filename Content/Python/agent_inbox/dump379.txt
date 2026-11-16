@@ -1,0 +1,20 @@
+unsaved changes: False
+=== OnUpdate
+(fn OnUpdate (Context Node)
+  (return))
+
+=== EventGraph
+(event EventBlueprintUpdateAnimation (DeltaTimeX))
+
+=== AnimGraph nodes
+-- AnimGraphNode_Root_0 [AnimGraphNode_Root] links ['Result<-AnimGraphNode_ComponentToLocalSpace_0']
+   (Result=(LinkID=-1,SourceLinkID=-1),Name="",LayerGroup="DefaultSharedGroup",InitialUpdateFunction=(ClassName="",FunctionName=""),BecomeRelevantFunction=(ClassName="",FunctionName=""),UpdateFunction=(ClassName="",FunctionName=""))
+-- AnimGraphNode_RigidBody_0 [AnimGraphNode_RigidBody] links ['ComponentPose<-AnimGraphNode_LocalToComponentSpace_0']
+   (OverridePhysicsAsset="/Script/Engine.PhysicsAsset'/Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Body_PhysicsAsset.Hope_Manny_Rig_Body_PhysicsAsset'",bDefaultToSkeletalMeshPhysicsAsset=True,bUseDefaultAsSimulated=False,bUseLocalLODThresholdOnly=False,OverrideWorldGravity=(X=0.000000,Y=0.000000,Z=0.000000),ExternalForce=(X=0.000000,Y=0.000000,Z=0.000000),ComponentLinearAccScale=(X=0.000000,Y=0.000000,Z=0.000000),ComponentLinearVelScale=(X=0.000000,Y=0.000000,Z=0.000000),ComponentAppliedLinearAccClamp=(X=10000.000000,Y=10000.000000,Z=10000.000000),SimSpaceSettings=(WorldAlpha=0.000000,VelocityScaleZ=1.000000,DampingAlpha=1.000000,MaxLinearVelocity=10000.000000,MaxAngularVelocity=10000.000000,MaxLinearAcceleration=10000.000000,MaxAngularAcceleration=10000.000000,ExternalLinearDragV=(X=0.000000,Y=0.000000,Z=0.000000),ExternalLinearVelocity=(X=0.000000,Y=0.000000,Z=0.000000),ExternalAngularVelocity=(X=0.000000,Y=0.000000,Z=0.000000)),CachedBoundsScale=1.200000,BaseBoneRef=(BoneName=""),OverlapChannel=ECC_WorldStatic,SimulationSpace=WorldSpace,bForceDisableCollisionBetweenConstraintBodies=False,bUseExternalClothCollision=False,bEnableWorldGeometry=True,bOverrideWorldGravity=False,bTransferBoneVelocities=False,bFreezeIncomingPoseOnStart=False,bClampLinearTranslationLimitToRefPose=False,bAllowPoseScalePropagation=True,WorldSpaceMinimumScale=0.010000,EvaluationResetTime=0.000000,BoundsVelocityMultiplier=0.000000,MaxVelocityBoundsExpansion=0.000000,bAllowCCD=False,SimulationTiming=Default,ComponentPose=(LinkID=-1,SourceLinkID=-1),LODThreshold=-1,AlphaInputType=Float,bAlphaBoolEnabled=True,Alpha=1.000000,AlphaScaleBias=(Scale=1.000000,Bias=0.000000),AlphaBoolBlend=(BlendInTime=0.000000,BlendOutTime=0.000000,BlendOption=HermiteCubic,CustomCurve=None),AlphaCurveName="",AlphaScaleBiasClamp=(bMapRange=False,bClampResult=False,bInterpResult=False,InRange=(Min=0.000000,Max=1.000000),OutRange=(Min=0.000000,Max=1.000000),Scale=1.000000,Bias=0.000000,ClampMin=0.000000,ClampMax=1.000000,InterpSpeedIncreasing=10.000000,InterpSpeedDecreasing=10.000000),InitialUpdateFunction=(ClassName="",FunctionName=""),BecomeRelevantFunction=(ClassName="",FunctionName=""),UpdateFunction=(ClassName="",FunctionName=""))
+-- AnimGraphNode_ComponentToLocalSpace_0 [AnimGraphNode_ComponentToLocalSpace] links ['ComponentPose<-AnimGraphNode_RigidBody_0']
+   (ComponentPose=(LinkID=-1,SourceLinkID=-1),InitialUpdateFunction=(ClassName="",FunctionName=""),BecomeRelevantFunction=(ClassName="",FunctionName=""),UpdateFunction=(ClassName="",FunctionName=""))
+-- AnimGraphNode_LocalToComponentSpace_0 [AnimGraphNode_LocalToComponentSpace] links ['LocalPose<-AnimGraphNode_LinkedInputPose_0']
+   (LocalPose=(LinkID=-1,SourceLinkID=-1),InitialUpdateFunction=(ClassName="",FunctionName=""),BecomeRelevantFunction=(ClassName="",FunctionName=""),UpdateFunction=(ClassName="",FunctionName=""))
+-- AnimGraphNode_LinkedInputPose_0 [AnimGraphNode_LinkedInputPose] links []
+   (Name="InPose",Graph="",InputPose=(LinkID=-1,SourceLinkID=-1),bIsOutputLinked=True,InitialUpdateFunction=(ClassName="",FunctionName=""),BecomeRelevantFunction=(ClassName="",FunctionName=""),UpdateFunction=(ClassName="",FunctionName=""))
+=== class vars

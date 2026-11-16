@@ -1,0 +1,11 @@
+multiply struct: /Script/RigVM.RigVMFunction_MathDoubleMul
+fix3 pelvis: unlinked True, clamp PelvisLimit, links [True, True]
+fix3 VariableNode: unlinked True, clamp FootLimit_VariableNode, links [True, True]
+fix3 VariableNode_8: unlinked True, clamp FootLimit_VariableNode_8, links [True, True]
+recompiled (not saved)
+  link Multiply.Result -> PelvisLimit.Value
+  link PelvisLimit.Result -> VariableNode_4.Value
+  link FootTrace.Hit Location.Z -> FootLimit_VariableNode.Value
+  link FootLimit_VariableNode.Result -> VariableNode.Value
+  link FootTrace_1.Hit Location.Z -> FootLimit_VariableNode_8.Value
+  link FootLimit_VariableNode_8.Result -> VariableNode_8.Value

@@ -11,6 +11,9 @@
 #include "GameFramework/PlayerController.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"
+#include "Kismet/GameplayStatics.h"
+#include "Sound/SoundBase.h"
+#include "Engine/World.h"
 
 #pragma region SavedMove
 
@@ -128,7 +131,8 @@ bool UTWBCharacterMovementComponent::CanAttemptJump() const
 	// At the surface, jump leaps out of the water (deeper down, jump swims up instead).
 	if (IsSwimming())
 	{
-		return IsJumpAllowed() && GetWaterImmersion() <= SurfaceJumpImmersion;
+		// Floating upright at the surface: always allowed (and boosted, see OnMovementModeChanged).
+		return IsJumpAllowed() && (bFloatingAtSurface || GetWaterImmersion() <= SurfaceJumpImmersion);
 	}
 
 	if (IsCustomMovementMode(CMOVE_Slide))
@@ -162,20 +166,39 @@ float UTWBCharacterMovementComponent::GetMaxSpeed() const
 		{
 			SwimSpeed *= SewageSwimSpeedMultiplier;
 		}
+		if (bFloatingAtSurface)
+		{
+			SwimSpeed *= SurfaceSwimSpeedMultiplier;
+		}
 		return SwimSpeed;
+	}
+
+	// Wading: slower the deeper the water (full WadeSpeedMultiplier from ~60% of the capsule under water).
+	float Wade = 1.f;
+	if (MovementMode == MOVE_Walking)
+	{
+		const float Immersion = GetWaterImmersion();
+		if (Immersion > 0.1f)
+		{
+			Wade = FMath::Lerp(1.f, WadeSpeedMultiplier, FMath::Clamp((Immersion - 0.1f) / 0.5f, 0.f, 1.f));
+		}
 	}
 
 	if (MovementMode == MOVE_Walking && !IsCrouching())
 	{
 		if (Safe_bWantsToSprint && IsWithinSprintForwardCone())
 		{
-			return MaxSprintSpeed;
+			return MaxSprintSpeed * Wade;
 		}
 
 		if (Safe_bWantsToRun || Safe_bWantsToSprint)
 		{
-			return MaxRunSpeed;
+			return MaxRunSpeed * Wade;
 		}
+	}
+	if (MovementMode == MOVE_Walking && Wade < 1.f)
+	{
+		return Super::GetMaxSpeed() * Wade;
 	}
 
 	if (MovementMode == MOVE_Custom && CustomMovementMode == CMOVE_Slide)
@@ -268,6 +291,28 @@ void UTWBCharacterMovementComponent::OnMovementModeChanged(EMovementMode Previou
 	{
 		EnterSlide();
 	}
+
+	// Into the water from a jump or fall: brake, so the character dips under and floats back up.
+	if (MovementMode == MOVE_Swimming && PreviousMovementMode != MOVE_Swimming)
+	{
+		LastEntrySpeed = FMath::Max(0.f, -Velocity.Z);
+		if (PreviousMovementMode == MOVE_Falling)
+		{
+			Velocity.Z = FMath::Max(Velocity.Z * EntryVerticalKeep, -EntryMaxSinkSpeed);
+			Velocity.X *= EntryHorizontalKeep;
+			Velocity.Y *= EntryHorizontalKeep;
+		}
+	}
+
+	// Jumping out while floating at the surface: a stronger leap, to reach edges.
+	if (PreviousMovementMode == MOVE_Swimming && MovementMode == MOVE_Falling)
+	{
+		if (bFloatingAtSurface && CharacterOwner && CharacterOwner->bPressedJump && Velocity.Z > 0.f)
+		{
+			Velocity.Z *= SurfaceJumpBoost;
+		}
+		bFloatingAtSurface = false;
+	}
 }
 
 #pragma endregion
@@ -295,6 +340,7 @@ void UTWBCharacterMovementComponent::TickComponent(float DeltaTime, ELevelTick T
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 	UpdateUnderwaterView();
+	UpdateWaterEvents(DeltaTime);
 }
 
 UTWBWaterSubsystem* UTWBCharacterMovementComponent::GetWaterSubsystem() const
@@ -322,6 +368,20 @@ float UTWBCharacterMovementComponent::GetWaterImmersion() const
 		{
 			const float HalfHeight = CharacterOwner->GetSimpleCollisionHalfHeight();
 			CachedWater = Water->FindWater(Location, HalfHeight, SeaMaxDepth, SewageMaxDepth);
+			CachedFloorDepth = -1.f;
+			if (CachedWater.IsValid() && MaxWadeDepth > 0.f)
+			{
+				// How deep is the water here? Look for walkable floor up to MaxWadeDepth under the surface.
+				FHitResult Hit;
+				FCollisionQueryParams Params(SCENE_QUERY_STAT(TWBWadeFloor), false, CharacterOwner);
+				const FVector Start(Location.X, Location.Y, FMath::Max(Location.Z, CachedWater.SurfaceZ));
+				const FVector End(Location.X, Location.Y, CachedWater.SurfaceZ - MaxWadeDepth - 5.f);
+				if (GetWorld() && GetWorld()->LineTraceSingleByChannel(Hit, Start, End, UpdatedComponent->GetCollisionObjectType(), Params)
+					&& IsWalkable(Hit))
+				{
+					CachedFloorDepth = CachedWater.SurfaceZ - Hit.ImpactPoint.Z;
+				}
+			}
 			if (CachedWater.IsValid() && HalfHeight > 0.f)
 			{
 				const float CapsuleBottom = Location.Z - HalfHeight;
@@ -342,6 +402,10 @@ APhysicsVolume* UTWBCharacterMovementComponent::GetPhysicsVolume() const
 
 	// Hysteresis: need more water to start swimming than to keep swimming.
 	const float Immersion = GetWaterImmersion();
+	if (CanStandInWater())
+	{
+		return BaseVolume;  // floor within reach: wade instead of swimming
+	}
 	const float Needed = IsSwimming() ? SwimExitImmersion : SwimEnterImmersion;
 	if (Immersion > 0.f && Immersion >= Needed)
 	{
@@ -363,7 +427,161 @@ float UTWBCharacterMovementComponent::ImmersionDepth() const
 	{
 		return Super::ImmersionDepth();
 	}
+	// Floating at the surface: report the depth where buoyancy exactly cancels gravity, so the engine adds no
+	// up/down drift of its own and PhysSwimming below sets the height.
+	if (IsSwimming() && bFloatingAtSurface)
+	{
+		return 0.8f;  // PhysSwimming sets Buoyancy to 1 / 0.8 meanwhile: no net sinking or rising
+	}
 	return GetWaterImmersion();
+}
+
+void UTWBCharacterMovementComponent::PhysSwimming(float DeltaTime, int32 Iterations)
+{
+	bFloatingAtSurface = false;
+	if (bFloatAtSurface && CharacterOwner && UpdatedComponent && !HasAnimRootMotion())
+	{
+		GetWaterImmersion(); // refresh CachedWater for this location
+		if (CachedWater.IsValid())
+		{
+			// Where the capsule centre sits when the eyes are SurfaceEyeClearance above the water.
+			// Treading water still -> head higher and a gentle bob; swimming along the surface -> head lower, no bob.
+			const float SwimAlpha = GetSurfaceSwimAlpha();
+			SurfaceBobTime += DeltaTime;
+			const float Bob = SurfaceBobHeight * (1.f - SwimAlpha) * FMath::Sin(SurfaceBobTime * SurfaceBobRate * 2.f * PI);
+			const float Clearance = FMath::Lerp(SurfaceEyeClearance, SurfaceSwimEyeClearance, SwimAlpha);
+			const float FloatZ = CachedWater.SurfaceZ + Clearance - CharacterOwner->BaseEyeHeight + Bob;
+			const float Below = FloatZ - UpdatedComponent->GetComponentLocation().Z;  // > 0: under the floating height
+			const bool bDiving = Acceleration.Z < -0.1f * GetMaxAcceleration();
+			const bool bRisingOut = Velocity.Z > MaxSwimSpeed;                       // jumped / leaping out
+			if (!bDiving && !bRisingOut && Below < SurfaceCatchDepth && Below > -60.f)
+			{
+				bFloatingAtSurface = true;
+				// Settle toward the floating height (first-order, no overshoot); never faster than a slow swim.
+				const float Cap = 0.33f * MaxSwimSpeed;  // above this the engine damps upward speed in water
+				Velocity.Z = FMath::Clamp(Below * SurfaceSettleRate, -Cap, Cap);
+				Acceleration.Z = 0.f;
+			}
+		}
+	}
+	if (!bFloatingAtSurface)
+	{
+		SurfaceBobTime = 0.f;
+		Super::PhysSwimming(DeltaTime, Iterations);
+		return;
+	}
+	// While floating, buoyancy exactly cancels gravity whatever the Buoyancy setting is (it may be 0).
+	const float SavedBuoyancy = Buoyancy;
+	Buoyancy = 1.f / 0.8f;
+	Super::PhysSwimming(DeltaTime, Iterations);
+	Buoyancy = SavedBuoyancy;
+}
+
+float UTWBCharacterMovementComponent::GetSurfaceSwimAlpha() const
+{
+	if (!IsFloatingAtSurface())
+	{
+		return 0.f;
+	}
+	const float Full = FMath::Max(MaxSwimSpeed * SurfaceSwimSpeedMultiplier * 0.6f, SurfaceSwimMinSpeed + 1.f);
+	return FMath::Clamp((Velocity.Size2D() - SurfaceSwimMinSpeed) / (Full - SurfaceSwimMinSpeed), 0.f, 1.f);
+}
+
+bool UTWBCharacterMovementComponent::CanStandInWater() const
+{
+	GetWaterImmersion();  // refresh the cache
+	if (!CachedWater.IsValid() || CachedFloorDepth < 0.f)
+	{
+		return false;
+	}
+	const float Limit = IsSwimming() ? MaxWadeDepth - WadeHysteresis : MaxWadeDepth;
+	return CachedFloorDepth <= Limit;
+}
+
+void UTWBCharacterMovementComponent::PlayWaterSound(USoundBase* Sound, float Volume) const
+{
+	if (Sound && CharacterOwner && Volume > 0.01f)
+	{
+		const float TypeVolume = (LastWaterType == ETWBWaterType::Sewage) ? SewageSoundVolume : 1.f;
+		UGameplayStatics::PlaySoundAtLocation(this, Sound, CharacterOwner->GetActorLocation(), Volume * TypeVolume);
+	}
+}
+
+void UTWBCharacterMovementComponent::UpdateWaterEvents(float DeltaTime)
+{
+	if (!CharacterOwner || !UpdatedComponent || GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	GetWaterImmersion();
+	if (CachedWater.IsValid())
+	{
+		LastWaterType = CachedWater.Type;
+	}
+	const bool bSwimmingNow = IsSwimming();
+
+	// In / out of the water.
+	if (bSwimmingNow && !bWasSwimming)
+	{
+		PlayWaterSound(EnterWaterSound, FMath::Clamp(LastEntrySpeed / FMath::Max(EnterSoundFullSpeed, 1.f), 0.2f, 1.f));
+		OnEnterWater.Broadcast(LastEntrySpeed, LastWaterType);
+		StrokeDistance = 0.f;
+		TreadTimer = 0.f;
+	}
+	else if (!bSwimmingNow && bWasSwimming)
+	{
+		PlayWaterSound(ExitWaterSound);
+		OnExitWater.Broadcast(LastWaterType);
+	}
+	bWasSwimming = bSwimmingNow;
+
+	// Head (eyes) under / above the water.
+	const float EyeZ = UpdatedComponent->GetComponentLocation().Z + CharacterOwner->BaseEyeHeight;
+	const bool bHeadUnder = CachedWater.IsValid() && EyeZ < CachedWater.SurfaceZ;
+	if (bHeadUnder != bWasHeadUnder)
+	{
+		if (bHeadUnder)
+		{
+			PlayWaterSound(SubmergedSound);
+			OnSubmerged.Broadcast(LastWaterType);
+		}
+		else if (bSwimmingNow)
+		{
+			PlayWaterSound(SurfacedSound);
+			OnSurfaced.Broadcast(LastWaterType);
+		}
+		bWasHeadUnder = bHeadUnder;
+	}
+
+	// Strokes (like footsteps) and paddling while floating still.
+	if (!bSwimmingNow)
+	{
+		return;
+	}
+	const float Speed = Velocity.Size();
+	const bool bAtSurface = bFloatingAtSurface || !bHeadUnder;
+	if (Speed > 30.f)
+	{
+		TreadTimer = 0.f;
+		StrokeDistance += Speed * DeltaTime;
+		const float Every = bAtSurface ? SurfaceStrokeDistance : UnderwaterStrokeDistance;
+		if (Every > 1.f && StrokeDistance >= Every)
+		{
+			StrokeDistance = FMath::Fmod(StrokeDistance, Every);
+			PlayWaterSound(bAtSurface ? SurfaceStrokeSound.Get() : UnderwaterStrokeSound.Get());
+			OnSwimStroke.Broadcast(bAtSurface, LastWaterType);
+		}
+	}
+	else if (bFloatingAtSurface)
+	{
+		TreadTimer += DeltaTime;
+		if (TreadSoundInterval > 0.f && TreadTimer >= TreadSoundInterval)
+		{
+			TreadTimer = 0.f;
+			PlayWaterSound(TreadWaterSound, 0.6f);
+			OnTreadWater.Broadcast(LastWaterType);
+		}
+	}
 }
 
 FVector UTWBCharacterMovementComponent::ConstrainInputAcceleration(const FVector& InputAcceleration) const
@@ -381,7 +599,10 @@ FVector UTWBCharacterMovementComponent::ConstrainInputAcceleration(const FVector
 		const FVector YawForward = FRotator(0.f, View.Yaw, 0.f).Vector();
 		const float Forward = FVector::DotProduct(FVector(Result.X, Result.Y, 0.f), YawForward);
 		const FVector Strafe = FVector(Result.X, Result.Y, 0.f) - YawForward * Forward;
-		Result = View.Vector() * Forward + Strafe + FVector(0.f, 0.f, Result.Z);
+		// At the surface swim level unless looking down past SurfaceDiveAngle (then dive along the view).
+		const float Pitch = FRotator::NormalizeAxis(View.Pitch);
+		const bool bStayLevel = bFloatingAtSurface && Pitch > -SurfaceDiveAngle;
+		Result = (bStayLevel ? YawForward : View.Vector()) * Forward + Strafe + FVector(0.f, 0.f, Result.Z);
 	}
 
 	// Jump swims up, crouch swims down (both already travel with every saved move).
