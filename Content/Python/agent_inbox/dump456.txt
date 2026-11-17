@@ -1,0 +1,10 @@
+BS_GK_Swim: [('GK_Swim_Idle', 0.0), ('GK_Swim_Fw', 1.0), ('GK_Swim_Fw', 2.0), ('GK_Swim_Fw', 3.0)]
+var IsSwimming
+var SwimSpeedTier
+UpdateSwim written (Variables|Default|GetMovementComponent)
+events: ['AddEvent|EventBlueprintUpdateAnimation']
+last node in chain: K2Node_VariableSet_12 [|SetIsSliding] pin then
+UpdateSwim called at end of update
+ShouldDoIKTrace = NOT(IsFalling OR IsSwimming)
+ABP compiled (not saved)
+GolKosh CMC: buoyancy=1.0 tread=-6.0 swim=32.0 (not saved)

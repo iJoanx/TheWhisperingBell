@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\153415_job453.py", line 13, in <module>
+    log("== %s parent=%s cmc=%s" % (gp.split('/')[-1], bp.get_editor_property('parent_class').get_name(), cmc.get_class().get_name()))
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' on 'Blueprint'

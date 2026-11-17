@@ -1,0 +1,28 @@
+== CBP_PC_GolKosh parent=? cmc=TWBCharacterMovementComponent
+  anim=/Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_GolKosh.ABP_PC_GolKosh_C meshRel=<Struct 'Vector' (0x000002036B2C7980) {x: -10.000000, y: 0.000000, z: -105.000000}> capsule half=105.0 r=37.5 eye=64.0
+  buoyancy=0.0
+  max_swim_speed=300.0
+  swim_run_speed=450.0
+  swim_sprint_speed=600.0
+  surface_eye_clearance=25.0
+  surface_swim_eye_clearance=12.0
+  swim_capsule_half_height=50.0
+  max_walk_speed=150.0
+  max_run_speed=550.0
+  max_sprint_speed=900.0
+== CBP_PC_Hope parent=? cmc=TWBCharacterMovementComponent
+  anim=/Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope.ABP_PC_Hope_C meshRel=<Struct 'Vector' (0x0000020484D47980) {x: 0.000000, y: 0.000000, z: -90.000000}> capsule half=90.0 r=30.0 eye=64.0
+  buoyancy=1.0
+  max_swim_speed=300.0
+  swim_run_speed=450.0
+  swim_sprint_speed=600.0
+  surface_eye_clearance=16.0
+  surface_swim_eye_clearance=45.0
+  swim_capsule_half_height=50.0
+  max_walk_speed=150.0
+  max_run_speed=350.0
+  max_sprint_speed=700.0
+GK_Swim_Fw len=1.33 rootmotion=False pelvis y/z=[(-13, 129), (-13, 129), (-13, 130)] head y/z=[(65, 141), (66, 137), (66, 136)] hand_l y/z=[(42, 80), (96, 87), (130, 111)] foot_l y/z=[(-99, 127), (-122, 127), (-122, 131)]
+GK_Swim_Idle len=3.33 rootmotion=False pelvis y/z=[(-7, 119), (-7, 116), (-7, 110)] head y/z=[(6, 198), (2, 195), (1, 188)] hand_l y/z=[(27, 155), (20, 154), (11, 153)] foot_l y/z=[(9, 13), (14, 13), (-11, 5)]
+Hope_Swim_Fw len=1.33 rootmotion=False pelvis y/z=[(-10, 101), (-10, 101), (-10, 102)] head y/z=[(56, 112), (56, 109), (57, 108)] hand_l y/z=[(34, 68), (71, 74), (95, 90)] foot_l y/z=[(-80, 100), (-98, 98), (-98, 102)]
+Hope_Swim_Idle len=3.33 rootmotion=False pelvis y/z=[(-5, 94), (-5, 91), (-5, 86)] head y/z=[(4, 160), (1, 158), (0, 153)] hand_l y/z=[(18, 123), (13, 122), (7, 120)] foot_l y/z=[(7, 8), (12, 8), (-9, 2)]
