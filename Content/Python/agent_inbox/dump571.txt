@@ -1,0 +1,5 @@
+PersistentLevel_HLODLayer_Instanced: {'layer_type': <HLODLayerType.MESH_MERGE: 1>, 'is_spatially_loaded': True, 'cell_size': 25600, 'loading_range': 500000.0, 'parent_layer': <Object '/Game/Levels/PersistentLevel_HLODLayer_Merged.PersistentLevel_HLODLayer_Merged' (0x000001FBC2042D00) Class 'HLODLayer'>}
+PersistentLevel_HLODLayer_Merged: {'layer_type': <HLODLayerType.MESH_MERGE: 1>, 'is_spatially_loaded': False, 'cell_size': 25600, 'loading_range': 51200.0, 'parent_layer': None}
+world partition: None
+HLOD actors ('PersistentLevel_HLODLayer_Instanced', 'MainPartition:HLODLayer_Instanced', '') x132
+HLOD actors ('PersistentLevel_HLODLayer_Merged', 'MainPartition:HLODLayer_Merged', '') x71

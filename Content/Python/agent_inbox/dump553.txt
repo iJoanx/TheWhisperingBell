@@ -1,0 +1,6 @@
+sewer: fog colour x FogBrightness (0.3), elevation removed (not saved)
+BP_DayNightCycle NightColor = <Struct 'LinearColor' (0x0000021EB896D768) {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}>
+BP_DayNightCycle DayColor = <Struct 'LinearColor' (0x0000021EB896D778) {r: 1.000000, g: 0.617207, b: 0.366253, a: 1.000000}>
+BP_DayNightCycle.DirectionalLight [DirectionalLightComponent] color=<Struct 'Color' (0x0000021F0DC608B8) {b: 255, g: 255, r: 255, a: 255}> intensity=10.0 visible=True
+BP_DayNightCycle.Moon [DirectionalLightComponent] color=<Struct 'Color' (0x0000021F0DC626B8) {b: 255, g: 255, r: 255, a: 255}> intensity=0.009999999776482582 visible=True
+BP_DayNightCycle.SkyLight skylight color=<Struct 'Color' (0x0000021CC03E43B8) {b: 163, g: 206, r: 255, a: 255}> intensity=5.0

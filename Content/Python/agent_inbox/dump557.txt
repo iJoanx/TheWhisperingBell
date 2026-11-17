@@ -1,0 +1,44 @@
+loaded actors: 12242
+
+== per top-level Outliner folder
+  Houses                                   {'spatial': 10803, 'in HLOD': 10803}
+  TheWhisperingBell                        {'NOT spatial': 470, 'in HLOD': 560, 'excluded': 75, 'spatial': 165}
+  Sewers                                   {'NOT spatial': 600, 'in HLOD': 600}
+  WaterdeepStreets                         {'NOT spatial': 4, 'in HLOD': 113, 'spatial': 109}
+  TrollskullAlley                          {'NOT spatial': 58, 'in HLOD': 60, 'spatial': 2}
+  (no folder)                              {'NOT spatial': 5, 'excluded': 2, 'in HLOD': 7, 'spatial': 4}
+  Wards                                    {'spatial': 8, 'in HLOD': 8}
+  Mountain                                 {'NOT spatial': 6, 'in HLOD': 6}
+  Sea                                      {'NOT spatial': 3, 'in HLOD': 3}
+  Sky                                      {'NOT spatial': 3, 'in HLOD': 2, 'excluded': 1}
+  Water                                    {'NOT spatial': 2, 'in HLOD': 2}
+
+== NOT spatially loaded, by folder (label, class, mesh, size m, z)
+  Sewers: 600  meshes=[('', 600)]  biggest=[('SewerNetwork_GENERATED_-1_6', 'StaticMeshActor', '', 133.8, -1249), ('SewerNetwork_GENERATED_-5_-1', 'StaticMeshActor', '', 133.8, -1468), ('SewerNetwork_GENERATED_-4_2', 'StaticMeshActor', '', 133.6, -1310), ('SewerNetwork_GENERATED_-2_11', 'StaticMeshActor', '', 133.5, -2170), ('SewerNetwork_GENERATED_1_15', 'StaticMeshActor', '', 133.5, -2438)]
+  TheWhisperingBell: 470  meshes=[('', 152), ('Sphere', 18), ('WB_P_Barchair', 15), ('WB_P_BarTable', 5), ('WB_P_Mug_Empty', 4), ('WB_P_Box', 4), ('WB_P_Lute', 2), ('Ladder_L', 2)]  biggest=[('WB_P_Smoke', 'StaticMeshActor', 'SM_Smoke', 26.5, 2019), ('WB_F2_Floor', 'StaticMeshActor', 'WB_F2_Floor', 20.1, 358), ('WB_F1_Floor_01', 'StaticMeshActor', 'WB_F1_Floor_01', 18.6, 30), ('GardenWall_02', 'StaticMeshActor', 'GardenWall_02', 18.4, 84), ('WB_F1_Ceiling', 'StaticMeshActor', 'WB_F1_Ceiling', 18.0, 343)]
+  TrollskullAlley: 58  meshes=[('', 5), ('TA_CorellonBars_05', 3), ('TA_CorellonBars_02', 2), ('TA_CorellonBars_04', 2), ('HouseStairsRails', 2), ('HouseStairs', 2), ('HouseStairs_Ladder', 2), ('TA_CorellonBars_01', 2)]  biggest=[('Cube_66', 'StaticMeshActor', 'House24', 21.9, 640), ('Cube_051', 'StaticMeshActor', 'House11', 21.1, 636), ('Cube_052', 'StaticMeshActor', 'House12', 19.5, 652), ('Cube_65', 'StaticMeshActor', 'House23', 19.1, 956), ('Cube_053', 'StaticMeshActor', 'House13', 19.0, 773)]
+  Mountain: 6  meshes=[('Mountain_012', 1), ('Mountain_006', 1), ('Mountain_005', 1), ('Mountain_011', 1), ('Mountain_009', 1), ('Mountain_010', 1)]  biggest=[('Mountain_010', 'StaticMeshActor', 'Mountain_010', 600.0, 4588), ('Mountain_006', 'StaticMeshActor', 'Mountain_006', 587.3, 9755), ('Mountain_005', 'StaticMeshActor', 'Mountain_005', 524.5, 6959), ('Mountain_012', 'StaticMeshActor', 'Mountain_012', 521.0, 518), ('Mountain_011', 'StaticMeshActor', 'Mountain_011', 418.6, 226)]
+  (no folder): 5  meshes=[('', 3), ('P_SailShip', 2)]  biggest=[('P_SailShip2', 'StaticMeshActor', 'P_SailShip', 51.3, -2198), ('P_SailShip', 'StaticMeshActor', 'P_SailShip', 48.4, -2195), ('PlayerStart', 'PlayerStart', '', 3.7, 110), ('WorldDataLayers', 'WorldDataLayers', '', 0.0, 0), ('WorldPartitionMiniMap0', 'WorldPartitionMiniMap', '', 0.0, 0)]
+  WaterdeepStreets: 4  meshes=[('Dirt_Mask_000', 1), ('Street_CityOfTheDead', 1), ('Grass_Mask_00', 1), ('', 1)]  biggest=[('Runtime Virtual Texture Volume', 'RuntimeVirtualTextureVolume', '', 4000.0, 2500), ('Dirt_Mask_000', 'StaticMeshActor', 'Dirt_Mask_000', 2876.9, 964), ('Grass_Mask_00', 'StaticMeshActor', 'Grass_Mask_00', 1616.8, 52), ('Street_CityOfTheDead', 'StaticMeshActor', 'Street_CityOfTheDead', 532.4, -445)]
+  Sea: 3  meshes=[('P_SailShip', 1), ('OutsideWaterdeeptest', 1), ('WaterdeepWater', 1)]  biggest=[('WaterdeepWater', 'StaticMeshActor', 'WaterdeepWater', 946783.6, -4037), ('OutsideWaterdeeptest', 'StaticMeshActor', 'OutsideWaterdeeptest', 3748.4, -4592), ('Ship', 'StaticMeshActor', 'P_SailShip', 52.6, -2306)]
+  Sky: 3  meshes=[('', 2), ('Cloud', 1)]  biggest=[('BP_DayNightCycle', 'BP_DayNightCycle_C', '', 17186719.9, 0), ('Cloud', 'StaticMeshActor', 'Cloud', 28156.8, 231236), ('PostProcessVolume', 'PostProcessVolume', '', 2.0, 471)]
+  Water: 2  meshes=[('', 2)]  biggest=[('PPV_Underwater_Sewage', 'PostProcessVolume', '', 2.0, 0), ('PPV_Underwater_Sea', 'PostProcessVolume', '', 2.0, 0)]
+
+== anything named/foldered sewer: [('Sewers :: BP_SewerNode_C', 434), ('Sewers :: StaticMeshActor', 166), ('WaterdeepStreets :: BP_WB_Sewer_Entry_C', 5), ('Water :: PostProcessVolume', 1)]
+data layers: ['DataLayer_59B6C9DE4F4DA9D51AE6488A06BA0E7F', 'DataLayer_1B1B8EE1452F3A0C48B3A888AAFD315F', 'DataLayer_6756218D4B7C31D079EF8FADA90C71D8', 'DataLayer_531D4CBE4B092F5B0890A09A06D94BD3', 'DataLayer_09FE1232413C47A47B45E4B2D510B158', 'DataLayer_448481D246CF0EC988422E9038C9FB7A', 'DataLayer_19B87A8540C33D9C46C22EB1DF5B31DC', 'DataLayer_74A252BC484A91A949650BB581E537B9', 'DataLayer_56EA2BE546826D775BE098B6943663CD', 'DataLayer_FF4183C74B3A3D47B351B39492FE1834', 'DataLayer_DEB6549345C55C638302B887D1F03267', 'DataLayer_627E897E4AA5484D684659B9FF6C968F', 'DataLayer_DC5435A54A4FB215B651098B0F8733FB', 'DataLayer_CB71C82A482BCFC26232EC950E206B9D', 'DataLayer_AE5F86E54170E7E7D9D596BB04F23FCA', 'DataLayer_0CC5E0CC4224F1E897DE50870D53DA56', 'DataLayer_526940414E4861D42C67CDA4A1FA5E44', 'DataLayer_256BFBF54F2E131928B29B863C7E8840', 'DataLayer_0D9B0AA3415FD2AB9CEA05B0DB0647F9', 'DataLayer_5839333C443B362982B5AC993F90CE29', 'DataLayer_0C224A71463E1F1AD6A783AE49CAF477', 'DataLayer_AA1E21B9435095EEE6EF3AB5AD56B02D', 'DataLayer_FEE2A31B4007A9A040F8D6B19661E3C0', 'DataLayer_D511007549FB8128D01D59AE3433C8D4', 'DataLayer_A565A87D414D07024D6D698A7C2D1EBA', 'DataLayer_E669381B420BE5BE0438C0948D71AC03', 'DataLayer_41583C4F469E3F8BA95238B741BA3A57', 'DataLayer_55D2C6D94739AC2F4D9935AE7E7FAE3F', 'DataLayer_BCF5941E42750A5B883385AD27D4AAA1', 'DataLayer_A614A18443AE04981FA8239934B8D0A8', 'DataLayer_A23B8897465313DDF45768B5E9A7B74F']
+
+PersistentLevel_HLODLayer_Merged builder settings class HLODBuilderMeshMergeSettings
+  merge.merge_materials = True
+  merge.merge_equivalent_materials = True
+  merge.merge_physics_data = False
+  merge.bake_vertex_data_to_mesh = False
+  merge.use_vertex_data_for_baking_material = True
+  merge.lod_selection_type = <MeshLODSelectionType.LOWEST_DETAIL_LOD: 3>
+  merge.specific_lod = 0
+  merge.merge_mesh_sockets = False
+  merge.use_landscape_culling = False
+  merge.allow_distance_field = False
+  merge.generate_light_map_uv = False
+  hlod_material = FlattenMaterial_VT
+
+PersistentLevel_HLODLayer_Instanced builder settings class HLODBuilderInstancingSettings

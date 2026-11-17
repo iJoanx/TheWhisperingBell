@@ -1,0 +1,25 @@
+---- \Runtime\Engine\Private\WorldPartition\HLOD\HLODBuilder.cpp
+  332: FHLODBuildResult UHLODBuilder::Build(const FHLODBuildContext& InHLODBuildContext) const
+  405: TArray<UActorComponent*> NewComponents = HLODBuilder->Build(InHLODBuildContext, SourceComponents);
+
+loaded HLOD actors: 203
+actor PersistentLevel_HLODLayer_Instanced/PersistentLevel_WP_MainPartition_L1_X0_Y8
+  mesh StaticMesh_PersistentLevel_HLODLayer_Instanced_0 path=/Game/__ExternalActors__/Levels/PersistentLevel_WP/0/0E/NMFAVQZ3XZ3C48VXJAYUPK.StaticMesh_PersistentLevel_HLODLayer_Instanced_0
+    lods=type object 'EditorStaticMeshLibrary' has no attribute 'get_number_lods'
+    full_precision_uvs=False
+    mesh description: 397
+actor PersistentLevel_HLODLayer_Instanced/PersistentLevel_WP_MainPartition_L0_X-1_Y-7
+  mesh StaticMesh_PersistentLevel_HLODLayer_Instanced_0 path=/Game/__ExternalActors__/Levels/PersistentLevel_WP/0/4D/0Q2K5MYXFHXIL572U6MW4O.StaticMesh_PersistentLevel_HLODLayer_Instanced_0
+    lods=type object 'EditorStaticMeshLibrary' has no attribute 'get_number_lods'
+    full_precision_uvs=False
+    mesh description: 90
+actor PersistentLevel_HLODLayer_Instanced/PersistentLevel_WP_MainPartition_L1_X-3_Y5
+  mesh StaticMesh_PersistentLevel_HLODLayer_Instanced_0 path=/Game/__ExternalActors__/Levels/PersistentLevel_WP/0/5N/EJQTJS7FVYRCSOU97Q34B8.StaticMesh_PersistentLevel_HLODLayer_Instanced_0
+    lods=type object 'EditorStaticMeshLibrary' has no attribute 'get_number_lods'
+    full_precision_uvs=False
+    mesh description: 70
+actor PersistentLevel_HLODLayer_Instanced/PersistentLevel_WP_MainPartition_L0_X-2_Y5
+  mesh StaticMesh_PersistentLevel_HLODLayer_Instanced_0 path=/Game/__ExternalActors__/Levels/PersistentLevel_WP/0/6O/Z85J1K6YUO5U2BJT5X72CT.StaticMesh_PersistentLevel_HLODLayer_Instanced_0
+    lods=type object 'EditorStaticMeshLibrary' has no attribute 'get_number_lods'
+    full_precision_uvs=False
+    mesh description: 148

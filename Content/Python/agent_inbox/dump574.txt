@@ -1,0 +1,207 @@
+plugins: ['C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Plugins\\Experimental\\FastGeoStreaming\\FastGeoStreaming.uplugin', 'C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Plugins\\Experimental\\PCGInterops\\PCGFastGeoInterop\\PCGFastGeoInterop.uplugin']
+project plugins: []
+
+==== C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\FastGeoStreaming\FastGeoStreaming.uplugin
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "FastGeo Streaming",
+	"Description": "A system that extracts and converts a partitioned world's geometry to optimize world streaming performance.",
+	"Category": "World Building",
+	"CreatedBy": "Epic Games, Inc.",
+	"CreatedByURL": "https://epicgames.com",
+	"EnabledByDefault": false,
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": true,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "FastGeoStreaming",
+			"Type": "Runtime",
+			"LoadingPhase": "PreDefault"
+		},
+		{
+			"Name": "FastGeoStreamingEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+	]
+}
+---- \Source\FastGeoStreaming\Internal\FastGeoWorldSubsystem.h
+  145: UPROPERTY()
+  148: UPROPERTY()
+---- \Source\FastGeoStreaming\Private\FastGeoStreamingModule.cpp
+  16: TEXT("FastGeo.Enable"),
+  24: TEXT("FastGeo.AllowAsyncRenderWork"),
+---- \Source\FastGeoStreaming\Private\FastGeoWorldPartitionRuntimeCellTransformer.cpp
+  120: int32 FullyTransformableActorCount = 0;
+  121: int32 PartiallyTransformableActorCount = 0;
+  128: const float FullyTransformedActorPercentage = TotalActorCount > 0 ? (100.f * FullyTransformableActorCount) / TotalActorCount : 0.f;
+  129: const float PartiallyTransformedActorPercentage = TotalActorCount > 0 ? (100.f * PartiallyTransformableActorCount) / TotalActorCount : 0.f;
+  131: const int32 NonTransformableActorCount = FMath::Max(0, TotalActorCount - FullyTransformableActorCount - PartiallyTransformableActorCount);
+  132: const float NonTransformableActorPercentage = NonTransformableActorCount > 0 ? (100.f * NonTransformableActorCount) / TotalActorCount : 0.f;
+  134: UE_CLOGF(FullyTransformableActorCount, LogFastGeoStreaming, Log, "%ls Transformable Actors (Full)    = %d (%3.1f%%)", InPrefixString, FullyTransformableActorCount, FullyTransformedActorPercentage);
+  135: UE_CLOGF(PartiallyTransformableActorCount,LogFastGeoStreaming, Log, "%ls Transformable Actors (Partial) = %d (%3.1f%%)", InPrefixString, PartiallyTransformableActorCount, PartiallyTransformedActorPerc
+  136: UE_CLOGF(TransformedComponentCount, LogFastGeoStreaming, Log, "%ls Transformable Components       = %d (%3.1f%%)", InPrefixString, TransformedComponentCount, TransformedComponentPercentage);
+  137: UE_CLOGF(NonTransformableActorCount, LogFastGeoStreaming, Log, "%ls Non-Transformable Actors       = %d (%3.1f%%)", InPrefixString, NonTransformableActorCount, NonTransformableActorPercentage);
+  234: TEXT("FastGeo.Debug.Transformer"),
+  241: TEXT("FastGeo.EnableTransformer"),
+  320: TGuardValue<bool> Guard(FFastGeoTransformResult::bShouldCollectReasons, true);
+  324: TArray<TPair<AActor*, FTransformableActor>> TransformableActors;
+  328: GatherTransformableActors(SelectedActors, SelectedActors[0]->GetLevel(), TransformableActors, Stats, &ActorReports);
+  348: TGuardValue<bool> Guard(FFastGeoTransformResult::bShouldCollectReasons, bIsDebugMode);
+  367: TArray<TPair<AActor*, FTransformableActor>> TransformableActors;
+  369: GatherTransformableActors(InLevel->Actors, InLevel, TransformableActors, Stats, bIsDebugMode ? &ActorReports : nullptr);
+  371: if (!TransformableActors.IsEmpty())
+  382: for (const TPair<AActor*, FTransformableActor>& Entry : TransformableActors)
+  407: const TArray<UActorComponent*>& Components = Entry.Value.TransformableComponents;
+  437: const bool bIsActorFullyTransformed = Entry.Value.bIsActorFullyTransformable;
+  633: void UFastGeoWorldPartitionRuntimeCellTransformer::GatherTransformableActors(const TArray<AActor*>& InActors, const ULevel* InLevel, TArray<TPair<AActor*, FTransformableActor>>& OutTransformableActors
+  637: bool bIsFullyTransformable = false;
+  639: TOptional<FTransformableActor> TransformData;
+  641: bool IsTransformable() const { return TransformData.IsSet(); }
+  656: Entry.Result = CanTransformActor(InActor, Entry.bIsFullyTransformable, TempComponents);
+  659: Entry.bIsFullyTransformable = false;
+  683: bool bIsActorFullyTransformable;
+  684: TArray<UActorComponent*> TransformableComponents;
+  685: FFastGeoTransformResult ActorTransformResult = CanTransformActor(Actor, bIsActorFullyTransformable, TransformableComponents, ComponentReports);
+  691: ActorReport.Reason = ActorTransformResult.GetReason();
+  699: EvaluatedActor.bIsFullyTransformable = bIsActorFullyTransformable;
+  701: TransformableComponents.Sort([](const UActorComponent& A, const UActorComponent& B)
+  705: EvaluatedActor.TransformData.Emplace(FTransformableActor{ ActorIndex, bIsActorFullyTransformable, MoveTemp(TransformableComponents) });
+  727: if (!EvaluatedActor.IsTransformable())
+  739: return !EvaluatedActors.FindChecked(InReferencer).bIsFullyTransformable;
+  746: const bool bReferencerIsTransformable = ReferencerEval.Result.GetResult() == EFastGeoTransform::Allow;
+  747: const FString& ReferencerReason = ReferencerEval.Result.GetReason();
+  748: FFastGeoTransformResult RejectResult(EFastGeoTransform::Reject, [Actor, FailingReferencer, bReferencerIsTransformable, &ReferencerReason]
+  750: const TCHAR* ReferencerDesc = bReferencerIsTransformable ? TEXT("non-fully transformed") : TEXT("non-transformable");
+  751: return FString::Printf(TEXT("Actor '%s' is referenced by a %s actor ('%s'%s)"), *Actor->GetName(), ReferencerDesc, *FailingReferencer->GetName(), *(ReferencerReason.IsEmpty() ? FString() : FString::Pr
+  758: Report.Reason = RejectResult.GetReason();
+  767: OutStats.FullyTransformableActorCount += EvaluatedActor.bIsFullyTransformable ? 1 : 0;
+  768: OutStats.PartiallyTransformableActorCount += !EvaluatedActor.bIsFullyTransformable ? 1 : 0;
+  769: OutStats.TransformedComponentCount += EvaluatedActor.TransformData->TransformableComponents.Num();
+  777: if (EvaluatedActor.IsTransformable())
+  779: OutTransformableActors.Emplace(Actor, MoveTemp(EvaluatedActor.TransformData.GetValue()));
+  782: OutTransformableActors.Sort([](const TPair<AActor*, FTransformableActor>& A, const TPair<AActor*, FTransformableActor>& B)
+  862: UE_CLOGF(Comp.Result != EFastGeoTransform::Allow, LogFastGeoStreaming, Log, "        - %ls: '%ls'%ls", GetComponentResultPrefix(Comp.Result), *Comp.Component->GetName(), *FString(Comp.Reason.IsEmpty()
+  874: UE_LOGF(LogFastGeoStreaming, Log, "    * '%ls' - %ls", *Report.Actor->GetActorNameOrLabel(), *Report.Reason);
+  913: const float FullyTransformedActorPercentage = TotalActorCount > 0 ? (100.f * FullyTransformableActorCount) / TotalActorCount : 0.f;
+  914: const float PartiallyTransformedActorPercentage = TotalActorCount > 0 ? (100.f * PartiallyTransformableActorCount) / TotalActorCount : 0.f;
+  916: const int32 NonTransformableActorCount = FMath::Max(0, TotalActorCount - FullyTransformableActorCount - PartiallyTransformableActorCount);
+  917: const float NonTransformableActorPercentage = NonTransformableActorCount > 0 ? (100.f * NonTransformableActorCount) / TotalActorCount : 0.f;
+  919: UE_CLOGF(FullyTransformableActorCount, LogFastGeoStreaming, Log, "%ls Transformable Actors (Full)    = %d (%3.1f%%)", InPrefixString, FullyTransformableActorCount, FullyTransformedActorPercentage);
+  920: UE_CLOGF(PartiallyTransformableActorCount, LogFastGeoStreaming, Log, "%ls Transformable Actors (Partial) = %d (%3.1f%%)", InPrefixString, PartiallyTransformableActorCount, PartiallyTransformedActorPer
+  921: UE_CLOGF(TransformedComponentCount, LogFastGeoStreaming, Log, "%ls Transformable Components       = %d (%3.1f%%)", InPrefixString, TransformedComponentCount, TransformedComponentPercentage);
+  922: UE_CLOGF(NonTransformableActorCount, LogFastGeoStreaming, Log, "%ls Non-Transformable Actors       = %d (%3.1f%%)", InPrefixString, NonTransformableActorCount, NonTransformableActorPercentage);
+  988: bool UFastGeoWorldPartitionRuntimeCellTransformer::IsComponentMobilitySupported(USceneComponent* InComponent, FString& OutReason) const
+---- \Source\FastGeoStreaming\Private\FastGeoWorldSubsystem.cpp
+  48: TEXT("FastGeo.AsyncRenderStateTask.TimeBudgetMS"),
+  55: TEXT("FastGeo.SyncPSORecreateRenderState.TimeBudgetMS"),
+  62: TEXT("FastGeo.AsyncRenderStateTask.MaxNumComponentsToProcess"),
+  69: TEXT("FastGeo.AllowSurrogateComponents"),
+  102: TEXT("FastGeo.Show"),
+  123: TEXT("FastGeo.Debug.TraceHUD"),
+---- \Source\FastGeoStreaming\Public\FastGeoWorldPartitionRuntimeCellTransformer.h
+  28: /** Stores the transformation result and optionally collects the failure reason for debug reports. */
+  32: FFastGeoTransformResult(EFastGeoTransform InTransformResult, const TCHAR* FailureReason = nullptr);
+  33: FFastGeoTransformResult(EFastGeoTransform InTransformResult, TFunctionRef<FString()> FailureReasonFunc);
+  37: const FString& GetReason() const { return Reason; }
+  39: static bool bShouldCollectReasons;
+  43: FString Reason;
+  75: UPROPERTY(EditAnywhere, Category = "Instance Precision", meta = (ClampMin = "0.0", UIMin = "0.0", UIMax = "1.0", Step = "0.001"))
+  79: UPROPERTY(EditAnywhere, Category = "Instance Precision", meta = (ClampMin = "0.0", UIMin = "0.0", UIMax = "0.01", Step = "0.0001"))
+  83: UPROPERTY(EditAnywhere, Category = "Instance Precision", meta = (ClampMin = "0.0", UIMin = "0.0", UIMax = "0.01", Step = "0.0001"))
+  105: UPROPERTY(EditAnywhere, Category="Settings", meta= (AllowAbstract = "true"))
+  109: UPROPERTY(EditAnywhere, Category="Settings", meta = (AllowAbstract = "true"))
+  113: UPROPERTY(EditAnywhere, Category="Settings", meta = (AllowAbstract = "true"))
+  117: UPROPERTY(EditAnywhere, Category="Settings", meta = (AllowAbstract = "true"))
+  121: UPROPERTY(EditAnywhere, Category="Settings", meta = (AllowAbstract = "true"))
+  125: UPROPERTY(EditAnywhere, Category="Settings", meta = (AllowAbstract = "true"))
+  129: UPROPERTY(EditAnywhere, Category="Settings", meta = (AllowAbstract = "true"))
+  133: UPROPERTY(EditAnywhere, Category="Settings", meta = (AllowAbstract = "true"))
+  137: UPROPERTY(EditAnywhere, Category="Settings", meta = (AllowAbstract = "true"))
+  141: UPROPERTY(EditAnywhere, Category="Settings", meta = (AllowAbstract = "true"))
+  145: UPROPERTY(EditAnywhere, Category="Settings", meta = (AllowAbstract = "true"))
+  149: UPROPERTY(EditAnywhere, Category="Settings", meta = (AllowAbstract = "true"))
+  158: UPROPERTY(EditAnywhere, Category = "Settings")
+  162: UPROPERTY(EditAnywhere, Category = "Settings")
+  165: UPROPERTY(EditAnywhere, Category = "Settings", meta = (EditCondition = "InstanceStorageMode == EFastGeoInstanceStorageMode::Auto", EditConditionHides))
+  168: UPROPERTY(VisibleAnywhere, Category = "Settings", meta = (DisplayName = "Convert settings to reusable Asset"))
+  201: virtual bool IsActorTransformable(AActor* InActor, FString& OutReason) const { return true; }
+  203: virtual bool IsComponentTransformable(UActorComponent* InComponent, FString& OutReason) const { return true; }
+  205: virtual bool IsFullyTransformedActorDeletable(AActor* InActor, FString& OutReason) const { return true; }
+  207: bool IsComponentMobilitySupported(USceneComponent* InComponent, FString& OutReason) const;
+  209: struct FTransformableActor
+  212: bool bIsActorFullyTransformable = false;
+  213: TArray<UActorComponent*> TransformableComponents;
+  220: int32 FullyTransformableActorCount = 0;
+  221: int32 PartiallyTransformableActorCount = 0;
+  231: FString Reason;
+  238: FString Reason;
+  242: FFastGeoTransformResult CanTransformActor(AActor* InActor, bool& bOutIsActorFullyTransformable, TArray<UActorComponent*>& OutTransformableComponents, TArray<FComponentReport>* OutComponentReports = nu
+  244: FFastGeoTransformResult CanTransformComponent(UActorComponent* InComponent) const;
+  252: void GatherTransformableActors(const TArray<AActor*>& InActors, const ULevel* InLevel, TArray<TPair<AActor*, FTransformableActor>>& OutTransformableActors, FTransformationStats& OutStats, TArray<FActo
+  258: UPROPERTY(EditAnywhere, Category = "Settings")
+  270: UPROPERTY(EditAnywhere, Instanced, NoClear, Meta = (EditCondition = "Settings == nullptr", Tooltip = "Fallback only available when no Settings asset is used."), Category = "Settings")
+  273: UPROPERTY(EditAnywhere, Transient, SkipSerialization, Category = "Debug")
+  276: UPROPERTY(EditAnywhere, Transient, SkipSerialization, Category = "Debug")
+  280: UPROPERTY(meta = (DeprecatedProperty))
+  283: UPROPERTY(meta = (DeprecatedProperty))
+  286: UPROPERTY(meta = (DeprecatedProperty))
+  289: UPROPERTY(meta = (DeprecatedProperty))
+  292: UPROPERTY(meta = (DeprecatedProperty))
+  295: UPROPERTY(meta = (DeprecatedProperty))
+  298: UPROPERTY(meta = (DeprecatedProperty))
+  301: UPROPERTY(meta = (DeprecatedProperty))
+  304: UPROPERTY(meta = (DeprecatedProperty))
+  307: UPROPERTY(meta = (DeprecatedProperty))
+  319: UPROPERTY(Config)
+  322: UPROPERTY(Config)
+  325: UPROPERTY(Config)
+  328: UPROPERTY(Config)
+  331: UPROPERTY(Config)
+  334: UPROPERTY(Config)
+
+==== C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\PCGInterops\PCGFastGeoInterop\PCGFastGeoInterop.uplugin
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "Procedural Content Generation Framework (PCG) FastGeo Interop",
+	"Description": "Extra plugin for Procedural Content Generation Framework which enables runtime spawning of primitives using FastGeo components.",
+	"Category": "Editor",
+	"CreatedBy": "Epic Games, Inc.",
+	"CreatedByURL": "https://epicgames.com",
+	"DocsURL": "https://docs.unrealengine.com/latest/en-US/procedural-content-generation--framework-in-unreal-engine/",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"EnabledByDefault": false,
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": true,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "PCGFastGeoInterop",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "PCG",
+			"Enabled": true
+		},
+		{
+			"Name": "FastGeoStreaming",
+			"Enabled": true
+		}
+	]
+}
+
+---- \Source\PCGFastGeoInterop\Private\PCGFastGeoInteropModule.cpp
+  42: PCGSubsystem->DirtyRuntimeGenExecutionSources(EPCGChangeType::None, ERuntimeGenRefreshReason::RenderStateRefresh);

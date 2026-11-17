@@ -1,0 +1,10 @@
+open level: /Game/Levels/PersistentLevel_WP.PersistentLevel_WP
+world partition: WorldPartition_0
+  wp.default_hlod_layer = PersistentLevel_HLODLayer_Instanced
+wp err WorldPartition: Failed to find property 'runtime_hash' for attribute 'runtime_hash' on 'WorldPartition'
+HLOD layer assets: ['/Game/Levels/PersistentLevel_HLODLayer_Instanced', '/Game/Levels/PersistentLevel_HLODLayer_Merged']
+  /Game/Levels/PersistentLevel_HLODLayer_Instanced {'layer_type': '<HLODLayerType.INSTANCING: 0>', 'hlod_actor_class': 'WorldPartitionHLOD', 'is_spatially_loaded': 'True', 'cell_size': '25600', 'loading_range': '76800.0', 'parent_layer': 'PersistentLevel_HLODLayer_Merged', 'hlod_builder_settings': 'HLODBuilderInstancingSettings_0'}
+  /Game/Levels/PersistentLevel_HLODLayer_Merged {'layer_type': '<HLODLayerType.MESH_MERGE: 1>', 'hlod_actor_class': 'WorldPartitionHLOD', 'is_spatially_loaded': 'False', 'cell_size': '25600', 'loading_range': '51200.0', 'parent_layer': 'None', 'hlod_builder_settings': 'HLODBuilderMeshMergeSettings_1'}
+loaded actors: 12242 ; top classes: [('StaticMeshActor', 11579), ('BP_SewerNode_C', 434), ('SkeletalMeshActor', 42), ('BP_WB_Window_C', 34), ('BP_WB_Sconce_C', 32), ('BP_WB_Shutter1_C', 29), ('BP_WB_Candle_C', 16), ('BP_WB_Insidedoor_C', 12), ('DecalActor', 9), ('BP_WB_Outsidedoor_C', 6), ('BP_WB_Sewer_Entry_C', 5), ('PostProcessVolume', 4), ('BP_WB_Keg_C', 4), ('BP_WB_Insidedoor_Less_C', 4), ('BP_WB_Window_Veranda_C', 3)]
+actors per HLOD layer (loaded): {'None': 12242}
+static mesh actors spatially loaded: {'False': 552, 'True': 4448}

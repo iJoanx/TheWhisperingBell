@@ -1,0 +1,126 @@
+== /Game/Houses/M_Houses_Master
+ComponentMask(ComponentMask_0) r=True
+  [None]
+    Custom(Custom_1) code= | // UE flips v when it imports an FBX (v_ue = 1 - v_blender). Undo that for the logic; textures are sampled | // with the 
+      [UV0]
+        TextureCoordinate(TextureCoordinate_0)
+      [UV3]
+        TextureCoordinate(TextureCoordinate_6)
+      [UV4]
+        TextureCoordinate(TextureCoordinate_7)
+      [Arr]
+        TextureObjectParameter(TextureObjectParameter_0) parameter_name=HouseArray parameter_name=HouseArray
+      [MaskArr]
+        TextureObjectParameter(TextureObjectParameter_2) parameter_name=MaskArray parameter_name=MaskArray
+      [TintStrength]
+        ScalarParameter(ScalarParameter_7) parameter_name=TintStrength default_value=1.0 parameter_name=TintStrength
+      [EdgeInset]
+        StaticSwitchParameter(StaticSwitchParameter_2) parameter_name=EdgeInset default_value=True parameter_name=EdgeInset
+          [True]
+            Constant(Constant_4) r=1.0
+          [False]
+            Constant(Constant_5) r=0.0
+      [HideWindows]
+        StaticSwitchParameter(StaticSwitchParameter_0) parameter_name=HideWindows default_value=True parameter_name=HideWindows
+          [True]
+            Constant(Constant_0) r=1.0
+          [False]
+            Constant(Constant_1) r=0.0
+      [RedChance]
+        ScalarParameter(ScalarParameter_13) parameter_name=RedChance default_value=0.25 parameter_name=RedChance
+      [GreenChance]
+        ScalarParameter(ScalarParameter_14) parameter_name=GreenChance default_value=0.25 parameter_name=GreenChance
+      [WindowPairing]
+        StaticSwitchParameter(StaticSwitchParameter_1) parameter_name=WindowPairing default_value=True parameter_name=WindowPairing
+          [True]
+            Constant(Constant_2) r=1.0
+          [False]
+            Constant(Constant_3) r=0.0
+      [DebugView]
+        StaticSwitchParameter(StaticSwitchParameter_3) parameter_name=DebugViews default_value=False parameter_name=DebugViews
+          [True]
+            ScalarParameter(ScalarParameter_17) parameter_name=DebugView default_value=0.0 parameter_name=DebugView
+          [False]
+            Constant(Constant_6) r=0.0
+      [Night]
+        OneMinus(OneMinus_0)
+          [None]
+            SmoothStep(SmoothStep_0)
+              [Min]
+                ScalarParameter(ScalarParameter_3) parameter_name=NightElevationStart default_value=0.20000000298023224 parameter_name=NightElevationStart
+              [Max]
+                ScalarParameter(ScalarParameter_5) parameter_name=NightElevationEnd default_value=0.5 parameter_name=NightElevationEnd
+              [Value]
+                CollectionParameter(CollectionParameter_0) parameter_name=Elevation collection=MPC_Date parameter_name=Elevation
+      [GreenStripWidth]
+        ScalarParameter(ScalarParameter_12) parameter_name=GreenStripWidth default_value=0.30000001192092896 parameter_name=GreenStripWidth
+      [Nrm]
+        VertexNormalWS(VertexNormalWS_0)
+      [VTintW]
+        VertexInterpolator(VertexInterpolator_0)
+          [VS]
+            Custom(Custom_0) code=// VERTEX side of M_Houses_Master: decodes the per-face / per-house values once per vertex. | // Which = 0: wall tint, w =
+              [UV1]
+                TextureCoordinate(TextureCoordinate_3)
+              [UV2]
+                TextureCoordinate(TextureCoordinate_5)
+              [UV5]
+                TextureCoordinate(TextureCoordinate_8)
+              [Pal]
+                TextureObjectParameter(TextureObjectParameter_4) parameter_name=WardPalette parameter_name=WardPalette
+              [SetsPerWard]
+                ScalarParameter(ScalarParameter_0) parameter_name=SetsPerWard default_value=4.0 parameter_name=SetsPerWard
+              [NumWards]
+                ScalarParameter(ScalarParameter_1) parameter_name=NumWards default_value=7.0 parameter_name=NumWards
+              [ColourStride]
+                ScalarParameter(ScalarParameter_4) parameter_name=ColourStride default_value=15.0 parameter_name=ColourStride
+              [MaskStride]
+                ScalarParameter(ScalarParameter_6) parameter_name=MaskStride default_value=11.0 parameter_name=MaskStride
+              [Which]
+                Constant(Constant_7) r=0.0
+      [VTintR]
+        VertexInterpolator(VertexInterpolator_1)
+          [VS]
+            Custom(Custom_2) code=// VERTEX side of M_Houses_Master: decodes the per-face / per-house values once per vertex. | // Which = 0: wall tint, w =
+              [UV1]
+                -> MaterialExpressionTextureCoordinate_3 (see above)
+              [UV2]
+                -> MaterialExpressionTextureCoordinate_5 (see above)
+              [UV5]
+                -> MaterialExpressionTextureCoordinate_8 (see above)
+              [Pal]
+                -> MaterialExpressionTextureObjectParameter_4 (see above)
+              [SetsPerWard]
+                -> MaterialExpressionScalarParameter_0 (see above)
+              [NumWards]
+                -> MaterialExpressionScalarParameter_1 (see above)
+              [ColourStride]
+                -> MaterialExpressionScalarParameter_4 (see above)
+              [MaskStride]
+                -> MaterialExpressionScalarParameter_6 (see above)
+              [Which]
+                Constant(Constant_8) r=1.0
+      [VMisc]
+        VertexInterpolator(VertexInterpolator_3)
+          [VS]
+            Custom(Custom_4) code=// VERTEX side of M_Houses_Master: Special1/2 code (tile index + 1 + 1000 * variant) and the house random 0..1024 | float 
+              [UV1]
+                -> MaterialExpressionTextureCoordinate_3 (see above)
+              [UV2]
+                -> MaterialExpressionTextureCoordinate_5 (see above)
+              [UV5]
+                -> MaterialExpressionTextureCoordinate_8 (see above)
+              [Pal]
+                -> MaterialExpressionTextureObjectParameter_4 (see above)
+              [SetsPerWard]
+                -> MaterialExpressionScalarParameter_0 (see above)
+              [NumWards]
+                -> MaterialExpressionScalarParameter_1 (see above)
+              [ColourStride]
+                -> MaterialExpressionScalarParameter_4 (see above)
+              [MaskStride]
+                -> MaterialExpressionScalarParameter_6 (see above)
+              [Which]
+                Constant(Constant_10) r=3.0
+      [WPos]
+        WorldPosition(WorldPosition_0)

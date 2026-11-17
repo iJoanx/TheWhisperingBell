@@ -1,0 +1,208 @@
+searched 179 files under C:\Program Files\Epic Games\UE_5.8\Engine\Source
+---- \Developer\MeshMergeUtilities\Private\MeshMergeUtilities.cpp:2617
+    				// Don't allow the engine to recalculate normals
+    				SrcModel.BuildSettings.bRecomputeNormals = false;
+    				SrcModel.BuildSettings.bRecomputeTangents = false;
+    				SrcModel.BuildSettings.bRemoveDegenerates = false;
+    				SrcModel.BuildSettings.bUseHighPrecisionTangentBasis = false;
+    				SrcModel.BuildSettings.bUseFullPrecisionUVs = false;
+    				SrcModel.BuildSettings.bBuildReversedIndexBuffer = false;
+    				SrcModel.BuildSettings.bGenerateLightmapUVs = LightMapUVChannel != INDEX_NONE;
+---- \Developer\MeshMergeUtilities\Private\MeshMergeUtilities.cpp:2618
+    				SrcModel.BuildSettings.bRecomputeNormals = false;
+    				SrcModel.BuildSettings.bRecomputeTangents = false;
+    				SrcModel.BuildSettings.bRemoveDegenerates = false;
+    				SrcModel.BuildSettings.bUseHighPrecisionTangentBasis = false;
+    				SrcModel.BuildSettings.bUseFullPrecisionUVs = false;
+    				SrcModel.BuildSettings.bBuildReversedIndexBuffer = false;
+    				SrcModel.BuildSettings.bGenerateLightmapUVs = LightMapUVChannel != INDEX_NONE;
+    				SrcModel.BuildSettings.MinLightmapResolution = InSettings.bComputedLightMapResolution ? DataTracker.GetLightMapDimension() : InSettings.TargetLightMapResolution;
+---- \Developer\MeshMergeUtilities\Private\ProxyGenerationProcessor.cpp:225
+    	SrcModel.BuildSettings.bRecomputeNormals = false;
+    	SrcModel.BuildSettings.bRecomputeTangents = false;
+    	SrcModel.BuildSettings.bComputeWeightedNormals = true;
+    	SrcModel.BuildSettings.bRemoveDegenerates = true;
+    	SrcModel.BuildSettings.bUseHighPrecisionTangentBasis = false;
+    	SrcModel.BuildSettings.bUseFullPrecisionUVs = false;
+    	SrcModel.BuildSettings.bGenerateLightmapUVs = Data->MergeData->InProxySettings.bGenerateLightmapUVs;
+    	SrcModel.BuildSettings.bBuildReversedIndexBuffer = false;
+---- \Developer\MeshMergeUtilities\Private\ProxyGenerationProcessor.cpp:226
+    	SrcModel.BuildSettings.bRecomputeTangents = false;
+    	SrcModel.BuildSettings.bComputeWeightedNormals = true;
+    	SrcModel.BuildSettings.bRemoveDegenerates = true;
+    	SrcModel.BuildSettings.bUseHighPrecisionTangentBasis = false;
+    	SrcModel.BuildSettings.bUseFullPrecisionUVs = false;
+    	SrcModel.BuildSettings.bGenerateLightmapUVs = Data->MergeData->InProxySettings.bGenerateLightmapUVs;
+    	SrcModel.BuildSettings.bBuildReversedIndexBuffer = false;
+    	if (!Data->MergeData->InProxySettings.bAllowDistanceField)
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:2972
+    	uint8 bBuildReversedIndexBuffer:1;
+    
+    	/** If true, Tangents will be stored at 16 bit vs 8 bit precision. */
+    	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = BuildSettings)
+    	uint8 bUseHighPrecisionTangentBasis:1;
+    
+    	/** If true, UVs will be stored at full floating point precision. */
+    	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=BuildSettings)
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:2976
+    	uint8 bUseHighPrecisionTangentBasis:1;
+    
+    	/** If true, UVs will be stored at full floating point precision. */
+    	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=BuildSettings)
+    	uint8 bUseFullPrecisionUVs:1;
+    
+    	/** If true, UVs will use backwards-compatible F16 conversion with truncation for legacy meshes. */
+    	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=BuildSettings, AdvancedDisplay)
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3043
+    		, bRecomputeTangents(true)
+    		, bComputeWeightedNormals(false)
+    		, bRemoveDegenerates(true)
+    		, bBuildReversedIndexBuffer(true)
+    		, bUseHighPrecisionTangentBasis(false)
+    		, bUseFullPrecisionUVs(false)
+    		, bUseBackwardsCompatibleF16TruncUVs(false)
+    		, bGenerateLightmapUVs(true)
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3044
+    		, bComputeWeightedNormals(false)
+    		, bRemoveDegenerates(true)
+    		, bBuildReversedIndexBuffer(true)
+    		, bUseHighPrecisionTangentBasis(false)
+    		, bUseFullPrecisionUVs(false)
+    		, bUseBackwardsCompatibleF16TruncUVs(false)
+    		, bGenerateLightmapUVs(true)
+    		, bGenerateDistanceFieldAsIfTwoSided(false)
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3071
+    			&& bComputeWeightedNormals == Other.bComputeWeightedNormals
+    			&& bUseMikkTSpace == Other.bUseMikkTSpace
+    			&& bRemoveDegenerates == Other.bRemoveDegenerates
+    			&& bBuildReversedIndexBuffer == Other.bBuildReversedIndexBuffer
+    			&& bUseHighPrecisionTangentBasis == Other.bUseHighPrecisionTangentBasis
+    			&& bUseFullPrecisionUVs == Other.bUseFullPrecisionUVs
+    			&& bUseBackwardsCompatibleF16TruncUVs == Other.bUseBackwardsCompatibleF16TruncUVs
+    			&& bGenerateLightmapUVs == Other.bGenerateLightmapUVs
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3072
+    			&& bUseMikkTSpace == Other.bUseMikkTSpace
+    			&& bRemoveDegenerates == Other.bRemoveDegenerates
+    			&& bBuildReversedIndexBuffer == Other.bBuildReversedIndexBuffer
+    			&& bUseHighPrecisionTangentBasis == Other.bUseHighPrecisionTangentBasis
+    			&& bUseFullPrecisionUVs == Other.bUseFullPrecisionUVs
+    			&& bUseBackwardsCompatibleF16TruncUVs == Other.bUseBackwardsCompatibleF16TruncUVs
+    			&& bGenerateLightmapUVs == Other.bGenerateLightmapUVs
+    			&& MinLightmapResolution == Other.MinLightmapResolution
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3122
+    	uint8 bRemoveDegenerates:1;
+    
+    	/** If true, Tangents will be stored at 16 bit vs 8 bit precision. */
+    	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = BuildSettings)
+    	uint8 bUseHighPrecisionTangentBasis:1;
+    
+    	/** Use 16-bit precision for rendering skin weights, instead of 8-bit precision. */
+    	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = BuildSettings)
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3126
+    	uint8 bUseHighPrecisionTangentBasis:1;
+    
+    	/** Use 16-bit precision for rendering skin weights, instead of 8-bit precision. */
+    	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = BuildSettings)
+    	uint8 bUseHighPrecisionSkinWeights:1;
+    
+    	/** If true, UVs will be stored at full floating point precision. */
+    	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=BuildSettings)
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3130
+    	uint8 bUseHighPrecisionSkinWeights:1;
+    
+    	/** If true, UVs will be stored at full floating point precision. */
+    	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=BuildSettings)
+    	uint8 bUseFullPrecisionUVs:1;
+    
+    	/** If true, UVs will use backwards-compatible F16 conversion with truncation for legacy meshes. */
+    	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=BuildSettings, AdvancedDisplay)
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3173
+    		, bRecomputeTangents(true)
+    		, bUseMikkTSpace(true)
+    		, bComputeWeightedNormals(false)
+    		, bRemoveDegenerates(true)
+    		, bUseHighPrecisionTangentBasis(false)
+    		, bUseHighPrecisionSkinWeights(false)
+    		, bUseFullPrecisionUVs(false)
+    		, bUseBackwardsCompatibleF16TruncUVs(false)
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3174
+    		, bUseMikkTSpace(true)
+    		, bComputeWeightedNormals(false)
+    		, bRemoveDegenerates(true)
+    		, bUseHighPrecisionTangentBasis(false)
+    		, bUseHighPrecisionSkinWeights(false)
+    		, bUseFullPrecisionUVs(false)
+    		, bUseBackwardsCompatibleF16TruncUVs(false)
+    		, bOptimizeForInstancing(false)
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3175
+    		, bComputeWeightedNormals(false)
+    		, bRemoveDegenerates(true)
+    		, bUseHighPrecisionTangentBasis(false)
+    		, bUseHighPrecisionSkinWeights(false)
+    		, bUseFullPrecisionUVs(false)
+    		, bUseBackwardsCompatibleF16TruncUVs(false)
+    		, bOptimizeForInstancing(false)
+    		, ThresholdPosition(0.00002f)
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3193
+    			&& bRecomputeTangents == Other.bRecomputeTangents
+    			&& bUseMikkTSpace == Other.bUseMikkTSpace
+    			&& bComputeWeightedNormals == Other.bComputeWeightedNormals
+    			&& bRemoveDegenerates == Other.bRemoveDegenerates
+    			&& bUseHighPrecisionTangentBasis == Other.bUseHighPrecisionTangentBasis
+    			&& bUseHighPrecisionSkinWeights == Other.bUseHighPrecisionSkinWeights
+    			&& bUseFullPrecisionUVs == Other.bUseFullPrecisionUVs
+    			&& bUseBackwardsCompatibleF16TruncUVs == Other.bUseBackwardsCompatibleF16TruncUVs
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3194
+    			&& bUseMikkTSpace == Other.bUseMikkTSpace
+    			&& bComputeWeightedNormals == Other.bComputeWeightedNormals
+    			&& bRemoveDegenerates == Other.bRemoveDegenerates
+    			&& bUseHighPrecisionTangentBasis == Other.bUseHighPrecisionTangentBasis
+    			&& bUseHighPrecisionSkinWeights == Other.bUseHighPrecisionSkinWeights
+    			&& bUseFullPrecisionUVs == Other.bUseFullPrecisionUVs
+    			&& bUseBackwardsCompatibleF16TruncUVs == Other.bUseBackwardsCompatibleF16TruncUVs
+    			&& bOptimizeForInstancing == Other.bOptimizeForInstancing
+---- \Runtime\Engine\Classes\Engine\EngineTypes.h:3195
+    			&& bComputeWeightedNormals == Other.bComputeWeightedNormals
+    			&& bRemoveDegenerates == Other.bRemoveDegenerates
+    			&& bUseHighPrecisionTangentBasis == Other.bUseHighPrecisionTangentBasis
+    			&& bUseHighPrecisionSkinWeights == Other.bUseHighPrecisionSkinWeights
+    			&& bUseFullPrecisionUVs == Other.bUseFullPrecisionUVs
+    			&& bUseBackwardsCompatibleF16TruncUVs == Other.bUseBackwardsCompatibleF16TruncUVs
+    			&& bOptimizeForInstancing == Other.bOptimizeForInstancing
+    			&& ThresholdPosition == Other.ThresholdPosition
+---- \Developer\MeshUtilities\Private\MeshUtilities.cpp:700
+    					FStaticMeshSourceModel& SrcModel = StaticMesh->AddSourceModel();
+    					SrcModel.BuildSettings.bRecomputeNormals = false;
+    					SrcModel.BuildSettings.bRecomputeTangents = false;
+    					SrcModel.BuildSettings.bRemoveDegenerates = true;
+    					SrcModel.BuildSettings.bUseHighPrecisionTangentBasis = false;
+    					SrcModel.BuildSettings.bUseFullPrecisionUVs = false;
+    					SrcModel.BuildSettings.bGenerateLightmapUVs = true;
+    					SrcModel.BuildSettings.SrcLightmapIndex = 0;
+---- \Developer\MeshUtilities\Private\MeshUtilities.cpp:701
+    					SrcModel.BuildSettings.bRecomputeNormals = false;
+    					SrcModel.BuildSettings.bRecomputeTangents = false;
+    					SrcModel.BuildSettings.bRemoveDegenerates = true;
+    					SrcModel.BuildSettings.bUseHighPrecisionTangentBasis = false;
+    					SrcModel.BuildSettings.bUseFullPrecisionUVs = false;
+    					SrcModel.BuildSettings.bGenerateLightmapUVs = true;
+    					SrcModel.BuildSettings.SrcLightmapIndex = 0;
+    					SrcModel.BuildSettings.DstLightmapIndex = LightMapIndex;
+---- \Developer\MeshUtilities\Private\MeshUtilities.cpp:2864
+    			verifyf(Vertices.Num() != 0, TEXT("No valid vertices found for the mesh."));
+    
+    			// Initialize the vertex buffer.
+    			int32 NumTexCoords = ComputeNumTexCoords(RawMesh, MAX_STATIC_TEXCOORDS);
+    			LODModel.VertexBuffers.StaticMeshVertexBuffer.SetUseHighPrecisionTangentBasis(LODBuildSettings[LODIndex].bUseHighPrecisionTangentBasis);
+    			LODModel.VertexBuffers.StaticMeshVertexBuffer.SetUseFullPrecisionUVs(LODBuildSettings[LODIndex].bUseFullPrecisionUVs);
+    			FStaticMeshVertexBufferFlags StaticMeshVertexBufferFlags;
+    			StaticMeshVertexBufferFlags.bNeedsCPUAccess = true;
+---- \Developer\MeshUtilities\Private\MeshUtilities.cpp:2865
+    
+    			// Initialize the vertex buffer.
+    			int32 NumTexCoords = ComputeNumTexCoords(RawMesh, MAX_STATIC_TEXCOORDS);
+    			LODModel.VertexBuffers.StaticMeshVertexBuffer.SetUseHighPrecisionTangentBasis(LODBuildSettings[LODIndex].bUseHighPrecisionTangentBasis);
+    			LODModel.VertexBuffers.StaticMeshVertexBuffer.SetUseFullPrecisionUVs(LODBuildSettings[LODIndex].bUseFullPrecisionUVs);
+    			FStaticMeshVertexBufferFlags StaticMeshVertexBufferFlags;
+    			StaticMeshVertexBufferFlags.bNeedsCPUAccess = true;
+    			StaticMeshVertexBufferFlags.bUseBackwardsCompatibleF16TruncUVs = LODBuildSettings[LODIndex].bUseBackwardsCompatibleF16TruncUVs;

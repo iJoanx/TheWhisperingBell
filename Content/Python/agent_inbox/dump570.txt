@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\001303_job570.py", line 15, in <module>
+    log("%s: %s dirty=%s" % (p.split('/')[-1], props(l, ('layer_type','is_spatially_loaded','spatially_loaded','cell_size','loading_range','parent_layer','runtime_grid')), l.get_outermost().is_dirty()))
+                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Package' object has no attribute 'is_dirty'

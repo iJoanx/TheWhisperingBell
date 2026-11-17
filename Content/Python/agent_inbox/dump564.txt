@@ -1,0 +1,2 @@
+PersistentLevel_HLODLayer_Instanced: before {'generate_light_map_uv': True, 'computed_light_map_resolution': False, 'reuse_mesh_lightmap_u_vs': True, 'target_light_map_resolution': 256} -> generate_light_map_uv=False (not saved)
+PersistentLevel_HLODLayer_Merged: before {'generate_light_map_uv': False, 'computed_light_map_resolution': False, 'reuse_mesh_lightmap_u_vs': True, 'target_light_map_resolution': 256} -> generate_light_map_uv=False (not saved)

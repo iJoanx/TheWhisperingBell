@@ -1,0 +1,2 @@
+towers (LOD count, UV channels per LOD): [((1, (6,)), 142, 'SM_Towers_Towers_07'), ((1, (1,)), 4, 'WB_F1_Tower')]
+houses: [((1, (6,)), 16, 'SM_Houses_2614')]

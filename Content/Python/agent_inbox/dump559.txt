@@ -1,0 +1,15 @@
+made spatially loaded: {'TheWhisperingBell': 469, 'TrollskullAlley': 58, 'Mountain': 6, 'Sea': 1, '(no folder)': 2, 'WaterdeepStreets': 1}
+left always-loaded on purpose: ['WorldDataLayers', 'WorldPartitionMiniMap0', 'PostProcessVolumeBasement', 'Dirt_Mask_000', 'OutsideWaterdeeptest', 'PlayerStart', 'WaterdeepWater', 'Grass_Mask_00', 'Runtime Virtual Texture Volume']
+
+HLOD static meshes: 11334 actors, 11233 unique meshes, avg 1.0 uses per mesh
+used once: 11196 meshes ; used 10+ times: 3 meshes covering 41 actors
+most repeated: [('Sphere', 18), ('WB_P_BookBig', 13), ('WB_P_Box', 10), ('WB_P_Aloe', 9), ('WB_P_Mug_Empty', 8), ('WB_P_Barchair', 6), ('WB_P_BedStorage', 6), ('WB_P_Pillow_2', 4), ('WB_P_Rag', 3), ('TA_CorellonBars_05', 3), ('P_SailShip', 3), ('WB_P_BookCase', 3)]
+  TheWhisperingBell: 346 actors / 256 unique
+  TrollskullAlley: 55 actors / 46 unique
+  Mountain: 6 actors / 6 unique
+  Sea: 3 actors / 3 unique
+  None: 5 actors / 4 unique
+  WaterdeepStreets: 107 actors / 107 unique
+  Sky: 1 actors / 1 unique
+  Houses: 10803 actors / 10803 unique
+  Wards: 8 actors / 8 unique

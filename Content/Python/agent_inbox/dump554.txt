@@ -1,0 +1,1 @@
+sea: scene tint = lerp(NightTint, day cyan, Elevation) -> MaterialExpressionLinearInterpolate_3 (not saved)

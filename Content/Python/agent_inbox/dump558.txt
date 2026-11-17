@@ -1,0 +1,2 @@
+Merged layer: merge_materials=False merge_equivalent_materials=True
+Sewers excluded from HLOD: {'BP_SewerNode_C': 434, 'StaticMeshActor': 166} ; still included: 0 (not saved)

@@ -1,0 +1,2 @@
+near: range=500000.0 lod=<MeshLODSelectionType.SPECIFIC_LOD: 1> specific=0 merge_materials=False
+(not saved)

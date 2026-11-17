@@ -1,0 +1,33 @@
+tower-like actors: 146 ; meshes: [('SM_Towers_Towers_07', 1), ('SM_Towers_Towers_13', 1), ('SM_Towers_Towers_06', 1), ('SM_Towers_Towers_26', 1), ('SM_Towers_Towers_08', 1), ('SM_Towers_Towers_38', 1), ('SM_Towers_Towers_77', 1), ('SM_Towers_Towers_59', 1), ('SM_Towers_Towers_64', 1), ('SM_Towers_Towers_51', 1), ('SM_Towers_Towers_63', 1), ('SM_Towers_Towers_62', 1), ('SM_Towers_Towers_31', 1), ('SM_Towers_Towers_67', 1), ('SM_Towers_Towers_80', 1)]
+
+M_Houses_Master (used 142x) base=M_Houses_Master
+   uses: {'WorldPosition': 1, 'TextureCoordinate(UV5)': 1, 'TextureCoordinate(UV2)': 1, 'TextureCoordinate(UV1)': 1, 'VertexNormalWS': 1, 'TextureCoordinate(UV4)': 1, 'TextureCoordinate(UV3)': 1, 'TextureCoordinate(UV0)': 1}
+
+MI_WB_Walls_Plaster (used 3x) base=M_Master
+   uses: {}
+
+MI_WB_Walls_Inner (used 3x) base=M_Master
+   uses: {}
+
+MI_WB_Walls_Inner_Beam (used 3x) base=M_Master
+   uses: {}
+
+MI_WB_Floor (used 1x) base=M_Master
+   uses: {}
+
+MI_WB_Pole (used 1x) base=M_Master
+   uses: {}
+
+MI_WB_Walls_Stone (used 1x) base=M_Master
+   uses: {}
+
+MI_WB_Railing (used 1x) base=M_Master
+   uses: {}
+mesh SM_Towers_Towers_07: 'StaticMesh' object has no attribute 'get_num_uv_channels'
+mesh SM_Towers_Towers_13: 'StaticMesh' object has no attribute 'get_num_uv_channels'
+mesh SM_Towers_Towers_06: 'StaticMesh' object has no attribute 'get_num_uv_channels'
+mesh SM_Towers_Towers_26: 'StaticMesh' object has no attribute 'get_num_uv_channels'
+mesh SM_Towers_Towers_08: 'StaticMesh' object has no attribute 'get_num_uv_channels'
+mesh SM_Towers_Towers_38: 'StaticMesh' object has no attribute 'get_num_uv_channels'
+mesh SM_Towers_Towers_77: 'StaticMesh' object has no attribute 'get_num_uv_channels'
+mesh SM_Towers_Towers_59: 'StaticMesh' object has no attribute 'get_num_uv_channels'

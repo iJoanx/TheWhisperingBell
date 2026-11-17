@@ -1,0 +1,4 @@
+M_PP_Underwater_Sea: removed the UnderwaterLight node
+M_PP_Underwater_Sea: fog colour x lerp(NightFogBrightness, 1, MPC_Date.Elevation) -> MaterialExpressionLinearInterpolate_2 (not saved)
+M_PP_Underwater_Sewage: removed the UnderwaterLight node
+M_PP_Underwater_Sewage: fog colour x lerp(NightFogBrightness, 1, MPC_Date.Elevation) -> MaterialExpressionLinearInterpolate_2 (not saved)

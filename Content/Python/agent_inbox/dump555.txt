@@ -1,0 +1,52 @@
+== /Game/Water/M_PP_Underwater_Sea
+LinearInterpolate(LinearInterpolate_1) const_a=0.0 const_b=1.0
+  [A]
+    ComponentMask(ComponentMask_0) r=True
+      [None]
+        SceneTexture(SceneTexture_0) scene_texture_id=<SceneTextureId.PPI_POST_PROCESS_INPUT0: 14>
+          [UVs]
+            TextureCoordinate(TextureCoordinate_0)
+  [B]
+    LinearInterpolate(LinearInterpolate_0) const_a=0.0 const_b=1.0
+      [A]
+        Multiply(Multiply_1) const_a=0.0 const_b=1.0
+          [A]
+            -> MaterialExpressionComponentMask_0 (see above)
+          [B]
+            LinearInterpolate(LinearInterpolate_3) const_a=0.0 const_b=1.0
+              [A]
+                VectorParameter(VectorParameter_0) parameter_name=NightTint default_value=<Struct 'LinearColor' (0x0000021DADA96B78) {r: 0.150000, g: 0.300000, b: 0.600000, a: 1.000000}> parameter_name=NightTint
+              [B]
+                Constant3Vector(Constant3Vector_0) constant=<Struct 'LinearColor' (0x0000021DCE7785C8) {r: 0.550000, g: 0.850000, b: 0.900000, a: 1.000000}>
+              [Alpha]
+                CollectionParameter(CollectionParameter_1) parameter_name=Elevation collection=MPC_Date parameter_name=Elevation
+      [B]
+        Multiply(Multiply_2) const_a=0.0 const_b=1.0
+          [A]
+            Constant3Vector(Constant3Vector_1) constant=<Struct 'LinearColor' (0x0000021DCE7786C8) {r: 0.015000, g: 0.090000, b: 0.120000, a: 1.000000}>
+          [B]
+            LinearInterpolate(LinearInterpolate_2) const_a=0.0 const_b=1.0
+              [A]
+                ScalarParameter(ScalarParameter_0) parameter_name=NightFogBrightness default_value=0.10000000149011612 parameter_name=NightFogBrightness
+              [Alpha]
+                CollectionParameter(CollectionParameter_2) parameter_name=Elevation collection=MPC_Date parameter_name=Elevation
+      [Alpha]
+        OneMinus(OneMinus_0)
+          [None]
+            Divide(Divide_0) const_a=1.0 const_b=2.0
+              [B]
+                Add(Add_0) const_a=0.0 const_b=1.0
+                  [A]
+                    Multiply(Multiply_0) const_a=0.0 const_b=0.0007999999797903001
+                      [A]
+                        ComponentMask(ComponentMask_1) r=True
+                          [None]
+                            SceneTexture(SceneTexture_1) scene_texture_id=<SceneTextureId.PPI_SCENE_DEPTH: 1>
+  [Alpha]
+    CollectionParameter(CollectionParameter_0) parameter_name=SeaUnderwater collection=MPC_Water parameter_name=SeaUnderwater
+blendable_location=<BlendableLocation.BL_SCENE_COLOR_BEFORE_DOF: 2>
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\221750_job555.py", line 46, in <module>
+    log("%s.%s editor value=%s" % (mp.split('/')[-1], n, unreal.KismetMaterialLibrary.get_scalar_parameter_value(w, c, n)))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'unreal' has no attribute 'KismetMaterialLibrary'

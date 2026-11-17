@@ -1,0 +1,7 @@
+EventGraph | /Game/NightSky/MPC_Date.MPC_Date | HalfIndex = 0.0  (from Math|Conversions|ToFloat(Integer))
+EventGraph | /Game/NightSky/MPC_Date.MPC_Date | Time = 0.0  (from |GetSolarTime)
+EventGraph | /Game/NightSky/MPC_Date.MPC_Date | HalfFlag = 0.0  (from Math|Conversions|ToFloat(Integer))
+EventGraph | /Game/NightSky/MPC_Date.MPC_Date | Elevation = 0.0  (from |GetElevationAlpha)
+/Game/NightSky/MPC_Date scalars: [('Time', 0.0), ('HalfIndex', 0.0), ('HalfFlag', 0.0), ('Elevation', 1.0)]
+/Game/Water/MPC_Water scalars: [('SeaUnderwater', 0.0), ('SewageUnderwater', 0.0), ('UnderwaterDepth', 0.0), ('UnderwaterLight', 1.0)]
+all MPCs: ['/Game/NightSky/MPC_Date', '/Game/Water/MPC_Water']

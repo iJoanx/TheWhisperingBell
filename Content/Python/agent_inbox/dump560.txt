@@ -1,0 +1,5 @@
+near layer type=<HLODLayerType.MESH_MERGE: 1> settings class=HLODBuilderMeshMergeSettings
+near merge: merge_materials=False equivalent=True lod=<MeshLODSelectionType.ALL_LODS: 0>
+PersistentLevel_HLODLayer_Instanced: type=<HLODLayerType.MESH_MERGE: 1> cell=25600 range=76800.0 spatial=True parent=PersistentLevel_HLODLayer_Merged
+PersistentLevel_HLODLayer_Merged: type=<HLODLayerType.MESH_MERGE: 1> cell=25600 range=51200.0 spatial=False parent=None
+(not saved)
