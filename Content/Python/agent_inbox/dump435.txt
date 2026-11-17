@@ -1,0 +1,4 @@
+expressions now: 61
+ContactLine group added at (-4464,1536), not connected to any output (not saved)
+Hope_Swim: /Game/Characters/Hope/Animations/Hope_Swim_Fw [AnimSequence] skeleton=/Script/Engine.Skeleton'/Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Skeleton.Hope_Manny_Rig_Skeleton'
+Hope_Swim: /Game/Characters/Hope/Animations/Hope_Swim_Idle [AnimSequence] skeleton=/Script/Engine.Skeleton'/Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Skeleton.Hope_Manny_Rig_Skeleton'

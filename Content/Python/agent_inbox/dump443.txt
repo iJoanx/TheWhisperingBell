@@ -1,0 +1,7 @@
+skeleton /Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Skeleton.Hope_Manny_Rig_Skeleton
+
+samples: [('Hope_Swim_Idle', 0.0, 1.0), ('Hope_Swim_Fw', 1.0, 0.75), ('Hope_Swim_Fw', 2.0, 1.0), ('Hope_Swim_Fw', 3.0, 1.350000023841858)]
+no validity flag: BlendSample: Failed to find property 'b_is_valid' for attribute 'b_is_valid' on 
+re-set with ALWAYS notify (forces the blend space to rebuild its grid)
+interpolation_param = [{}, {}, {}]
+axis_to_scale_animation = <BlendSpaceAxis.BSA_NONE: 0>

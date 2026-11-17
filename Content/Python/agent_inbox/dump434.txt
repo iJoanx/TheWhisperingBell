@@ -1,0 +1,18 @@
+deleted leftover AnimGraphNode_BlendListByBool_0
+deleted leftover AnimGraphNode_BlendSpacePlayer_0
+deleted leftover K2Node_VariableGet_3
+deleted leftover K2Node_VariableGet_4
+Slot -> foot IK reconnected
+compiled (not saved)
+  AnimGraph.AnimGraphNode_Root_0 [Misc.|OutputPose] Result->AnimGraphNode_RotationOffsetBlendSpace_0
+  AnimGraph.AnimGraphNode_StateMachine_0 [Animation|StateMachines|Locomotion] Pose->AnimGraphNode_SaveCachedPose_0
+  AnimGraph.AnimGraphNode_SaveCachedPose_0 [Animation|CachedPoses|Savecachedpose'Locomotion'] Pose->AnimGraphNode_StateMachine_0
+  AnimGraph.AnimGraphNode_StateMachine_1 [Animation|StateMachines|MainStates] Pose->AnimGraphNode_Slot_0
+  AnimGraph.AnimGraphNode_Slot_0 [Animation|Montage|Slot'DefaultSlot'] Source->AnimGraphNode_StateMachine_1 ; Pose->AnimGraphNode_ControlRig_0
+  AnimGraph.K2Node_VariableGet_0 [|GetIsFalling] IsFalling->K2Node_CallFunction_1
+  AnimGraph.K2Node_CallFunction_1 [Math|Boolean|NOTBoolean] A->K2Node_VariableGet_0 ; ReturnValue->AnimGraphNode_ControlRig_0
+  AnimGraph.AnimGraphNode_ControlRig_0 [Misc.|ControlRig] Source->AnimGraphNode_Slot_0 ; Alpha ; ShouldDoIKTrace->K2Node_CallFunction_1 ; IKAlpha->K2Node_VariableGet_2 ; Pose->AnimGraphNode_RotationOffsetBlendSpace_0
+  AnimGraph.AnimGraphNode_RotationOffsetBlendSpace_0 [Animation|BlendSpaces|AimOffsetPlayer'LookAround'] X ; Y->K2Node_VariableGet_1 ; BasePose->AnimGraphNode_ControlRig_0 ; Alpha ; Pose->AnimGraphNode_Root_0
+  AnimGraph.K2Node_VariableGet_1 [|GetPitch] Pitch->AnimGraphNode_RotationOffsetBlendSpace_0
+  AnimGraph.K2Node_VariableGet_2 [|GetIKAlpha] IKAlpha->AnimGraphNode_ControlRig_0
+EG nodes with Swim: ['|UpdateSwim']

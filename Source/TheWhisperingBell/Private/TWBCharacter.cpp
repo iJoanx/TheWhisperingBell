@@ -3,6 +3,7 @@
 
 #include "TWBCharacter.h"
 #include <TWBCharacterMovementComponent.h>
+#include "Components/SkeletalMeshComponent.h"
 
 // Sets default values
 ATWBCharacter::ATWBCharacter(const FObjectInitializer& ObjectInitializer)
@@ -35,7 +36,34 @@ void ATWBCharacter::BeginPlay()
 void ATWBCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	ApplySwimBodyTilt();
+}
 
+void ATWBCharacter::ApplySwimBodyTilt()
+{
+	USkeletalMeshComponent* MeshComp = GetMesh();
+	if (!MeshComp || !TWBCharacterMovementComponent)
+	{
+		return;
+	}
+	const float Pitch = TWBCharacterMovementComponent->GetSwimBodyPitch();
+	const FVector RestoreOffset(0.f, 0.f, TWBCharacterMovementComponent->GetCapsuleRestoreMeshOffset());
+	if (Pitch == 0.f && RestoreOffset.IsZero())
+	{
+		if (bSwimTiltApplied)
+		{
+			// Back to the normal mesh placement (BaseTranslationOffset also follows crouching).
+			MeshComp->SetRelativeLocationAndRotation(GetBaseTranslationOffset(), GetBaseRotationOffset());
+			bSwimTiltApplied = false;
+		}
+		return;
+	}
+	// Rotate the default mesh placement around a pivot in the body, in actor space (+pitch = head up).
+	const FQuat Tilt = FRotator(Pitch, 0.f, 0.f).Quaternion();
+	const FVector Pivot(0.f, 0.f, TWBCharacterMovementComponent->GetSwimTiltPivotHeight());
+	const FVector Location = Pivot + Tilt.RotateVector(GetBaseTranslationOffset() - Pivot) + RestoreOffset;
+	MeshComp->SetRelativeLocationAndRotation(Location, Tilt * GetBaseRotationOffset());
+	bSwimTiltApplied = true;
 }
 
 // Called to bind functionality to input

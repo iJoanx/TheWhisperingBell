@@ -1,0 +1,34 @@
+mesh asset /Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Full.Hope_Manny_Rig_Full
+anim mode <AnimationMode.ANIMATION_BLUEPRINT: 0>
+anim class /Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed1.ABP_Unarmed1_C
+== /Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed1 status=<BlueprintStatus.BS_UP_TO_DATE: 3> skel=/Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Skeleton.Hope_Manny_Rig_Skeleton
+  AnimGraph.AnimGraphNode_Root_0 [Misc.|OutputPose] Result->AnimGraphNode_RotationOffsetBlendSpace_0
+  AnimGraph.AnimGraphNode_StateMachine_0 [Animation|StateMachines|Locomotion] Pose->AnimGraphNode_SaveCachedPose_0
+  AnimGraph.AnimGraphNode_SaveCachedPose_0 [Animation|CachedPoses|Savecachedpose'Locomotion'] Pose->AnimGraphNode_StateMachine_0
+  AnimGraph.AnimGraphNode_StateMachine_1 [Animation|StateMachines|MainStates] Pose->AnimGraphNode_Slot_0
+  AnimGraph.AnimGraphNode_Slot_0 [Animation|Montage|Slot'DefaultSlot'] Source->AnimGraphNode_StateMachine_1 ; Pose
+  AnimGraph.K2Node_VariableGet_0 [|GetIsFalling] IsFalling->K2Node_CallFunction_1
+  AnimGraph.K2Node_CallFunction_1 [Math|Boolean|NOTBoolean] A->K2Node_VariableGet_0 ; ReturnValue->AnimGraphNode_ControlRig_0
+  AnimGraph.AnimGraphNode_ControlRig_0 [Misc.|ControlRig] Source ; Alpha ; ShouldDoIKTrace->K2Node_CallFunction_1 ; IKAlpha->K2Node_VariableGet_2 ; Pose->AnimGraphNode_RotationOffsetBlendSpace_0
+  AnimGraph.AnimGraphNode_RotationOffsetBlendSpace_0 [Animation|BlendSpaces|AimOffsetPlayer'LookAround'] X ; Y->K2Node_VariableGet_1 ; BasePose->AnimGraphNode_ControlRig_0 ; Alpha ; Pose->AnimGraphNode_Root_0
+  AnimGraph.K2Node_VariableGet_1 [|GetPitch] Pitch->AnimGraphNode_RotationOffsetBlendSpace_0
+  AnimGraph.K2Node_VariableGet_2 [|GetIKAlpha] IKAlpha->AnimGraphNode_ControlRig_0
+  AnimGraph.AnimGraphNode_BlendListByBool_0 [Animation|Blends|BlendPosesbybool] BlendPose_0 ; BlendPose_1 ; BlendTime_0 ; BlendTime_1 ; bActiveValue->K2Node_VariableGet_3 ; Pose
+  AnimGraph.AnimGraphNode_BlendSpacePlayer_0 [Animation|BlendSpaces|BlendspacePlayer'BS_Swim'] X ; Pose
+  AnimGraph.K2Node_VariableGet_3 [|GetIsSwimming] IsSwimming->AnimGraphNode_BlendListByBool_0
+  AnimGraph.K2Node_VariableGet_4 [|GetSwimAlpha] SwimAlpha
+== /Game/Characters/Hope/Blueprints/ABP_PC_Hope status=<BlueprintStatus.BS_UP_TO_DATE: 3> skel=/Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Skeleton.Hope_Manny_Rig_Skeleton
+  AnimGraph.AnimGraphNode_Root_0 [Misc.|OutputPose] Result->AnimGraphNode_RotationOffsetBlendSpace_0
+  AnimGraph.AnimGraphNode_StateMachine_0 [Animation|StateMachines|Locomotion] Pose->AnimGraphNode_SaveCachedPose_0
+  AnimGraph.AnimGraphNode_SaveCachedPose_0 [Animation|CachedPoses|Savecachedpose'LocomotionCache'] Pose->AnimGraphNode_StateMachine_0
+  AnimGraph.AnimGraphNode_StateMachine_1 [Animation|StateMachines|JumpFall] Pose->AnimGraphNode_SaveCachedPose_2
+  AnimGraph.AnimGraphNode_Slot_0 [Animation|Montage|Slot'DefaultSlot'] Source->AnimGraphNode_UseCachedPose_2 ; Pose->AnimGraphNode_ControlRig_1
+  AnimGraph.AnimGraphNode_ControlRig_1 [Misc.|ControlRig] Source->AnimGraphNode_Slot_0 ; Alpha ; ShouldDoIKTrace->K2Node_CallFunction_0 ; Pose->AnimGraphNode_RotationOffsetBlendSpace_0
+  AnimGraph.K2Node_VariableGet_0 [|GetIsFalling] IsFalling->K2Node_CallFunction_0
+  AnimGraph.K2Node_CallFunction_0 [Math|Boolean|NOTBoolean] A->K2Node_VariableGet_0 ; ReturnValue->AnimGraphNode_ControlRig_1
+  AnimGraph.AnimGraphNode_SaveCachedPose_2 [Animation|CachedPoses|Savecachedpose'JumpFallCache'] Pose->AnimGraphNode_StateMachine_1
+  AnimGraph.AnimGraphNode_UseCachedPose_3 [Animation|CachedPoses|Usecachedpose'JumpFallCache'] Pose->AnimGraphNode_LayeredBoneBlend_0
+  AnimGraph.AnimGraphNode_UseCachedPose_0 [Animation|CachedPoses|Usecachedpose'JumpFallCache'] Pose->AnimGraphNode_Slot_1
+  AnimGraph.AnimGraphNode_LayeredBoneBlend_0 [Animation|Blends|Layeredblendperbone] BasePose->AnimGraphNode_UseCachedPose_3 ; BlendPoses_0->AnimGraphNode_Slot_1 ; BlendWeights_0 ; Pose
+  AnimGraph.AnimGraphNode_Slot_1 [Animation|Montage|Slot'RightArmSlot'] Source->AnimGraphNode_UseCachedPose_0 ; Pose->AnimGraphNode_LayeredBoneBlend_0
+  AnimGraph.AnimGraphNode_RotationOffsetBlendSpace_0 [Animation|BlendSpaces|

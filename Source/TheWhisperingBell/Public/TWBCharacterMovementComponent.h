@@ -89,8 +89,11 @@ private:
 	// How far below a surface still counts as inside that water.
 	UPROPERTY(EditDefaultsOnly, Category = "Swimming") float SeaMaxDepth = 100000.f;
 	UPROPERTY(EditDefaultsOnly, Category = "Swimming") float SewageMaxDepth = 400.f;
-	// Sprint while swimming multiplies Max Swim Speed by this.
-	UPROPERTY(EditDefaultsOnly, Category = "Swimming") float SwimSprintMultiplier = 1.6f;
+	// Three swim speeds like on land (cm/s): walking = Max Swim Speed (Character Movement: Swimming),
+	// running = SwimRunSpeed, sprinting = SwimSprintSpeed (sprint only when swimming roughly forward, as on land).
+	// The surface and sewage multipliers below still apply on top.
+	UPROPERTY(EditDefaultsOnly, Category = "Swimming") float SwimRunSpeed = 450.f;
+	UPROPERTY(EditDefaultsOnly, Category = "Swimming") float SwimSprintSpeed = 600.f;
 	// Sewage is thicker: slower and with more drag.
 	UPROPERTY(EditDefaultsOnly, Category = "Swimming") float SewageSwimSpeedMultiplier = 0.75f;
 	// Water drag: higher = stops and turns faster, less gliding.
@@ -126,6 +129,27 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Swimming|Surface") float SurfaceSwimEyeClearance = 12.f;
 	// Horizontal speed (cm/s) above which floating counts as surface swimming (for the animation).
 	UPROPERTY(EditDefaultsOnly, Category = "Swimming|Surface") float SurfaceSwimMinSpeed = 40.f;
+
+	// Body tilt (cosmetic, the capsule stays upright): under water the whole mesh pitches towards where the
+	// camera looks while moving, and goes back upright when still. Applied by ATWBCharacter around a pivot
+	// SwimTiltPivotHeight above the capsule centre.
+	UPROPERTY(EditDefaultsOnly, Category = "Swimming|Tilt") bool bTiltBodyUnderwater = true;
+	// Steepest tilt (degrees) up or down.
+	UPROPERTY(EditDefaultsOnly, Category = "Swimming|Tilt") float SwimTiltMaxPitch = 80.f;
+	// How quickly the body follows (higher = snappier).
+	UPROPERTY(EditDefaultsOnly, Category = "Swimming|Tilt") float SwimTiltSpeed = 4.f;
+	// Speed (cm/s) where tilting starts; full tilt at twice this.
+	UPROPERTY(EditDefaultsOnly, Category = "Swimming|Tilt") float SwimTiltMinSpeed = 40.f;
+	// Extra forward lean while moving (degrees), for stroke animations authored upright. 0 if the
+	// stroke animation already lies flat. Under water / at the surface separately.
+	UPROPERTY(EditDefaultsOnly, Category = "Swimming|Tilt") float UnderwaterMoveLean = 0.f;
+	UPROPERTY(EditDefaultsOnly, Category = "Swimming|Tilt") float SurfaceMoveLean = 0.f;
+	// Pivot of the tilt, cm above the capsule centre (0 = middle of the body).
+	UPROPERTY(EditDefaultsOnly, Category = "Swimming|Tilt") float SwimTiltPivotHeight = 0.f;
+
+	// Smaller capsule while swimming (a lying-down body doesn't fit a tall standing capsule): shrinks around its
+	// centre on entering the water, grows back on leaving it once there is room to stand. 0 = off.
+	UPROPERTY(EditDefaultsOnly, Category = "Swimming|Capsule") float SwimCapsuleHalfHeight = 50.f;
 
 	// Wading: where the floor is close enough to stand on, walk (slowed) instead of swimming.
 	// Water up to this deep (surface to floor, cm) can be stood in.
@@ -190,6 +214,11 @@ private:
 	// Floating at the surface this frame (set by PhysSwimming, read by input shaping and the animation).
 	bool bFloatingAtSurface = false;
 	float SurfaceBobTime = 0.f;
+	// Current cosmetic body pitch while swimming (degrees, + = head up). See Swimming|Tilt.
+	float SwimBodyPitch = 0.f;
+	// Swim capsule: currently shrunk, and the mesh height offset easing out after growing back.
+	bool bSwimCapsuleShrunk = false;
+	float CapsuleRestoreMeshOffset = 0.f;
 	// Depth of the water at the cached location (surface to floor, cm; < 0 = no floor found within wading reach).
 	mutable float CachedFloorDepth = -1.f;
 	// Water events / sounds bookkeeping (cosmetic, per frame).
@@ -230,6 +259,7 @@ public:
 protected:
 	virtual void UpdateFromCompressedFlags(uint8 Flags) override;
 	virtual void UpdateCharacterStateBeforeMovement(float DeltaSeconds) override;
+	virtual void UpdateCharacterStateAfterMovement(float DeltaSeconds) override;
 	virtual void OnMovementUpdated(float DeltaSeconds, const FVector& OldLocation, const FVector& OldVelocity) override;
 	virtual void PhysCustom(float DeltaTime, int32 Iterations) override;
 	virtual void PhysSwimming(float DeltaTime, int32 Iterations) override;
@@ -259,6 +289,22 @@ private:
 	void UpdateWaterEvents(float DeltaTime);
 	void PlayWaterSound(USoundBase* Sound, float Volume = 1.f) const;
 	bool CanStandInWater() const;
+	void UpdateSwimBodyPitch(float DeltaTime);
+	// Swim capsule shrink / grow back (see Swimming|Capsule).
+	void UpdateSwimCapsule();
+	bool TryRestoreStandingCapsule();
+	// Leaving the water where there is floor to stand on: go straight to walking (no falling / landing).
+	bool TryWalkOutOfWater();
+	// 0..1 surface swim blend from horizontal speed only (usable while the floating flag is being worked out).
+	float GetSurfaceSwimSpeedAlpha() const;
+	// Half height of the normal standing capsule (scaled). Water depth is always measured with this one,
+	// so shrinking the capsule never changes whether the character counts as swimming.
+	float GetStandingHalfHeight() const;
+	// Floating at the surface, also valid on simulated proxies (for animation / tilt only).
+	bool IsAtSurfaceCosmetic() const;
+	bool IsSimulatedProxy() const;
+	// Surface / sewage slow-down applied on top of the three swim speeds.
+	float GetSwimSpeedScale() const;
 
 #pragma endregion
 
@@ -282,11 +328,23 @@ public:
 	// 0..1, how much of the capsule is under water.
 	UFUNCTION(BlueprintPure, Category = "Swimming") float GetWaterImmersionAmount() const { return GetWaterImmersion(); }
 	// True while floating upright at the surface (treading water). For the animation blueprint.
-	UFUNCTION(BlueprintPure, Category = "Swimming") bool IsFloatingAtSurface() const { return IsSwimming() && bFloatingAtSurface; }
+	// (Other players' copies don't run the swim physics; there it is worked out from the height in the water.)
+	UFUNCTION(BlueprintPure, Category = "Swimming") bool IsFloatingAtSurface() const { return IsSwimming() && IsAtSurfaceCosmetic(); }
 	// True while swimming along the surface (floating and moving). Treading water = floating and not this.
 	UFUNCTION(BlueprintPure, Category = "Swimming") bool IsSurfaceSwimming() const { return IsFloatingAtSurface() && Velocity.Size2D() > SurfaceSwimMinSpeed; }
 	// 0 = treading water still, 1 = full surface swimming speed. Handy as a blend weight.
 	UFUNCTION(BlueprintPure, Category = "Swimming") float GetSurfaceSwimAlpha() const;
+	// Swimming at run / sprint speed (same rules as on land). For the animation blueprint.
+	UFUNCTION(BlueprintPure, Category = "Swimming") bool IsSwimRunning() const;
+	UFUNCTION(BlueprintPure, Category = "Swimming") bool IsSwimSprinting() const;
+	// 0 = still, 1 = walk speed, 2 = run speed, 3 = sprint speed (in between while speeding up/slowing down).
+	// Handy as a blend space axis: idle tread -> slow stroke -> faster stroke -> sprint stroke.
+	UFUNCTION(BlueprintPure, Category = "Swimming") float GetSwimSpeedTier() const;
+	// Current body pitch (degrees, + = head up) the character applies to the mesh while swimming.
+	UFUNCTION(BlueprintPure, Category = "Swimming") float GetSwimBodyPitch() const { return SwimBodyPitch; }
+	UFUNCTION(BlueprintPure, Category = "Swimming") float GetSwimTiltPivotHeight() const { return SwimTiltPivotHeight; }
+	// Extra mesh height (cm) easing to 0 after the capsule grew back, so the body doesn't pop up.
+	float GetCapsuleRestoreMeshOffset() const { return CapsuleRestoreMeshOffset; }
 
 #pragma endregion
 };

@@ -1,0 +1,7 @@
+Specular <- WaterSpecular 0.5
+Roughness <- WaterRoughness 0.06
+recompiled (not saved)
+r.ReflectionMethod = 0
+r.SSR.Quality = 0
+r.Lumen.Reflections.Allow = 0
+DayNight components: ['SceneComponent', 'StaticMeshComponent', 'SkyLightComponent', 'BillboardComponent', 'DirectionalLightComponent', 'BillboardComponent', 'DirectionalLightComponent', 'BillboardComponent', 'SkyAtmosphereComponent', 'VolumetricCloudComponent', 'ExponentialHeightFogComponent', 'StaticMeshComponent', 'StaticMeshComponent', 'StaticMeshComponent', 'TimelineComponent']

@@ -32,6 +32,13 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+private:
+	// Pitches the mesh while swimming (see UTWBCharacterMovementComponent, Swimming|Tilt). Cosmetic only.
+	void ApplySwimBodyTilt();
+	bool bSwimTiltApplied = false;
+
+public:
+
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 };

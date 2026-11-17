@@ -157,20 +157,17 @@ float UTWBCharacterMovementComponent::GetMaxSpeed() const
 {
 	if (MovementMode == MOVE_Swimming)
 	{
+		// Same tiers as walking: sprint (forward only) > run > walk.
 		float SwimSpeed = MaxSwimSpeed;
-		if (Safe_bWantsToSprint)
+		if (Safe_bWantsToSprint && IsWithinSprintForwardCone())
 		{
-			SwimSpeed *= SwimSprintMultiplier;
+			SwimSpeed = SwimSprintSpeed;
 		}
-		if (CachedWater.Type == ETWBWaterType::Sewage)
+		else if (Safe_bWantsToRun || Safe_bWantsToSprint)
 		{
-			SwimSpeed *= SewageSwimSpeedMultiplier;
+			SwimSpeed = SwimRunSpeed;
 		}
-		if (bFloatingAtSurface)
-		{
-			SwimSpeed *= SurfaceSwimSpeedMultiplier;
-		}
-		return SwimSpeed;
+		return SwimSpeed * GetSwimSpeedScale();
 	}
 
 	// Wading: slower the deeper the water (full WadeSpeedMultiplier from ~60% of the capsule under water).
@@ -233,7 +230,11 @@ void UTWBCharacterMovementComponent::UpdateCharacterStateBeforeMovement(float De
 		}
 		else if (!bInWater && IsSwimming())
 		{
-			SetMovementMode(MOVE_Falling);
+			// Out of the water: straight to walking when there is floor to stand on, else fall.
+			if (!TryWalkOutOfWater())
+			{
+				SetMovementMode(MOVE_Falling);
+			}
 		}
 	}
 
@@ -322,6 +323,8 @@ void UTWBCharacterMovementComponent::OnMovementModeChanged(EMovementMode Previou
 void UTWBCharacterMovementComponent::BeginPlay()
 {
 	Super::BeginPlay();
+	// Bump when the swim code changes, to confirm in the Output Log which version is running.
+	UE_LOG(LogTemp, Log, TEXT("TWB swim code v4 (surface swim height by speed, walk out of water, swim capsule)"));
 
 	if (UTWBWaterSubsystem* Water = GetWaterSubsystem())
 	{
@@ -341,6 +344,226 @@ void UTWBCharacterMovementComponent::TickComponent(float DeltaTime, ELevelTick T
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 	UpdateUnderwaterView();
 	UpdateWaterEvents(DeltaTime);
+	UpdateSwimBodyPitch(DeltaTime);
+
+	// Mesh catch-up after the capsule grew back (cosmetic).
+	CapsuleRestoreMeshOffset = FMath::FInterpTo(CapsuleRestoreMeshOffset, 0.f, DeltaTime, 10.f);
+	if (FMath::Abs(CapsuleRestoreMeshOffset) < 0.1f)
+	{
+		CapsuleRestoreMeshOffset = 0.f;
+	}
+	// Other players' copies don't run moves: follow their replicated movement mode here instead.
+	if (IsSimulatedProxy())
+	{
+		UpdateSwimCapsule();
+	}
+}
+
+void UTWBCharacterMovementComponent::UpdateCharacterStateAfterMovement(float DeltaSeconds)
+{
+	Super::UpdateCharacterStateAfterMovement(DeltaSeconds);
+	// Inside the move itself (like crouching), so the owning client's prediction and the server's
+	// replay of the same move shrink / grow the capsule at exactly the same point.
+	UpdateSwimCapsule();
+}
+
+float UTWBCharacterMovementComponent::GetStandingHalfHeight() const
+{
+	if (!CharacterOwner)
+	{
+		return 0.f;
+	}
+	const ACharacter* DefaultCharacter = CharacterOwner->GetClass()->GetDefaultObject<ACharacter>();
+	const UCapsuleComponent* Capsule = CharacterOwner->GetCapsuleComponent();
+	if (!DefaultCharacter || !DefaultCharacter->GetCapsuleComponent() || !Capsule)
+	{
+		return CharacterOwner->GetSimpleCollisionHalfHeight();
+	}
+	return DefaultCharacter->GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight() * Capsule->GetShapeScale();
+}
+
+void UTWBCharacterMovementComponent::UpdateSwimCapsule()
+{
+	UCapsuleComponent* Capsule = CharacterOwner ? CharacterOwner->GetCapsuleComponent() : nullptr;
+	if (!Capsule || SwimCapsuleHalfHeight <= 0.f)
+	{
+		return;
+	}
+	if (IsSwimming() && !bSwimCapsuleShrunk && !IsCrouching())
+	{
+		// Shrink around the centre: nothing can get in the way and the floating height stays the same.
+		const ACharacter* DefaultCharacter = CharacterOwner->GetClass()->GetDefaultObject<ACharacter>();
+		const float Radius = DefaultCharacter->GetCapsuleComponent()->GetUnscaledCapsuleRadius();
+		const float Standing = DefaultCharacter->GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight();
+		Capsule->SetCapsuleSize(Radius, FMath::Clamp(SwimCapsuleHalfHeight, Radius, Standing), true);
+		bSwimCapsuleShrunk = true;
+	}
+	else if (!IsSwimming() && bSwimCapsuleShrunk)
+	{
+		if (IsCrouching())
+		{
+			// Crouching took over the capsule size (and restores it on standing up).
+			bSwimCapsuleShrunk = false;
+			return;
+		}
+		// Out of the water: grow back as soon as there is room (retried every frame until then).
+		TryRestoreStandingCapsule();
+	}
+}
+
+bool UTWBCharacterMovementComponent::TryRestoreStandingCapsule()
+{
+	UCapsuleComponent* Capsule = CharacterOwner->GetCapsuleComponent();
+	const ACharacter* DefaultCharacter = CharacterOwner->GetClass()->GetDefaultObject<ACharacter>();
+	const float Radius = DefaultCharacter->GetCapsuleComponent()->GetUnscaledCapsuleRadius();
+	const float Standing = DefaultCharacter->GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight();
+	const float Scale = Capsule->GetShapeScale();
+	const float Grow = (Standing - Capsule->GetUnscaledCapsuleHalfHeight()) * Scale;
+
+	// Other players' copies just take the size: their position comes from the server.
+	if (CharacterOwner->GetLocalRole() == ROLE_SimulatedProxy || Grow <= 0.f)
+	{
+		Capsule->SetCapsuleSize(Radius, Standing, true);
+		bSwimCapsuleShrunk = false;
+		return true;
+	}
+
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(TWBSwimCapsuleRestore), false, CharacterOwner);
+	FCollisionResponseParams Response;
+	InitCollisionParams(Params, Response);
+	const FCollisionShape Shape = FCollisionShape::MakeCapsule(Radius * Scale, Standing * Scale);
+	const ECollisionChannel Channel = UpdatedComponent->GetCollisionObjectType();
+	const FVector Location = UpdatedComponent->GetComponentLocation();
+
+	// Prefer keeping the feet where they are (grow upwards), else grow around the centre.
+	const FVector Candidates[] = { Location + FVector(0.f, 0.f, Grow), Location };
+	for (const FVector& Candidate : Candidates)
+	{
+		if (!GetWorld()->OverlapBlockingTestByChannel(Candidate, FQuat::Identity, Channel, Shape, Params, Response))
+		{
+			Capsule->SetCapsuleSize(Radius, Standing, true);
+			const FVector Delta = Candidate - Location;
+			if (!Delta.IsNearlyZero())
+			{
+				UpdatedComponent->MoveComponent(Delta, UpdatedComponent->GetComponentQuat(), false, nullptr, MOVECOMP_NoFlags, ETeleportType::TeleportPhysics);
+				// The mesh rides on the capsule: keep it visually where it was and ease it back in.
+				CapsuleRestoreMeshOffset -= Delta.Z;
+			}
+			bSwimCapsuleShrunk = false;
+			return true;
+		}
+	}
+	return false;
+}
+
+bool UTWBCharacterMovementComponent::IsSimulatedProxy() const
+{
+	return CharacterOwner && CharacterOwner->GetLocalRole() == ROLE_SimulatedProxy;
+}
+
+bool UTWBCharacterMovementComponent::IsAtSurfaceCosmetic() const
+{
+	if (!IsSimulatedProxy())
+	{
+		return bFloatingAtSurface;
+	}
+	// Remote character: no PhysSwimming here, so compare its height with where a floater would sit.
+	GetWaterImmersion();  // refresh CachedWater
+	if (!CachedWater.IsValid() || !UpdatedComponent || !CharacterOwner)
+	{
+		return false;
+	}
+	const float FloatZ = CachedWater.SurfaceZ + SurfaceSwimEyeClearance - CharacterOwner->BaseEyeHeight;
+	const float Z = UpdatedComponent->GetComponentLocation().Z;
+	return Z > FloatZ - 40.f && Z < FloatZ + SurfaceEyeClearance + 40.f;
+}
+
+float UTWBCharacterMovementComponent::GetSwimSpeedScale() const
+{
+	float Scale = 1.f;
+	if (CachedWater.Type == ETWBWaterType::Sewage)
+	{
+		Scale *= SewageSwimSpeedMultiplier;
+	}
+	if (IsAtSurfaceCosmetic())
+	{
+		Scale *= SurfaceSwimSpeedMultiplier;
+	}
+	return Scale;
+}
+
+float UTWBCharacterMovementComponent::GetSwimSpeedTier() const
+{
+	if (!IsSwimming())
+	{
+		return 0.f;
+	}
+	const float Scale = GetSwimSpeedScale();
+	const float Walk = FMath::Max(MaxSwimSpeed * Scale, 1.f);
+	const float Run = FMath::Max(SwimRunSpeed * Scale, Walk + 1.f);
+	const float Sprint = FMath::Max(SwimSprintSpeed * Scale, Run + 1.f);
+	const float Speed = Velocity.Size();
+	if (Speed <= Walk)
+	{
+		return Speed / Walk;
+	}
+	if (Speed <= Run)
+	{
+		return 1.f + (Speed - Walk) / (Run - Walk);
+	}
+	return 2.f + FMath::Min((Speed - Run) / (Sprint - Run), 1.f);
+}
+
+bool UTWBCharacterMovementComponent::IsSwimSprinting() const
+{
+	if (!IsSwimming())
+	{
+		return false;
+	}
+	if (IsSimulatedProxy())
+	{
+		// Run/sprint flags only exist on the owning client and the server: go by speed instead.
+		return GetSwimSpeedTier() > 2.5f;
+	}
+	return Safe_bWantsToSprint && IsWithinSprintForwardCone();
+}
+
+bool UTWBCharacterMovementComponent::IsSwimRunning() const
+{
+	if (!IsSwimming() || IsSwimSprinting())
+	{
+		return false;
+	}
+	if (IsSimulatedProxy())
+	{
+		return GetSwimSpeedTier() > 1.5f;
+	}
+	return Safe_bWantsToRun || Safe_bWantsToSprint;
+}
+
+void UTWBCharacterMovementComponent::UpdateSwimBodyPitch(float DeltaTime)
+{
+	float Target = 0.f;
+	if (IsSwimming() && CharacterOwner)
+	{
+		// 0 when still, 1 from twice SwimTiltMinSpeed: idle bodies stay upright (treading).
+		const float MoveAlpha = FMath::Clamp((Velocity.Size() - SwimTiltMinSpeed) / FMath::Max(SwimTiltMinSpeed, 1.f), 0.f, 1.f);
+		if (IsAtSurfaceCosmetic())
+		{
+			Target = -SurfaceMoveLean * MoveAlpha;
+		}
+		else if (bTiltBodyUnderwater)
+		{
+			// Towards the camera (base aim rotation works for the local player and for remote characters).
+			const float AimPitch = FRotator::NormalizeAxis(CharacterOwner->GetBaseAimRotation().Pitch);
+			Target = (FMath::Clamp(AimPitch, -SwimTiltMaxPitch, SwimTiltMaxPitch) - UnderwaterMoveLean) * MoveAlpha;
+		}
+	}
+	SwimBodyPitch = FMath::FInterpTo(SwimBodyPitch, Target, DeltaTime, SwimTiltSpeed);
+	if (FMath::Abs(SwimBodyPitch) < 0.01f && Target == 0.f)
+	{
+		SwimBodyPitch = 0.f;
+	}
 }
 
 UTWBWaterSubsystem* UTWBCharacterMovementComponent::GetWaterSubsystem() const
@@ -366,7 +589,7 @@ float UTWBCharacterMovementComponent::GetWaterImmersion() const
 
 		if (UTWBWaterSubsystem* Water = GetWaterSubsystem())
 		{
-			const float HalfHeight = CharacterOwner->GetSimpleCollisionHalfHeight();
+			const float HalfHeight = GetStandingHalfHeight();
 			CachedWater = Water->FindWater(Location, HalfHeight, SeaMaxDepth, SewageMaxDepth);
 			CachedFloorDepth = -1.f;
 			if (CachedWater.IsValid() && MaxWadeDepth > 0.f)
@@ -446,7 +669,8 @@ void UTWBCharacterMovementComponent::PhysSwimming(float DeltaTime, int32 Iterati
 		{
 			// Where the capsule centre sits when the eyes are SurfaceEyeClearance above the water.
 			// Treading water still -> head higher and a gentle bob; swimming along the surface -> head lower, no bob.
-			const float SwimAlpha = GetSurfaceSwimAlpha();
+			// (Speed only: GetSurfaceSwimAlpha() needs bFloatingAtSurface, which was just reset above.)
+			const float SwimAlpha = GetSurfaceSwimSpeedAlpha();
 			SurfaceBobTime += DeltaTime;
 			const float Bob = SurfaceBobHeight * (1.f - SwimAlpha) * FMath::Sin(SurfaceBobTime * SurfaceBobRate * 2.f * PI);
 			const float Clearance = FMath::Lerp(SurfaceEyeClearance, SurfaceSwimEyeClearance, SwimAlpha);
@@ -468,13 +692,77 @@ void UTWBCharacterMovementComponent::PhysSwimming(float DeltaTime, int32 Iterati
 	{
 		SurfaceBobTime = 0.f;
 		Super::PhysSwimming(DeltaTime, Iterations);
-		return;
 	}
-	// While floating, buoyancy exactly cancels gravity whatever the Buoyancy setting is (it may be 0).
-	const float SavedBuoyancy = Buoyancy;
-	Buoyancy = 1.f / 0.8f;
-	Super::PhysSwimming(DeltaTime, Iterations);
-	Buoyancy = SavedBuoyancy;
+	else
+	{
+		// While floating, buoyancy exactly cancels gravity whatever the Buoyancy setting is (it may be 0).
+		const float SavedBuoyancy = Buoyancy;
+		Buoyancy = 1.f / 0.8f;
+		Super::PhysSwimming(DeltaTime, Iterations);
+		Buoyancy = SavedBuoyancy;
+	}
+	// The engine drops out of swimming into falling. With floor to stand on, walk out instead.
+	// (A jump out of the water switches to falling before this runs, so jumps are unaffected.)
+	if (MovementMode == MOVE_Falling)
+	{
+		TryWalkOutOfWater();
+	}
+}
+
+float UTWBCharacterMovementComponent::GetSurfaceSwimSpeedAlpha() const
+{
+	const float Full = FMath::Max(MaxSwimSpeed * SurfaceSwimSpeedMultiplier * 0.6f, SurfaceSwimMinSpeed + 1.f);
+	return FMath::Clamp((Velocity.Size2D() - SurfaceSwimMinSpeed) / (Full - SurfaceSwimMinSpeed), 0.f, 1.f);
+}
+
+bool UTWBCharacterMovementComponent::TryWalkOutOfWater()
+{
+	if (!CharacterOwner || !UpdatedComponent || Velocity.Z > 100.f)
+	{
+		return false;  // leaping out: let it fall / land normally
+	}
+	UCapsuleComponent* Capsule = CharacterOwner->GetCapsuleComponent();
+	const ACharacter* DefaultCharacter = CharacterOwner->GetClass()->GetDefaultObject<ACharacter>();
+	const float Scale = Capsule->GetShapeScale();
+	const float Radius = DefaultCharacter->GetCapsuleComponent()->GetUnscaledCapsuleRadius();
+	const float StandingUnscaled = DefaultCharacter->GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight();
+	const float Standing = StandingUnscaled * Scale;
+	const FVector Location = UpdatedComponent->GetComponentLocation();
+
+	// Walkable floor within a step below where a standing capsule's feet would be?
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(TWBWalkOutOfWater), false, CharacterOwner);
+	FCollisionResponseParams Response;
+	InitCollisionParams(Params, Response);
+	const ECollisionChannel Channel = UpdatedComponent->GetCollisionObjectType();
+	const float ProbeRadius = Radius * Scale * 0.9f;
+	const FVector End = Location - FVector(0.f, 0.f, Standing + MaxStepHeight);
+	FHitResult Hit;
+	if (!GetWorld()->SweepSingleByChannel(Hit, Location, End, FQuat::Identity, Channel, FCollisionShape::MakeSphere(ProbeRadius), Params, Response)
+		|| !IsWalkable(Hit) || Hit.bStartPenetrating)
+	{
+		return false;
+	}
+
+	// Stand the full-size capsule on that floor, if it fits there.
+	const FVector Target(Location.X, Location.Y, Hit.ImpactPoint.Z + Standing + 2.f);
+	if (GetWorld()->OverlapBlockingTestByChannel(Target, FQuat::Identity, Channel, FCollisionShape::MakeCapsule(Radius * Scale, Standing), Params, Response))
+	{
+		return false;
+	}
+	if (bSwimCapsuleShrunk || Capsule->GetUnscaledCapsuleHalfHeight() != StandingUnscaled)
+	{
+		Capsule->SetCapsuleSize(Radius, StandingUnscaled, true);
+		bSwimCapsuleShrunk = false;
+	}
+	const FVector Delta = Target - Location;
+	if (!Delta.IsNearlyZero())
+	{
+		UpdatedComponent->MoveComponent(Delta, UpdatedComponent->GetComponentQuat(), false, nullptr, MOVECOMP_NoFlags, ETeleportType::TeleportPhysics);
+		CapsuleRestoreMeshOffset -= Delta.Z;  // mesh eases into place instead of popping
+	}
+	Velocity.Z = 0.f;
+	SetMovementMode(MOVE_Walking);  // finds the floor and bases the character on it
+	return true;
 }
 
 float UTWBCharacterMovementComponent::GetSurfaceSwimAlpha() const

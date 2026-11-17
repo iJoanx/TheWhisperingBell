@@ -1,0 +1,6 @@
+Hope anim class: /Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope.ABP_PC_Hope_C
+ABP: /Game/Characters/Hope/Blueprints/ABP_Post_Hope
+ABP: /Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope
+ABP: /Game/Characters/Hope/Blueprints/ABP_PC_Hope
+ABP_PC_Hope vars=[] fns=[':AnimGraph', ':EventGraph'] SMs=['AnimGraphNode_StateMachine_0', 'AnimGraphNode_StateMachine_1']
+ABP_Unarmed1 vars=['IsSwimming', 'SwimSpeedTier', 'IKAlpha', 'IsClimbing'] fns=[] SMs=['ABP_PC_Hope:AnimGraph']

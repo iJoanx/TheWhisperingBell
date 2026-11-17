@@ -1,0 +1,18 @@
+BS_Hope_Swim: [('Hope_Swim_Idle', 0.0, 1.0), ('Hope_Swim_Fw', 1.0, 0.75), ('Hope_Swim_Fw', 2.0, 1.0), ('Hope_Swim_Fw', 3.0, 1.35)]
+var SwimSpeedTier
+UpdateSwimTier written
+UpdateSwimTier called after UpdateSwim; ABP compiled (not saved)
+UpdateSwim chain:   UpdateSwim.K2Node_FunctionEntry_0 [|UpdateSwim] then->K2Node_VariableSet_0
+  UpdateSwim.K2Node_VariableGet_0 [|GetTWBCharacterMovementComponent] TWBCharacter Movement Component->K2Node_CallFunction_0,K2Node_CallFunction_1,K2Node_CallFunction_2
+  UpdateSwim.K2Node_CallFunction_0 [AI|Components|NavMovement|IsSwimming] self->K2Node_VariableGet_0 ; ReturnValue->K2Node_VariableSet_0
+  UpdateSwim.K2Node_VariableSet_0 [|SetIsSwimming] execute->K2Node_FunctionEntry_0 ; IsSwimming->K2Node_CallFunction_0 ; then->K2Node_VariableSet_1 ; Output_Get
+  UpdateSwim.K2Node_CallFunction_1 [Swimming|IsFloatingAtSurface] self->K2Node_VariableGet_0 ; ReturnValue->K2Node_Select_1
+  UpdateSwim.K2Node_CallFunction_2 [Swimming|GetSurfaceSwimAlpha] self->K2Node_VariableGet_0 ; ReturnValue->K2Node_Select_1
+  UpdateSwim.K2Node_VariableGet_1 [|GetVelocity] Velocity->K2Node_CallFunction_3
+  UpdateSwim.K2Node_CallFun
+Hope CMC: SurfaceEyeClearance=10.0 SurfaceSwimEyeClearance=45.0
+  max_swim_speed=300.0
+  swim_run_speed=450.0
+  swim_sprint_speed=600.0
+CBP_PC_Hope compiled (not saved)
+after compile: 10.0 45.0

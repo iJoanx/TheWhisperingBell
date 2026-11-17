@@ -1,0 +1,10 @@
+BS_Hope_Swim exists: True
+var IsSwimming = False
+var SwimSpeedTier = 0.0
+var IKAlpha = 0.0
+Main States graphs: ['Main States', 'Locomotion', 'Jump', 'Transition', 'Fall Loop', 'Transition', 'Transition', 'Land', 'Transition', 'Transition', 'Transition']
+functions: [':AnimGraph', ':UpdateSwim', ':UpdateSwimTier', ':EventGraph']
+EG swim calls: ['|UpdateSwim', '|UpdateSwimTier']
+Hope surface_eye_clearance = 10.0
+Hope surface_swim_eye_clearance = 45.0
+Hope swim_capsule_half_height = 50.0

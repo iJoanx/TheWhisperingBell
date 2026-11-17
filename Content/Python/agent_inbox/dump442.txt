@@ -1,0 +1,49 @@
+== AnimStateNode_0.Locomotion
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_0.Locomotion.AnimGraphNode_StateResult_0 [Misc.|OutputAnimationPose] Result->AnimGraphNode_UseCachedPose_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_0.Locomotion.AnimGraphNode_UseCachedPose_0 [Animation|CachedPoses|Usecachedpose'Locomotion'] Pose->AnimGraphNode_StateResult_0
+== AnimStateNode_1.Jump
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_1.Jump.AnimGraphNode_StateResult_0 [Misc.|OutputAnimationPose] Result->AnimGraphNode_SequencePlayer_1
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_1.Jump.AnimGraphNode_SequencePlayer_1 [Animation|Sequences|SequencePlayer'MM_Jump'] Pose->AnimGraphNode_StateResult_0
+== AnimStateTransitionNode_0.Transition
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_0.Transition.AnimGraphNode_TransitionResult_0 [Misc.|Result] bCanEnterTransition->K2Node_CommutativeAssociativeBinaryOperator_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_0.Transition.K2Node_VariableGet_0 [|GetIsFalling] IsFalling->K2Node_CommutativeAssociativeBinaryOperator_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_0.Transition.K2Node_CommutativeAssociativeBinaryOperator_0 [Math|Boolean|ANDBoolean] A->K2Node_VariableGet_0 ; B->K2Node_PromotableOperator_1 ; ReturnValue->AnimGraphNode_TransitionResult_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_0.Transition.K2Node_VariableGet_1 [|Get] Velocity_X ; Velocity_Y ; Velocity_Z->K2Node_PromotableOperator_1
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_0.Transition.K2Node_PromotableOperator_1 [Math|Float|float>float] A->K2Node_VariableGet_1 ; B ; ReturnValue->K2Node_CommutativeAssociativeBinaryOperator_0
+== AnimStateNode_2.Fall Loop
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_2.Fall Loop.AnimGraphNode_StateResult_0 [Misc.|OutputAnimationPose] Result->AnimGraphNode_SequencePlayer_3
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_2.Fall Loop.AnimGraphNode_SequencePlayer_3 [Animation|Sequences|SequencePlayer'MM_Fall_Loop'] Pose->AnimGraphNode_StateResult_0
+== AnimStateTransitionNode_1.Transition
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_1.Transition.AnimGraphNode_TransitionResult_0 [Misc.|Result] bCanEnterTransition->K2Node_VariableGet_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_1.Transition.K2Node_VariableGet_0 [|GetIsFalling] IsFalling->AnimGraphNode_TransitionResult_0
+== AnimStateTransitionNode_3.Transition
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_3.Transition.AnimGraphNode_TransitionResult_0 [Misc.|Result] bCanEnterTransition
+== AnimStateNode_3.Land
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_3.Land.AnimGraphNode_StateResult_0 [Misc.|OutputAnimationPose] Result->AnimGraphNode_SequencePlayer_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_3.Land.AnimGraphNode_SequencePlayer_0 [Animation|Sequences|SequencePlayer'Land'] Pose->AnimGraphNode_StateResult_0
+== AnimStateTransitionNode_5.Transition
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_5.Transition.AnimGraphNode_TransitionResult_0 [Misc.|Result] bCanEnterTransition->K2Node_CallFunction_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_5.Transition.K2Node_VariableGet_0 [|GetIsFalling] IsFalling->K2Node_CallFunction_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_5.Transition.K2Node_CallFunction_0 [Math|Boolean|NOTBoolean] A->K2Node_VariableGet_0 ; ReturnValue->AnimGraphNode_TransitionResult_0
+== AnimStateTransitionNode_6.Transition
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_6.Transition.AnimGraphNode_TransitionResult_0 [Misc.|Result] bCanEnterTransition
+== AnimStateTransitionNode_7.Transition
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_7.Transition.AnimGraphNode_TransitionResult_0 [Misc.|Result] bCanEnterTransition->K2Node_VariableGet_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_7.Transition.K2Node_VariableGet_0 [|GetShouldMove] ShouldMove->AnimGraphNode_TransitionResult_0
+== AnimStateNode_4.Swim
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_4.Swim.AnimGraphNode_StateResult_0 [Misc.|OutputAnimationPose] Result->AnimGraphNode_BlendSpacePlayer_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_4.Swim.AnimGraphNode_BlendSpacePlayer_0 [Animation|BlendSpaces|BlendspacePlayer'BS_Hope_Swim'] X->K2Node_VariableGet_0 ; Pose->AnimGraphNode_StateResult_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_4.Swim.K2Node_VariableGet_0 [|GetSwimSpeedTier] SwimSpeedTier->AnimGraphNode_BlendSpacePlayer_0
+== AnimStateTransitionNode_2.Transition
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_2.Transition.AnimGraphNode_TransitionResult_0 [Misc.|Result] bCanEnterTransition->K2Node_VariableGet_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_2.Transition.K2Node_VariableGet_0 [|GetIsSwimming] IsSwimming->AnimGraphNode_TransitionResult_0
+== AnimStateTransitionNode_4.Transition
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_4.Transition.AnimGraphNode_TransitionResult_0 [Misc.|Result] bCanEnterTransition->K2Node_CallFunction_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_4.Transition.K2Node_VariableGet_0 [|GetIsSwimming] IsSwimming->K2Node_CallFunction_0
+  AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_4.Transition.K2Node_CallFunction_0 [Math|Boolean|NOTBoolean] A->K2Node_VariableGet_0 ; ReturnValue->AnimGraphNode_TransitionResult_0
+sm graph obj: <Object '/Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope.ABP_PC_Hope:AnimGraph.AnimGraphNode_StateMachine_1.Main States' (0x0000015B493A4520) Class 'AnimationStateMachineGraph'>
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\121323_job442.py", line 21, in <module>
+    for n in sm_graph.get_editor_property('nodes'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: EdGraph: Property 'Nodes' for attribute 'nodes' on 'AnimationStateMachineGraph' is protected and cannot be read

@@ -1,0 +1,3 @@
+deleted WaterRoughness
+deleted WaterSpecular
+Specular <- None, Roughness <- None (recompiled, not saved)

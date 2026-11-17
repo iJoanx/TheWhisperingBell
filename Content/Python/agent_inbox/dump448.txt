@@ -1,0 +1,5 @@
+sky/light actor: BP_DayNightCycle [BP_DayNightCycle_C]
+SEA WaterdeepWater/StaticMeshComponent0 [StaticMeshComponent] tags=['Water_Sea', 'RDL_Sea'] cast_shadow=False mats=['M_Master_Water_Inst']
+sea components: 1
+MPC /Game/NightSky/MPC_Date scalars=['Time', 'HalfIndex', 'HalfFlag', 'Elevation'] vectors=[]
+MPC /Game/Water/MPC_Water scalars=['SeaUnderwater', 'SewageUnderwater', 'UnderwaterDepth'] vectors=[]

@@ -1,0 +1,28 @@
+G :AnimGraph
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_1.Idle
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_2.Walk / Run
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateTransitionNode_0.Transition
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateTransitionNode_2.Transition
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_3.CrouchWalk
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_4.Crouch
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateTransitionNode_1.AnimationTransitionGraph_1
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateTransitionNode_3.AnimationTransitionGraph_1
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateTransitionNode_4.AnimationTransitionGraph_1
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateTransitionNode_5.Transition
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_0.Slide
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateTransitionNode_6.Transition
+G :AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateTransitionNode_9.Transition
+G :AnimGraph.AnimGraphNode_StateMachine_1.Main States
+G :AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_0.Locomotion
+G :AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_1.Jump
+G :AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_0.Transition
+G :AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_2.Fall Loop
+G :AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_1.Transition
+G :AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_3.Transition
+G :AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_3.Land
+G :AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_5.Transition
+G :AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_6.Transition
+G :AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateTransitionNode_7.Transition
+G :UpdateSwim
+G :EventGraph

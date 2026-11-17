@@ -1,0 +1,35 @@
+r.Substrate = 0
+r.RayTracing = 1
+r.RayTracing.Shadows = 1
+r.Lumen.HardwareRayTracing = 0
+r.DynamicGlobalIlluminationMethod = 1
+r.ReflectionMethod = 0
+r.Water.SingleLayer = 1
+r.Water.SingleLayer.ShadersSupportDistanceFieldShadow = 1
+mat shading_model = <MaterialShadingModel.MSM_SINGLE_LAYER_WATER: 10>
+mat blend_mode = <BlendMode.BLEND_OPAQUE: 0>
+mat cast_ray_traced_shadows = True
+mat two_sided = True
+mat translucency_lighting_mode = <TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>
+MP_OPACITY <- MaterialExpressionSaturate_1
+MP_BASE_COLOR <- MaterialExpressionConstant3Vector_1
+MP_EMISSIVE_COLOR <- None
+MP_ROUGHNESS <- None
+MP_SPECULAR <- None
+MP_METALLIC <- None
+MP_NORMAL <- None
+water SewerNetwork_GENERATED_-5_1/HISM_Water_P12 tags=['Water_Sewage', 'RDL_Sewers'] cast_shadow=True rt_group=-1 mats=['MI_SewerWaterV2_Opaque']
+water SewerNetwork_GENERATED_-5_1/HISM_Water_P12_Underside tags=['Water_Underside', 'RDL_Sewers'] cast_shadow=False rt_group=-1 mats=['MI_SewerWater_Underside']
+water SewerNetwork_GENERATED_-2_-2/HISM_HubWater_SL_385_Crossing tags=['Water_Sewage', 'RDL_Sewers'] cast_shadow=True rt_group=-1 mats=['MI_SewerWaterV2_Opaque']
+water SewerNetwork_GENERATED_-2_-2/HISM_HubWater_SL_385_Crossing_Underside tags=['Water_Underside', 'RDL_Sewers'] cast_shadow=False rt_group=-1 mats=['MI_SewerWater_Underside']
+water SewerNetwork_GENERATED_-2_-2/HISM_HubWater_SL_387_Crossing tags=['Water_Sewage', 'RDL_Sewers'] cast_shadow=True rt_group=-1 mats=['MI_SewerWaterV2_Opaque']
+water SewerNetwork_GENERATED_-2_-2/HISM_HubWater_SL_387_Crossing_Underside tags=['Water_Underside', 'RDL_Sewers'] cast_shadow=False rt_group=-1 mats=['MI_SewerWater_Underside']
+water components found: 807
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\133908_job447.py", line 36, in <module>
+    log("MPC %s scalars=%s vectors=%s" % (pn, [str(s.parameter_name) for s in mpc.get_editor_property('scalar_parameters')], [str(v.parameter_name) for v in mpc.get_editor_property('vector_parameters')]))
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\133908_job447.py", line 36, in <listcomp>
+    log("MPC %s scalars=%s vectors=%s" % (pn, [str(s.parameter_name) for s in mpc.get_editor_property('scalar_parameters')], [str(v.parameter_name) for v in mpc.get_editor_property('vector_parameters')]))
+                                                   ^^^^^^^^^^^^^^^^
+AttributeError: 'CollectionScalarParameter' object has no attribute 'parameter_name'
