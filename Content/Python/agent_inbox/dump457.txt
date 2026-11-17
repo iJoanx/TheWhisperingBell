@@ -1,0 +1,4 @@
+component class: True
+M_WaterFoam built (not saved)
+CBP_PC_Hope: foam radius 110.0, custom depth True (not saved)
+CBP_PC_GolKosh: foam radius 135.0, custom depth True (not saved)

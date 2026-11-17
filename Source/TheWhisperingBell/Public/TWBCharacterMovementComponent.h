@@ -343,6 +343,10 @@ public:
 	// Current body pitch (degrees, + = head up) the character applies to the mesh while swimming.
 	UFUNCTION(BlueprintPure, Category = "Swimming") float GetSwimBodyPitch() const { return SwimBodyPitch; }
 	UFUNCTION(BlueprintPure, Category = "Swimming") float GetSwimTiltPivotHeight() const { return SwimTiltPivotHeight; }
+	// Water surface height at the character (swimming or wading). False when not in / over any water.
+	UFUNCTION(BlueprintPure, Category = "Swimming") bool GetWaterSurfaceZ(float& OutSurfaceZ) const;
+	// Bottom of the standing capsule (feet), for effects that need the body's height range.
+	UFUNCTION(BlueprintPure, Category = "Swimming") float GetStandingCapsuleHalfHeight() const { return GetStandingHalfHeight(); }
 	// Extra mesh height (cm) easing to 0 after the capsule grew back, so the body doesn't pop up.
 	float GetCapsuleRestoreMeshOffset() const { return CapsuleRestoreMeshOffset; }
 

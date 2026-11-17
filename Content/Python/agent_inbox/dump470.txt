@@ -1,0 +1,1 @@
+rim only: halo/body/hug foam 0, pixel grid + steps off, line width 3 cm (recompiled, not saved)

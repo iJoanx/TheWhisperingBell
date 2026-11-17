@@ -324,7 +324,7 @@ void UTWBCharacterMovementComponent::BeginPlay()
 {
 	Super::BeginPlay();
 	// Bump when the swim code changes, to confirm in the Output Log which version is running.
-	UE_LOG(LogTemp, Log, TEXT("TWB swim code v4 (surface swim height by speed, walk out of water, swim capsule)"));
+	UE_LOG(LogTemp, Log, TEXT("TWB swim code v5 (server swim speed fix)"));
 
 	if (UTWBWaterSubsystem* Water = GetWaterSubsystem())
 	{
@@ -365,6 +365,18 @@ void UTWBCharacterMovementComponent::UpdateCharacterStateAfterMovement(float Del
 	// Inside the move itself (like crouching), so the owning client's prediction and the server's
 	// replay of the same move shrink / grow the capsule at exactly the same point.
 	UpdateSwimCapsule();
+}
+
+bool UTWBCharacterMovementComponent::GetWaterSurfaceZ(float& OutSurfaceZ) const
+{
+	GetWaterImmersion();  // refresh CachedWater for the current location
+	if (!CachedWater.IsValid())
+	{
+		OutSurfaceZ = 0.f;
+		return false;
+	}
+	OutSurfaceZ = CachedWater.SurfaceZ;
+	return true;
 }
 
 float UTWBCharacterMovementComponent::GetStandingHalfHeight() const
@@ -876,6 +888,13 @@ FVector UTWBCharacterMovementComponent::ConstrainInputAcceleration(const FVector
 {
 	FVector Result = Super::ConstrainInputAcceleration(InputAcceleration);
 	if (!IsSwimming() || !CharacterOwner)
+	{
+		return Result;
+	}
+	// Only shape raw stick input (length <= 1). The server (and the client replaying its saved moves) calls this
+	// again with the already shaped, full-strength acceleration; shaping that a second time clamped it to ~1
+	// and made other players swim at a fraction of their speed on the host.
+	if (Result.SizeSquared() > FMath::Square(1.01f))
 	{
 		return Result;
 	}

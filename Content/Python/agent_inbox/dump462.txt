@@ -1,0 +1,6 @@
+inputs 40, missing: []
+A0 source: ['MaterialExpressionAppendVector']
+has body code: True
+n/a
+recompiled
+current level: /Game/Levels/Test/L_SwimTest.L_SwimTest

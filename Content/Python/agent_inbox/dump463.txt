@@ -1,0 +1,10 @@
+current level: /Game/Levels/PersistentLevel_WP.PersistentLevel_WP
+M_WaterFoam: body code True, unconnected inputs 0
+main PP blendable: /Game/Water/M_PP_Underwater_Sewage.M_PP_Underwater_Sewage [Material]
+main PP blendable: /Game/dither/core/MI_PPI_Dither_32_NDS.MI_PPI_Dither_32_NDS [MaterialInstanceConstant]
+main PP blendable: /Game/dither/core/MI_PPI_Dither_32_PSX.MI_PPI_Dither_32_PSX [MaterialInstanceConstant]
+main PP blendable: /Game/Water/M_PP_Underwater_Sea.M_PP_Underwater_Sea [Material]
+post-process assets to use: ['/Game/Water/M_PP_Underwater_Sewage', '/Game/dither/core/MI_PPI_Dither_32_NDS', '/Game/dither/core/MI_PPI_Dither_32_PSX', '/Game/Water/M_PP_Underwater_Sea']
+daynight class: /Game/NightSky/BP_DayNightCycle.BP_DayNightCycle_C
+new_level -> True
+L_SwimTest2 built (not saved); blendables are assets only
