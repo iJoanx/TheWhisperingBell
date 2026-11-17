@@ -1,0 +1,10 @@
+CBP_Familiar_Rat.FirstPersonCamera loc=(0.00,0.00,0.60) scale=0.05 attach_socket_name=ERR
+CBP_Familiar_Rat.FirstPersonCamera loc=(0.00,0.00,0.60) scale=0.05 attach_socket_name=ERR
+CBP_Familiar_Rat.MeshOwnerSee loc=(0.00,0.00,0.00) scale=1.00 attach_socket_name=ERR mesh=SKM_Rat_Body anim=ABP_Aalayah_C
+CBP_Familiar_Rat.Mesh loc=(-5.24,0.00,-9.00) scale=1.00 attach_socket_name=ERR mesh=SKM_Rat_FullBody anim=ABP_Aalayah_C
+CBP_Rat_Milka.FirstPersonCamera loc=(0.00,0.00,0.60) scale=0.05 attach_socket_name=ERR
+CBP_Rat_Milka.FirstPersonCamera loc=(0.00,0.00,0.60) scale=0.05 attach_socket_name=ERR
+CBP_Rat_Milka.MeshOwnerSee loc=(0.00,0.00,0.00) scale=1.00 attach_socket_name=ERR mesh=SKM_Rat_Body anim=ABP_Aalayah_C
+CBP_Rat_Milka.Mesh loc=(-5.24,0.00,-9.00) scale=1.00 attach_socket_name=ERR mesh=SKM_Rat_FullBody anim=ABP_Aalayah_C
+SKM_Rat_Body skeleton=/Game/Characters/Aalayah/Meshes/Rat_Skeleton.Rat_Skeleton bones(face/head)=['face', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end']
+SKM_Rat_FullBody skeleton=/Game/Characters/Rat/Meshes/Rat_Skeleton.Rat_Skeleton bones(face/head)=['head', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end']

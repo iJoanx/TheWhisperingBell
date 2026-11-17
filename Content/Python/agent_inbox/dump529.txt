@@ -1,0 +1,4 @@
+CBP_Familiar_Rat: eye=-3.4 tread=1.0 swim=0.5 bob=0.0 exit=0.02 -> capsule submerged treading 6%, swimming 11%
+CBP_Rat_Aalayah: eye=-3.4 tread=1.0 swim=0.5 bob=0.0 exit=0.02 -> capsule submerged treading 6%, swimming 11%
+CBP_Rat_Cookie: eye=-3.4 tread=1.0 swim=0.5 bob=0.0 exit=0.02 -> capsule submerged treading 6%, swimming 11%
+CBP_Rat_Milka: eye=-3.4 tread=1.0 swim=0.5 bob=0.0 exit=0.02 -> capsule submerged treading 6%, swimming 11%

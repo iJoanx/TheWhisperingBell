@@ -1,0 +1,16 @@
+CBP_PC_Hope: listen smooth loc=0.100 rot=0.050 (not saved)
+CBP_PC_GolKosh: listen smooth loc=0.100 rot=0.050 (not saved)
+==== ABP_PC_Hope
+max ids: []
+var SmoothedGroundSpeed
+dsl Variables|Default: AssertionError: The node could not be created / Math|Float|Max does not exist
+  in: (Variables|Default|SetSmoothedGroundSpeed (Math|Float|SelectFloat gs (Math|Fl...
+  in: (fn SmoothGroundSpeed)
+dsl Variables: AssertionError: The node could not be created / Variables|GetGroundSpeed does not exist
+  in: (bind gs (Variables|GetGroundSpeed))
+  in: (fn SmoothGroundSpeed)
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\171103_job481.py", line 44, in <module>
+    if not ok: raise Exception("DSL failed")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: DSL failed

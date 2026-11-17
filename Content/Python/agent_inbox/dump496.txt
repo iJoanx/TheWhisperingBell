@@ -1,0 +1,5 @@
+BP_Master_Familiar: ignore=True accept=True
+CBP_Familiar_Rat: ignore=True accept=True
+CBP_Rat_Aalayah: ignore=True accept=True
+CBP_Rat_Cookie: ignore=True accept=True
+CBP_Rat_Milka: ignore=True accept=True

@@ -1,0 +1,6 @@
+graphs: ['AnimGraph', 'AnimGraph.AnimGraphNode_StateMachine_0.Locomotion', 'AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_0.Idle/Run', 'AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_1.Jump', 'AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateTransitionNode_0.Transition', 'AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateTransitionNode_1.Transition', 'EventGraph']
+Aalayah_Idle_02 skeleton=/Game/Characters/Aalayah/Meshes/Rat_Skeleton.Rat_Skeleton
+Aalayah_Jump skeleton=/Game/Characters/Aalayah/Meshes/Rat_Skeleton.Rat_Skeleton
+Aalayah_Run skeleton=/Game/Characters/Aalayah/Meshes/Rat_Skeleton.Rat_Skeleton
+Aalayah skeleton compatible list: []
+Rat skeleton compatible list: []

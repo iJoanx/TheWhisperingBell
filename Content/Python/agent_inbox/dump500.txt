@@ -1,0 +1,17 @@
+duplicated CBP_Familiar_Rat -> /Game/ThirdPerson/Blueprints/Backup_Familiars/CBP_Familiar_Rat_Backup : True
+duplicated CBP_Rat_Aalayah -> /Game/ThirdPerson/Blueprints/Backup_Familiars/CBP_Rat_Aalayah_Backup : True
+duplicated CBP_Rat_Cookie -> /Game/ThirdPerson/Blueprints/Backup_Familiars/CBP_Rat_Cookie_Backup : True
+duplicated CBP_Rat_Milka -> /Game/ThirdPerson/Blueprints/Backup_Familiars/CBP_Rat_Milka_Backup : True
+backup CBP_Rat_Aalayah now parented to CBP_Familiar_Rat_Backup
+backup CBP_Rat_Cookie now parented to CBP_Familiar_Rat_Backup
+backup CBP_Rat_Milka now parented to CBP_Familiar_Rat_Backup
+== BP_Master_PC: {'FirstPersonCamera': ('CameraComponent', False), 'MeshOwnerSee': ('SkeletalMeshComponent', False), 'FollowCamera': ('CameraComponent', False), 'CameraBoom': ('SpringArmComponent', False), 'Mesh': ('SkeletalMeshComponent', True), 'CapsuleComponent': ('CapsuleComponent', True), 'ArrowComponent': ('ArrowComponent', True), 'TWBCharacterMovementComponent': ('TWBCharacterMovementComponent', True)}
+== BP_Master_Familiar: {'FirstPersonCamera': ('CameraComponent', False), 'MeshOwnerSee': ('SkeletalMeshComponent', False), 'FollowCamera': ('CameraComponent', False), 'CameraBoom': ('SpringArmComponent', False), 'Mesh': ('SkeletalMeshComponent', True), 'CapsuleComponent': ('CapsuleComponent', True), 'ArrowComponent': ('ArrowComponent', True), 'TWBCharacterMovementComponent': ('TWBCharacterMovementComponent', True)}
+== CBP_Familiar_Rat: {'FirstPersonCamera': ('CameraComponent', True), 'MeshOwnerSee': ('SkeletalMeshComponent', True), 'FollowCamera': ('CameraComponent', True), 'CameraBoom': ('SpringArmComponent', True), 'Mesh': ('SkeletalMeshComponent', True), 'CapsuleComponent': ('CapsuleComponent', True), 'ArrowComponent': ('ArrowComponent', True), 'TWBCharacterMovementComponent': ('TWBCharacterMovementComponent', True)}
+== CBP_Rat_Aalayah: {'FirstPersonCamera': ('CameraComponent', True), 'MeshOwnerSee': ('SkeletalMeshComponent', True), 'FollowCamera': ('CameraComponent', True), 'CameraBoom': ('SpringArmComponent', True), 'Mesh': ('SkeletalMeshComponent', True), 'CapsuleComponent': ('CapsuleComponent', True), 'ArrowComponent': ('ArrowComponent', True), 'TWBCharacterMovementComponent': ('TWBCharacterMovementComponent', True)}
+== CBP_Rat_Cookie: {'FirstPersonCamera': ('CameraComponent', True), 'MeshOwnerSee': ('SkeletalMeshComponent', True), 'FollowCamera': ('CameraComponent', True), 'CameraBoom': ('SpringArmComponent', True), 'Mesh': ('SkeletalMeshComponent', True), 'CapsuleComponent': ('CapsuleComponent', True), 'ArrowComponent': ('ArrowComponent', True), 'TWBCharacterMovementComponent': ('TWBCharacterMovementComponent', True)}
+== CBP_Rat_Milka: {'FirstPersonCamera': ('CameraComponent', True), 'MeshOwnerSee': ('SkeletalMeshComponent', True), 'FollowCamera': ('CameraComponent', True), 'CameraBoom': ('SpringArmComponent', True), 'Mesh': ('SkeletalMeshComponent', True), 'CapsuleComponent': ('CapsuleComponent', True), 'ArrowComponent': ('ArrowComponent', True), 'TWBCharacterMovementComponent': ('TWBCharacterMovementComponent', True)}
+CBP_Familiar_Rat: own vars=[] ; uses familiar-only vars: []
+CBP_Rat_Aalayah: own vars=[] ; uses familiar-only vars: []
+CBP_Rat_Cookie: own vars=[] ; uses familiar-only vars: []
+CBP_Rat_Milka: own vars=[] ; uses familiar-only vars: []

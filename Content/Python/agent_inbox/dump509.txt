@@ -1,0 +1,8 @@
+  IMC_Default: /Game/Input/Actions/IA_Jump.IA_Jump key=SpaceBar triggers=[]
+  IMC_Default: /Game/Input/Actions/IA_Jump.IA_Jump key=Gamepad_FaceButton_Bottom triggers=[]
+  IMC_Default: /Game/Input/Actions/IA_Jump.IA_Jump key=Touch1 triggers=[]
+/Game/Input/Actions/IA_Jump triggers=['InputTriggerPressed', 'InputTriggerReleased'] value_type=<InputActionValueType.BOOLEAN: 0>
+/Game/ThirdPerson/Input/Actions/IA_Jump triggers=['InputTriggerPressed', 'InputTriggerReleased'] value_type=<InputActionValueType.BOOLEAN: 0>
+  IMC_Default: /Game/ThirdPerson/Input/Actions/IA_Jump.IA_Jump key=SpaceBar triggers=[]
+  IMC_Default: /Game/ThirdPerson/Input/Actions/IA_Jump.IA_Jump key=Gamepad_FaceButton_Bottom triggers=[]
+  IMC_Default: /Game/ThirdPerson/Input/Actions/IA_Jump.IA_Jump key=Touch1 triggers=[]

@@ -1,0 +1,5 @@
+BP_Master_PC: ignore=True accept=True
+CBP_PC_Hope: ignore=True accept=True
+CBP_PC_GolKosh: ignore=True accept=True
+CBP_PC_Fishgut: ignore=True accept=True
+CBP_Familiar_Bolita: ignore=True accept=True

@@ -1,0 +1,17 @@
+CBP_Familiar_Rat.MeshOwnerSee mesh=/Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Body.Hope_Manny_Rig_Body anim=ABP_PC_Hope_C
+CBP_Familiar_Rat.Mesh mesh=/Game/Characters/Rat/Meshes/SKM_Rat_FullBody.SKM_Rat_FullBody anim=ABP_Aalayah_C
+CBP_Rat_Aalayah.MeshOwnerSee mesh=/Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Body.Hope_Manny_Rig_Body anim=ABP_PC_Hope_C
+CBP_Rat_Aalayah.Mesh mesh=/Game/Characters/Rat/Meshes/SKM_Rat_FullBody.SKM_Rat_FullBody anim=ABP_Aalayah_C
+CBP_Rat_Cookie.MeshOwnerSee mesh=/Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Body.Hope_Manny_Rig_Body anim=ABP_PC_Hope_C
+CBP_Rat_Cookie.Mesh mesh=/Game/Characters/Rat/Meshes/SKM_Rat_FullBody.SKM_Rat_FullBody anim=ABP_Aalayah_C
+CBP_Rat_Milka.MeshOwnerSee mesh=/Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Body.Hope_Manny_Rig_Body anim=ABP_PC_Hope_C
+CBP_Rat_Milka.Mesh mesh=/Game/Characters/Rat/Meshes/SKM_Rat_FullBody.SKM_Rat_FullBody anim=ABP_Aalayah_C
+
+== mesh /Game/Characters/Rat/Meshes/SKM_Rat_FullBody skeleton=/Game/Characters/Rat/Meshes/Rat_Skeleton.Rat_Skeleton
+bones (39): ['Skeleton', 'Base_00', 'Body_Middle_01', 'Body_Front_02', 'FrontLeg_Left_1_03', 'FrontLeg_Left_2_04', 'FrontLeg_Left_3_05', 'FrontLeg_Left_4_06', 'FrontLeg_Left_4_06_end', 'FrontLeg_Left_4_06_end_end', 'FrontLeg_Right_1_07', 'FrontLeg_Right_2_08', 'FrontLeg_Right_3_09', 'FrontLeg_Right_4_010', 'FrontLeg_Right_4_010_end', 'FrontLeg_Right_4_010_end_end', 'face', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end', 'Tail_1_Base_014', 'Tail_2_015', 'Tail_3_016', 'Tail_4_017', 'Tail_5_018', 'Tail_6_Tip_019', 'Tail_6_Tip_019_end', 'Tail_6_Tip_019_end_end', 'HindLeg_Left_1_020', 'HindLeg_Left_2_021', 'HindLeg_Left_3_022', 'HindLeg_Left_3_022_end', 'HindLeg_Left_3_022_end_end', 'HindLeg_Right_1_023', 'HindLeg_Right_2_024', 'HindLeg_Right_3_025', 'HindLeg_Right_3_025_end', 'HindLeg_Right_3_025_end_end']
+face/head bones: ['face', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end']
+sockets err SkeletalMesh: Property 'Sockets' for attribute 'sockets' on 'SkeletalMesh' is protected and cannot be read
+physics asset: None
+skeletal meshes on this skeleton: ['SKM_Rat_FullBody [SkeletalMesh]']
+animation assets on this skeleton (0): []
+other referencers: ['Rat_Test2_Skeleton [ObjectRedirector]']

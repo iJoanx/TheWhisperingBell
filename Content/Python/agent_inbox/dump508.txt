@@ -1,0 +1,7 @@
+deleted leftover TWB|AnimationStyle|GetAnimStepRateText
+SetText pins: [('execute', 'Exec'), ('self', 'Text Object Reference'), ('InText', 'Text')]
+AddEvent|OnClicked(Button_AnimLeft) -> CycleAnimStepRate(-1) -> SetText(AnimStyleText)
+AddEvent|OnClicked(Button_AnimRight) -> CycleAnimStepRate(1) -> SetText(AnimStyleText)
+Construct -> ... -> Set windowmode -> SetText(AnimStyleText)
+compiled: None (not saved)
+101

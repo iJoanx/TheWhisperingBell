@@ -1,0 +1,650 @@
+{
+ "BP_Master_PC": {
+  "FirstPersonCamera": {
+   "class": "CameraComponent",
+   "inherited": false,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002234A0C0180) {x: 7.000000, y: 3.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002234A0C0198) {pitch: 0.000000, yaw: 90.000000, roll: -90.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002234A0C01B0) {x: 0.500000, y: 0.500000, z: 0.500000}>",
+    "use_pawn_control_rotation": "True",
+    "field_of_view": "100.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "MeshOwnerSee": {
+   "class": "SkeletalMeshComponent",
+   "inherited": false,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022348E95180) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022348E95198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x0000022348E951B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Body.Hope_Manny_Rig_Body",
+    "anim_class": "/Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope.ABP_PC_Hope_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "False",
+    "only_owner_see": "True"
+   }
+  },
+  "FollowCamera": {
+   "class": "CameraComponent",
+   "inherited": false,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002234930E580) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002234930E598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002234930E5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "use_pawn_control_rotation": "False",
+    "field_of_view": "90.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "CameraBoom": {
+   "class": "SpringArmComponent",
+   "inherited": false,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x00000223486D4180) {x: 0.000000, y: 0.000000, z: 8.492264}>",
+    "relative_rotation": "<Struct 'Rotator' (0x00000223486D4198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000223486D41B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "target_arm_length": "400.0",
+    "socket_offset": "<Struct 'Vector' (0x00000223486D4298) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "target_offset": "<Struct 'Vector' (0x00000223486D42B0) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "use_pawn_control_rotation": "True",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "enable_camera_lag": "False",
+    "enable_camera_rotation_lag": "False"
+   }
+  },
+  "Mesh": {
+   "class": "SkeletalMeshComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x00000223D51DC980) {x: 0.000000, y: 0.000000, z: -90.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x00000223D51DC998) {pitch: 0.000000, yaw: 270.000000, roll: -0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000223D51DC9B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Full.Hope_Manny_Rig_Full",
+    "anim_class": "/Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope.ABP_PC_Hope_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "True",
+    "only_owner_see": "False"
+   }
+  },
+  "CapsuleComponent": {
+   "class": "CapsuleComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022474280180) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022474280198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224742801B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "capsule_half_height": "90.0",
+    "capsule_radius": "30.0",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "ArrowComponent": {
+   "class": "ArrowComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022474284780) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022474284798) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224742847B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "TWBCharacterMovementComponent": {
+   "class": "TWBCharacterMovementComponent",
+   "inherited": true,
+   "props": {}
+  }
+ },
+ "BP_Master_Familiar": {
+  "FirstPersonCamera": {
+   "class": "CameraComponent",
+   "inherited": false,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022456443180) {x: 0.000000, y: 0.000000, z: 0.600000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022456443198) {pitch: 90.000000, yaw: 90.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224564431B0) {x: 0.050000, y: 0.050000, z: 0.050000}>",
+    "use_pawn_control_rotation": "True",
+    "field_of_view": "100.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "MeshOwnerSee": {
+   "class": "SkeletalMeshComponent",
+   "inherited": false,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022411DEB580) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022411DEB598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x0000022411DEB5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Bolita/Meshes/Old/Bolita_Body.Bolita_Body",
+    "anim_class": "/Game/Characters/Bolita/Blueprints/ABP_Bolita.ABP_Bolita_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "False",
+    "only_owner_see": "True"
+   }
+  },
+  "FollowCamera": {
+   "class": "CameraComponent",
+   "inherited": false,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022456449180) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022456449198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224564491B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "use_pawn_control_rotation": "False",
+    "field_of_view": "90.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "CameraBoom": {
+   "class": "SpringArmComponent",
+   "inherited": false,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002247389BD80) {x: 0.000000, y: 0.000000, z: 8.492264}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002247389BD98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002247389BDB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "target_arm_length": "400.0",
+    "socket_offset": "<Struct 'Vector' (0x000002247389BE98) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "target_offset": "<Struct 'Vector' (0x000002247389BEB0) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "use_pawn_control_rotation": "True",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "enable_camera_lag": "False",
+    "enable_camera_rotation_lag": "False"
+   }
+  },
+  "Mesh": {
+   "class": "SkeletalMeshComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x00000223705A3D80) {x: 0.000000, y: 0.000000, z: -12.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x00000223705A3D98) {pitch: 0.000000, yaw: 270.000000, roll: -0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000223705A3DB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Bolita/Meshes/Old/Bolita.Bolita",
+    "anim_class": "/Game/Characters/Bolita/Blueprints/ABP_Bolita.ABP_Bolita_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "True",
+    "only_owner_see": "False"
+   }
+  },
+  "CapsuleComponent": {
+   "class": "CapsuleComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002236E4B1680) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002236E4B1698) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002236E4B16B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "capsule_half_height": "10.0",
+    "capsule_radius": "10.0",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "ArrowComponent": {
+   "class": "ArrowComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002236E4BD380) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002236E4BD398) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002236E4BD3B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "TWBCharacterMovementComponent": {
+   "class": "TWBCharacterMovementComponent",
+   "inherited": true,
+   "props": {}
+  }
+ },
+ "CBP_Familiar_Rat": {
+  "FirstPersonCamera": {
+   "class": "CameraComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022456443180) {x: 0.000000, y: 0.000000, z: 0.600000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022456443198) {pitch: 90.000000, yaw: 90.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224564431B0) {x: 0.050000, y: 0.050000, z: 0.050000}>",
+    "use_pawn_control_rotation": "True",
+    "field_of_view": "100.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "MeshOwnerSee": {
+   "class": "SkeletalMeshComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022411DEB580) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022411DEB598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x0000022411DEB5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Bolita/Meshes/Old/Bolita_Body.Bolita_Body",
+    "anim_class": "/Game/Characters/Bolita/Blueprints/ABP_Bolita.ABP_Bolita_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "False",
+    "only_owner_see": "True"
+   }
+  },
+  "FollowCamera": {
+   "class": "CameraComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022456449180) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022456449198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224564491B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "use_pawn_control_rotation": "False",
+    "field_of_view": "90.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "CameraBoom": {
+   "class": "SpringArmComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002247389BD80) {x: 0.000000, y: 0.000000, z: 8.492264}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002247389BD98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002247389BDB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "target_arm_length": "400.0",
+    "socket_offset": "<Struct 'Vector' (0x000002247389BE98) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "target_offset": "<Struct 'Vector' (0x000002247389BEB0) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "use_pawn_control_rotation": "True",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "enable_camera_lag": "False",
+    "enable_camera_rotation_lag": "False"
+   }
+  },
+  "Mesh": {
+   "class": "SkeletalMeshComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002237F2A8D80) {x: -5.235307, y: 0.000000, z: -9.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002237F2A8D98) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002237F2A8DB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Rat/Meshes/SKM_Rat_FullBody.SKM_Rat_FullBody",
+    "anim_class": "/Game/Characters/Aalayah/Blueprints/ABP_Aalayah.ABP_Aalayah_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "True",
+    "only_owner_see": "False"
+   }
+  },
+  "CapsuleComponent": {
+   "class": "CapsuleComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022421C62480) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022421C62498) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x0000022421C624B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "capsule_half_height": "5.0",
+    "capsule_radius": "5.0",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "ArrowComponent": {
+   "class": "ArrowComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022421C6A980) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022421C6A998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x0000022421C6A9B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "TWBCharacterMovementComponent": {
+   "class": "TWBCharacterMovementComponent",
+   "inherited": true,
+   "props": {}
+  }
+ },
+ "CBP_Rat_Aalayah": {
+  "FirstPersonCamera": {
+   "class": "CameraComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022456443180) {x: 0.000000, y: 0.000000, z: 0.600000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022456443198) {pitch: 90.000000, yaw: 90.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224564431B0) {x: 0.050000, y: 0.050000, z: 0.050000}>",
+    "use_pawn_control_rotation": "True",
+    "field_of_view": "100.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "MeshOwnerSee": {
+   "class": "SkeletalMeshComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022411DEB580) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022411DEB598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x0000022411DEB5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Bolita/Meshes/Old/Bolita_Body.Bolita_Body",
+    "anim_class": "/Game/Characters/Bolita/Blueprints/ABP_Bolita.ABP_Bolita_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "False",
+    "only_owner_see": "True"
+   }
+  },
+  "FollowCamera": {
+   "class": "CameraComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022456449180) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022456449198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224564491B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "use_pawn_control_rotation": "False",
+    "field_of_view": "90.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "CameraBoom": {
+   "class": "SpringArmComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002247389BD80) {x: 0.000000, y: 0.000000, z: 8.492264}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002247389BD98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002247389BDB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "target_arm_length": "400.0",
+    "socket_offset": "<Struct 'Vector' (0x000002247389BE98) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "target_offset": "<Struct 'Vector' (0x000002247389BEB0) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "use_pawn_control_rotation": "True",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "enable_camera_lag": "False",
+    "enable_camera_rotation_lag": "False"
+   }
+  },
+  "Mesh": {
+   "class": "SkeletalMeshComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002234C0C3D80) {x: -5.235307, y: 0.000000, z: -9.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002234C0C3D98) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002234C0C3DB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Rat/Meshes/SKM_Rat_FullBody.SKM_Rat_FullBody",
+    "anim_class": "/Game/Characters/Aalayah/Blueprints/ABP_Aalayah.ABP_Aalayah_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "True",
+    "only_owner_see": "False"
+   }
+  },
+  "CapsuleComponent": {
+   "class": "CapsuleComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x00000224749D4E80) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x00000224749D4E98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224749D4EB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "capsule_half_height": "5.0",
+    "capsule_radius": "5.0",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "ArrowComponent": {
+   "class": "ArrowComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x00000224749D1D80) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x00000224749D1D98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224749D1DB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "TWBCharacterMovementComponent": {
+   "class": "TWBCharacterMovementComponent",
+   "inherited": true,
+   "props": {}
+  }
+ },
+ "CBP_Rat_Cookie": {
+  "FirstPersonCamera": {
+   "class": "CameraComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022456443180) {x: 0.000000, y: 0.000000, z: 0.600000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022456443198) {pitch: 90.000000, yaw: 90.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224564431B0) {x: 0.050000, y: 0.050000, z: 0.050000}>",
+    "use_pawn_control_rotation": "True",
+    "field_of_view": "100.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "MeshOwnerSee": {
+   "class": "SkeletalMeshComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022411DEB580) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022411DEB598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x0000022411DEB5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Bolita/Meshes/Old/Bolita_Body.Bolita_Body",
+    "anim_class": "/Game/Characters/Bolita/Blueprints/ABP_Bolita.ABP_Bolita_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "False",
+    "only_owner_see": "True"
+   }
+  },
+  "FollowCamera": {
+   "class": "CameraComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022456449180) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022456449198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224564491B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "use_pawn_control_rotation": "False",
+    "field_of_view": "90.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "CameraBoom": {
+   "class": "SpringArmComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002247389BD80) {x: 0.000000, y: 0.000000, z: 8.492264}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002247389BD98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002247389BDB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "target_arm_length": "400.0",
+    "socket_offset": "<Struct 'Vector' (0x000002247389BE98) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "target_offset": "<Struct 'Vector' (0x000002247389BEB0) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "use_pawn_control_rotation": "True",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "enable_camera_lag": "False",
+    "enable_camera_rotation_lag": "False"
+   }
+  },
+  "Mesh": {
+   "class": "SkeletalMeshComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022398F0DD80) {x: -5.235307, y: 0.000000, z: -9.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022398F0DD98) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x0000022398F0DDB0) {x: 1.100000, y: 1.320000, z: 1.100000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Rat/Meshes/SKM_Rat_FullBody.SKM_Rat_FullBody",
+    "anim_class": "/Game/Characters/Aalayah/Blueprints/ABP_Aalayah.ABP_Aalayah_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "True",
+    "only_owner_see": "False"
+   }
+  },
+  "CapsuleComponent": {
+   "class": "CapsuleComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x00000224749D6380) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x00000224749D6398) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224749D63B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "capsule_half_height": "5.0",
+    "capsule_radius": "5.0",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "ArrowComponent": {
+   "class": "ArrowComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x00000224749D3980) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x00000224749D3998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224749D39B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "TWBCharacterMovementComponent": {
+   "class": "TWBCharacterMovementComponent",
+   "inherited": true,
+   "props": {}
+  }
+ },
+ "CBP_Rat_Milka": {
+  "FirstPersonCamera": {
+   "class": "CameraComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022456443180) {x: 0.000000, y: 0.000000, z: 0.600000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022456443198) {pitch: 90.000000, yaw: 90.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224564431B0) {x: 0.050000, y: 0.050000, z: 0.050000}>",
+    "use_pawn_control_rotation": "True",
+    "field_of_view": "100.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "MeshOwnerSee": {
+   "class": "SkeletalMeshComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022411DEB580) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022411DEB598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x0000022411DEB5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Bolita/Meshes/Old/Bolita_Body.Bolita_Body",
+    "anim_class": "/Game/Characters/Bolita/Blueprints/ABP_Bolita.ABP_Bolita_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "False",
+    "only_owner_see": "True"
+   }
+  },
+  "FollowCamera": {
+   "class": "CameraComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x0000022456449180) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x0000022456449198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224564491B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "use_pawn_control_rotation": "False",
+    "field_of_view": "90.0",
+    "visible": "True",
+    "hidden_in_game": "False"
+   }
+  },
+  "CameraBoom": {
+   "class": "SpringArmComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002247389BD80) {x: 0.000000, y: 0.000000, z: 8.492264}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002247389BD98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002247389BDB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "target_arm_length": "400.0",
+    "socket_offset": "<Struct 'Vector' (0x000002247389BE98) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "target_offset": "<Struct 'Vector' (0x000002247389BEB0) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "use_pawn_control_rotation": "True",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "enable_camera_lag": "False",
+    "enable_camera_rotation_lag": "False"
+   }
+  },
+  "Mesh": {
+   "class": "SkeletalMeshComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x000002234BFB7980) {x: -5.235307, y: 0.000000, z: -9.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x000002234BFB7998) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x000002234BFB79B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "skeletal_mesh_asset": "/Game/Characters/Rat/Meshes/SKM_Rat_FullBody.SKM_Rat_FullBody",
+    "anim_class": "/Game/Characters/Aalayah/Blueprints/ABP_Aalayah.ABP_Aalayah_C",
+    "visible": "True",
+    "hidden_in_game": "False",
+    "owner_no_see": "True",
+    "only_owner_see": "False"
+   }
+  },
+  "CapsuleComponent": {
+   "class": "CapsuleComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x00000224749D7880) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x00000224749D7898) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224749D78B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "capsule_half_height": "5.0",
+    "capsule_radius": "5.0",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "ArrowComponent": {
+   "class": "ArrowComponent",
+   "inherited": true,
+   "props": {
+    "relative_location": "<Struct 'Vector' (0x00000224749D7F80) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "relative_rotation": "<Struct 'Rotator' (0x00000224749D7F98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "relative_scale3d": "<Struct 'Vector' (0x00000224749D7FB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "visible": "True",
+    "hidden_in_game": "True",
+    "owner_no_see": "False",
+    "only_owner_see": "False"
+   }
+  },
+  "TWBCharacterMovementComponent": {
+   "class": "TWBCharacterMovementComponent",
+   "inherited": true,
+   "props": {}
+  }
+ }
+}

@@ -1,0 +1,7 @@
+FP camera socket=head (from your screenshot) rel=<Struct 'Vector' (0x000002017569CD80) {x: 0.600000, y: 0.000000, z: 0.000000}>
+camera FollowCamera: 8.49 cm above capsule centre
+camera FirstPersonCamera: -3.41 cm above capsule centre
+CharacterMesh0 head bone: -2.58 cm above capsule centre
+MeshOwnerSee head bone: -2.58 cm above capsule centre
+capsule half height 5.0
+(temporary rat removed from the level)

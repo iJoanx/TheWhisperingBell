@@ -1,0 +1,114 @@
+reparented CBP_Familiar_Rat -> BP_Master_PC (not saved)
+== CBP_Familiar_Rat: 28 differences
+   ArrowComponent.relative_location: <Struct 'Vector' (0x0000022421C6A980) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223D1788680) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   ArrowComponent.relative_rotation: <Struct 'Rotator' (0x0000022421C6A998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000223D1788698) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   ArrowComponent.relative_scale3d: <Struct 'Vector' (0x0000022421C6A9B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000223D17886B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   CMC.can_walk_off_ledges_when_crouching: False  ->  True
+   CMC.nav_agent_props: <Struct 'NavAgentProperties' (0x0000022310F03D70) {can_crouch: True, can_jump: True, can_walk: True, can_swim: True, can  ->  <Struct 'NavAgentProperties' (0x00000222E8C70170) {can_crouch: True, can_jump: True, can_walk: True, can_swim: True, can
+   CMC.rotation_rate: <Struct 'Rotator' (0x0000022310F03F10) {pitch: 0.000000, yaw: 500.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000222E8C70310) {pitch: 0.000000, yaw: 500.000000, roll: 0.000000}>
+   CameraBoom.relative_location: <Struct 'Vector' (0x000002247389BD80) {x: 0.000000, y: 0.000000, z: 8.492264}>  ->  <Struct 'Vector' (0x00000223486D4180) {x: 0.000000, y: 0.000000, z: 8.492264}>
+   CameraBoom.relative_rotation: <Struct 'Rotator' (0x000002247389BD98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000223486D4198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   CameraBoom.relative_scale3d: <Struct 'Vector' (0x000002247389BDB0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000223486D41B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   CameraBoom.socket_offset: <Struct 'Vector' (0x000002247389BE98) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223486D4298) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CameraBoom.target_offset: <Struct 'Vector' (0x000002247389BEB0) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223486D42B0) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CapsuleComponent.relative_location: <Struct 'Vector' (0x0000022421C62480) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223D1787180) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CapsuleComponent.relative_rotation: <Struct 'Rotator' (0x0000022421C62498) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000223D1787198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   CapsuleComponent.relative_scale3d: <Struct 'Vector' (0x0000022421C624B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000223D17871B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   FirstPersonCamera.relative_location: <Struct 'Vector' (0x0000022456443180) {x: 0.000000, y: 0.000000, z: 0.600000}>  ->  <Struct 'Vector' (0x000002234A0C0180) {x: 7.000000, y: 3.000000, z: 0.000000}>
+   FirstPersonCamera.relative_rotation: <Struct 'Rotator' (0x0000022456443198) {pitch: 90.000000, yaw: 90.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x000002234A0C0198) {pitch: 0.000000, yaw: 90.000000, roll: -90.000000}>
+   FirstPersonCamera.relative_scale3d: <Struct 'Vector' (0x00000224564431B0) {x: 0.050000, y: 0.050000, z: 0.050000}>  ->  <Struct 'Vector' (0x000002234A0C01B0) {x: 0.500000, y: 0.500000, z: 0.500000}>
+   FollowCamera.relative_location: <Struct 'Vector' (0x0000022456449180) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x000002234930E580) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   FollowCamera.relative_rotation: <Struct 'Rotator' (0x0000022456449198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x000002234930E598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   FollowCamera.relative_scale3d: <Struct 'Vector' (0x00000224564491B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x000002234930E5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   Mesh.relative_location: <Struct 'Vector' (0x000002237F2A8D80) {x: -5.235307, y: 0.000000, z: -9.000000}>  ->  <Struct 'Vector' (0x000002234C222980) {x: -5.235307, y: 0.000000, z: -9.000000}>
+   Mesh.relative_rotation: <Struct 'Rotator' (0x000002237F2A8D98) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>  ->  <Struct 'Rotator' (0x000002234C222998) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>
+   Mesh.relative_scale3d: <Struct 'Vector' (0x000002237F2A8DB0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x000002234C2229B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   MeshOwnerSee.anim_class: /Game/Characters/Bolita/Blueprints/ABP_Bolita.ABP_Bolita_C  ->  /Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope.ABP_PC_Hope_C
+   MeshOwnerSee.relative_location: <Struct 'Vector' (0x0000022411DEB580) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x0000022348E95180) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   MeshOwnerSee.relative_rotation: <Struct 'Rotator' (0x0000022411DEB598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x0000022348E95198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   MeshOwnerSee.relative_scale3d: <Struct 'Vector' (0x0000022411DEB5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x0000022348E951B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   MeshOwnerSee.skeletal_mesh_asset: /Game/Characters/Bolita/Meshes/Old/Bolita_Body.Bolita_Body  ->  /Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Body.Hope_Manny_Rig_Body
+== CBP_Rat_Aalayah: 27 differences
+   ArrowComponent.relative_location: <Struct 'Vector' (0x00000224749D1D80) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223C7210F80) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   ArrowComponent.relative_rotation: <Struct 'Rotator' (0x00000224749D1D98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000223C7210F98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   ArrowComponent.relative_scale3d: <Struct 'Vector' (0x00000224749D1DB0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000223C7210FB0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   CMC.nav_agent_props: <Struct 'NavAgentProperties' (0x000002234C0C8D70) {can_crouch: True, can_jump: True, can_walk: True, can_swim: True, can  ->  <Struct 'NavAgentProperties' (0x000002234A195170) {can_crouch: True, can_jump: True, can_walk: True, can_swim: True, can
+   CMC.rotation_rate: <Struct 'Rotator' (0x000002234C0C8F10) {pitch: 0.000000, yaw: 500.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x000002234A195310) {pitch: 0.000000, yaw: 500.000000, roll: 0.000000}>
+   CameraBoom.relative_location: <Struct 'Vector' (0x000002247389BD80) {x: 0.000000, y: 0.000000, z: 8.492264}>  ->  <Struct 'Vector' (0x00000223486D4180) {x: 0.000000, y: 0.000000, z: 8.492264}>
+   CameraBoom.relative_rotation: <Struct 'Rotator' (0x000002247389BD98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000223486D4198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   CameraBoom.relative_scale3d: <Struct 'Vector' (0x000002247389BDB0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000223486D41B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   CameraBoom.socket_offset: <Struct 'Vector' (0x000002247389BE98) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223486D4298) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CameraBoom.target_offset: <Struct 'Vector' (0x000002247389BEB0) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223486D42B0) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CapsuleComponent.relative_location: <Struct 'Vector' (0x00000224749D4E80) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223D1789480) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CapsuleComponent.relative_rotation: <Struct 'Rotator' (0x00000224749D4E98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000223D1789498) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   CapsuleComponent.relative_scale3d: <Struct 'Vector' (0x00000224749D4EB0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000223D17894B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   FirstPersonCamera.relative_location: <Struct 'Vector' (0x0000022456443180) {x: 0.000000, y: 0.000000, z: 0.600000}>  ->  <Struct 'Vector' (0x000002234A0C0180) {x: 7.000000, y: 3.000000, z: 0.000000}>
+   FirstPersonCamera.relative_rotation: <Struct 'Rotator' (0x0000022456443198) {pitch: 90.000000, yaw: 90.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x000002234A0C0198) {pitch: 0.000000, yaw: 90.000000, roll: -90.000000}>
+   FirstPersonCamera.relative_scale3d: <Struct 'Vector' (0x00000224564431B0) {x: 0.050000, y: 0.050000, z: 0.050000}>  ->  <Struct 'Vector' (0x000002234A0C01B0) {x: 0.500000, y: 0.500000, z: 0.500000}>
+   FollowCamera.relative_location: <Struct 'Vector' (0x0000022456449180) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x000002234930E580) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   FollowCamera.relative_rotation: <Struct 'Rotator' (0x0000022456449198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x000002234930E598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   FollowCamera.relative_scale3d: <Struct 'Vector' (0x00000224564491B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x000002234930E5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   Mesh.relative_location: <Struct 'Vector' (0x000002234C0C3D80) {x: -5.235307, y: 0.000000, z: -9.000000}>  ->  <Struct 'Vector' (0x000002234A191580) {x: -5.235307, y: 0.000000, z: -9.000000}>
+   Mesh.relative_rotation: <Struct 'Rotator' (0x000002234C0C3D98) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>  ->  <Struct 'Rotator' (0x000002234A191598) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>
+   Mesh.relative_scale3d: <Struct 'Vector' (0x000002234C0C3DB0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x000002234A1915B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   MeshOwnerSee.anim_class: /Game/Characters/Bolita/Blueprints/ABP_Bolita.ABP_Bolita_C  ->  /Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope.ABP_PC_Hope_C
+   MeshOwnerSee.relative_location: <Struct 'Vector' (0x0000022411DEB580) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x0000022348E95180) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   MeshOwnerSee.relative_rotation: <Struct 'Rotator' (0x0000022411DEB598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x0000022348E95198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   MeshOwnerSee.relative_scale3d: <Struct 'Vector' (0x0000022411DEB5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x0000022348E951B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   MeshOwnerSee.skeletal_mesh_asset: /Game/Characters/Bolita/Meshes/Old/Bolita_Body.Bolita_Body  ->  /Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Body.Hope_Manny_Rig_Body
+== CBP_Rat_Cookie: 27 differences
+   ArrowComponent.relative_location: <Struct 'Vector' (0x00000224749D3980) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x0000022491916380) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   ArrowComponent.relative_rotation: <Struct 'Rotator' (0x00000224749D3998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x0000022491916398) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   ArrowComponent.relative_scale3d: <Struct 'Vector' (0x00000224749D39B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000224919163B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   CMC.nav_agent_props: <Struct 'NavAgentProperties' (0x0000022398F08D70) {can_crouch: True, can_jump: True, can_walk: True, can_swim: True, can  ->  <Struct 'NavAgentProperties' (0x0000022356125170) {can_crouch: True, can_jump: True, can_walk: True, can_swim: True, can
+   CMC.rotation_rate: <Struct 'Rotator' (0x0000022398F08F10) {pitch: 0.000000, yaw: 500.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x0000022356125310) {pitch: 0.000000, yaw: 500.000000, roll: 0.000000}>
+   CameraBoom.relative_location: <Struct 'Vector' (0x000002247389BD80) {x: 0.000000, y: 0.000000, z: 8.492264}>  ->  <Struct 'Vector' (0x00000223486D4180) {x: 0.000000, y: 0.000000, z: 8.492264}>
+   CameraBoom.relative_rotation: <Struct 'Rotator' (0x000002247389BD98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000223486D4198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   CameraBoom.relative_scale3d: <Struct 'Vector' (0x000002247389BDB0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000223486D41B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   CameraBoom.socket_offset: <Struct 'Vector' (0x000002247389BE98) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223486D4298) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CameraBoom.target_offset: <Struct 'Vector' (0x000002247389BEB0) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223486D42B0) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CapsuleComponent.relative_location: <Struct 'Vector' (0x00000224749D6380) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x000002247651E180) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CapsuleComponent.relative_rotation: <Struct 'Rotator' (0x00000224749D6398) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x000002247651E198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   CapsuleComponent.relative_scale3d: <Struct 'Vector' (0x00000224749D63B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x000002247651E1B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   FirstPersonCamera.relative_location: <Struct 'Vector' (0x0000022456443180) {x: 0.000000, y: 0.000000, z: 0.600000}>  ->  <Struct 'Vector' (0x000002234A0C0180) {x: 7.000000, y: 3.000000, z: 0.000000}>
+   FirstPersonCamera.relative_rotation: <Struct 'Rotator' (0x0000022456443198) {pitch: 90.000000, yaw: 90.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x000002234A0C0198) {pitch: 0.000000, yaw: 90.000000, roll: -90.000000}>
+   FirstPersonCamera.relative_scale3d: <Struct 'Vector' (0x00000224564431B0) {x: 0.050000, y: 0.050000, z: 0.050000}>  ->  <Struct 'Vector' (0x000002234A0C01B0) {x: 0.500000, y: 0.500000, z: 0.500000}>
+   FollowCamera.relative_location: <Struct 'Vector' (0x0000022456449180) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x000002234930E580) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   FollowCamera.relative_rotation: <Struct 'Rotator' (0x0000022456449198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x000002234930E598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   FollowCamera.relative_scale3d: <Struct 'Vector' (0x00000224564491B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x000002234930E5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   Mesh.relative_location: <Struct 'Vector' (0x0000022398F0DD80) {x: -5.235307, y: 0.000000, z: -9.000000}>  ->  <Struct 'Vector' (0x00000223CD903D80) {x: -5.235307, y: 0.000000, z: -9.000000}>
+   Mesh.relative_rotation: <Struct 'Rotator' (0x0000022398F0DD98) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>  ->  <Struct 'Rotator' (0x00000223CD903D98) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>
+   Mesh.relative_scale3d: <Struct 'Vector' (0x0000022398F0DDB0) {x: 1.100000, y: 1.320000, z: 1.100000}>  ->  <Struct 'Vector' (0x00000223CD903DB0) {x: 1.100000, y: 1.320000, z: 1.100000}>
+   MeshOwnerSee.anim_class: /Game/Characters/Bolita/Blueprints/ABP_Bolita.ABP_Bolita_C  ->  /Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope.ABP_PC_Hope_C
+   MeshOwnerSee.relative_location: <Struct 'Vector' (0x0000022411DEB580) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x0000022348E95180) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   MeshOwnerSee.relative_rotation: <Struct 'Rotator' (0x0000022411DEB598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x0000022348E95198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   MeshOwnerSee.relative_scale3d: <Struct 'Vector' (0x0000022411DEB5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x0000022348E951B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   MeshOwnerSee.skeletal_mesh_asset: /Game/Characters/Bolita/Meshes/Old/Bolita_Body.Bolita_Body  ->  /Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Body.Hope_Manny_Rig_Body
+== CBP_Rat_Milka: 27 differences
+   ArrowComponent.relative_location: <Struct 'Vector' (0x00000224749D7F80) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223D12CA980) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   ArrowComponent.relative_rotation: <Struct 'Rotator' (0x00000224749D7F98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000223D12CA998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   ArrowComponent.relative_scale3d: <Struct 'Vector' (0x00000224749D7FB0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000223D12CA9B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   CMC.nav_agent_props: <Struct 'NavAgentProperties' (0x000002234BFB8D70) {can_crouch: True, can_jump: True, can_walk: True, can_swim: True, can  ->  <Struct 'NavAgentProperties' (0x00000223837F2970) {can_crouch: True, can_jump: True, can_walk: True, can_swim: True, can
+   CMC.rotation_rate: <Struct 'Rotator' (0x000002234BFB8F10) {pitch: 0.000000, yaw: 500.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000223837F2B10) {pitch: 0.000000, yaw: 500.000000, roll: 0.000000}>
+   CameraBoom.relative_location: <Struct 'Vector' (0x000002247389BD80) {x: 0.000000, y: 0.000000, z: 8.492264}>  ->  <Struct 'Vector' (0x00000223486D4180) {x: 0.000000, y: 0.000000, z: 8.492264}>
+   CameraBoom.relative_rotation: <Struct 'Rotator' (0x000002247389BD98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000223486D4198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   CameraBoom.relative_scale3d: <Struct 'Vector' (0x000002247389BDB0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000223486D41B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   CameraBoom.socket_offset: <Struct 'Vector' (0x000002247389BE98) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223486D4298) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CameraBoom.target_offset: <Struct 'Vector' (0x000002247389BEB0) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223486D42B0) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CapsuleComponent.relative_location: <Struct 'Vector' (0x00000224749D7880) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x00000223D12CF680) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   CapsuleComponent.relative_rotation: <Struct 'Rotator' (0x00000224749D7898) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x00000223D12CF698) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   CapsuleComponent.relative_scale3d: <Struct 'Vector' (0x00000224749D78B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000223D12CF6B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   FirstPersonCamera.relative_location: <Struct 'Vector' (0x0000022456443180) {x: 0.000000, y: 0.000000, z: 0.600000}>  ->  <Struct 'Vector' (0x000002234A0C0180) {x: 7.000000, y: 3.000000, z: 0.000000}>
+   FirstPersonCamera.relative_rotation: <Struct 'Rotator' (0x0000022456443198) {pitch: 90.000000, yaw: 90.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x000002234A0C0198) {pitch: 0.000000, yaw: 90.000000, roll: -90.000000}>
+   FirstPersonCamera.relative_scale3d: <Struct 'Vector' (0x00000224564431B0) {x: 0.050000, y: 0.050000, z: 0.050000}>  ->  <Struct 'Vector' (0x000002234A0C01B0) {x: 0.500000, y: 0.500000, z: 0.500000}>
+   FollowCamera.relative_location: <Struct 'Vector' (0x0000022456449180) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x000002234930E580) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   FollowCamera.relative_rotation: <Struct 'Rotator' (0x0000022456449198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x000002234930E598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   FollowCamera.relative_scale3d: <Struct 'Vector' (0x00000224564491B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x000002234930E5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   Mesh.relative_location: <Struct 'Vector' (0x000002234BFB7980) {x: -5.235307, y: 0.000000, z: -9.000000}>  ->  <Struct 'Vector' (0x00000223837F5180) {x: -5.235307, y: 0.000000, z: -9.000000}>
+   Mesh.relative_rotation: <Struct 'Rotator' (0x000002234BFB7998) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>  ->  <Struct 'Rotator' (0x00000223837F5198) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}>
+   Mesh.relative_scale3d: <Struct 'Vector' (0x000002234BFB79B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x00000223837F51B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   MeshOwnerSee.anim_class: /Game/Characters/Bolita/Blueprints/ABP_Bolita.ABP_Bolita_C  ->  /Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope.ABP_PC_Hope_C
+   MeshOwnerSee.relative_location: <Struct 'Vector' (0x0000022411DEB580) {x: 0.000000, y: 0.000000, z: 0.000000}>  ->  <Struct 'Vector' (0x0000022348E95180) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   MeshOwnerSee.relative_rotation: <Struct 'Rotator' (0x0000022411DEB598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>  ->  <Struct 'Rotator' (0x0000022348E95198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+   MeshOwnerSee.relative_scale3d: <Struct 'Vector' (0x0000022411DEB5B0) {x: 1.000000, y: 1.000000, z: 1.000000}>  ->  <Struct 'Vector' (0x0000022348E951B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+   MeshOwnerSee.skeletal_mesh_asset: /Game/Characters/Bolita/Meshes/Old/Bolita_Body.Bolita_Body  ->  /Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Body.Hope_Manny_Rig_Body

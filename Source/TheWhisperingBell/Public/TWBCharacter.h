@@ -28,6 +28,9 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
+	// Re-applies the stepped-animation setting once we know who controls this character.
+	virtual void NotifyControllerChanged() override;
+
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;

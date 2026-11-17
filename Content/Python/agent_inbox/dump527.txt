@@ -1,0 +1,8 @@
+CBP_PC_Hope: removed WaterFoam (1)
+CBP_PC_Hope: Mesh render_custom_depth -> False
+CBP_PC_Hope components now: ['None', 'FirstPersonCamera', 'FirstPersonCamera', 'MeshOwnerSee', 'FollowCamera', 'CameraBoom', 'FollowCamera', 'Mesh', 'CapsuleComponent', 'ArrowComponent', 'TWBCharacterMovementComponent']
+CBP_PC_GolKosh: removed WaterFoam (1)
+CBP_PC_GolKosh: Mesh render_custom_depth -> False
+CBP_PC_GolKosh components now: ['None', 'FirstPersonCamera', 'FirstPersonCamera', 'MeshOwnerSee', 'FollowCamera', 'CameraBoom', 'FollowCamera', 'Mesh', 'CapsuleComponent', 'ArrowComponent', 'TWBCharacterMovementComponent']
+deleted /Game/Water/M_WaterFoam: True
+rat CameraBoom z=8.5 arm=400.0 socket_offset=(0,0,0) target_offset=(0,0,0) collision=True

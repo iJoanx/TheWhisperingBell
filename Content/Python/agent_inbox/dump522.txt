@@ -1,0 +1,9 @@
+MESH SKM_Rat_FullBody renamed ['face_02', 'face_03', 'face_03_end', 'face_03_end_end'] commit=True -> ['head', 'head_02', 'head_03', 'head_03_end', 'head_03_end_end'] | skeleton=/Game/Characters/Rat/Meshes/Rat_Skeleton.Rat_Skeleton
+MESH SKM_Rat_Body renamed ['face', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end'] commit=True -> ['head', 'head_02', 'head_03', 'head_03_end', 'head_03_end_end'] | skeleton=/Game/Characters/Aalayah/Meshes/Rat_Skeleton.Rat_Skeleton
+MESH Rat renamed ['face', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end'] commit=True -> ['head', 'head_02', 'head_03', 'head_03_end', 'head_03_end_end'] | skeleton=/Game/Characters/Aalayah/Meshes/Rat_Skeleton.Rat_Skeleton
+MESH Rat_Body renamed ['face', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end'] commit=True -> ['head', 'head_02', 'head_03', 'head_03_end', 'head_03_end_end'] | skeleton=/Game/Characters/Aalayah/Meshes/Rat_Skeleton.Rat_Skeleton
+MESH Rat_Test renamed ['face', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end'] commit=True -> ['head', 'head_02', 'head_03', 'head_03_end', 'head_03_end_end'] | skeleton=/Game/Characters/Aalayah/Meshes/Rat_Skeleton.Rat_Skeleton
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\183610_job522.py", line 36, in <module>
+    ctrl.set_bone_track_keys(n, pos, rot, scl, True)
+RuntimeError: AnimationDataController: /Game/Characters/Aalayah/Animations/Aalayah_Idle_02 : Missing track key data, expected uniform data: number of positional keys 0, number of rotational keys 0, number of scaling keys 0

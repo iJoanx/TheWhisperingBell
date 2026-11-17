@@ -1,0 +1,4 @@
+CBP_Familiar_Rat: eye=4.0 tread=2.0 swim=3.0 buoyancy=1.0
+CBP_Rat_Aalayah: eye=4.0 tread=2.0 swim=3.0 buoyancy=1.0
+CBP_Rat_Cookie: eye=4.0 tread=2.0 swim=3.0 buoyancy=1.0
+CBP_Rat_Milka: eye=4.0 tread=2.0 swim=3.0 buoyancy=1.0

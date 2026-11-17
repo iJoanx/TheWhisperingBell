@@ -1,0 +1,13 @@
+K2Node_CustomEvent_7 err GetObjectProperties on '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:EventGraph.K2Node_CustomEvent_7' (K2Node_CustomEvent): the following properties could not be read: CustomFunctionName, Func
+K2Node_CustomEvent_3 err GetObjectProperties on '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:EventGraph.K2Node_CustomEvent_3' (K2Node_CustomEvent): the following properties could not be read: CustomFunctionName, Func
+K2Node_CustomEvent_1 err GetObjectProperties on '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:EventGraph.K2Node_CustomEvent_1' (K2Node_CustomEvent): the following properties could not be read: CustomFunctionName, Func
+K2Node_CustomEvent_6 err GetObjectProperties on '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:EventGraph.K2Node_CustomEvent_6' (K2Node_CustomEvent): the following properties could not be read: CustomFunctionName, Func
+K2Node_PlayMontage_0 [('MontageToPlay', '/Game/Characters/Hope/Animations/Teleport/AM_TP_Dash.AM_TP_Dash'), ('PlayRate', '1.000000'), ('StartingPosition', '0.000000'), ('StartingSection', 'None'), ('bShouldStopAllMontages', 'true')]
+K2Node_PlayMontage_1 [('MontageToPlay', '/Game/Characters/Hope/Animations/Teleport/AM_TP_Dash.AM_TP_Dash'), ('PlayRate', '1.000000'), ('StartingPosition', '0.000000'), ('StartingSection', 'None'), ('bShouldStopAllMontages', 'true')]
+K2Node_Timeline_0 [('NewTime', '0.0')]
+K2Node_CallFunction_47 [('NewMovementMode', 'MOVE_Walking'), ('NewCustomMode', '0')]
+K2Node_CallFunction_0 err Parameter error: /Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:EventGraph.K2Node_CallFunction_0 is not valid EdGraphNode for property 'Transien
+TeleportPlayer SetMovementMode [('execute', ''), ('self', ''), ('NewMovementMode', 'MOVE_Flying'), ('NewCustomMode', '0')]
+TeleportPlayer SetActorLocation [('execute', ''), ('self', ''), ('NewLocation', '0, 0, 0'), ('bSweep', 'false'), ('bTeleport', 'true')]
+replicates=True
+replicate_movement=True

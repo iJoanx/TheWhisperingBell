@@ -1,0 +1,36 @@
+==== ABP_PC_Hope
+var SmoothedGroundSpeed
+SmoothGroundSpeed written (Variables|Default)
+SetGroundSpeed -> SmoothGroundSpeed -> K2Node_VariableSet_9
+compiled: None (not saved)
+  SmoothGroundSpeed.K2Node_FunctionEntry_0 [|SmoothGroundSpeed] then->K2Node_VariableSet_0
+  SmoothGroundSpeed.K2Node_VariableGet_2 [|GetGroundSpeed] GroundSpeed->K2Node_CallFunction_3,K2Node_PromotableOperator_0,K2Node_CallFunction_5
+  SmoothGroundSpeed.K2Node_VariableGet_3 [|GetSmoothedGroundSpeed] SmoothedGroundSpeed->K2Node_CallFunction_3
+  SmoothGroundSpeed.K2Node_CallFunction_2 [Utilities|Time|GetWorldDeltaSeconds] ReturnValue->K2Node_CallFunction_3
+  SmoothGroundSpeed.K2Node_CallFunction_3 [Math|Interpolation|FInterpTo] Current->K2Node_VariableGet_3 ; Target->K2Node_VariableGet_2 ; DeltaTime->K2Node_CallFunction_2 ; InterpSpeed ; ReturnValue->K2Node_PromotableOperator_0,K2Node_CallFunction_5
+  SmoothGroundSpeed.K2Node_VariableGet_4 [|GetCharacter] Character->K2Node_CallFunction_4
+  SmoothGroundSpeed.K2Node_CallFunction_4 [Pawn|IsLocallyControlled] self->K2Node_VariableGet_4 ; ReturnValue->K2Node_CommutativeAssociativeBinaryOperator_0
+  SmoothGroundSpeed.K2Node_PromotableOperator_0 [Math|Float|float>float] A->K2Node_VariableGet_2 ; B->K2Node_CallFunction_3 ; ReturnValue->K2Node_CommutativeAssociativeBinaryOperator_0
+  SmoothGroundSpeed.K2Node_CommutativeAssociativeBinaryOperator_0 [Math|Boolean|ORBoolean] A->K2Node_CallFunction_4 ; B->K2Node_PromotableOperator_0 ; ReturnValue->K2Node_CallFunction_5
+  SmoothGroundSpeed.K2Node_CallFunction_5 [Math|Float|SelectFloat] A->K2Node_VariableGet_2 ; B->K2Node_CallFunction_3 ; bPickA->K2Node_CommutativeAssociativeBinaryOperator_0 ; ReturnValue->K2Node_VariableSet_0
+  SmoothGroundSpeed.K2Node_VariableSet_0 [|SetSmoothedGroundSpeed] execute->K2Node_FunctionEntry_0 ; SmoothedGroundSpeed->K2Node_CallFunction_5 ; then->K2Node_VariableSet_1 ; Output_Get
+  SmoothGroundSpeed.K2Node_VariableGet_5 [|GetSmoothedGroundSpeed] SmoothedGroundSpeed->K2Node_VariableSet_1
+  SmoothGroundSpeed.K2Node_VariableSet_1 [|SetGroundSpeed] execute->K2Node_VariableSet_0 ; GroundSpeed->K2Node_VariableGet_5 ; then ; Output_Get
+==== ABP_PC_GolKosh
+var SmoothedGroundSpeed
+SmoothGroundSpeed written (Variables|Default)
+SetGroundSpeed -> SmoothGroundSpeed -> K2Node_VariableSet_9
+compiled: None (not saved)
+  SmoothGroundSpeed.K2Node_FunctionEntry_0 [|SmoothGroundSpeed] then->K2Node_VariableSet_0
+  SmoothGroundSpeed.K2Node_VariableGet_0 [|GetGroundSpeed] GroundSpeed->K2Node_CallFunction_1,K2Node_PromotableOperator_0,K2Node_CallFunction_3
+  SmoothGroundSpeed.K2Node_VariableGet_1 [|GetSmoothedGroundSpeed] SmoothedGroundSpeed->K2Node_CallFunction_1
+  SmoothGroundSpeed.K2Node_CallFunction_0 [Utilities|Time|GetWorldDeltaSeconds] ReturnValue->K2Node_CallFunction_1
+  SmoothGroundSpeed.K2Node_CallFunction_1 [Math|Interpolation|FInterpTo] Current->K2Node_VariableGet_1 ; Target->K2Node_VariableGet_0 ; DeltaTime->K2Node_CallFunction_0 ; InterpSpeed ; ReturnValue->K2Node_PromotableOperator_0,K2Node_CallFunction_3
+  SmoothGroundSpeed.K2Node_VariableGet_2 [|GetCharacter] Character->K2Node_CallFunction_2
+  SmoothGroundSpeed.K2Node_CallFunction_2 [Pawn|IsLocallyControlled] self->K2Node_VariableGet_2 ; ReturnValue->K2Node_CommutativeAssociativeBinaryOperator_0
+  SmoothGroundSpeed.K2Node_PromotableOperator_0 [Math|Float|float>float] A->K2Node_VariableGet_0 ; B->K2Node_CallFunction_1 ; ReturnValue->K2Node_CommutativeAssociativeBinaryOperator_0
+  SmoothGroundSpeed.K2Node_CommutativeAssociativeBinaryOperator_0 [Math|Boolean|ORBoolean] A->K2Node_CallFunction_2 ; B->K2Node_PromotableOperator_0 ; ReturnValue->K2Node_CallFunction_3
+  SmoothGroundSpeed.K2Node_CallFunction_3 [Math|Float|SelectFloat] A->K2Node_VariableGet_0 ; B->K2Node_CallFunction_1 ; bPickA->K2Node_CommutativeAssociativeBinaryOperator_0 ; ReturnValue->K2Node_VariableSet_0
+  SmoothGroundSpeed.K2Node_VariableSet_0 [|SetSmoothedGroundSpeed] execute->K2Node_FunctionEntry_0 ; SmoothedGroundSpeed->K2Node_CallFunction_3 ; then->K2Node_VariableSet_1 ; Output_Get
+  SmoothGroundSpeed.K2Node_VariableGet_3 [|GetSmoothedGroundSpeed] SmoothedGroundSpeed->K2Node_VariableSet_1
+  SmoothGroundSpeed.K2Node_VariableSet_1 [|SetGroundSpeed] execute->K2Node_VariableSet_0 ; GroundSpeed->K2Node_VariableGet_3 ; then ; Output_Get

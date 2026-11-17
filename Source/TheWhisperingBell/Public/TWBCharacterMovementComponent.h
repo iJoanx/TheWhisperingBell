@@ -67,6 +67,12 @@ class THEWHISPERINGBELL_API UTWBCharacterMovementComponent : public UCharacterMo
 private:
 #pragma region Tuning
 
+	// Networking: on a listen server, animate other players' characters every frame instead of
+	// only when their movement packets arrive (which makes them play in slow motion under lag).
+	// Off while a root motion montage plays, so root motion stays in sync with the client's moves.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character Movement (Networking)", meta = (AllowPrivateAccess = "true"))
+	bool bSmoothRemoteAnimOnListenServer = true;
+
 	// Movement tuning
 	UPROPERTY(EditDefaultsOnly) float MaxRunSpeed = 750.f;
 	UPROPERTY(EditDefaultsOnly) float MaxSprintSpeed = 900.f;
@@ -255,6 +261,7 @@ public:
 	virtual bool ShouldRemainVertical() const override;
 	virtual void BeginPlay() override;
 	virtual void TickComponent(float DeltaTime, enum ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+	virtual void TickCharacterPose(float DeltaTime) override;
 
 protected:
 	virtual void UpdateFromCompressedFlags(uint8 Flags) override;
@@ -266,6 +273,10 @@ protected:
 	virtual void OnMovementModeChanged(EMovementMode PreviousMovementMode, uint8 PreviousCustomMode) override;
 
 #pragma endregion
+
+private:
+	/** True on a listen server for another player's character whose animation we tick every frame ourselves. */
+	bool ShouldTickRemoteAnimLocally() const;
 
 private:
 #pragma region SlideHelpers

@@ -1,0 +1,19 @@
+CBP_Familiar_Rat: wade=6 hyst=2 bob=0.5
+CBP_Rat_Aalayah: wade=6 hyst=2 bob=0.5
+CBP_Rat_Cookie: wade=6 hyst=2 bob=0.5
+CBP_Rat_Milka: wade=6 hyst=2 bob=0.5
+CBP_PC_Hope: wade=120 hyst=15 bob=2.0
+
+-- foam inventory
+  CBP_PC_Hope has WaterFoam [TWBWaterFoamComponent] inherited=False
+  CBP_PC_Hope.Mesh render_custom_depth=True stencil=0
+  CBP_PC_GolKosh has WaterFoam [TWBWaterFoamComponent] inherited=False
+  CBP_PC_GolKosh.Mesh render_custom_depth=True stencil=0
+  /Game/Water/M_WaterFoam exists=True referenced by ['/Game/ThirdPerson/Blueprints/CBP_PC_Hope', '/Game/ThirdPerson/Blueprints/CBP_PC_GolKosh']
+  /Game/Water: M_WaterFoam [Material]
+  /Game/Water: M_SewerWaterFlow_SLW [Material]
+  /Game/Water: MI_SewerWater_Underside [MaterialInstanceConstant]
+  /Game/Water: MPC_Water [MaterialParameterCollection]
+  /Game/Water: M_PP_Underwater_Sewage [Material]
+  /Game/Water: M_PP_Underwater_Sea [Material]
+  materials that might use custom depth: []

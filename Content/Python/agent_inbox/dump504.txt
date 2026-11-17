@@ -1,0 +1,9 @@
+BP_Master_PC: MouseSensitivity=0.5, use_controller_rotation_yaw=True, use_controller_rotation_pitch=False
+CBP_PC_Hope: MouseSensitivity=0.5, use_controller_rotation_yaw=True, use_controller_rotation_pitch=False
+CBP_PC_GolKosh: MouseSensitivity=0.5, use_controller_rotation_yaw=True, use_controller_rotation_pitch=False
+CBP_PC_Fishgut: MouseSensitivity=0.5, use_controller_rotation_yaw=True, use_controller_rotation_pitch=False
+CBP_Familiar_Bolita: MouseSensitivity=0.5, use_controller_rotation_yaw=True, use_controller_rotation_pitch=False
+BP_Master_Familiar: use_controller_rotation_yaw=True, use_controller_rotation_pitch=False
+CBP_Familiar_Rat: MouseSensitivity=0.5, use_controller_rotation_yaw=True, use_controller_rotation_pitch=False
+CBP_Rat_Milka: MouseSensitivity=0.0, use_controller_rotation_yaw=True, use_controller_rotation_pitch=False
+Backup_Familiars/CBP_Rat_Milka_Backup: use_controller_rotation_yaw=True, use_controller_rotation_pitch=False

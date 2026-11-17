@@ -1,0 +1,6 @@
+==== /Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope.ABP_PC_Hope
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\165353_job474.py", line 13, in <module>
+    log("parent: %s" % bp.get_editor_property('parent_class').get_name())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: AnimBlueprint: Failed to find property 'parent_class' for attribute 'parent_class' on 'AnimBlueprint'

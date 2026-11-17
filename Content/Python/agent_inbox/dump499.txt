@@ -1,0 +1,15 @@
+Public\TWBAnimStyleLibrary.h size=2495 ok=True
+Private\TWBAnimStyleLibrary.cpp size=3451 ok=True
+Public\TWBCharacter.h size=1322 ok=True
+Private\TWBCharacter.cpp size=2766 ok=True
+Private\TWBCharacterMovementComponent.cpp size=47081 ok=True
+BP_Master_PC jump_max_hold_time=0.20 jumpZ=500
+CBP_PC_Hope jump_max_hold_time=0.20 jumpZ=500
+CBP_PC_GolKosh jump_max_hold_time=0.20 jumpZ=600
+CBP_PC_Fishgut jump_max_hold_time=0.20 jumpZ=500
+CBP_Familiar_Bolita jump_max_hold_time=0.20 jumpZ=500
+BP_Master_Familiar jump_max_hold_time=0.20 jumpZ=500
+CBP_Familiar_Rat jump_max_hold_time=0.20 jumpZ=500
+CBP_Rat_Aalayah jump_max_hold_time=0.20 jumpZ=500
+CBP_Rat_Cookie jump_max_hold_time=0.20 jumpZ=500
+CBP_Rat_Milka jump_max_hold_time=0.20 jumpZ=500

@@ -1,0 +1,10 @@
+BP_Master_PC: JumpZ=300 hold=0.27 gravity=1.00 -> tap(~0.1s) ~76 cm, full hold ~127 cm
+CBP_PC_Hope: JumpZ=300 hold=0.27 gravity=1.00 -> tap(~0.1s) ~76 cm, full hold ~127 cm
+CBP_PC_GolKosh: JumpZ=360 hold=0.33 gravity=1.00 -> tap(~0.1s) ~102 cm, full hold ~185 cm
+CBP_PC_Fishgut: JumpZ=300 hold=0.27 gravity=1.00 -> tap(~0.1s) ~76 cm, full hold ~127 cm
+CBP_Familiar_Bolita: JumpZ=300 hold=0.27 gravity=1.00 -> tap(~0.1s) ~76 cm, full hold ~127 cm
+CBP_Familiar_Rat: JumpZ=300 hold=0.27 gravity=1.00 -> tap(~0.1s) ~76 cm, full hold ~127 cm
+CBP_Rat_Aalayah: JumpZ=300 hold=0.27 gravity=1.00 -> tap(~0.1s) ~76 cm, full hold ~127 cm
+CBP_Rat_Cookie: JumpZ=300 hold=0.27 gravity=1.00 -> tap(~0.1s) ~76 cm, full hold ~127 cm
+CBP_Rat_Milka: JumpZ=300 hold=0.27 gravity=1.00 -> tap(~0.1s) ~76 cm, full hold ~127 cm
+BP_Master_Familiar: JumpZ=300 hold=0.27 gravity=1.00 -> tap(~0.1s) ~76 cm, full hold ~127 cm

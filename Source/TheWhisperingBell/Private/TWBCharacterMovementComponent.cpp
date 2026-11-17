@@ -6,6 +6,7 @@
 #include "GameFramework/Character.h"
 #include "GameFramework/Controller.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "GameFramework/PhysicsVolume.h"
 #include "GameFramework/PlayerController.h"
@@ -324,7 +325,7 @@ void UTWBCharacterMovementComponent::BeginPlay()
 {
 	Super::BeginPlay();
 	// Bump when the swim code changes, to confirm in the Output Log which version is running.
-	UE_LOG(LogTemp, Log, TEXT("TWB swim code v5 (server swim speed fix)"));
+	UE_LOG(LogTemp, Log, TEXT("TWB swim code v6 (listen server remote anim)"));
 
 	if (UTWBWaterSubsystem* Water = GetWaterSubsystem())
 	{
@@ -339,9 +340,48 @@ void UTWBCharacterMovementComponent::BeginPlay()
 	}
 }
 
+bool UTWBCharacterMovementComponent::ShouldTickRemoteAnimLocally() const
+{
+	return bSmoothRemoteAnimOnListenServer
+		&& CharacterOwner
+		&& CharacterOwner->GetMesh()
+		&& IsNetMode(NM_ListenServer)
+		&& CharacterOwner->HasAuthority()
+		&& CharacterOwner->GetRemoteRole() == ROLE_AutonomousProxy
+		&& !CharacterOwner->IsLocallyControlled()
+		&& !CharacterOwner->IsPlayingRootMotion();
+}
+
+void UTWBCharacterMovementComponent::TickCharacterPose(float DeltaTime)
+{
+	// The mesh is already animating on its own every frame (see TickComponent): ticking it again
+	// for each received move would double its speed.
+	if (ShouldTickRemoteAnimLocally())
+	{
+		return;
+	}
+	Super::TickCharacterPose(DeltaTime);
+}
+
 void UTWBCharacterMovementComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+
+	// The engine drives another player's animation on the server only by the time in their received
+	// moves, so late or bunched packets play as slow motion on the host's screen. On a listen server
+	// let the mesh tick every frame like any local character. Runs before the mesh ticks (the mesh
+	// waits on this component), and is re-applied each frame because the engine resets the flag.
+	if (CharacterOwner && CharacterOwner->GetMesh() && IsNetMode(NM_ListenServer))
+	{
+		if (ShouldTickRemoteAnimLocally())
+		{
+			CharacterOwner->GetMesh()->bOnlyAllowAutonomousTickPose = false;
+		}
+		else
+		{
+			CharacterOwner->UpdateMeshAllowAutonomousTickPose();
+		}
+	}
 	UpdateUnderwaterView();
 	UpdateWaterEvents(DeltaTime);
 	UpdateSwimBodyPitch(DeltaTime);

@@ -4,6 +4,7 @@
 #include "TWBCharacter.h"
 #include <TWBCharacterMovementComponent.h>
 #include "Components/SkeletalMeshComponent.h"
+#include "TWBAnimStyleLibrary.h"
 
 // Sets default values
 ATWBCharacter::ATWBCharacter(const FObjectInitializer& ObjectInitializer)
@@ -29,7 +30,13 @@ bool ATWBCharacter::CanJumpInternal_Implementation() const
 void ATWBCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	UTWBAnimStyleLibrary::ApplyAnimStepToCharacter(this);
+}
+
+void ATWBCharacter::NotifyControllerChanged()
+{
+	Super::NotifyControllerChanged();
+	UTWBAnimStyleLibrary::ApplyAnimStepToCharacter(this);
 }
 
 // Called every frame

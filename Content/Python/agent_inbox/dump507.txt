@@ -1,0 +1,21 @@
+types CycleAnimStepRate -> ['TWB|AnimationStyle|CycleAnimStepRate']
+types GetAnimStepRateText -> ['TWB|AnimationStyle|GetAnimStepRateText']
+types GetAnimStyleText -> ['Variables|WB_Options|GetAnimStyleText']
+types SetText -> ['Class|Factory|SetText', 'Widget|SetText', 'Widget|SetText(Text)', 'Class|EditableText|SetText', 'Class|TextBox|SetText', 'Class|EditableText(Multi-Line)|SetText', 'Class|TextBox(Multi-Line)|SetText', 'Class|RichTextBlock|SetText']
+events: ['AddEvent|OnClicked(Button_AnimLeft)', 'AddEvent|OnClicked(Button_AnimRight)']
+9_job507.py", line 37, in <module>
+    settext_after(ex_out(c), p['x'] + 650, p['y'])
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\181339_job507.py", line 27, in settext_after
+    connect(info(gv)['output_pins'][0], [p for p in info(st)['input_pins'] if p['name'] in ('self', 'Target')][0])
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_lib\h.py", line 17, in connect
+    def connect(o, i): call('connect_pins', {'output_pin': o['pin_id'], 'input_pin': i['pin_id']})
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_lib\h.py", line 7, in call
+    if inspect.iscoroutine(r): r = asyncio.new_event_loop().run_until_complete(r)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\Python3\Win64\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python\toolset_registry\_registry_interface.py", line 195, in execute_tool
+    raise ToolsetToolInvocationError(error)
+toolset_registry._registry_interface.ToolsetToolInvocationError: Could not connect pin AnimStyleText to self. The pins may be incompatible types.

@@ -1,0 +1,18 @@
+/Game/ThirdPerson/Blueprints/CBP_PC_Hope exists=True
+  listen_server_network_simulated_smooth_location_time = 0.03999999910593033
+  listen_server_network_simulated_smooth_rotation_time = 0.032999999821186066
+  network_simulated_smooth_location_time = 0.10000000149011612
+  network_simulated_smooth_rotation_time = 0.05000000074505806
+  network_smoothing_mode = <NetworkSmoothingMode.EXPONENTIAL: 2>
+/Game/ThirdPerson/Blueprints/CBP_PC_GolKosh exists=True
+  listen_server_network_simulated_smooth_location_time = 0.03999999910593033
+  listen_server_network_simulated_smooth_rotation_time = 0.032999999821186066
+  network_simulated_smooth_location_time = 0.10000000149011612
+  network_simulated_smooth_rotation_time = 0.05000000074505806
+  network_smoothing_mode = <NetworkSmoothingMode.EXPONENTIAL: 2>
+types FInterpTo: ['Math|Interpolation|FInterptoConstant', 'Math|Interpolation|FInterpTo']
+types IsLocallyControlled: ['Pawn|IsLocallyControlled', 'Ability|IsLocallyControlled']
+types GetWorldDeltaSeconds: ['Utilities|Time|GetWorldDeltaSeconds']
+types SelectFloat: ['Math|Float|SelectFloat']
+types Select: ['Utilities|Casting|CastToTypedElementSelectionSet', 'Utilities|Casting|CastToTypedElementSelectionSetClass', 'Utilities|Casting|CastToTypedElementSelectionInterface', 'Utilities|Casting|CastToTypedElementSelectionInterfaceClass', 'Utilities|Casting|CastToInputKeySelector', 'Utilities|Casting|CastToInputKeySelectorClass', 'Utilities|Casting|CastToEditorUtilityInputKeySelector', 'Utilities|Casting|CastToEditorUtilityInputKeySelectorClass', 'Utilities|Casting|CastToMaterialExpressionSubstrateSelect', 'Utilities|Casting|CastToMaterialExpressionSubstrateSelectClass', 'Utilities|Casting|CastToPCGBo
+types float>float: []

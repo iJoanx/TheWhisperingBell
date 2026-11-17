@@ -1,0 +1,260 @@
+graphs: ['UserConstructionScript', 'Get Teleport Trace', 'Get Display Destination', 'Set Display Rotation', 'DoTeleport', 'Teleport Player', 'GetTeleportTraceCapsule', 'EventGraph']
+==== UserConstructionScript
+  UserConstructionScript.K2Node_FunctionEntry_0 [|ConstructionScript] then->K2Node_CallParentFunction_0
+  UserConstructionScript.K2Node_CallParentFunction_0 [|Parent:ConstructionScript] execute->K2Node_FunctionEntry_0 ; then
+==== Get Teleport Trace
+  Get Teleport Trace.K2Node_FunctionEntry_0 [|GetTeleportTrace] then->K2Node_IfThenElse_0
+  Get Teleport Trace.K2Node_CallFunction_7 [Collision|BreakHitResult] Hit->K2Node_CallFunction_3 ; bBlockingHit ; bInitialOverlap ; Time ; Distance ; Location->K2Node_PromotableOperator_4 ; ImpactPoint ; Normal->K2Node_PromotableOperator_13 ; ImpactNormal ; PhysMat ; HitActor ; HitComponent ; HitBoneName ; BoneName ; HitItem ; ElementIndex ; FaceIndex ; TraceStart ; TraceEnd->K2Node_VariableSet_0
+  Get Teleport Trace.K2Node_IfThenElse_1 [Utilities|FlowControl|Branch] execute->K2Node_CallFunction_3 ; Condition->K2Node_CallFunction_3 ; then->K2Node_CallFunction_14 ; else->K2Node_VariableSet_0
+  Get Teleport Trace.K2Node_VariableSet_2 [|SetTeleportTrace] execute->K2Node_IfThenElse_5 ; Teleport Trace->K2Node_PromotableOperator_4 ; then ; Output_Get
+  Get Teleport Trace.K2Node_VariableSet_0 [|SetTeleportTrace] execute->K2Node_IfThenElse_1 ; Teleport Trace->K2Node_CallFunction_7 ; then ; Output_Get
+  Get Teleport Trace.K2Node_PromotableOperator_4 [Math|Vector|vector+vector] A->K2Node_CallFunction_7 ; B->K2Node_PromotableOperator_13 ; ReturnValue->K2Node_VariableSet_2,K2Node_CallFunction_14,K2Node_CallFunction_14,K2Node_CallFunction_13
+  Get Teleport Trace.K2Node_PromotableOperator_5 [Math|Vector|vector*vector] A->K2Node_VariableGet_0 ; B ; ReturnValue->K2Node_PromotableOperator_13
+  Get Teleport Trace.K2Node_PromotableOperator_13 [Math|Vector|vector*vector] A->K2Node_CallFunction_7 ; B->K2Node_PromotableOperator_5 ; ReturnValue->K2Node_PromotableOperator_4
+  Get Teleport Trace.K2Node_CallFunction_3 [Collision|SphereTraceByChannel] execute->K2Node_IfThenElse_0 ; Start->K2Node_Knot_2 ; End->K2Node_PromotableOperator_2 ; Radius ; TraceChannel ; bTraceComplex ; ActorsToIgnore ; DrawDebugType ; bIgnoreSelf ; TraceColor ; TraceHitColor ; DrawTime ; then->K2Node_IfThenElse_1 ; OutHit->K2Node_CallFunction_7 ; ReturnValue->K2Node_IfThenElse_1
+  Get Teleport Trace.K2Node_CallFunction_14 [Collision|SphereTraceByChannel] execute->K2Node_IfThenElse_1 ; Start->K2Node_PromotableOperator_4 ; End->K2Node_PromotableOperator_4 ; Radius ; TraceChannel ; bTraceComplex ; ActorsToIgnore ; DrawDebugType ; bIgnoreSelf ; TraceColor ; TraceHitColor ; DrawTime ; then->K2Node_IfThenElse_5 ; OutHit->K2Node_CallFunction_16 ; ReturnValue->K2Node_IfThenElse_5
+  Get Teleport Trace.K2Node_IfThenElse_5 [Utilities|FlowControl|Branch] execute->K2Node_CallFunction_14 ; Condition->K2Node_CallFunction_14 ; then->K2Node_CallFunction_6 ; else->K2Node_VariableSet_2
+  Get Teleport Trace.K2Node_CallFunction_16 [Collision|BreakHitResult] Hit->K2Node_CallFunction_14 ; bBlockingHit ; bInitialOverlap ; Time ; Distance ; Location ; ImpactPoint->K2Node_PromotableOperator_6 ; Normal->K2Node_PromotableOperator_8 ; ImpactNormal ; PhysMat ; HitActor ; HitComponent ; HitBoneName ; BoneName ; HitItem ; ElementIndex ; FaceIndex ; TraceStart ; TraceEnd
+  Get Teleport Trace.K2Node_PromotableOperator_6 [Math|Vector|vector+vector] A->K2Node_CallFunction_16 ; B->K2Node_PromotableOperator_8 ; ReturnValue->K2Node_CallFunction_15,K2Node_CallFunction_6,K2Node_CallFunction_6,K2Node_Knot_0
+  Get Teleport Trace.K2Node_PromotableOperator_8 [Math|Vector|vector*vector] A->K2Node_CallFunction_16 ; B ; ReturnValue->K2Node_PromotableOperator_6
+  Get Teleport Trace.K2Node_VariableSet_4 [|SetTeleportTrace] execute->K2Node_IfThenElse_2 ; Teleport Trace->K2Node_Knot_1 ; then ; Output_Get
+  Get Teleport Trace.K2Node_CallFunction_13 [Rendering|Debug|DrawDebugSphere] execute ; Center->K2Node_PromotableOperator_4 ; Radius ; Segments ; LineColor ; Duration ; Thickness ; DepthPriority ; then
+  Get Teleport Trace.K2Node_CallFunction_15 [Rendering|Debug|DrawDebugSphere] execute ; Center->K2Node_PromotableOperator_6 ; Radius ; Segments ; LineColor ; Duration ; Thickness ; DepthPriority ; then
+  Get Teleport Trace.K2Node_CallFunction_6 [Collision|SphereTraceByChannel] execute->K2Node_IfThenElse_5 ; Start->K2Node_PromotableOperator_6 ; End->K2Node_PromotableOperator_6 ; Radius ; TraceChannel ; bTraceComplex ; ActorsToIgnore ; DrawDebugType ; bIgnoreSelf ; TraceColor ; TraceHitColor ; DrawTime ; then->K2Node_IfThenElse_2 ; OutHit->K2Node_CallFunction_11 ; ReturnValue->K2Node_IfThenElse_2
+  Get Teleport Trace.K2Node_CallFunction_12 [Rendering|Debug|DrawDebugSphere] execute ; Center->K2Node_PromotableOperator_3 ; Radius ; Segments ; LineColor ; Duration ; Thickness ; DepthPriority ; then
+  Get Teleport Trace.K2Node_IfThenElse_2 [Utilities|FlowControl|Branch] execute->K2Node_CallFunction_6 ; Condition->K2Node_CallFunction_6 ; then->K2Node_VariableSet_3 ; else->K2Node_VariableSet_4
+  Get Teleport Trace.K2Node_CallFunction_11 [Collision|BreakHitResult] Hit->K2Node_CallFunction_6 ; bBlockingHit ; bInitialOverlap ; Time ; Distance ; Location ; ImpactPoint->K2Node_PromotableOperator_3 ; Normal->K2Node_PromotableOperator_7 ; ImpactNormal ; PhysMat ; HitActor ; HitComponent ; HitBoneName ; BoneName ; HitItem ; ElementIndex ; FaceIndex ; TraceStart ; TraceEnd
+  Get Teleport Trace.K2Node_VariableSet_3 [|SetTeleportTrace] execute->K2Node_IfThenElse_2 ; Teleport Trace->K2Node_PromotableOperator_3 ; then ; Output_Get
+  Get Teleport Trace.K2Node_PromotableOperator_3 [Math|Vector|vector+vector] A->K2Node_CallFunction_11 ; B->K2Node_PromotableOperator_7 ; ReturnValue->K2Node_VariableSet_3,K2Node_CallFunction_12
+  Get Teleport Trace.K2Node_PromotableOperator_7 [Math|Vector|vector*vector] A->K2Node_CallFunction_11 ; B ; ReturnValue->K2Node_PromotableOperator_3
+  Get Teleport Trace.K2Node_CallFunction_0 [Game|GetPlayerCameraManager] PlayerIndex ; ReturnValue->K2Node_CallFunction_1,K2Node_CallFunction_2
+  Get Teleport Trace.K2Node_CallFunction_1 [Transformation|GetActorLocation] self->K2Node_CallFunction_0 ; ReturnValue->K2Node_Knot_2
+  Get Teleport Trace.K2Node_CallFunction_2 [Transformation|GetActorForwardVector] self->K2Node_CallFunction_0 ; ReturnValue->K2Node_PromotableOperator_1
+  Get Teleport Trace.K2Node_PromotableOperator_1 [Math|Vector|vector*vector] A->K2Node_CallFunction_2 ; B->K2Node_VariableGet_1 ; ReturnValue->K2Node_PromotableOperator_2
+  Get Teleport Trace.K2Node_PromotableOperator_2 [Math|Vector|vector+vector] A->K2Node_Knot_2 ; B->K2Node_PromotableOperator_1 ; ReturnValue->K2Node_CallFunction_3
+  Get Teleport Trace.K2Node_Knot_2 [|RerouteNode] InputPin->K2Node_CallFunction_1 ; OutputPin->K2Node_PromotableOperator_2,K2Node_CallFunction_3
+  Get Teleport Trace.K2Node_VariableGet_1 [|GetTeleportRange] TeleportRange->K2Node_PromotableOperator_1
+  Get Teleport Trace.K2Node_Knot_0 [|RerouteNode] InputPin->K2Node_PromotableOperator_6 ; OutputPin->K2Node_Knot_1
+  Get Teleport Trace.K2Node_Knot_1 [|RerouteNode] InputPin->K2Node_Knot_0 ; OutputPin->K2Node_VariableSet_4
+  Get Teleport Trace.K2Node_VariableGet_0 [|GetCapsuleRadius] Capsule Radius->K2Node_PromotableOperator_5
+  Get Teleport Trace.K2Node_IfThenElse_0 [Utilities|FlowControl|Branch] execute->K2Node_FunctionEntry_0 ; Condition->K2Node_VariableGet_5 ; then->K2Node_CallFunction_23 ; else->K2Node_CallFunction_3
+  Get Teleport Trace.K2Node_VariableGet_5 [|GetUseCapsuleTeleportTrace] UseCapsuleTeleportTrace->K2Node_IfThenElse_0
+  Get Teleport Trace.K2Node_CallFunction_23 [|GetTeleportTraceCapsule] execute->K2Node_IfThenElse_0 ; self ; then
+==== Get Display Destination
+  Get Display Destination.K2Node_FunctionEntry_0 [|GetDisplayDestination] then->K2Node_CallFunction_2
+  Get Display Destination.K2Node_VariableGet_5 [|GetTeleportTrace] Teleport Trace->K2Node_CallFunction_2
+  Get Display Destination.K2Node_CallFunction_2 [Collision|LineTraceByChannel] execute->K2Node_FunctionEntry_0 ; Start->K2Node_VariableGet_5 ; End->K2Node_PromotableOperator_6 ; TraceChannel ; bTraceComplex ; ActorsToIgnore ; DrawDebugType ; bIgnoreSelf ; TraceColor ; TraceHitColor ; DrawTime ; then->K2Node_IfThenElse_1 ; OutHit->K2Node_CallFunction_5 ; ReturnValue->K2Node_IfThenElse_1
+  Get Display Destination.K2Node_CallFunction_5 [Collision|BreakHitResult] Hit->K2Node_CallFunction_2 ; bBlockingHit ; bInitialOverlap ; Time ; Distance ; Location->K2Node_VariableSet_4 ; ImpactPoint ; Normal ; ImpactNormal ; PhysMat ; HitActor ; HitComponent ; HitBoneName ; BoneName ; HitItem ; ElementIndex ; FaceIndex ; TraceStart ; TraceEnd->K2Node_VariableSet_3
+  Get Display Destination.K2Node_IfThenElse_1 [Utilities|FlowControl|Branch] execute->K2Node_CallFunction_2 ; Condition->K2Node_CallFunction_2 ; then->K2Node_VariableSet_4 ; else->K2Node_VariableSet_3
+  Get Display Destination.K2Node_VariableSet_4 [|SetTeleportDisplay] execute->K2Node_IfThenElse_1 ; TeleportDisplay->K2Node_CallFunction_5 ; then ; Output_Get
+  Get Display Destination.K2Node_VariableSet_3 [|SetTeleportDisplay] execute->K2Node_IfThenElse_1 ; TeleportDisplay->K2Node_CallFunction_5 ; then ; Output_Get
+  Get Display Destination.K2Node_VariableGet_3 [|GetTeleportTrace] Teleport Trace->K2Node_PromotableOperator_6
+  Get Display Destination.K2Node_PromotableOperator_6 [Math|Vector|vector-vector] A->K2Node_VariableGet_3 ; B_X ; B_Y ; B_Z->K2Node_PromotableOperator_0 ; ReturnValue->K2Node_CallFunction_2
+  Get Display Destination.K2Node_PromotableOperator_0 [Math|Float|float*float] A->K2Node_VariableGet_0 ; B ; ReturnValue->K2Node_PromotableOperator_6
+  Get Display Destination.K2Node_VariableGet_0 [|GetCapsuleHalfHeight] Capsule Half Height->K2Node_PromotableOperator_0
+==== Set Display Rotation
+  Set Display Rotation.K2Node_FunctionEntry_1 [|SetDisplayRotation] then->K2Node_CallFunction_10
+  Set Display Rotation.K2Node_CallFunction_13 [Math|Interpolation|RInterpTo] Current->K2Node_CallFunction_15 ; Target->K2Node_CallFunction_19 ; DeltaTime->K2Node_CallFunction_24 ; InterpSpeed ; ReturnValue_Roll ; ReturnValue_Pitch ; ReturnValue_Yaw->K2Node_CallFunction_10
+  Set Display Rotation.K2Node_CallFunction_15 [Transformation|GetActorRotation] self->K2Node_VariableGet_0 ; ReturnValue->K2Node_CallFunction_13
+  Set Display Rotation.K2Node_CallFunction_18 [Transformation|GetActorLocation] self ; ReturnValue->K2Node_CallFunction_19
+  Set Display Rotation.K2Node_CallFunction_16 [Transformation|GetActorLocation] self->K2Node_VariableGet_0 ; ReturnValue->K2Node_CallFunction_19
+  Set Display Rotation.K2Node_VariableGet_0 [|GetPetals] Petals->K2Node_CallFunction_15,K2Node_CallFunction_16
+  Set Display Rotation.K2Node_CallFunction_19 [Math|Rotator|FindLookAtRotation] Start->K2Node_CallFunction_16 ; Target->K2Node_CallFunction_18 ; ReturnValue->K2Node_CallFunction_13
+  Set Display Rotation.K2Node_CallFunction_24 [Utilities|Time|GetWorldDeltaSeconds] ReturnValue->K2Node_CallFunction_13
+  Set Display Rotation.K2Node_CallFunction_10 [Transformation|SetActorRotation] execute->K2Node_FunctionEntry_1 ; self->K2Node_VariableGet_7 ; NewRotation_Roll ; NewRotation_Pitch ; NewRotation_Yaw->K2Node_CallFunction_13 ; bTeleportPhysics ; then ; ReturnValue
+  Set Display Rotation.K2Node_VariableGet_7 [|GetPetals] Petals->K2Node_CallFunction_10
+==== DoTeleport
+  DoTeleport.K2Node_FunctionEntry_0 [|DoTeleport] then->K2Node_CallFunction_3 ; Dest->K2Node_CallFunction_3
+  DoTeleport.K2Node_CallFunction_2 [Transformation|GetVelocity] self ; ReturnValue->K2Node_CallFunction_5,K2Node_CallFunction_6
+  DoTeleport.K2Node_CallFunction_3 [Transformation|SetActorLocation] execute->K2Node_FunctionEntry_0 ; self ; NewLocation->K2Node_FunctionEntry_0 ; bSweep ; bTeleport ; then->K2Node_IfThenElse_0 ; SweepHitResult ; ReturnValue
+  DoTeleport.K2Node_VariableGet_0 [|GetCharacterMovement] CharacterMovement->K2Node_CallFunction_4
+  DoTeleport.K2Node_CallFunction_4 [AI|Components|NavMovement|IsFalling] self->K2Node_VariableGet_0 ; ReturnValue->K2Node_IfThenElse_0
+  DoTeleport.K2Node_IfThenElse_0 [Utilities|FlowControl|Branch] execute->K2Node_CallFunction_3 ; Condition->K2Node_CallFunction_4 ; then->K2Node_CallFunction_8 ; else
+  DoTeleport.K2Node_CallFunction_5 [Math|Vector|BreakVector] InVec->K2Node_CallFunction_2 ; X->K2Node_CallFunction_7 ; Y ; Z
+  DoTeleport.K2Node_CallFunction_6 [Math|Vector|BreakVector] InVec->K2Node_CallFunction_2 ; X ; Y->K2Node_CallFunction_7 ; Z
+  DoTeleport.K2Node_CallFunction_7 [Math|Vector|MakeVector] X->K2Node_CallFunction_5 ; Y->K2Node_CallFunction_6 ; Z ; ReturnValue->K2Node_CallFunction_8
+  DoTeleport.K2Node_CallFunction_8 [Character|LaunchCharacter] execute->K2Node_IfThenElse_0 ; self ; LaunchVelocity->K2Node_CallFunction_7 ; bXYOverride ; bZOverride ; then
+==== Teleport Player
+  Teleport Player.K2Node_FunctionEntry_0 [|TeleportPlayer] then->K2Node_CallFunction_0 ; Elapsed Time->K2Node_VariableSet_0
+  Teleport Player.K2Node_CallFunction_52 [Math|Float|Clamp(Float)] Value->K2Node_VariableSet_0 ; Min ; Max ; ReturnValue->K2Node_VariableSet_29
+  Teleport Player.K2Node_VariableSet_29 [|SetLerpAlpha] execute->K2Node_VariableSet_0 ; Lerp Alpha->K2Node_CallFunction_52 ; then->K2Node_VariableSet_30 ; Output_Get
+  Teleport Player.K2Node_VariableGet_35 [|GetTeleportStartLocation] Teleport Start Location->K2Node_CallFunction_55
+  Teleport Player.K2Node_CallFunction_55 [Math|Vector|Lerp(Vector)] A->K2Node_VariableGet_35 ; B->K2Node_VariableGet_4 ; Alpha->K2Node_VariableGet_3 ; ReturnValue->K2Node_VariableSet_30
+  Teleport Player.K2Node_VariableSet_30 [|SetLocation] execute->K2Node_VariableSet_29 ; Location->K2Node_CallFunction_55 ; then->K2Node_CallFunction_60 ; Output_Get
+  Teleport Player.K2Node_VariableGet_60 [|GetLocation] Location->K2Node_CallFunction_60
+  Teleport Player.K2Node_CallFunction_60 [Transformation|SetActorLocation] execute->K2Node_VariableSet_30 ; self ; NewLocation->K2Node_VariableGet_60 ; bSweep ; bTeleport ; then ; SweepHitResult ; ReturnValue
+  Teleport Player.K2Node_CallFunction_73 [Camera|SetFieldOfView] execute ; self->K2Node_VariableGet_18 ; InFieldOfView->K2Node_CallFunction_72 ; then->K2Node_IfThenElse_10
+  Teleport Player.K2Node_VariableGet_63 [|GetElapsedTime] Elapsed Time->K2Node_CallFunction_72
+  Teleport Player.K2Node_CallFunction_72 [Math|Float|Lerp] A ; B->K2Node_VariableGet_67 ; Alpha->K2Node_VariableGet_63 ; ReturnValue->K2Node_CallFunction_73
+  Teleport Player.K2Node_VariableGet_67 [|GetFieldOfView] Field Of View->K2Node_CallFunction_72
+  Teleport Player.K2Node_PromotableOperator_23 [Math|Float|float>=float] A->K2Node_VariableGet_61 ; B ; ReturnValue->K2Node_IfThenElse_10
+  Teleport Player.K2Node_IfThenElse_10 [Utilities|FlowControl|Branch] execute->K2Node_CallFunction_73 ; Condition->K2Node_PromotableOperator_23 ; then->K2Node_CallFunction_71 ; else
+  Teleport Player.K2Node_VariableGet_61 [|GetElapsedTime] Elapsed Time->K2Node_PromotableOperator_23
+  Teleport Player.K2Node_CallFunction_71 [Camera|SetFieldOfView] execute->K2Node_IfThenElse_10 ; self->K2Node_VariableGet_14 ; InFieldOfView->K2Node_VariableGet_66 ; then
+  Teleport Player.K2Node_VariableGet_66 [|GetFieldOfView] Field Of View->K2Node_CallFunction_71
+  Teleport Player.K2Node_VariableGet_4 [|GetTeleportDestination] Teleport Destination->K2Node_CallFunction_55
+  Teleport Player.K2Node_VariableGet_18 [|GetFirstPersonCamera] FirstPersonCamera->K2Node_CallFunction_73
+  Teleport Player.K2Node_VariableGet_14 [|GetFirstPersonCamera] FirstPersonCamera->K2Node_CallFunction_71
+  Teleport Player.K2Node_VariableGet_0 [|GetTWBCharacterMovementComponent] TWBCharacterMovementComponent->K2Node_CallFunction_0
+  Teleport Player.K2Node_CallFunction_0 [Pawn|Components|CharacterMovement|SetMovementMode] execute->K2Node_FunctionEntry_0 ; self->K2Node_VariableGet_0 ; NewMovementMode ; NewCustomMode ; then->K2Node_VariableSet_0
+  Teleport Player.K2Node_VariableSet_0 [|SetElapsedTime] execute->K2Node_CallFunction_0 ; Elapsed Time->K2Node_FunctionEntry_0 ; then->K2Node_VariableSet_29 ; Output_Get->K2Node_CallFunction_52
+  Teleport Player.K2Node_VariableGet_3 [|GetLerpAlpha] Lerp Alpha->K2Node_CallFunction_55
+==== GetTeleportTraceCapsule
+  GetTeleportTraceCapsule.K2Node_FunctionEntry_0 [|GetTeleportTraceCapsule] then->K2Node_VariableSet_7
+  GetTeleportTraceCapsule.K2Node_CallFunction_42 [Game|GetPlayerCameraManager] PlayerIndex ; ReturnValue->K2Node_CallFunction_43,K2Node_CallFunction_44
+  GetTeleportTraceCapsule.K2Node_CallFunction_43 [Transformation|GetActorLocation] self->K2Node_CallFunction_42 ; ReturnValue->K2Node_VariableSet_7
+  GetTeleportTraceCapsule.K2Node_VariableSet_7 [|SetCamLoc] execute->K2Node_FunctionEntry_0 ; CamLoc->K2Node_CallFunction_43 ; then->K2Node_VariableSet_8 ; Output_Get
+  GetTeleportTraceCapsule.K2Node_VariableGet_18 [|GetCamLoc] CamLoc->K2Node_PromotableOperator_21
+  GetTeleportTraceCapsule.K2Node_CallFunction_44 [Transformation|GetActorForwardVector] self->K2Node_CallFunction_42 ; ReturnValue->K2Node_PromotableOperator_20
+  GetTeleportTraceCapsule.K2Node_VariableGet_19 [|GetTeleportRange] TeleportRange->K2Node_PromotableOperator_20
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_20 [Math|Vector|vector*vector] A->K2Node_CallFunction_44 ; B->K2Node_VariableGet_19 ; ReturnValue->K2Node_PromotableOperator_21
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_21 [Math|Vector|vector+vector] A->K2Node_VariableGet_18 ; B->K2Node_PromotableOperator_20 ; ReturnValue->K2Node_VariableSet_8
+  GetTeleportTraceCapsule.K2Node_VariableSet_8 [|SetAimEnd] execute->K2Node_VariableSet_7 ; AimEnd->K2Node_PromotableOperator_21 ; then->K2Node_CallFunction_45 ; Output_Get
+  GetTeleportTraceCapsule.K2Node_VariableGet_20 [|GetCamLoc] CamLoc->K2Node_CallFunction_45
+  GetTeleportTraceCapsule.K2Node_VariableGet_21 [|GetAimEnd] AimEnd->K2Node_CallFunction_45
+  GetTeleportTraceCapsule.K2Node_CallFunction_45 [Collision|SphereTraceByChannel] execute->K2Node_VariableSet_8 ; Start->K2Node_VariableGet_20 ; End->K2Node_VariableGet_21 ; Radius ; TraceChannel ; bTraceComplex ; ActorsToIgnore ; DrawDebugType ; bIgnoreSelf ; TraceColor ; TraceHitColor ; DrawTime ; then->K2Node_VariableSet_9 ; OutHit->K2Node_CallFunction_46 ; ReturnValue->K2Node_VariableSet_9
+  GetTeleportTraceCapsule.K2Node_CallFunction_46 [Collision|BreakHitResult] Hit->K2Node_CallFunction_45 ; bBlockingHit ; bInitialOverlap ; Time ; Distance ; Location->K2Node_Select_5 ; ImpactPoint ; Normal->K2Node_Select_6 ; ImpactNormal ; PhysMat ; HitActor ; HitComponent ; HitBoneName ; BoneName ; HitItem ; ElementIndex ; FaceIndex ; TraceStart ; TraceEnd
+  GetTeleportTraceCapsule.K2Node_VariableSet_9 [|SetAimHit] execute->K2Node_CallFunction_45 ; AimHit->K2Node_CallFunction_45 ; then->K2Node_VariableSet_10 ; Output_Get
+  GetTeleportTraceCapsule.K2Node_VariableGet_22 [|GetAimHit] AimHit->K2Node_Select_5
+  GetTeleportTraceCapsule.K2Node_VariableGet_23 [|GetAimEnd] AimEnd->K2Node_Select_5
+  GetTeleportTraceCapsule.K2Node_Select_5 [Utilities|Select] Option 0->K2Node_VariableGet_23 ; Option 1->K2Node_CallFunction_46 ; Index->K2Node_VariableGet_22 ; ReturnValue->K2Node_VariableSet_10
+  GetTeleportTraceCapsule.K2Node_VariableSet_10 [|SetAimPoint] execute->K2Node_VariableSet_9 ; AimPoint->K2Node_Select_5 ; then->K2Node_VariableSet_11 ; Output_Get
+  GetTeleportTraceCapsule.K2Node_VariableGet_24 [|GetAimHit] AimHit->K2Node_Select_6
+  GetTeleportTraceCapsule.K2Node_CallFunction_47 [Math|Vector|MakeVector] X ; Y ; Z ; ReturnValue->K2Node_Select_6
+  GetTeleportTraceCapsule.K2Node_Select_6 [Utilities|Select] Option 0->K2Node_CallFunction_47 ; Option 1->K2Node_CallFunction_46 ; Index->K2Node_VariableGet_24 ; ReturnValue->K2Node_VariableSet_11
+  GetTeleportTraceCapsule.K2Node_VariableSet_11 [|SetAimNormal] execute->K2Node_VariableSet_10 ; AimNormal->K2Node_Select_6 ; then->K2Node_VariableSet_12 ; Output_Get
+  GetTeleportTraceCapsule.K2Node_VariableGet_25 [|GetAimNormal] AimNormal->K2Node_CallFunction_48
+  GetTeleportTraceCapsule.K2Node_CallFunction_48 [Math|Vector|BreakVector] InVec->K2Node_VariableGet_25 ; X ; Y ; Z->K2Node_VariableSet_12
+  GetTeleportTraceCapsule.K2Node_VariableSet_12 [|SetSurfaceUp] execute->K2Node_VariableSet_11 ; SurfaceUp->K2Node_CallFunction_48 ; then->K2Node_VariableSet_13 ; Output_Get
+  GetTeleportTraceCapsule.K2Node_VariableGet_26 [|GetAimPoint] AimPoint->K2Node_PromotableOperator_24
+  GetTeleportTraceCapsule.K2Node_VariableGet_27 [|GetAimNormal] AimNormal->K2Node_PromotableOperator_23
+  GetTeleportTraceCapsule.K2Node_VariableGet_28 [|GetCapsuleRadius] Capsule Radius->K2Node_PromotableOperator_22
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_22 [Math|Vector|vector+vector] A->K2Node_VariableGet_28 ; B ; ReturnValue->K2Node_PromotableOperator_23
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_23 [Math|Vector|vector*vector] A->K2Node_VariableGet_27 ; B->K2Node_PromotableOperator_22 ; ReturnValue->K2Node_PromotableOperator_24
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_24 [Math|Vector|vector+vector] A->K2Node_VariableGet_26 ; B->K2Node_PromotableOperator_23 ; ReturnValue->K2Node_PromotableOperator_27
+  GetTeleportTraceCapsule.K2Node_VariableGet_29 [|GetSurfaceUp] SurfaceUp->K2Node_PromotableOperator_26
+  GetTeleportTraceCapsule.K2Node_VariableGet_30 [|GetCapsuleHalfHeight] Capsule Half Height->K2Node_PromotableOperator_25
+  GetTeleportTraceCapsule.K2Node_VariableGet_31 [|GetCapsuleRadius] Capsule Radius->K2Node_PromotableOperator_25
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_25 [Math|Float|float-float] A->K2Node_VariableGet_30 ; B->K2Node_VariableGet_31 ; ReturnValue->K2Node_PromotableOperator_26
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_26 [Math|Float|float*float] A->K2Node_VariableGet_29 ; B->K2Node_PromotableOperator_25 ; ReturnValue->K2Node_CallFunction_50
+  GetTeleportTraceCapsule.K2Node_CallFunction_50 [Math|Vector|MakeVector] X ; Y ; Z->K2Node_PromotableOperator_26 ; ReturnValue->K2Node_PromotableOperator_27
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_27 [Math|Vector|vector+vector] A->K2Node_PromotableOperator_24 ; B->K2Node_CallFunction_50 ; ReturnValue->K2Node_VariableSet_13
+  GetTeleportTraceCapsule.K2Node_VariableSet_13 [|SetSpot] execute->K2Node_VariableSet_12 ; Spot->K2Node_PromotableOperator_27 ; then->K2Node_CallFunction_53 ; Output_Get
+  GetTeleportTraceCapsule.K2Node_VariableGet_32 [|GetSpot] Spot->K2Node_PromotableOperator_31
+  GetTeleportTraceCapsule.K2Node_VariableGet_33 [|GetCapsuleHalfHeight] Capsule Half Height->K2Node_PromotableOperator_30
+  GetTeleportTraceCapsule.K2Node_VariableGet_34 [|GetSurfaceUp] SurfaceUp->K2Node_CommutativeAssociativeBinaryOperator_4
+  GetTeleportTraceCapsule.K2Node_VariableGet_35 [|GetSurfaceUp] SurfaceUp->K2Node_PromotableOperator_28
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_28 [Math|Float|float-float] A ; B->K2Node_VariableGet_35 ; ReturnValue->K2Node_CommutativeAssociativeBinaryOperator_4
+  GetTeleportTraceCapsule.K2Node_CommutativeAssociativeBinaryOperator_4 [Math|Float|Max(Float)] A->K2Node_VariableGet_34 ; B->K2Node_PromotableOperator_28 ; ReturnValue->K2Node_PromotableOperator_29
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_29 [Math|Float|float-float] A ; B->K2Node_CommutativeAssociativeBinaryOperator_4 ; ReturnValue->K2Node_PromotableOperator_30
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_30 [Math|Float|float*float] A->K2Node_VariableGet_33 ; B->K2Node_PromotableOperator_29 ; ReturnValue->K2Node_CallFunction_52
+  GetTeleportTraceCapsule.K2Node_CallFunction_52 [Math|Vector|MakeVector] X ; Y ; Z->K2Node_PromotableOperator_30 ; ReturnValue->K2Node_PromotableOperator_31
+  GetTeleportTraceCapsule.K2Node_PromotableOperator_31 [Math|Vector|vector+vector] A->K2Node_VariableGet_32 ; B->K2Node_CallFunction_52 ; ReturnValue->K2Node_CallFunction_53
+  GetTeleportTraceCapsule.K2Node_VariableGet_36 [|GetSpot] Spot->K2Node_CallFunction_53
+  GetTeleportTraceCapsule.K2Node_VariableGet_37 [|GetCapsuleRadius] Capsule Radius->K2Node_CallFunction_53
+  GetTeleportTraceCapsule.K2Node_VariableGet_38 [|GetCapsuleHalfHeight] Capsule Half Height->K2Node_CallFunction_53
+  GetTeleportTraceCapsule.K2Node_CallFunction_53 [Collision|CapsuleTraceByChannel] execute->K2Node_VariableSet_13 ; Start->K2Node_PromotableOperator_31 ; End->K2Node_VariableGet_36 ; Radius->K2Node_VariableGet_37 ; HalfHeight->K2Node_VariableGet_38 ; TraceChannel ; bTraceComplex ; ActorsToIgnore ; DrawDebugType ; bIgnoreSelf ; TraceColor ; TraceHitColor ; DrawTime ; then->K2Node_IfThenElse_4 ; OutHit->K2Node_CallFunction_54 ; ReturnValue->K2Node_IfThenElse_4
+  GetTeleportTraceCapsule.K2Node_CallFunction_54 [Collision|BreakHitResult] Hit->K2Node_CallFunction_53 ; bBlockingHit ; bInitialOverlap->K2Node_IfThenElse_5 ; Time ; Distance ; Location->K2Node_VariableSet_15 ; ImpactPoint ; Normal ; ImpactNormal ; PhysMat ; HitActor ; HitComponent ; HitBoneName ; BoneName ; HitItem ; ElementIndex ; FaceIndex ; TraceStart ; TraceEnd
+  GetTeleportTraceCapsule.K2Node_IfThenElse_4 [Utilities|FlowControl|Branch] execute->K2Node_CallFunction_53 ; Condition->K2Node_CallFunction_53 ; then->K2Node_IfThenElse_5 ; else->K2Node_VariableSet_16
+  GetTeleportTraceCapsule.K2Node_IfThenElse_5 [Utilities|FlowControl|Branch] execute->K2Node_IfThenElse_4 ; Condition->K2Node_CallFunction_54 ; then->K2Node_CallFunction_55 ; else->K2Node_VariableSet_15
+  GetTeleportTraceCapsule.K2Node_VariableGet_40 [|GetSpot] Spot->K2Node_CallFunction_55,K2Node_CallFunction_55
+  GetTeleportTraceCapsule.K2Node_VariableGet_41 [|GetCapsuleRadius] Capsule Radius->K2Node_CallFunction_55
+  GetTeleportTraceCapsule.K2Node_VariableGet_42 [|GetCapsuleHalfHeight] Capsule Half Height->K2Node_CallFunction_55
+  GetTeleportTraceCapsule.K2Node_CallFunction_55 [Collision|CapsuleTraceByChannel] execute->K2Node_IfThenElse_5 ; Start->K2Node_VariableGet_40 ; End->K2Node_VariableGet_40 ; Radius->K2Node_VariableGet_41 ; HalfHeight->K2Node_VariableGet_42 ; TraceChannel ; bTraceComplex ; ActorsToIgnore ; DrawDebugType ; bIgnoreSelf ; TraceColor ; TraceHitColor ; DrawTime ; then->K2Node_IfThenElse_6 ; OutHit ; ReturnValue->K2Node_CallFunction_56
+  GetTeleportTraceCapsule.K2Node_CallFunction_56 [Math|Boolean|NOTBoolean] A->K2Node_CallFunction_55 ; ReturnValue->K2Node_IfThenElse_6
+  GetTeleportTraceCapsule.K2Node_IfThenElse_6 [Utilities|FlowControl|Branch] execute->K2Node_CallFunction_55 ; Condition->K2Node_CallFunction_56 ; then->K2Node_VariableSet_14 ; else
+  GetTeleportTraceCapsule.K2Node_VariableGet_43 [|GetSpot] Spot->K2Node_VariableSet_14
+  GetTeleportTraceCapsule.K2Node_VariableSet_14 [|SetTeleportTrace] execute->K2Node_IfThenElse_6 ; Teleport Trace->K2Node_VariableGet_43 ; then ; Output_Get
+  GetTeleportTraceCapsule.K2Node_VariableSet_15 [|SetTeleportTrace] execute->K2Node_IfThenElse_5 ; Teleport Trace->K2Node_CallFunction_54 ; then ; Output_Get
+  GetTeleportTraceCapsule.K2Node_VariableGet_44 [|GetSpot] Spot->K2Node_VariableSet_16
+  GetTeleportTraceCapsule.K2Node_VariableSet_16 [|SetTeleportTrace] execute->K2Node_IfThenElse_4 ; Teleport Trace->K2Node_VariableGet_44 ; then ; Output_Get
+==== EventGraph
+  EventGraph.K2Node_Event_1 [AddEvent|Collision|EventActorBeginOverlap] OutputDelegate ; then ; OtherActor
+  EventGraph.K2Node_Event_2 [AddEvent|EventTick] OutputDelegate ; then ; DeltaSeconds
+  EventGraph.K2Node_VariableGet_27 [|GetTeleportDisplay] TeleportDisplay->K2Node_Knot_1,K2Node_PromotableOperator_3
+  EventGraph.K2Node_Knot_0 [|RerouteNode] InputPin->K2Node_IfThenElse_12 ; OutputPin->K2Node_CallFunction_17
+  EventGraph.K2Node_CallFunction_66 [Transformation|SetActorLocation] execute->K2Node_CallFunction_45 ; self->K2Node_VariableGet_28 ; NewLocation->K2Node_Knot_1 ; bSweep ; bTeleport ; then->K2Node_CallFunction_68 ; SweepHitResult ; ReturnValue
+  EventGraph.K2Node_VariableGet_28 [|GetPetals] Petals->K2Node_CallFunction_66
+  EventGraph.K2Node_VariableGet_15 [|GetPetals] Petals->K2Node_CallFunction_62
+  EventGraph.K2Node_VariableGet_26 [|GetPetals] Petals->K2Node_CallFunction_55
+  EventGraph.K2Node_PromotableOperator_3 [Math|Vector|vector+vector] A->K2Node_VariableGet_27 ; B_X ; B_Y ; B_Z->K2Node_VariableGet_33 ; ReturnValue->K2Node_CallFunction_57,K2Node_VariableSet_23
+  EventGraph.K2Node_CallFunction_33 [Utilities|FlowControl|Delay] execute->K2Node_VariableSet_21 ; Duration ; then->K2Node_VariableSet_30
+  EventGraph.K2Node_VariableSet_21 [|SetCast1] execute->K2Node_IfThenElse_13 ; Cast1 ; then->K2Node_CallFunction_33 ; Output_Get
+  EventGraph.K2Node_CallFunction_63 [Utilities|FlowControl|Delay] execute->K2Node_VariableSet_22 ; Duration ; then->K2Node_VariableSet_20
+  EventGraph.K2Node_VariableSet_22 [|SetCast2] execute->K2Node_IfThenElse_13 ; Cast2 ; then->K2Node_CallFunction_63 ; Output_Get
+  EventGraph.K2Node_VariableSet_30 [|SetCast1] execute->K2Node_CallFunction_33 ; Cast1 ; then ; Output_Get
+  EventGraph.K2Node_VariableSet_20 [|SetCast2] execute->K2Node_CallFunction_63 ; Cast2 ; then ; Output_Get
+  EventGraph.K2Node_VariableGet_8 [|GetCast1] Cast1->K2Node_CommutativeAssociativeBinaryOperator_1
+  EventGraph.K2Node_VariableGet_7 [|GetCast2] Cast2->K2Node_CommutativeAssociativeBinaryOperator_1
+  EventGraph.K2Node_VariableGet_5 [|GetCast1] Cast1->K2Node_IfThenElse_13
+  EventGraph.K2Node_IfThenElse_13 [Utilities|FlowControl|Branch] execute->K2Node_CallFunction_47 ; Condition->K2Node_VariableGet_5 ; then->K2Node_VariableSet_21 ; else->K2Node_VariableSet_22
+  EventGraph.K2Node_VariableSet_28 [|SetCanCast] execute->K2Node_EnhancedInputAction_0 ; CanCast->K2Node_CommutativeAssociativeBinaryOperator_1 ; then->K2Node_IfThenElse_11 ; Output_Get->K2Node_IfThenElse_11
+  EventGraph.K2Node_IfThenElse_11 [Utilities|FlowControl|Branch] execute->K2Node_VariableSet_28 ; Condition->K2Node_VariableSet_28 ; then->K2Node_Knot_2 ; else
+  EventGraph.K2Node_CommutativeAssociativeBinaryOperator_1 [Math|Boolean|ORBoolean] A->K2Node_VariableGet_8 ; B->K2Node_VariableGet_7 ; ReturnValue->K2Node_VariableSet_28
+  EventGraph.K2Node_IfThenElse_12 [Utilities|FlowControl|Branch] execute->K2Node_EnhancedInputAction_0 ; Condition->K2Node_VariableGet_9 ; then->K2Node_Knot_0 ; else
+  EventGraph.K2Node_VariableGet_9 [|GetCanCast] CanCast->K2Node_IfThenElse_12,K2Node_IfThenElse_10
+  EventGraph.K2Node_IfThenElse_10 [Utilities|FlowControl|Branch] execute->K2Node_EnhancedInputAction_0 ; Condition->K2Node_VariableGet_9 ; then->K2Node_CallFunction_55 ; else
+  EventGraph.K2Node_Knot_1 [|RerouteNode] InputPin->K2Node_VariableGet_27 ; OutputPin->K2Node_CallFunction_66
+  EventGraph.K2Node_CallFunction_44 [Default|GetTeleportTrace] execute ; self ; then->K2Node_CallFunction_45
+  EventGraph.K2Node_CallFunction_45 [Default|GetDisplayDestination] execute->K2Node_CallFunction_44,K2Node_CallFunction_17 ; self ; then->K2Node_CallFunction_66
+  EventGraph.K2Node_CallFunction_68 [Default|SetDisplayRotation] execute->K2Node_CallFunction_66 ; self ; then
+  EventGraph.K2Node_CustomEvent_7 [AddEvent|Custom|S_TeleportCompleted] OutputDelegate ; then->K2Node_CallFunction_50
+  EventGraph.K2Node_EnhancedInputAction_0 [Input|EnhancedActionEvents|EnhancedInputActionIA_Aim] Triggered ; Started->K2Node_VariableSet_28 ; Ongoing->K2Node_IfThenElse_12 ; Canceled ; Completed->K2Node_IfThenElse_10 ; ActionValue ; ElapsedSeconds ; TriggeredSeconds ; InputAction
+  EventGraph.K2Node_Knot_2 [|RerouteNode] InputPin->K2Node_IfThenElse_11 ; OutputPin->K2Node_Knot_3
+  EventGraph.K2Node_Knot_3 [|RerouteNode] InputPin->K2Node_Knot_2 ; OutputPin->K2Node_VariableSet_19
+  EventGraph.K2Node_CallFunction_56 [|S_TeleportCompleted] execute->K2Node_VariableSet_29 ; self ; then->K2Node_Timeline_0
+  EventGraph.K2Node_Event_0 [AddEvent|EventBeginPlay] OutputDelegate ; then->K2Node_CallParentFunction_0
+  EventGraph.K2Node_CallParentFunction_0 [|Parent:BeginPlay] execute->K2Node_Event_0 ; then->K2Node_SpawnActorFromClass_0
+  EventGraph.K2Node_SpawnActorFromClass_0 [Game|SpawnActorPetals] execute->K2Node_CallParentFunction_0 ; Class ; SpawnTransform_Location ; SpawnTransform_Rotation ; SpawnTransform_Scale ; CollisionHandlingOverride ; TransformScaleMethod ; Owner ; Instigator ; then->K2Node_VariableSet_26 ; ReturnValue->K2Node_VariableSet_26
+  EventGraph.K2Node_VariableSet_26 [|SetPetals] execute->K2Node_SpawnActorFromClass_0 ; Petals->K2Node_SpawnActorFromClass_0 ; then->K2Node_CallFunction_53 ; Output_Get->K2Node_CallFunction_53
+  EventGraph.K2Node_InputKey_0 [Input|KeyboardEvents|1] Pressed->K2Node_CallFunction_41 ; Released ; Key
+  EventGraph.K2Node_SpawnActorFromClass_1 [Game|SpawnActorCBPPCGolKosh] execute->K2Node_CustomEvent_1 ; Class ; SpawnTransform->K2Node_CallFunction_51 ; CollisionHandlingOverride ; TransformScaleMethod ; Owner ; Instigator ; then->K2Node_CallFunction_36 ; ReturnValue->K2Node_CallFunction_36
+  EventGraph.K2Node_CallFunction_59 [Actor|DestroyActor] execute->K2Node_CallFunction_36 ; self ; then
+  EventGraph.K2Node_CallFunction_36 [Pawn|Possess] execute->K2Node_SpawnActorFromClass_1 ; self->K2Node_CallFunction_43 ; InPawn->K2Node_SpawnActorFromClass_1 ; then->K2Node_CallFunction_59
+  EventGraph.K2Node_CustomEvent_1 [AddEvent|Custom|S_Swap_Gol'Kosh] OutputDelegate ; then->K2Node_SpawnActorFromClass_1
+  EventGraph.K2Node_CallFunction_41 [|S_Swap_Gol'Kosh] execute->K2Node_InputKey_0 ; self ; then
+  EventGraph.K2Node_CustomEvent_3 [AddEvent|Custom|MC_PlayMontage] OutputDelegate ; then->K2Node_PlayMontage_1
+  EventGraph.K2Node_CallFunction_50 [|MC_PlayMontage] execute->K2Node_CustomEvent_7 ; self ; then
+  EventGraph.K2Node_PlayMontage_0 [Animation|Montage|PlayMontage] execute->K2Node_PlayMontage_1 ; InSkeletalMeshComponent->K2Node_VariableGet_13 ; MontageToPlay ; PlayRate ; StartingPosition ; StartingSection ; bShouldStopAllMontages ; then ; OnCompleted ; OnBlendOut ; OnInterrupted ; OnNotifyBegin ; OnNotifyEnd ; NotifyName
+  EventGraph.K2Node_PlayMontage_1 [Animation|Montage|PlayMontage] execute->K2Node_CustomEvent_3 ; InSkeletalMeshComponent->K2Node_VariableGet_25 ; MontageToPlay ; PlayRate ; StartingPosition ; StartingSection ; bShouldStopAllMontages ; then->K2Node_PlayMontage_0 ; OnCompleted ; OnBlendOut ; OnInterrupted ; OnNotifyBegin ; OnNotifyEnd ; NotifyName
+  EventGraph.K2Node_VariableGet_25 [|GetMesh] Mesh->K2Node_PlayMontage_1
+  EventGraph.K2Node_VariableGet_13 [|GetMeshOwnerSee] MeshOwnerSee->K2Node_PlayMontage_0
+  EventGraph.K2Node_CallFunction_43 [Pawn|GetController] self ; ReturnValue->K2Node_CallFunction_36
+  EventGraph.K2Node_CallFunction_51 [Transformation|GetActorTransform] self ; ReturnValue->K2Node_SpawnActorFromClass_1
+  EventGraph.K2Node_CallFunction_57 [|DoTeleport] execute ; self ; Dest->K2Node_PromotableOperator_3 ; then
+  EventGraph.K2Node_SpawnActorFromClass_4 [Game|SpawnActorCBPPCFishgut] execute->K2Node_CustomEvent_6 ; Class ; SpawnTransform->K2Node_CallFunction_46 ; CollisionHandlingOverride ; TransformScaleMethod ; Owner ; Instigator ; then->K2Node_CallFunction_70 ; ReturnValue->K2Node_CallFunction_70
+  EventGraph.K2Node_CallFunction_67 [Actor|DestroyActor] execute->K2Node_CallFunction_70 ; self ; then
+  EventGraph.K2Node_CallFunction_70 [Pawn|Possess] execute->K2Node_SpawnActorFromClass_4 ; self->K2Node_CallFunction_34 ; InPawn->K2Node_SpawnActorFromClass_4 ; then->K2Node_CallFunction_67
+  EventGraph.K2Node_CallFunction_34 [Pawn|GetController] self ; ReturnValue->K2Node_CallFunction_70
+  EventGraph.K2Node_CallFunction_46 [Transformation|GetActorTransform] self ; ReturnValue->K2Node_SpawnActorFromClass_4
+  EventGraph.K2Node_CustomEvent_6 [AddEvent|Custom|S_Swap_Fishgut] OutputDelegate ; then->K2Node_SpawnActorFromClass_4
+  EventGraph.K2Node_CallFunction_54 [|S_Swap_Fishgut] execute->K2Node_InputKey_2 ; self ; then
+  EventGraph.K2Node_InputKey_2 [Input|KeyboardEvents|2] Pressed->K2Node_CallFunction_54 ; Released ; Key
+  EventGraph.K2Node_CallFunction_62 [|ActivatePetals] execute->K2Node_VariableSet_19 ; self->K2Node_VariableGet_15 ; then
+  EventGraph.K2Node_CallFunction_55 [|DeactivatePetals] execute->K2Node_IfThenElse_10 ; self->K2Node_VariableGet_26 ; then->K2Node_VariableSet_23
+  EventGraph.K2Node_VariableSet_19 [|SetTeleportDuration] execute->K2Node_Knot_3 ; Teleport Duration->K2Node_CallFunction_49 ; then->K2Node_CallFunction_62 ; Output_Get
+  EventGraph.K2Node_VariableGet_30 [|GetTeleportCurve] Teleport Curve->K2Node_CallFunction_49
+  EventGraph.K2Node_CallFunction_49 [Math|Curves|GetTimeRange] self->K2Node_VariableGet_30 ; MinTime ; MaxTime->K2Node_VariableSet_19
+  EventGraph.K2Node_VariableSet_23 [|SetTeleportDestination] execute->K2Node_CallFunction_55 ; Teleport Destination->K2Node_PromotableOperator_3 ; then->K2Node_VariableSet_29 ; Output_Get
+  EventGraph.K2Node_CallFunction_60 [|TeleportPlayer] execute->K2Node_Timeline_0 ; self ; Elapsed Time->K2Node_Timeline_0 ; then
+  EventGraph.K2Node_Timeline_0 [|Timeline] Play ; PlayFromStart->K2Node_CallFunction_56 ; Stop ; Reverse ; ReverseFromEnd ; SetNewTime ; NewTime ; Update->K2Node_CallFunction_60 ; Finished->K2Node_CallFunction_58 ; Direction ; Time->K2Node_CallFunction_60,K2Node_CallFunction_58
+  EventGraph.K2Node_CallFunction_58 [|TeleportPlayer] execute->K2Node_Timeline_0 ; self ; Elapsed Time->K2Node_Timeline_0 ; then->K2Node_CallFunction_47
+  EventGraph.K2Node_CallFunction_47 [Pawn|Components|CharacterMovement|SetMovementMode] execute->K2Node_CallFunction_58 ; self->K2Node_VariableGet_24 ; NewMovementMode ; NewCustomMode ; then->K2Node_IfThenElse_13
+  EventGraph.K2Node_VariableGet_24 [|GetTWBCharacterMovementComponent] TWBCharacterMovementComponent->K2Node_CallFunction_47
+  EventGraph.K2Node_VariableSet_29 [|SetTeleportStartLocation] execute->K2Node_VariableSet_23 ; Teleport Start Location->K2Node_CallFunction_80 ; then->K2Node_CallFunction_56 ; Output_Get
+  EventGraph.K2Node_CallFunction_80 [Transformation|GetActorLocation] self->K2Node_CallFunction_79 ; ReturnValue->K2Node_VariableSet_29
+  EventGraph.K2Node_CallFunction_79 [Game|GetPlayerCameraManager] PlayerIndex ; ReturnValue->K2Node_CallFunction_80
+  EventGraph.K2Node_VariableSet_31 [|SetFieldOfView] execute->K2Node_CallFunction_53 ; Field Of View->K2Node_VariableGet_65 ; then->K2Node_VariableSet_25 ; Output_Get
+  EventGraph.K2Node_VariableGet_65 [|GetFieldOfView] self->K2Node_VariableGet_17 ; FieldOfView->K2Node_VariableSet_31
+  EventGraph.K2Node_VariableGet_17 [|GetFirstPersonCamera] FirstPersonCamera->K2Node_VariableGet_65
+  EventGraph.K2Node_CallFunction_53 [|DeactivatePetals] execute->K2Node_VariableSet_26 ; self->K2Node_VariableSet_26 ; then->K2Node_VariableSet_31
+  EventGraph.K2Node_CallFunction_64 [|FindFit] execute ; self ; then
+  EventGraph.K2Node_CallFunction_1 [Components|Capsule|GetScaledCapsuleHalfHeight] self->K2Node_VariableGet_23 ; ReturnValue->K2Node_VariableSet_27
+  EventGraph.K2Node_VariableSet_25 [|SetCapsuleRadius] execute->K2Node_VariableSet_31 ; Capsule Radius->K2Node_CallFunction_72 ; then->K2Node_VariableSet_27 ; Output_Get
+  EventGraph.K2Node_VariableSet_27 [|SetCapsuleHalfHeight] execute->K2Node_VariableSet_25 ; Capsule Half Height->K2Node_CallFunction_1 ; then ; Output_Get
+  EventGraph.K2Node_VariableGet_32 [|GetCapsuleComponent] CapsuleComponent->K2Node_CallFunction_72
+  EventGraph.K2Node_VariableGet_23 [|GetCapsuleComponent] CapsuleComponent->K2Node_CallFunction_1
+  EventGraph.K2Node_VariableGet_33 [|GetCapsuleHalfHeight] Capsule Half Height->K2Node_PromotableOperator_3
+  EventGraph.K2Node_CallFunction_72 [Components|Capsule|GetScaledCapsuleRadius] self->K2Node_VariableGet_32 ; ReturnValue->K2Node_VariableSet_25
+  EventGraph.K2Node_CallFunction_17 [|GetTeleportTraceCapsule] execute->K2Node_Knot_0 ; self ; then->K2Node_CallFunction_45
+components err Unknown tool list_components

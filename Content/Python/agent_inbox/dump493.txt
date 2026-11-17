@@ -1,0 +1,3 @@
+CBP_PC_Hope: ["ERR Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' o"]
+CBP_PC_GolKosh: ["ERR Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' o"]
+CBP_PC_Fishgut: ["ERR Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' o"]

@@ -1,0 +1,21 @@
+
+== skeleton /Game/Characters/Rat/Meshes/Rat_Skeleton
+skeleton sockets: ERR Skeleton: Property 'Sockets' for attribute 'sockets' on 'Skeleton' is protected and cannot be read
+  MESH /Game/Characters/Rat/Meshes/SKM_Rat_FullBody bones=['head', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end']
+
+== skeleton /Game/Characters/Aalayah/Meshes/Rat_Skeleton
+skeleton sockets: ERR Skeleton: Property 'Sockets' for attribute 'sockets' on 'Skeleton' is protected and cannot be read
+  MESH /Game/Characters/Rat/Meshes/SKM_Rat_Body bones=['face', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end']
+  ANIM /Game/Characters/Aalayah/Animations/Aalayah_Run face/head tracks=ERR 'AnimSequence' object has no attribute 'get_data_model'
+  ANIM /Game/Characters/Aalayah/Animations/Aalayah_Jump face/head tracks=ERR 'AnimSequence' object has no attribute 'get_data_model'
+  ANIM /Game/Characters/Aalayah/Animations/Aalayah_Idle_02 face/head tracks=ERR 'AnimSequence' object has no attribute 'get_data_model'
+  MESH /Game/Characters/Aalayah/Meshes/Rat bones=['face', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end']
+  MESH /Game/Characters/Aalayah/Meshes/Rat_Body bones=['face', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end']
+  MESH /Game/Characters/Aalayah/Meshes/Rat_Test bones=['face', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end']
+
+controller funcs: []
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\183445_job520.py", line 36, in <module>
+    model = an.get_data_model()
+            ^^^^^^^^^^^^^^^^^
+AttributeError: 'AnimSequence' object has no attribute 'get_data_model'

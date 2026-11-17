@@ -1,0 +1,7 @@
+nodes verified
+CMC: ignore corrections=True accept client position=True
+client: SetTeleportStartLocation -> PlayMontage(Mesh) -> PlayMontage(MeshOwnerSee) -> S_TeleportCompleted; montage=/Game/Characters/Hope/Animations/Teleport/AM_TP_Dash.AM_TP_Dash
+MC_PlayMontage -> Branch(IsLocallyControlled) False -> PlayMontage
+S_TeleportCompleted -> SetMovementMode(Flying) -> MC_PlayMontage -> Delay(TeleportCurve length) -> SetMovementMode(Walking)
+fly mode pin=MOVE_Flying walk mode pin=MOVE_Walking
+compiled: None (not saved)

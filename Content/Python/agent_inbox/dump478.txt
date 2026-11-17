@@ -1,0 +1,2 @@
+Private\TWBCharacterMovementComponent.cpp size=47081 [('swim code v6', True), ('ShouldTickRemoteAnimLocally', True), ('Result.SizeSquared() > FMath::Square(1.01f)', True)]
+Public\TWBCharacterMovementComponent.h size=20789 [('bSmoothRemoteAnimOnListenServer', True), ('TickCharacterPose', True)]

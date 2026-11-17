@@ -1,0 +1,12 @@
+---- CharacterMovementComponent.h:2471
+	ENGINE_API virtual float GetClientNetSendDeltaTime(const APlayerController* PC, const FNetworkPredictionData_Client_Character* ClientData, const FSavedMovePtr& NewMove) const;
+
+	/** Ticks the characters pose and accumulates root motion */
+	ENGINE_API virtual void TickCharacterPose(float DeltaTime);
+
+---- Character.h:1220
+	ENGINE_API void ApplyAsyncOutput(const FCharacterAsyncOutput& Output);
+
+	/** Sets bOnlyAllowAutonomousTickPose based on the character's current state */
+	ENGINE_API void UpdateMeshAllowAutonomousTickPose();
+};

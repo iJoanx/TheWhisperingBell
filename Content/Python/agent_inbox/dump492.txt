@@ -1,0 +1,3 @@
+CBP_PC_Hope: ['/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope_C']
+CBP_PC_GolKosh: ['/Game/ThirdPerson/Blueprints/CBP_PC_GolKosh.CBP_PC_GolKosh_C']
+CBP_PC_Fishgut: ['/Game/ThirdPerson/Blueprints/CBP_PC_Fishgut.CBP_PC_Fishgut_C']

@@ -1,0 +1,7 @@
+mesh skeleton: /Game/Characters/Rat/Meshes/Rat_Skeleton.Rat_Skeleton
+rename_bone: True
+commit: True
+mesh bones now: ['head', 'face_02', 'face_03', 'face_03_end', 'face_03_end_end']
+skeleton asset (face/head): None
+ABP_Aalayah target skeleton: /Game/Characters/Aalayah/Meshes/Rat_Skeleton.Rat_Skeleton
+dirty: ['/Game/Characters/Rat/Meshes/SKM_Rat_FullBody', '/Game/Characters/Rat/Meshes/Rat_Skeleton']

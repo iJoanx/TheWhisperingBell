@@ -1,0 +1,7 @@
+Aalayah_Idle_02 keys=124 face/head tracks=['face', 'face_02', 'face_03', 'face_03_end', 'head']
+   moved ['face->head', 'face_02->head_02', 'face_03->head_03', 'face_03_end->head_03_end'] -> tracks now ['head', 'head_02', 'head_03', 'head_03_end']
+Aalayah_Jump keys=16 face/head tracks=[]
+   moved [] -> tracks now []
+Aalayah_Run keys=18 face/head tracks=[]
+   moved [] -> tracks now []
+dirty: ['/Game/Characters/Aalayah/Animations/Aalayah_Idle_02', '/Game/Characters/Rat/Meshes/SKM_Rat_FullBody', '/Game/Characters/Aalayah/Meshes/Rat_Skeleton', '/Game/Characters/Rat/Meshes/Rat_Skeleton', '/Game/Characters/Aalayah/Animations/Aalayah_Jump', '/Game/Characters/Aalayah/Animations/Aalayah_Run', '/Game/Characters/Rat/Meshes/SKM_Rat_Body', '/Game/Characters/Aalayah/Meshes/Rat', '/Game/Characters/Aalayah/Meshes/Rat_Body', '/Game/Characters/Aalayah/Meshes/Rat_Test']

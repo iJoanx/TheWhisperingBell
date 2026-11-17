@@ -1,0 +1,172 @@
+src C:\Program Files\Epic Games\UE_5.8\Engine\Source
+---- CharacterMovementComponent.cpp:1894
+	SCOPE_CYCLE_COUNTER(STAT_CharacterMovementSimulated);
+	checkSlow(CharacterOwner != nullptr);
+
+	// If we are playing a RootMotion AnimMontage.
+	if (CharacterOwner->IsPlayingNetworkedRootMotionMontage())
+	{
+		bWasSimulatingRootMotion = true;
+		UE_LOGF(LogRootMotion, Verbose, "UCharacterMovementComponent::SimulatedTick");
+
+		// Tick animations before physics.
+		if( CharacterOwner && CharacterOwner->GetMesh() )
+		{
+			TickCharacterPose(DeltaSeconds);
+
+			// Make sure animation didn't trigger an event that destroyed us
+			if (!HasValidData())
+			{
+				return;
+---- CharacterMovementComponent.cpp:2798
+	}
+
+	bTeleportedSinceLastUpdate = UpdatedComponent->GetComponentLocation() != LastUpdateLocation;
+	
+	// no movement if we can't move, or if currently doing physical simulation on UpdatedComponent
+	if (MovementMode == MOVE_None || UpdatedComponent->Mobility != EComponentMobility::Movable || UpdatedComponent->IsSimulatingPhysics())
+	{
+		if (!CharacterOwner->bClientUpdating && !CharacterOwner->bServerMoveIgnoreRootMotion)
+		{
+			// Consume root motion
+			if (CharacterOwner->IsPlayingRootMotion() && CharacterOwner->GetMesh())
+			{
+				TickCharacterPose(DeltaSeconds);
+				RootMotionParams.Clear();
+			}
+			if (CurrentRootMotion.HasActiveRootMotionSources())
+			{
+				CurrentRootMotion.Clear();
+---- CharacterMovementComponent.cpp:2923
+					RootMotionSourceDebug::PrintOnScreen(*CharacterOwner, AdjustedDebugString);
+				}
+			}
+#endif
+		}
+
+		// Prepare Root Motion (generate/accumulate from root motion sources to be used later)
+		if (bHasRootMotionSources && !CharacterOwner->bClientUpdating && !CharacterOwner->bServerMoveIgnoreRootMotion)
+		{
+			// Animation root motion - If using animation RootMotion, tick animations before running physics.
+			if( CharacterOwner->IsPlayingRootMotion() && CharacterOwner->GetMesh() )
+			{
+				TickCharacterPose(DeltaSeconds);
+
+				// Make sure animation didn't trigger an event that destroyed us
+				if (!HasValidData())
+				{
+					return;
+---- CharacterMovementComponent.cpp:10705
+
+	// Check if data is valid as PerformMovement can mark character for pending kill
+	if (!HasValidData())
+	{
+		return;
+	}
+
+	// If not playing root motion, tick animations after physics. We do this here to keep events, notifies, states and transitions in sync with client updates.
+	if (CharacterOwner && !CharacterOwner->bClientUpdating && !CharacterOwner->IsPlayingRootMotion() && CharacterOwner->GetMesh())
+	{
+		if (!bWasPlayingRootMotion) // If we were playing root motion before PerformMovement but aren't anymore, we're on the last frame of anim root motion and have already ticked character
+		{
+			TickCharacterPose(DeltaTime);
+		}
+		// TODO: SaveBaseLocation() in case tick moves us?
+
+		USkeletalMeshComponent* OwnerMesh = CharacterOwner->GetMesh();
+		check(OwnerMesh != nullptr)
+---- CharacterMovementComponent.cpp:10712
+	// If not playing root motion, tick animations after physics. We do this here to keep events, notifies, states and transitions in sync with client updates.
+	if (CharacterOwner && !CharacterOwner->bClientUpdating && !CharacterOwner->IsPlayingRootMotion() && CharacterOwner->GetMesh())
+	{
+		if (!bWasPlayingRootMotion) // If we were playing root motion before PerformMovement but aren't anymore, we're on the last frame of anim root motion and have already ticked character
+		{
+			TickCharacterPose(DeltaTime);
+		}
+		// TODO: SaveBaseLocation() in case tick moves us?
+
+		USkeletalMeshComponent* OwnerMesh = CharacterOwner->GetMesh();
+		check(OwnerMesh != nullptr)
+		
+		// Fallback to old behaviour if needed. Otherwise, event are dispatched in TickCharacterPose().
+		if (!CharacterMovementCVars::EnableQueuedAnimEventsOnServer)
+		{
+			// Revert back to old behavior if wanted/needed.
+			if (OwnerMesh->ShouldOnlyTickMontages(DeltaTime) || OwnerMesh->ShouldOnlyTickMontagesAndRefreshBones(DeltaTime))
+			{
+---- CharacterMovementComponent.cpp:12027
+				CurrentMove->SavedLocation += InOffset;
+			}
+
+			if (FSavedMove_Character* const PendingMove = ClientData->PendingMove.Get())
+			{
+				PendingMove->StartLocation += InOffset;
+				PendingMove->SavedLocation += InOffset;
+			}
+		}
+	}
+}
+
+void UCharacterMovementComponent::TickCharacterPose(float DeltaTime)
+{
+	if (DeltaTime < UCharacterMovementComponent::MIN_TICK_TIME)
+	{
+		return;
+	}
+---- CharacterMovementComponent.cpp:13523
+		if (bHasRootMotionSources && !CharacterOwner->bClientUpdating && !CharacterOwner->bServerMoveIgnoreRootMotion)
+		{
+			const FVector VelocityBeforeCleanup = Velocity;
+			CurrentRootMotion.CleanUpInvalidRootMotion(DeltaSeconds, *CharacterOwner, *this);
+		}
+
+		// Prepare Root Motion (generate/accumulate from root motion sources to be used later)
+		if (bHasRootMotionSources && !CharacterOwner->bClientUpdating && !CharacterOwner->bServerMoveIgnoreRootMotion)
+		{
+			// Animation root motion - If using animation RootMotion, tick animations before running physics.
+			if (bIsPlayingRootMotion && CharacterOwner->GetMesh())
+			{
+				//TickCharacterPose(DeltaSeconds);// doing this in Tick now
+
+				// Make sure animation didn't trigger an event that destroyed us
+				if (!HasValidData())
+				{
+					return;
+---- Character.cpp:2451
+		bPressedJump = false;
+	}
+}
+
+void ACharacter::UpdateMeshAllowAutonomousTickPose()
+{
+	if (Mesh)
+	{
+		// If we are controlled remotely and CharacterMovement is active, set animation timing to be driven by client's network updates. So timing and events remain in sync.
+		const bool bCharacterMovementWillTickPose = IsReplicatingMovement() && (CharacterMovement && CharacterMovement->IsActive());
+		const bool bRemotelyControlled = (GetRemoteRole() == ROLE_AutonomousProxy && GetNetConnection() != nullptr);
+
+		Mesh->bOnlyAllowAutonomousTickPose = bCharacterMovementWillTickPose && bRemotelyControlled;
+	}
+}
+
+UAnimMontage* FRepRootMotionMontage::GetAnimMontage() const
+{
+---- SkeletalMeshComponent.cpp:1910
+		{
+			return true;
+		}
+	}
+#endif 
+
+	// Allow tick pose if there is any montage playing and has corresponding visibility based tick option while not rendered
+	const bool bShouldTickBasedOnMontage = (VisibilityBasedAnimTickOption == EVisibilityBasedAnimTickOption::OnlyTickMontagesWhenNotRendered || VisibilityBasedAnimTickOption == EVisibilityBasedAnimTickOption::OnlyTickMontagesAndRefreshBonesWhenPlayingMontages)
+		&& !bRecentlyRendered
+		&& (GetAnimInstance() && GetAnimInstance()->IsAnyMontagePlaying());
+
+	// Autonomous Ticking is allowed to occur multiple times per frame, as we can receive and process multiple networking updates the same frame.
+	const bool bShouldTickBasedOnAutonomousCheck = bIsAutonomousTickPose || (!bOnlyAllowAutonomousTickPose && !bAlreadyTickedThisFrame);
+	// When playing networked Root Motion Montages, we want these to play on dedicated servers and remote clients for networking and position correction purposes.
+	// So we force pose updates in that case to keep root motion and position in sync.
+	const bool bShouldTickBasedOnVisibility = (bShouldTickBasedOnMontage || (VisibilityBasedAnimTickOption <= EVisibilityBasedAnimTickOption::AlwaysTickPose) || bRecentlyRendered || IsPlayingNetworkedRootMotionMontage());
+
+	return (bShouldTickBasedOnVisibility && bShouldTickBasedOnAutonomousCheck && IsRegistered() && (AnimScriptInstance || PostProcessAnimInstance) && !bPauseAnims && GetWorld()->AreActorsInitialized() && !bNoSkeletonUpdate);

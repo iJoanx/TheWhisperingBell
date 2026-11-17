@@ -1,0 +1,4 @@
+CBP_Rat_Aalayah: MouseSensitivity 0.0 -> 0.5
+CBP_Rat_Cookie: MouseSensitivity 0.0 -> 0.5
+CBP_Rat_Milka: MouseSensitivity 0.0 -> 0.5
+CBP_Familiar_Rat: MouseSensitivity 0.5 -> 0.5

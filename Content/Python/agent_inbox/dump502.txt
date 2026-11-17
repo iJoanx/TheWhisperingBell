@@ -1,0 +1,4 @@
+CBP_Familiar_Rat: FP loc=(0.00,0.00,0.60) rot=(p90,y90,r0) scale=0.05 | MOS mesh=Bolita_Body anim=ABP_Bolita_C | ledges_crouch=False
+CBP_Rat_Aalayah: FP loc=(0.00,0.00,0.60) rot=(p90,y90,r0) scale=0.05 | MOS mesh=Bolita_Body anim=ABP_Bolita_C | ledges_crouch=False
+CBP_Rat_Cookie: FP loc=(0.00,0.00,0.60) rot=(p90,y90,r0) scale=0.05 | MOS mesh=Bolita_Body anim=ABP_Bolita_C | ledges_crouch=False
+CBP_Rat_Milka: FP loc=(0.00,0.00,0.60) rot=(p90,y90,r0) scale=0.05 | MOS mesh=Bolita_Body anim=ABP_Bolita_C | ledges_crouch=False
