@@ -1,0 +1,4 @@
+
+towers: 146 meshes, extended 0, already reach bottom 146, problems 0 (not saved)
+  already fine: [('SM_Towers_Towers_00', 0), ('SM_Towers_Towers_01', 0), ('SM_Towers_Towers_02', 0), ('SM_Towers_Towers_03', 0), ('SM_Towers_Towers_04', 0), ('SM_Towers_Towers_05', 0), ('SM_Towers_Towers_06', 0), ('SM_Towers_Towers_07', 0), ('SM_Towers_Towers_08', 0), ('SM_Towers_Towers_09', 0), ('SM_Towers_Towers_10', 0), ('SM_Towers_Towers_100', 0), ('SM_Towers_Towers_101', 0), ('SM_Towers_Towers_102', 0), ('SM_Towers_Towers_103', 0), ('SM_Towers_Towers_104', 0), ('SM_Towers_Towers_105', 0), ('SM_Towers_Towers_106', 0), ('SM_Towers_Towers_107', 0), ('SM_Towers_Towers_108', 0)]
+house 5905 uv channels: 6 ; reference house: 6

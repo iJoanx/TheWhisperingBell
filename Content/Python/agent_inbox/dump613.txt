@@ -1,0 +1,5 @@
+read pin_category err EdGraphPinType: Failed to find property 'pin_category' for attribute 'pin_category' on 'EdGraphPinType'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\212652_job613.py", line 30, in <module>
+    pt.set_editor_property('pin_category', 'softobject')
+Exception: EdGraphPinType: Failed to find property 'pin_category' for attribute 'pin_category' on 'EdGraphPinType'

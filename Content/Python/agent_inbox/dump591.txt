@@ -1,0 +1,11 @@
+chimney already removed (extent x 711)
+SM_Towers_Towers_00: wall r=977 from ground to eave at 72% height, roof hull above; shapes=2
+SM_Towers_Towers_01: wall r=514 from ground to eave at 61% height, roof hull above; shapes=2
+SM_Towers_Towers_02: wall r=547 from ground to eave at 63% height, roof hull above; shapes=2
+SM_Towers_Towers_03: wall r=1455 from ground to eave at 70% height, roof hull above; shapes=2
+SM_Towers_Towers_04: wall r=637 from ground to eave at 60% height, roof hull above; shapes=2
+SM_Towers_Towers_05: wall r=549 from ground to eave at 64% height, roof hull above; shapes=2
+
+towers rebuilt: 142 of 142; skipped/problems: 0
+dirty packages: 142
+(not saved)

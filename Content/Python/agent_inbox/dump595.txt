@@ -1,0 +1,8 @@
+SM_Towers_Towers_00  shapes=4
+  visible mesh  height:radius  0:976  274:976  1398:976  1472:1052  1864:275  2054:0
+  collision     height:radius  0:976  274:976  1398:976  1472:1052  1864:275  2054:0
+  collision trace flag: <CollisionTraceFlag.CTF_USE_DEFAULT: 0>
+SM_Towers_Towers_06  shapes=4
+  visible mesh  height:radius  0:133  274:133  1922:133  1981:209  2142:107  2346:0
+  collision     height:radius  0:133  274:133  1922:133  1981:209  2142:107  2346:0
+  collision trace flag: <CollisionTraceFlag.CTF_USE_DEFAULT: 0>

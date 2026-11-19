@@ -1,0 +1,6 @@
+  434 ('BP_SewerNode_C', 'Sewers', ('EDL_Sewers', 'RDL_Sewers'))
+  166 ('StaticMeshActor', 'Sewers', ('EDL_Sewers', 'RDL_Sewers'))
+    5 ('BP_WB_Sewer_Entry_C', 'WaterdeepStreets', ('EDL_Streets',))
+    1 ('PostProcessVolume', 'Water', ('RDL_Sewers',))
+sewer actors found: 606, newly tagged: 441 (not saved)
+BP_SewerNode loaded: 434 (434 exist in total)

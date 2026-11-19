@@ -1,0 +1,34 @@
+BP_WB_Sewer parent: {'refPath': '/Script/Engine.Actor'}
+add result: (<Struct 'SubobjectDataHandle' (0x000001E5FFD60F90) {}>, Text(""))
+ladder: mesh=SM_Ladder rel=<Struct 'Vector' (0x000001E596880180) {x: 0.000000, y: 0.000000, z: -90.000000}> profile=Custom enabled=<CollisionEnabled.QUERY_ONLY: 1>
+compile1: None
+ladder getter types: ['Variables|Default|GetLadder', 'Variables|Default|SetLadder']
+delete SewerBox: 1
+compile2: None
+
+== UseEntry now
+  UseEntry.K2Node_FunctionEntry_0 [|UseEntry] then->K2Node_DynamicCast_4 ; Player->K2Node_DynamicCast_4,K2Node_CallFunction_41,K2Node_CallFunction_44,K2Node_CallFunction_49
+  UseEntry.K2Node_DynamicCast_4 [Utilities|Casting|CastToPawn] execute->K2Node_FunctionEntry_0 ; Object->K2Node_FunctionEntry_0 ; then->K2Node_IfThenElse_3 ; CastFailed ; AsPawn->K2Node_CallFunction_30
+  UseEntry.K2Node_CallFunction_30 [Pawn|IsLocallyControlled] self->K2Node_DynamicCast_4 ; ReturnValue->K2Node_IfThenElse_3
+  UseEntry.K2Node_IfThenElse_3 [Utilities|FlowControl|Branch] execute->K2Node_DynamicCast_4 ; Condition->K2Node_CallFunction_30 ; then->K2Node_VariableSet_2 ; else
+  UseEntry.K2Node_CallFunction_41 [Transformation|GetActorLocation] self->K2Node_FunctionEntry_0 ; ReturnValue->K2Node_CallFunction_43
+  UseEntry.K2Node_VariableGet_20 [|GetBox] Box->K2Node_CallFunction_42
+  UseEntry.K2Node_CallFunction_42 [Transformation|GetWorldLocation] self->K2Node_VariableGet_20 ; ReturnValue->K2Node_CallFunction_43
+  UseEntry.K2Node_CallFunction_43 [Math|Vector|Distance(Vector)] V1->K2Node_CallFunction_41 ; V2->K2Node_CallFunction_42 ; ReturnValue->K2Node_PromotableOperator_4
+  UseEntry.K2Node_CallFunction_44 [Transformation|GetActorLocation] self->K2Node_FunctionEntry_0 ; ReturnValue->K2Node_CallFunction_46
+  UseEntry.K2Node_CallFunction_45 [Transformation|GetWorldLocation] self->K2Node_VariableGet_0 ; ReturnValue->K2Node_CallFunction_46
+  UseEntry.K2Node_CallFunction_46 [Math|Vector|Distance(Vector)] V1->K2Node_CallFunction_44 ; V2->K2Node_CallFunction_45 ; ReturnValue->K2Node_PromotableOperator_4
+  UseEntry.K2Node_PromotableOperator_4 [Math|Float|float<float] A->K2Node_CallFunction_43 ; B->K2Node_CallFunction_46 ; ReturnValue->K2Node_VariableSet_2
+  UseEntry.K2Node_VariableSet_2 [|SetbGoingDown] execute->K2Node_IfThenElse_3 ; bGoingDown->K2Node_PromotableOperator_4 ; then->K2Node_CallFunction_49 ; Output_Get
+  UseEntry.K2Node_VariableGet_22 [|GetbGoingDown] bGoingDown->K2Node_Select_1
+  UseEntry.K2Node_VariableGet_23 [|GetCapsule] Capsule->K2Node_CallFunction_47
+  UseEntry.K2Node_CallFunction_47 [Transformation|GetWorldLocation] self->K2Node_VariableGet_23 ; ReturnValue->K2Node_Select_1
+  UseEntry.K2Node_VariableGet_24 [|GetReturnPoint] ReturnPoint->K2Node_CallFunction_48
+  UseEntry.K2Node_CallFunction_48 [Transformation|GetWorldLocation] self->K2Node_VariableGet_24 ; ReturnValue->K2Node_Select_1
+  UseEntry.K2Node_Select_1 [Utilities|Select] Option 0->K2Node_CallFunction_48 ; Option 1->K2Node_CallFunction_47 ; Index->K2Node_VariableGet_22 ; ReturnValue->K2Node_CallFunction_49
+  UseEntry.K2Node_CallFunction_49 [Transformation|SetActorLocation] execute->K2Node_VariableSet_2 ; self->K2Node_FunctionEntry_0 ; NewLocation->K2Node_Select_1 ; bSweep ; bTeleport ; then->K2Node_CallFunction_50 ; SweepHitResult ; ReturnValue
+  UseEntry.K2Node_VariableGet_25 [|GetbGoingDown] bGoingDown->K2Node_CallFunction_50
+  UseEntry.K2Node_CallFunction_50 [|ApplySewerView] execute->K2Node_CallFunction_49 ; self ; InSewer->K2Node_VariableGet_25 ; then
+  UseEntry.K2Node_VariableGet_0 [|GetLadder] Ladder->K2Node_CallFunction_45
+components now: ['None', 'Decal', 'Arrow', 'Billboard', 'Box', 'Capsule', 'Ladder', 'ReturnPoint', 'DefaultSceneRoot']
+(not saved)

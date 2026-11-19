@@ -1,0 +1,12 @@
+collision options: {'emit_transaction': True, 'method': <GeometryScriptCollisionGenerationMethod.CONVEX_HULLS: 4>, 'auto_detect_spheres': True, 'auto_detect_boxes': True, 'auto_detect_capsules': True, 'min_thickness': 1.0, 'simplify_hulls': False, 'convex_hull_target_face_count': 1000, 'convex_hull_geometric_tolerance': 0.0, 'max_convex_hulls_per_mesh': 1, 'convex_decomposition_search_factor': 0.5, 'convex_decomposition_error_tolerance': 0.0, 'convex_decomposition_min_part_thickness': 0.10000000149011612, 'swept_hull_simplify_tolerance': 0.10000000149011612, 'swept_hull_axis': <GeometryScriptSweptHullAxis.Z: 2>, 'remove_fully_contained_shapes': True, 'max_shape_count': 0}
+   SM_Towers_Towers_00 corners per height  mesh={0: 16, 274: 16, 1397: 16, 1472: 16, 1863: 16, 2054: 1}  collision={0: 16, 274: 16, 1397: 16, 1472: 16, 1863: 16, 2054: 1}
+SM_Towers_Towers_00: 6 rings -> 4 pieces, slices at heights [0, 1398, 1472, 1864, 2054]
+   SM_Towers_Towers_01 corners per height  mesh={0: 16, 274: 16, 1384: 16, 1458: 16, 1926: 16, 2399: 1}  collision={0: 16, 274: 16, 1384: 16, 1458: 16, 1926: 16, 2399: 1}
+SM_Towers_Towers_01: 6 rings -> 3 pieces, slices at heights [0, 1384, 1458, 2399]
+   SM_Towers_Towers_02 corners per height  mesh={0: 16, 274: 16, 1625: 16, 1651: 16, 2047: 16, 2610: 1}  collision={0: 16, 274: 16, 1625: 16, 1651: 16, 2047: 16, 2610: 1}
+SM_Towers_Towers_02: 6 rings -> 4 pieces, slices at heights [0, 1626, 1652, 2047, 2611]
+   SM_Towers_Towers_03 corners per height  mesh={0: 16, 274: 16, 2162: 16, 2238: 16, 2331: 16, 3195: 1}  collision={0: 16, 274: 16, 2162: 16, 2238: 16, 2331: 16, 3195: 1}
+SM_Towers_Towers_03: 6 rings -> 4 pieces, slices at heights [0, 2162, 2238, 2331, 3195]
+
+towers rebuilt: 142 of 142; pieces per tower: {3: 87, 4: 55}; problems: 0
+(not saved)

@@ -1,0 +1,2 @@
+   3 ('Instanced', 'DL', True, (('visible', True), ('hidden_in_game', False), ('is_editor_only', False), ('coll', '<CollisionEnabled.QUERY_ONLY: 1>'), ('mesh', True)))
+ 129 ('Instanced', 'noDL', True, (('visible', True), ('hidden_in_game', False), ('is_editor_only', False), ('coll', '<CollisionEnabled.QUERY_ONLY: 1>'), ('mesh', True)))

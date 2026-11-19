@@ -1,0 +1,7 @@
+p.Chaos.EnableAsyncInitBody = 1
+s.StreamableAssets.UseSimpleStreamableAssetManager = 1
+FastGeo.Enable = 1
+FastGeo.EnableTransformer = 1
+transformer class: None
+world partition: <Object '/Game/Levels/PersistentLevel_WP.PersistentLevel_WP:PersistentLevel.WorldSettings.WorldPartition_0' (0x00000291CB680F00) Class 'WorldPartition'>
+(not saved)

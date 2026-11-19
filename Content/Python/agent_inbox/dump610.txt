@@ -1,0 +1,11 @@
+wp: <Object '/Game/Levels/PersistentLevel_WP.PersistentLevel_WP:PersistentLevel.WorldSettings.WorldPartition_0' (0x0000021834EDBE00) Class 'WorldPartition'>
+wp attrs with transform/stack: []
+  runtime_cells_transformer_stack err 'RuntimeCellTransformerInstance' object has no attribute 'get_class'
+  runtime_cell_transformer_stack err WorldPartition: Failed to find property 'runtime_cell_transformer_stack' for attribute 'runtime_cell_transformer_stack' on 'WorldPartition'
+  runtime_cells_transformers err WorldPartition: Failed to find property 'runtime_cells_transformers' for attribute 'runtime_cells_transformers' on 'WorldPartition'
+
+BlueprintEditorLibrary: ['add_member_variable', 'change_member_variable_type', 'get_array_type', 'get_basic_type_by_name', 'get_blueprint_variable_category', 'get_blueprint_variable_replication', 'get_class_reference_type', 'get_map_type', 'get_member_variable_type', 'get_object_reference_type', 'get_set_type', 'get_struct_type', 'get_typed_outer', 'list_member_variable_names', 'pin_type_to_json_schema', 'remove_unused_variables', 'replace_variable_references', 'set_blueprint_variable_category', 'set_blueprint_variable_expose_on_spawn', 'set_blueprint_variable_expose_to_cinematics', 'set_blueprint_variable_instance_editable', 'set_blueprint_variable_replication']
+pin type props: {}
+types 'SoftObjectReference': ['Utilities|IsValidSoftObjectReference', 'Utilities|ToSoftObjectReference', 'Utilities|ToString(SoftObjectReference)', 'AssetManager|GetSoftObjectReferencefromPrimaryAssetId', 'AssetManager|GetPrimaryAssetIdfromSoftObjectReference']
+types 'Resolve Soft': []
+types 'CastToActor': ['Utilities|Casting|CastToActor', 'Utilities|Casting|CastToActorClass', 'Utilities|Casting|CastToActorComponent', 'Utilities|Casting|CastToActorComponentClass', 'Utilities|Casting|CastToActorActionUtility', 'Utilities|Casting|CastToActorActionUtilityClass', 'Utilities|Casting|CastToActorElementsCopy', 'Utilities|Casting|CastToActorElementsCopyClass', 'Utilities|Casting|CastToActorSoundParameterInterface', 'Utilities|Casting|CastToActorSoundParameterInterfaceClass', 'Utilities|Casting|CastToActorTextureStreamingBuildDataComponent', 'Utilities|Casting|CastToActorTextureStreamingBuildDataComponentClass']

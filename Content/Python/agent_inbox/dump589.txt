@@ -1,0 +1,13 @@
+SM_Towers_Towers_00: height=2054 hull radius near bottom=275 -> cylinder r=977 up to 1472, shapes now=3
+SM_Towers_Towers_01: height=2399 hull radius near bottom=296 -> cylinder r=514 up to 1460, shapes now=2
+SM_Towers_Towers_02: height=2611 hull radius near bottom=322 -> cylinder r=547 up to 1653, shapes now=3
+SM_Towers_Towers_03: height=3195 hull radius near bottom=1225 -> cylinder r=1455 up to 2236, shapes now=3
+SM_Towers_Towers_04: height=3700 hull radius near bottom=537 -> cylinder r=637 up to 2238, shapes now=3
+SM_Towers_Towers_05: height=2594 hull radius near bottom=250 -> cylinder r=549 up to 1668, shapes now=3
+SM_Towers_Towers_06: height=2346 hull radius near bottom=108 -> cylinder r=209 up to 1982, shapes now=3
+SM_Towers_Towers_07: height=2331 hull radius near bottom=117 -> cylinder r=209 up to 2017, shapes now=3
+
+towers: 146 meshes, extended 137, hull already wide enough 8, problems 1 (not saved)
+  problem ('WB_F2_Tower', 'radius out of range r=260 ext=244')
+  already fine: [('SM_Towers_Towers_109', 'hull ok r_hull_low=471 r=471'), ('SM_Towers_Towers_123', 'hull ok r_hull_low=436 r=436'), ('SM_Towers_Towers_31', 'hull ok r_hull_low=1029 r=1029'), ('SM_Towers_Towers_80', 'hull ok r_hull_low=508 r=508'), ('SM_Towers_Towers_85', 'hull ok r_hull_low=481 r=481'), ('WB_F1_Tower', 'hull ok r_hull_low=260 r=218'), ('WB_F3_Tower', 'hull ok r_hull_low=225 r=211'), ('WB_F4_Tower', 'hull ok r_hull_low=191 r=157')]
+house 5905 uv channels: 6 ; reference house: 6

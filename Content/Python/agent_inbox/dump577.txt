@@ -1,0 +1,10 @@
+towers (class, root mobility, spatial, component mobilities, tags, #SMC, replicates):
+   146 ('StaticMeshActor', '<ComponentMobility.STATIC: 0>', True, ('<ComponentMobility.STATIC: 0>',), (), 1, False)
+     1 ('BP_WB_Outsidedoor1_C', '<ComponentMobility.MOVABLE: 2>', True, ('<ComponentMobility.MOVABLE: 2>',), ('I_Trapdoor',), 1, True)
+
+non-spatial StaticMeshActors outside Sewers:
+  ('Dirt_Mask_000', 'Dirt_Mask_000', 'WaterdeepStreets/Mask/Dirt_Mask')
+  ('OutsideWaterdeeptest', 'OutsideWaterdeeptest', 'Sea')
+  ('WaterdeepWater', 'WaterdeepWater', 'Sea')
+  ('Grass_Mask_00', 'Grass_Mask_00', 'WaterdeepStreets/Mask/Grassmask')
+  ('Cloud', 'Cloud', 'Sky')

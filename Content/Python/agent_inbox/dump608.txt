@@ -1,0 +1,10 @@
+type: ['Transformation|SetWorldLocation']
+compile: None
+  UserConstructionScript.K2Node_FunctionEntry_0 [|ConstructionScript] then->K2Node_MacroInstance_0
+  UserConstructionScript.K2Node_MacroInstance_0 [Utilities|IsValid] exec->K2Node_FunctionEntry_0 ; InputObject->K2Node_VariableGet_0 ; Is Valid->K2Node_CallFunction_3 ; Is Not Valid
+  UserConstructionScript.K2Node_VariableGet_0 [|GetShaft] Shaft->K2Node_MacroInstance_0
+  UserConstructionScript.K2Node_VariableGet_1 [|GetShaftAnchor] ShaftAnchor->K2Node_CallFunction_3
+  UserConstructionScript.K2Node_VariableGet_2 [|GetShaft] Shaft->K2Node_CallFunction_1
+  UserConstructionScript.K2Node_CallFunction_1 [Transformation|GetActorLocation] self->K2Node_VariableGet_2 ; ReturnValue->K2Node_CallFunction_3
+  UserConstructionScript.K2Node_CallFunction_3 [Transformation|SetWorldLocation] execute->K2Node_MacroInstance_0 ; self->K2Node_VariableGet_1 ; NewLocation->K2Node_CallFunction_1 ; bSweep ; bTeleport ; then ; SweepHitResult
+(not saved)

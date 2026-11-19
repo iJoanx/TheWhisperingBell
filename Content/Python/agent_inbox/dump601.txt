@@ -1,0 +1,42 @@
+bp: ['/Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry', '/Game/Sewers/BP_SewerNode', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Exit']
+ladder meshes: ['/Game/Level/Houses/Alley/HouseStairs_Ladder', '/Game/Level/WhisperingBell/Meshes/Interactable/Ladder_S', '/Game/Level/WhisperingBell/Meshes/Interactable/Ladder_L', '/Game/Sewers/Meshes/SM_Ladder']
+  /Game/Level/Houses/Alley/HouseStairs_Ladder bounds o=<Struct 'Vector' (0x000001E156DC9840) {x: -4348.137207, y: 3581.967651, z: 137.160440}> e=<Struct 'Vector' (0x000001E156DC9858) {x: 111.248047, y: 38.100220, z: 137.160025}> pivot-rel min z=0.0
+  /Game/Level/WhisperingBell/Meshes/Interactable/Ladder_S bounds o=<Struct 'Vector' (0x000001E156DC0F80) {x: 31.908766, y: -0.000019, z: 116.204964}> e=<Struct 'Vector' (0x000001E156DC0F98) {x: 29.051241, y: 38.100021, z: 116.204964}> pivot-rel min z=0.0
+  /Game/Level/WhisperingBell/Meshes/Interactable/Ladder_L bounds o=<Struct 'Vector' (0x000001E156DCA680) {x: -39.469315, y: 0.000025, z: 146.447159}> e=<Struct 'Vector' (0x000001E156DCA698) {x: 36.611794, y: 38.100029, z: 146.447159}> pivot-rel min z=0.0
+  /Game/Sewers/Meshes/SM_Ladder bounds o=<Struct 'Vector' (0x000001E156DC3140) {x: -0.000006, y: -0.000002, z: 295.000000}> e=<Struct 'Vector' (0x000001E156DC3158) {x: 49.999994, y: 0.000010, z: 295.000000}> pivot-rel min z=0.0
+parent class: <Object '/Script/Engine.Actor' (0x00007FF3DC2327F0) Class 'Class'>
+level actors: Counter({'BP_WB_Sewer_Entry_C': 5})
+comp None : BP_WB_Sewer_Exit_C
+comp Decal : DecalComponent rel=<Struct 'Vector' (0x000001E7E0649F00) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Rotator' (0x000001E7E0649F18) {pitch: 90.000000, yaw: 0.000000, roll: 0.000000}> <Struct 'Vector' (0x000001E7E0649F30) {x: -0.483645, y: 0.258177, z: 0.258177}> parent=None
+comp Arrow : ArrowComponent rel=<Struct 'Vector' (0x000001E13A620180) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Rotator' (0x000001E13A620198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> <Struct 'Vector' (0x000001E13A6201B0) {x: 1.000000, y: 1.000000, z: 1.000000}> parent=None
+comp Arrow : ArrowComponent rel=<Struct 'Vector' (0x000001E13A620180) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Rotator' (0x000001E13A620198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> <Struct 'Vector' (0x000001E13A6201B0) {x: 1.000000, y: 1.000000, z: 1.000000}> parent=None
+comp Billboard : BillboardComponent rel=<Struct 'Vector' (0x000001E13A62CC80) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Rotator' (0x000001E13A62CC98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> <Struct 'Vector' (0x000001E13A62CCB0) {x: 0.500000, y: 0.500000, z: 0.500000}> parent=None
+comp Billboard : BillboardComponent rel=<Struct 'Vector' (0x000001E13A62CC80) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Rotator' (0x000001E13A62CC98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> <Struct 'Vector' (0x000001E13A62CCB0) {x: 0.500000, y: 0.500000, z: 0.500000}> parent=None
+comp Decal : DecalComponent rel=<Struct 'Vector' (0x000001E7E0649F00) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Rotator' (0x000001E7E0649F18) {pitch: 90.000000, yaw: 0.000000, roll: 0.000000}> <Struct 'Vector' (0x000001E7E0649F30) {x: -0.483645, y: 0.258177, z: 0.258177}> parent=None
+comp Box : BoxComponent shape coll=Custom rel=<Struct 'Vector' (0x000001E13A62E880) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Rotator' (0x000001E13A62E898) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> <Struct 'Vector' (0x000001E13A62E8B0) {x: 2.000000, y: 2.000000, z: 2.000000}> parent=None
+comp Box : BoxComponent shape coll=Custom rel=<Struct 'Vector' (0x000001E13A62E880) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Rotator' (0x000001E13A62E898) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> <Struct 'Vector' (0x000001E13A62E8B0) {x: 2.000000, y: 2.000000, z: 2.000000}> parent=None
+comp Capsule : CapsuleComponent shape coll=NoCollision rel=<Struct 'Vector' (0x000001E13A628D80) {x: 0.000000, y: 0.000000, z: 90.000000}> <Struct 'Rotator' (0x000001E13A628D98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> <Struct 'Vector' (0x000001E13A628DB0) {x: 1.000000, y: 1.000000, z: 1.000000}> parent=None
+comp Capsule : CapsuleComponent shape coll=NoCollision rel=<Struct 'Vector' (0x000001E13A628D80) {x: 0.000000, y: 0.000000, z: 90.000000}> <Struct 'Rotator' (0x000001E13A628D98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> <Struct 'Vector' (0x000001E13A628DB0) {x: 1.000000, y: 1.000000, z: 1.000000}> parent=None
+comp DefaultSceneRoot : SceneComponent rel=<Struct 'Vector' (0x000001E205044380) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Rotator' (0x000001E205044398) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> <Struct 'Vector' (0x000001E2050443B0) {x: 1.000000, y: 1.000000, z: 1.000000}> parent=None
+
+== EventGraph
+  EventGraph.K2Node_Event_0 [AddEvent|EventBeginPlay] OutputDelegate ; then
+  EventGraph.K2Node_Event_1 [AddEvent|Collision|EventActorBeginOverlap] OutputDelegate ; then ; OtherActor
+  EventGraph.K2Node_Event_2 [AddEvent|EventTick] OutputDelegate ; then ; DeltaSeconds
+  EventGraph.K2Node_VariableGet_0 [|GetCapsule] Capsule->K2Node_CallFunction_7
+  EventGraph.K2Node_CallFunction_6 [Transformation|SetActorLocation] execute->K2Node_Event_3 ; self->K2Node_Knot_0 ; NewLocation->K2Node_CallFunction_7 ; bSweep ; bTeleport ; then->K2Node_Knot_2 ; SweepHitResult ; ReturnValue
+  EventGraph.K2Node_CallFunction_7 [Transformation|GetWorldLocation] self->K2Node_VariableGet_0 ; ReturnValue->K2Node_CallFunction_6
+  EventGraph.K2Node_Knot_0 [|RerouteNode] InputPin->K2Node_Knot_1 ; OutputPin->K2Node_CallFunction_6,K2Node_VariableGet_1
+  EventGraph.K2Node_Knot_1 [|RerouteNode] InputPin->K2Node_Event_3 ; OutputPin->K2Node_Knot_0
+  EventGraph.K2Node_Event_3 [AddEvent|EventOnInteract] OutputDelegate ; then->K2Node_CallFunction_6 ; Player->K2Node_Knot_1
+  EventGraph.K2Node_CallFunction_1 [Game|GetStreamingLevel] PackageName ; ReturnValue->K2Node_VariableSet_1
+  EventGraph.K2Node_VariableSet_1 [|SetbShouldBeVisible] execute->K2Node_IfThenElse_0 ; bShouldBeVisible ; self->K2Node_CallFunction_1 ; then->K2Node_VariableSet_0 ; Output_Get
+  EventGraph.K2Node_CallFunction_3 [Game|GetStreamingLevel] PackageName ; ReturnValue->K2Node_VariableSet_0
+  EventGraph.K2Node_VariableSet_0 [|SetbShouldBeVisible] execute->K2Node_VariableSet_1 ; bShouldBeVisible ; self->K2Node_CallFunction_3 ; then ; Output_Get
+  EventGraph.K2Node_IfThenElse_0 [Utilities|FlowControl|Branch] execute->K2Node_Knot_2 ; Condition->K2Node_CallFunction_0 ; then->K2Node_VariableSet_1 ; else
+  EventGraph.K2Node_CallFunction_0 [Pawn|IsLocallyControlled] self->K2Node_VariableGet_1 ; ReturnValue->K2Node_IfThenElse_0
+  EventGraph.K2Node_VariableGet_1 [|GetInstigator] self->K2Node_Knot_0 ; Instigator->K2Node_CallFunction_0
+  EventGraph.K2Node_Knot_2 [|RerouteNode] InputPin->K2Node_CallFunction_6 ; OutputPin->K2Node_IfThenElse_0
+
+== UserConstructionScript
+  UserConstructionScript.K2Node_FunctionEntry_0 [|ConstructionScript] then

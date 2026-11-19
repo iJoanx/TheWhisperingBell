@@ -1,0 +1,21 @@
+attach Capsule -> ShaftAnchor: True
+attach Ladder -> ShaftAnchor: True
+defaults: Capsule rel=<Struct 'Vector' (0x000001E34BC34780) {x: 0.000000, y: 0.000000, z: 90.000000}> Ladder rel=<Struct 'Vector' (0x000001E596880180) {x: 0.000000, y: 0.000000, z: 0.000000}>
+add var: None
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\140152_job606.py", line 44, in <module>
+    log("instance editable: %s" % call('set_variable_instance_editable', {'blueprint': {'refPath': P}, 'name': 'Shaft', 'instance_editable': True}))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_lib\h.py", line 7, in call
+    if inspect.iscoroutine(r): r = asyncio.new_event_loop().run_until_complete(r)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\Python3\Win64\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python\toolset_registry\_registry_interface.py", line 195, in execute_tool
+    raise ToolsetToolInvocationError(error)
+toolset_registry._registry_interface.ToolsetToolInvocationError: Function "set_variable_instance_editable", input param "variable_name" is required by the function input schema Json, but is missing from the incoming function input params Json.
+Function schema Json -
+{"type":"object","properties":{"blueprint":{"type":"object","title":"/Script/Engine.Blueprint","description":"Represents a reference to a UObject or UClass.","properties":{"refPath":{"type":"string","description":"The reference stored as a soft path string."}},"required":["refPath"]},"variable_name":{"type":"string"},"instance_editable":{"type":"boolean"}},"required":["blueprint","variable_name","instance_editable"]}
+Function input params Json -
+{"blueprint":{"refPath":"/Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry.BP_WB_Sewer_Entry"},"name":"Shaft","instance_editable":true}

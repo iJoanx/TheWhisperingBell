@@ -1,0 +1,7 @@
+SM_Towers_Towers_00: 6 rings -> 4 pieces, slices at heights [0, 1398, 1472, 1864, 2054]
+SM_Towers_Towers_01: 6 rings -> 3 pieces, slices at heights [0, 1384, 1458, 2399]
+SM_Towers_Towers_02: 6 rings -> 4 pieces, slices at heights [0, 1626, 1652, 2047, 2611]
+SM_Towers_Towers_03: 6 rings -> 4 pieces, slices at heights [0, 2162, 2238, 2331, 3195]
+
+towers rebuilt: 142 of 142; pieces per tower: {3: 87, 4: 55}; problems: 0
+(not saved)

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\122712_job583.py", line 13, in <module>
+    AU = unreal.GeometryScript_AssetUtils; SEL = unreal.GeometryScript_MeshSelection; ED = unreal.GeometryScript_MeshBasicEdit
+                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'unreal' has no attribute 'GeometryScript_MeshBasicEdit'

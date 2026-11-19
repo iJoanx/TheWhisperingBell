@@ -1,0 +1,11 @@
+bp: ['/Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry', '/Game/Sewers/BP_SewerNode', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Exit']
+ladder meshes: ['/Game/Level/Houses/Alley/HouseStairs_Ladder', '/Game/Level/WhisperingBell/Meshes/Interactable/Ladder_S', '/Game/Level/WhisperingBell/Meshes/Interactable/Ladder_L', '/Game/Sewers/Meshes/SM_Ladder']
+  /Game/Level/Houses/Alley/HouseStairs_Ladder bounds o=<Struct 'Vector' (0x000001E4872C8B80) {x: -4348.137207, y: 3581.967651, z: 137.160440}> e=<Struct 'Vector' (0x000001E4872C8B98) {x: 111.248047, y: 38.100220, z: 137.160025}> pivot-rel min z=0.0
+  /Game/Level/WhisperingBell/Meshes/Interactable/Ladder_S bounds o=<Struct 'Vector' (0x000001E4872CF980) {x: 31.908766, y: -0.000019, z: 116.204964}> e=<Struct 'Vector' (0x000001E4872CF998) {x: 29.051241, y: 38.100021, z: 116.204964}> pivot-rel min z=0.0
+  /Game/Level/WhisperingBell/Meshes/Interactable/Ladder_L bounds o=<Struct 'Vector' (0x000001E4872CBE00) {x: -39.469315, y: 0.000025, z: 146.447159}> e=<Struct 'Vector' (0x000001E4872CBE18) {x: 36.611794, y: 38.100029, z: 146.447159}> pivot-rel min z=0.0
+  /Game/Sewers/Meshes/SM_Ladder bounds o=<Struct 'Vector' (0x000001E4872C6680) {x: -0.000006, y: -0.000002, z: 295.000000}> e=<Struct 'Vector' (0x000001E4872C6698) {x: 49.999994, y: 0.000010, z: 295.000000}> pivot-rel min z=0.0
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\134534_job600.py", line 20, in <module>
+    log("parent class: %s" % bp.get_editor_property('parent_class'))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' on 'Blueprint'

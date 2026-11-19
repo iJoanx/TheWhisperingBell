@@ -1,0 +1,62 @@
+SM_Towers_Towers_00: wall r=977 to 72% height, roof slices=2; shapes=3
+SM_Towers_Towers_01: wall r=514 to 61% height, roof slices=1; shapes=2
+SM_Towers_Towers_02: wall r=547 to 63% height, roof slices=2; shapes=3
+SM_Towers_Towers_03: wall r=1455 to 70% height, roof slices=2; shapes=3
+SM_Towers_Towers_04: wall r=637 to 60% height, roof slices=2; shapes=3
+SM_Towers_Towers_05: wall r=549 to 64% height, roof slices=2; shapes=3
+SM_Towers_Towers_06: wall r=133 to 85% height, roof slices=2; shapes=3
+SM_Towers_Towers_07: wall r=133 to 87% height, roof slices=2; shapes=3
+SM_Towers_Towers_09: wall r=465 to 66% height, roof slices=2; shapes=3
+SM_Towers_Towers_100: wall r=508 to 64% height, roof slices=2; shapes=3
+SM_Towers_Towers_102: wall r=417 to 67% height, roof slices=2; shapes=3
+SM_Towers_Towers_105: wall r=408 to 70% height, roof slices=2; shapes=3
+SM_Towers_Towers_111: wall r=621 to 69% height, roof slices=2; shapes=3
+SM_Towers_Towers_112: wall r=551 to 63% height, roof slices=2; shapes=3
+SM_Towers_Towers_113: wall r=551 to 63% height, roof slices=2; shapes=3
+SM_Towers_Towers_122: wall r=380 to 69% height, roof slices=2; shapes=3
+SM_Towers_Towers_125: wall r=511 to 73% height, roof slices=2; shapes=3
+SM_Towers_Towers_130: wall r=252 to 74% height, roof slices=2; shapes=3
+SM_Towers_Towers_131: wall r=252 to 74% height, roof slices=2; shapes=3
+SM_Towers_Towers_132: wall r=458 to 68% height, roof slices=2; shapes=3
+SM_Towers_Towers_134: wall r=248 to 82% height, roof slices=2; shapes=3
+SM_Towers_Towers_136: wall r=248 to 82% height, roof slices=2; shapes=3
+SM_Towers_Towers_140: wall r=514 to 61% height, roof slices=2; shapes=3
+SM_Towers_Towers_141: wall r=513 to 61% height, roof slices=2; shapes=3
+SM_Towers_Towers_24: wall r=417 to 68% height, roof slices=2; shapes=3
+SM_Towers_Towers_33: wall r=463 to 61% height, roof slices=2; shapes=3
+SM_Towers_Towers_34: wall r=1017 to 72% height, roof slices=2; shapes=3
+SM_Towers_Towers_41: wall r=243 to 79% height, roof slices=2; shapes=3
+SM_Towers_Towers_49: wall r=814 to 52% height, roof slices=2; shapes=3
+SM_Towers_Towers_51: wall r=502 to 66% height, roof slices=2; shapes=3
+SM_Towers_Towers_52: wall r=259 to 81% height, roof slices=2; shapes=3
+SM_Towers_Towers_54: wall r=1023 to 72% height, roof slices=2; shapes=3
+SM_Towers_Towers_55: wall r=560 to 61% height, roof slices=2; shapes=3
+SM_Towers_Towers_56: wall r=1023 to 72% height, roof slices=2; shapes=3
+SM_Towers_Towers_57: wall r=561 to 61% height, roof slices=2; shapes=3
+SM_Towers_Towers_58: wall r=745 to 54% height, roof slices=2; shapes=3
+SM_Towers_Towers_59: wall r=328 to 75% height, roof slices=2; shapes=3
+SM_Towers_Towers_60: wall r=580 to 60% height, roof slices=2; shapes=3
+SM_Towers_Towers_61: wall r=745 to 54% height, roof slices=2; shapes=3
+SM_Towers_Towers_65: wall r=581 to 60% height, roof slices=2; shapes=3
+SM_Towers_Towers_66: wall r=361 to 75% height, roof slices=2; shapes=3
+SM_Towers_Towers_68: wall r=1023 to 72% height, roof slices=2; shapes=3
+SM_Towers_Towers_69: wall r=561 to 61% height, roof slices=2; shapes=3
+SM_Towers_Towers_71: wall r=580 to 60% height, roof slices=2; shapes=3
+SM_Towers_Towers_72: wall r=1023 to 72% height, roof slices=2; shapes=3
+SM_Towers_Towers_73: wall r=560 to 61% height, roof slices=2; shapes=3
+SM_Towers_Towers_74: wall r=607 to 62% height, roof slices=2; shapes=3
+SM_Towers_Towers_75: wall r=362 to 73% height, roof slices=2; shapes=3
+SM_Towers_Towers_76: wall r=1002 to 74% height, roof slices=2; shapes=3
+SM_Towers_Towers_78: wall r=502 to 67% height, roof slices=2; shapes=3
+SM_Towers_Towers_83: wall r=448 to 69% height, roof slices=2; shapes=3
+SM_Towers_Towers_84: wall r=448 to 69% height, roof slices=2; shapes=3
+SM_Towers_Towers_87: wall r=495 to 69% height, roof slices=2; shapes=3
+SM_Towers_Towers_88: wall r=454 to 58% height, roof slices=2; shapes=3
+SM_Towers_Towers_89: wall r=427 to 59% height, roof slices=2; shapes=3
+SM_Towers_Towers_90: wall r=351 to 77% height, roof slices=2; shapes=3
+SM_Towers_Towers_97: wall r=641 to 55% height, roof slices=2; shapes=3
+
+curved roofs (more than 1 slice): 56
+towers rebuilt: 142 of 142; skipped/problems: 0
+dirty packages: 142
+(not saved)

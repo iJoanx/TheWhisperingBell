@@ -1,0 +1,14 @@
+before: Vertices count 34 max 34  RefCountSize 34  FreeSize 0  FreeMem 2kb  VtxEdges ListSize 34  Blocks Count 34  Free 0  Mem 340kb   Linked Mem 0kb
+Triangles count 56 max 56  RefCountSize 56  FreeSize 0  FreeMem 2kb
+Edges count 84 max 84  RefCountSize 84  FreeSize 0  FreeMem 2kb
+VtxNormals 0  VtxColors 0  VtxUVs 0  TriGroups 1  Attributes 1
+Closed 1  Compact 1  TopologyChangeStamp 91  MaxGroupID 1
+selection info: (<GeometryScriptMeshSelectionType.TRIANGLES: 1>, 12)
+after: Vertices count 26 max 34  RefCountSize 34  FreeSize 8  FreeMem 2kb  VtxEdges ListSize 34  Blocks Count 34  Free 0  Mem 340kb   Linked Mem 0kb
+Triangles count 44 max 56  RefCountSize 56  FreeSize 12  FreeMem 2kb
+Edges count 66 max 84  RefCountSize 84  FreeSize 18  FreeMem 2kb
+VtxNormals 0  VtxColors 0  VtxUVs 0  TriGroups 1  Attributes 1
+Closed 1  Compact 0  TopologyChangeStamp 103  MaxGroupID 1
+copy back: (<Object '/Engine/Transient.DynamicMesh_584' (0x000001B07A943400) Class 'DynamicMesh'>, <GeometryScriptOutcomePins.SUCCESS: 1>)
+full precision uvs still: True
+new bounds o=<Struct 'Vector' (0x000001B0807BE280) {x: -1910.672302, y: 23386.797852, z: 512.976730}> e=<Struct 'Vector' (0x000001B0807BE298) {x: 711.212463, y: 422.999023, z: 859.627274}> (not saved)

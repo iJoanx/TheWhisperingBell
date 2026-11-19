@@ -1,0 +1,7 @@
+SM_Ladder simple collision shapes: 0, convex: 1, complexity: <CollisionTraceFlag.CTF_USE_DEFAULT: 0>
+used by: []
+BP_WB_SW16 ladder=<Struct 'Vector' (0x000001E3D2F01230) {x: -9762.136847, y: 14362.162059, z: -1441.784177}> capsule=<Struct 'Vector' (0x000001E3D2F01230) {x: -9762.136847, y: 14362.162059, z: -1351.784177}> parent=Capsule
+BP_WB_SW14 ladder=<Struct 'Vector' (0x000001E3D2F29410) {x: 2845.565764, y: 4291.758602, z: -1397.626660}> capsule=<Struct 'Vector' (0x000001E3D2F29410) {x: 2845.565764, y: 4291.758602, z: -1307.626660}> parent=Capsule
+BP_WB_SW9 ladder=<Struct 'Vector' (0x000001E3D2F29230) {x: -11427.627464, y: -19617.148103, z: -1396.384022}> capsule=<Struct 'Vector' (0x000001E3D2F29230) {x: -11427.627464, y: -19617.148103, z: -1306.384022}> parent=Capsule
+BP_WB_SW15 ladder=<Struct 'Vector' (0x000001E3D2F00E20) {x: 2242.097552, y: -5417.169182, z: -1401.823048}> capsule=<Struct 'Vector' (0x000001E3D2F00E20) {x: 2242.097552, y: -5417.169182, z: -1311.823048}> parent=Capsule
+BP_WB_SW13 ladder=<Struct 'Vector' (0x000001E3D2F006F0) {x: -21593.021414, y: 1726.016598, z: -1506.773546}> capsule=<Struct 'Vector' (0x000001E3D2F006F0) {x: -21593.021414, y: 1726.016598, z: -1416.773546}> parent=Capsule

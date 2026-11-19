@@ -1,0 +1,40 @@
+HLOD editor setting hits:
+  \Editor\WorldPartitionEditor\Public\WorldPartitionEditorModule.h:85: virtual bool GetShowHLODsInEditor() const override;
+  \Editor\WorldPartitionEditor\Public\WorldPartitionEditorModule.h:86: virtual void SetShowHLODsInEditor(bool bInShowHLODsInEditor) override;
+  \Editor\WorldPartitionEditor\Public\WorldPartitionEditorModule.h:97: virtual bool IsHLODInEditorAllowed(UWorld* InWorld, FText* OutDisallowedReason) const override;
+  \Editor\WorldPartitionEditor\Public\WorldPartition\HLOD\HLODEditorSubsystem.h:66: UE_API bool IsHLODInEditorEnabled();
+  \Editor\WorldPartitionEditor\Public\WorldPartition\HLOD\HLODEditorSubsystem.h:67: UE_API void SetHLODInEditorEnabled(bool bInEnable);
+  \Editor\WorldPartitionEditor\Public\WorldPartition\WorldPartitionEditorSettings.h:41: UE_API bool GetShowHLODsInEditor() const;
+  \Editor\WorldPartitionEditor\Public\WorldPartition\WorldPartitionEditorSettings.h:42: UE_API void SetShowHLODsInEditor(bool bInShowHLODsInEditor);
+  \Editor\WorldPartitionEditor\Public\WorldPartition\WorldPartitionEditorSettings.h:88: bool bShowHLODsInEditor;
+  \Editor\WorldPartitionEditor\Public\WorldPartition\WorldPartitionEditorSettings.h:92: bool bShowHLODsOverLoadedRegions;
+  \Runtime\Engine\Public\WorldPartition\IWorldPartitionEditorModule.h:61: virtual bool GetShowHLODsInEditor() const = 0;
+  \Runtime\Engine\Public\WorldPartition\IWorldPartitionEditorModule.h:62: virtual void SetShowHLODsInEditor(bool bInShowHLODsInEditor) = 0;
+  \Runtime\Engine\Public\WorldPartition\IWorldPartitionEditorModule.h:73: virtual bool IsHLODInEditorAllowed(UWorld* InWorld, FText* OutDisallowedReason = nullptr) const = 0;
+
+house assets: ['/Game/Houses/Meshes/SM_Houses_5905']
+bounds o=<Struct 'Vector' (0x000001B07F6E6B80) {x: -1823.828308, y: 23386.797852, z: 512.976730}> e=<Struct 'Vector' (0x000001B07F6E6B98) {x: 798.056458, y: 422.999023, z: 859.627274}>
+export: True C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Saved\AgentExport\SM_Houses_5905.obj
+
+towers: 146 meshes, extended 0, already reach bottom 0, problems 146 (not saved)
+  problem ('SM_Towers_Towers_00', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_01', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_02', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_03', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_04', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_05', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_06', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_07', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_08', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_09', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_10', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_100', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_101', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_102', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_103', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_104', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_105', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_106', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_107', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  problem ('SM_Towers_Towers_108', "get_all_vertex_positions() required argument 'skip_gaps' (pos 2) not found")
+  already fine: []

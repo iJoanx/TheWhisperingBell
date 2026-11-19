@@ -1,0 +1,1 @@
+towers where a narrower body section exists below 60% height than the radius used: 0

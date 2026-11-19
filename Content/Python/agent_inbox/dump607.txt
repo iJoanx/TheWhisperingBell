@@ -1,0 +1,25 @@
+defaults: Capsule rel=<Struct 'Vector' (0x000001E34BC34780) {x: 0.000000, y: 0.000000, z: 90.000000}> Ladder rel=<Struct 'Vector' (0x000001E596880180) {x: 0.000000, y: 0.000000, z: 0.000000}>
+instance editable: None
+compile1: None
+types 'IsValid' -> ['Utilities|IsValid', 'Utilities|IsValid', 'Utilities|IsValid', 'Utilities|InstancedStruct|IsValid']
+types 'Shaft' -> ['Variables|Default|GetShaft']
+entry previously connected to: []
+types 'SetWorldLocationAndRotation' -> ['Transformation|SetWorldLocationAndRotation']
+types 'ShaftAnchor' -> ['Variables|Default|GetShaftAnchor']
+types 'Shaft' -> ['Variables|Default|GetShaft']
+types 'GetActorLocation' -> ['Transformation|GetActorLocation']
+types 'GetActorRotation' -> ['Transformation|GetActorRotation']
+IsValid exec outs: ['Is Valid', 'Is Not Valid']
+compile2: None
+
+== ConstructionScript
+  UserConstructionScript.K2Node_FunctionEntry_0 [|ConstructionScript] then->K2Node_MacroInstance_0
+  UserConstructionScript.K2Node_MacroInstance_0 [Utilities|IsValid] exec->K2Node_FunctionEntry_0 ; InputObject->K2Node_VariableGet_0 ; Is Valid->K2Node_CallFunction_0 ; Is Not Valid
+  UserConstructionScript.K2Node_VariableGet_0 [|GetShaft] Shaft->K2Node_MacroInstance_0
+  UserConstructionScript.K2Node_CallFunction_0 [Transformation|SetWorldLocationAndRotation] execute->K2Node_MacroInstance_0 ; self->K2Node_VariableGet_1 ; NewLocation->K2Node_CallFunction_1 ; NewRotation->K2Node_CallFunction_2 ; bSweep ; bTeleport ; then ; SweepHitResult
+  UserConstructionScript.K2Node_VariableGet_1 [|GetShaftAnchor] ShaftAnchor->K2Node_CallFunction_0
+  UserConstructionScript.K2Node_VariableGet_2 [|GetShaft] Shaft->K2Node_CallFunction_1,K2Node_CallFunction_2
+  UserConstructionScript.K2Node_CallFunction_1 [Transformation|GetActorLocation] self->K2Node_VariableGet_2 ; ReturnValue->K2Node_CallFunction_0
+  UserConstructionScript.K2Node_CallFunction_2 [Transformation|GetActorRotation] self->K2Node_VariableGet_2 ; ReturnValue->K2Node_CallFunction_0
+components: ['None', 'Box', 'Decal', 'Billboard', 'Arrow', 'ReturnPoint', 'ShaftAnchor', 'Capsule', 'Ladder', 'DefaultSceneRoot']
+(not saved)

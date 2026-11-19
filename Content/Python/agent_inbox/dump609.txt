@@ -1,0 +1,5 @@
+water actors (class, water tags, spatially loaded): count
+  ('StaticMeshActor', ('Water_Sewage', 'Water_Underside'), False) : 165
+  ('StaticMeshActor', ('Water_Sea',), False) : 1
+tagged CellTransformer_IgnoreActor on 166 actors (not saved)
+note: only actors loaded in the editor were scanned: 1596 actors loaded
