@@ -1,0 +1,18 @@
+manholes before: {'BP_WB_SW9': 'SL_405_Shaft', 'BP_WB_SW15': 'SL_423_Shaft', 'BP_WB_SW13': 'SL_428_Shaft', 'BP_WB_SW16': 'SL_420_Shaft', 'BP_WB_SW14': 'SL_023_Shaft'}
+event: /Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry.BP_WB_Sewer_Entry:EventGraph.K2Node_CustomEvent_0
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\190849_job616.py", line 40, in <module>
+    log("call in editor: %s" % setprops(ev, {'bCallInEditor': True}))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_lib\h.py", line 21, in setprops
+    def setprops(ref, d): return call('set_properties', {'instance': {'refPath': ref}, 'values': json.dumps(d)}, OBT)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_lib\h.py", line 7, in call
+    if inspect.iscoroutine(r): r = asyncio.new_event_loop().run_until_complete(r)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\Python3\Win64\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python\toolset_registry\_registry_interface.py", line 195, in execute_tool
+    raise ToolsetToolInvocationError(error)
+toolset_registry._registry_interface.ToolsetToolInvocationError: SetObjectProperties on '/Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry.BP_WB_Sewer_Entry:EventGraph.K2Node_CustomEvent_0' (K2Node_CustomEvent): the following properties could not be set: bCallInEditor

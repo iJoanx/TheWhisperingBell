@@ -1,0 +1,9 @@
+manholes before: {'BP_WB_SW9': 'SL_405_Shaft', 'BP_WB_SW15': 'SL_423_Shaft', 'BP_WB_SW13': 'SL_428_Shaft', 'BP_WB_SW16': 'SL_420_Shaft', 'BP_WB_SW14': 'SL_023_Shaft'}
+event: /Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry.BP_WB_Sewer_Entry:EventGraph.K2Node_CustomEvent_0
+set call_in_editor failed: K2Node_CustomEvent: Failed to find property 'call_in_editor' for attribute 'call_in_editor' on 'K2Node_CustomEvent'
+set b_call_in_editor failed: K2Node_CustomEvent: Failed to find property 'b_call_in_editor' for attribute 'b_call_in_editor' on 'K2Node_CustomEvent'
+props: []
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\190936_job617.py", line 45, in <module>
+    raise RuntimeError("could not set Call In Editor")
+RuntimeError: could not set Call In Editor
