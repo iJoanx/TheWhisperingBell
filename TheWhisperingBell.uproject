@@ -50,10 +50,6 @@
 		{
 			"Name": "EditorScriptingUtilities",
 			"Enabled": true
-		},
-		{
-			"Name": "FastGeoStreaming",
-			"Enabled": true
 		}
 	],
 	"TargetPlatforms": [

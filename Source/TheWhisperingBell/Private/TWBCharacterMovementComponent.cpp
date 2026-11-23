@@ -325,7 +325,7 @@ void UTWBCharacterMovementComponent::BeginPlay()
 {
 	Super::BeginPlay();
 	// Bump when the swim code changes, to confirm in the Output Log which version is running.
-	UE_LOG(LogTemp, Log, TEXT("TWB swim code v6 (listen server remote anim)"));
+	UE_LOG(LogTemp, Log, TEXT("TWB swim code v7 (remote anim on unresolved base)"));
 
 	if (UTWBWaterSubsystem* Water = GetWaterSubsystem())
 	{
@@ -395,6 +395,19 @@ void UTWBCharacterMovementComponent::TickComponent(float DeltaTime, ELevelTick T
 	// Other players' copies don't run moves: follow their replicated movement mode here instead.
 	if (IsSimulatedProxy())
 	{
+		// Standing on a floor this machine can't reference over the network (FastGeo, HLOD or other
+		// non-replicated static geometry), the engine skips SimulateMovement for them entirely: their
+		// acceleration stays zero, so the anim blueprint's "should move" fails and they slide around
+		// in the idle pose until a jump drops the base. Do the animation-relevant part of it here.
+		if (CharacterOwner->GetReplicatedBasedMovement().IsBaseUnresolved())
+		{
+			if (bNetworkMovementModeChanged)
+			{
+				ApplyNetworkMovementMode(CharacterOwner->GetReplicatedMovementMode());
+				bNetworkMovementModeChanged = false;
+			}
+			UpdateProxyAcceleration();
+		}
 		UpdateSwimCapsule();
 	}
 }
