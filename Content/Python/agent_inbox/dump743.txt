@@ -1,0 +1,12 @@
+SG: {'refPath': '/Game/Menus/SG_TWBSettings.SG_TWBSettings'}
+SG DitherIndex default = 2
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\150554_job743.py", line 31, in <module>
+    L.append("BFL: %s" % ensure_bp(BFL, "/Script/Engine.BlueprintFunctionLibrary"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\150554_job743.py", line 18, in ensure_bp
+    return T.call(T.BT, "create", {"folder_path": "/".join(path.split("/")[:-1]), "asset_name": path.split("/")[-1],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: create: Unable to create asset BFL_TWBSettings at /Game/Menus

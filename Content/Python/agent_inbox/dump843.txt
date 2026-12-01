@@ -1,0 +1,12 @@
+== BP_Master_PC roll/crouch events: 2, total nodes 161
+  K2Node_EnhancedInputAction_7 [Input|EnhancedActionEvents|EnhancedInputActionIA_Crouch] [] ['Triggered->K2Node_IfThenElse_9', 'Completed->K2Node_CallFunction_35']
+  K2Node_EnhancedInputAction_10 [Input|EnhancedActionEvents|EnhancedInputActionIA_Roll] [] ['Triggered->K2Node_CallFunction_32']
+  K2Node_IfThenElse_9 [Utilities|FlowControl|Branch] [] ['then->K2Node_CallFunction_62', 'else->K2Node_CallFunction_34']
+  K2Node_CallFunction_35 [Character|UnCrouch] [] []
+  K2Node_CallFunction_32 [|S_Roll] [] []
+  K2Node_CallFunction_62 [Character|UnCrouch] [] []
+  K2Node_CallFunction_34 [Character|Crouch] [] []
+  other roll node K2Node_CustomEvent_7 [AddEvent|Custom|S_Roll]
+  other roll node K2Node_CustomEvent_10 [AddEvent|Custom|MC_Roll]
+  other roll node K2Node_CallFunction_33 [|MC_Roll]
+== CBP_PC_Hope roll/crouch events: 0, total nodes 95

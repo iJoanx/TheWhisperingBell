@@ -1,0 +1,18 @@
+==== SM_Towers_Towers_119
+build: use_full_precision_u_vs=True, use_high_precision_tangent_basis=False, recompute_normals=False, recompute_tangents=True, remove_degenerates=False, use_mikk_t_space=True, generate_lightmap_u_vs=False, src_lightmap_index=0, dst_lightmap_index=6
+vertex instances 474  uv channels 6
+UV0 unique 148  x[-0.0227..12.0227] y[-6.0000..1.0000] top [((1.0, 1.0), 96), ((0.5, 0.0), 9), ((0.75, 1.0), 6), ((1.5, 1.0), 6), ((2.25, 1.0), 6), ((3.0, 1.0), 6), ((3.75, 1.0), 6), ((4.5, 1.0), 6)]
+UV1 unique 3  x[0.0000..0.0000] y[-1.0000..1.0000] top [((0.0, 1.0), 240), ((0.0, -1.0), 138), ((0.0, 0.0), 96)]
+UV2 unique 2  x[0.0000..1.0000] y[-99999.0000..-99999.0000] top [((0.0, -99999.0), 378), ((1.0, -99999.0), 96)]
+UV3 unique 2  x[0.0000..23989.0000] y[1.0000..1.0000] top [((0.0, 1.0), 378), ((23989.0, 1.0), 96)]
+UV4 unique 2  x[0.0000..163840.0000] y[-11.0000..0.0000] top [((0.0, 0.0), 378), ((163840.0, -11.0), 96)]
+UV5 unique 1  x[50.0000..50.0000] y[0.4920..0.4920] top [((50.0, 0.492), 474)]
+==== SM_Houses_5998
+build: use_full_precision_u_vs=True, use_high_precision_tangent_basis=False, recompute_normals=False, recompute_tangents=True, remove_degenerates=False, use_mikk_t_space=True, generate_lightmap_u_vs=False, src_lightmap_index=0, dst_lightmap_index=6
+vertex instances 132  uv channels 6
+UV0 unique 16  x[0.0000..4.0000] y[-3.0000..1.0000] top [((1.0, 1.0), 38), ((0.0, 1.0), 28), ((4.0, 1.0), 16), ((0.0, 0.0), 12), ((1.0, -2.0), 8), ((4.0, -3.0), 8), ((0.0, -2.0), 4), ((4.0, 0.0), 4)]
+UV1 unique 9  x[0.0000..3.0000] y[-4.0000..1.0000] top [((0.0, 1.0), 48), ((0.0, -4.0), 24), ((0.0, -3.0), 12), ((0.0, -1.0), 12), ((0.0, 0.0), 12), ((2.0, -1.0), 6), ((3.0, -1.0), 6), ((2.0, 0.0), 6)]
+UV2 unique 2  x[0.0000..1.0000] y[1.0000..1.0000] top [((0.0, 1.0), 108), ((1.0, 1.0), 24)]
+UV3 unique 3  x[0.0000..262143.0000] y[-261631.0000..1.0000] top [((0.0, 1.0), 120), ((0.0, -261631.0), 6), ((262143.0, -510.0), 6)]
+UV4 unique 4  x[0.0000..262143.0000] y[-3.0000..1.0000] top [((0.0, 0.0), 72), ((0.0, 1.0), 36), ((0.0, -3.0), 18), ((262143.0, -3.0), 6)]
+UV5 unique 1  x[34.0000..34.0000] y[0.4920..0.4920] top [((34.0, 0.492), 132)]

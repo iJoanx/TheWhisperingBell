@@ -1,0 +1,10 @@
+existing: ['Root', 'Black', 'Center', 'Bell']
+bell size: call() takes at most 0 arguments (2 given)
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\173157_job798.py", line 281, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(LD, "EventGraph"), "code": TICK})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: AssertionError: The node could not be created / Utilities|Operators|Modulo does not exist
+  in: (bind dots (% (Math|Float|Truncate (* 2.0 t)) 4))
+  in: (event UserInterface|EventTick)

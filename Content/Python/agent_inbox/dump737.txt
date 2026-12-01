@@ -1,0 +1,58 @@
+nodes in ApplySewerView: 86
+K2Node_CallFunction_63 'NOT Boolean'
+    A -> []
+    ReturnValue -> []
+K2Node_CallFunction_67 'NOT Boolean'
+    A -> []
+    ReturnValue -> []
+K2Node_CallFunction_68 'SetVisibility'
+    execute -> []
+    self -> []
+    bNewVisibility -> ['K2Node_CallFunction_21.ReturnValue']
+    bPropagateToChildren -> []
+    then -> []
+K2Node_CallFunction_70 'SetVisibility'
+    execute -> []
+    self -> []
+    bNewVisibility -> ['K2Node_CallFunction_21.ReturnValue']
+    bPropagateToChildren -> []
+    then -> []
+K2Node_CallFunction_74 'NOT Boolean'
+    A -> []
+    ReturnValue -> []
+K2Node_CallFunction_78 'NOT Boolean'
+    A -> []
+    ReturnValue -> []
+K2Node_CallFunction_32 'NOT Boolean'
+    A -> ['K2Node_FunctionEntry_0.InSewer']
+    ReturnValue -> ['K2Node_CallFunction_33.bNewActorEnableCollision']
+K2Node_CallFunction_28 'NOT Boolean'
+    A -> ['K2Node_FunctionEntry_0.InSewer']
+    ReturnValue -> ['K2Node_CallFunction_29.bNewActorEnableCollision']
+K2Node_CallFunction_24 'SetVisibility'
+    execute -> ['K2Node_MacroInstance_36.LoopBody']
+    self -> ['K2Node_MacroInstance_36.Array Element']
+    bNewVisibility -> ['K2Node_CallFunction_21.ReturnValue']
+    bPropagateToChildren -> []
+    then -> []
+K2Node_CallFunction_22 'SetVisibility'
+    execute -> ['K2Node_MacroInstance_35.LoopBody']
+    self -> ['K2Node_MacroInstance_35.Array Element']
+    bNewVisibility -> ['K2Node_CallFunction_21.ReturnValue']
+    bPropagateToChildren -> []
+    then -> []
+K2Node_CallFunction_21 'NOT Boolean'
+    A -> ['K2Node_FunctionEntry_0.InSewer']
+    ReturnValue -> ['K2Node_CallFunction_22.bNewVisibility', 'K2Node_CallFunction_68.bNewVisibility', 'K2Node_CallFunction_70.bNewVisibility', 'K2Node_CallFunction_24.bNewVisibility', 'K2Node_CallFunction_54.bNewVisibility']
+K2Node_CallFunction_17 'NOT Boolean'
+    A -> ['K2Node_FunctionEntry_0.InSewer']
+    ReturnValue -> ['K2Node_CallFunction_18.bNewHidden']
+K2Node_CallFunction_54 'SetVisibility'
+    execute -> []
+    self -> []
+    bNewVisibility -> ['K2Node_CallFunction_21.ReturnValue']
+    bPropagateToChildren -> []
+    then -> []
+UseEntry nodes: 23
+EventGraph nodes: 13
+BlueprintEditorLibrary.compile_blueprint ok, status=<BlueprintStatus.BS_ERROR: 2>

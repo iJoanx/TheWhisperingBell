@@ -1,0 +1,31 @@
+BlueprintGraphPinLibrary: acquire_editor_element_handle, break_pin_links, break_single_pin_link, call_method, can_create_connection, cast, get_class, get_default_object, get_editor_property, get_fname, get_full_name, get_name, get_outer, get_outermost, get_owning_node, get_package, get_path_name, get_pin_direction, get_pin_name, get_pin_type, get_pin_type_as_json_schema, get_pin_type_display_string, get_pin_value, get_typed_outer, get_world, is_editor_property_overridden, is_package_external, is_same_native_pin, is_valid, list_connected_pins, modify, rename, reset_editor_property, set_editor_properties, set_editor_property, set_pin_value, static_class, try_create_connection
+pin type: <class 'BlueprintGraphPin'>
+pin dir: assign, break_pin_links, break_single_pin_link, can_create_connection, cast, copy, export_text, get_editor_property, get_owning_node, get_pin_direction, get_pin_name, get_pin_type, get_pin_type_as_json_schema, get_pin_type_display_string, get_pin_value, import_text, is_same_native_pin, is_valid, list_connected_pins, set_editor_properties, set_editor_property, set_pin_value, static_struct, to_dict, to_tuple, try_create_connection
+  execute dir=<EdGraphPinDirection.EGPD_INPUT: 0> type=Exec
+  ActorClass dir=<EdGraphPinDirection.EGPD_INPUT: 0> type=Actor Class Reference
+  Tag dir=<EdGraphPinDirection.EGPD_INPUT: 0> type=Name
+  then dir=<EdGraphPinDirection.EGPD_OUTPUT: 1> type=Exec
+  OutActors dir=<EdGraphPinDirection.EGPD_OUTPUT: 1> type=Array of Actor Object References
+  try break_pin_links(pin) -> True
+  try break_single_pin_link: break_single_pin_link() required argument 'other' (pos 2) not found
+  try get_class: descriptor 'get_class' for '_ObjectBase' objects doesn't apply to a 'BlueprintGraphPin' object
+  try get_default_object: BlueprintGraphPinLibrary.get_default_object() takes no arguments (1 given)
+  try get_editor_property: descriptor 'get_editor_property' for '_ObjectBase' objects doesn't apply to a 'BlueprintGraphPin' object
+  try get_fname: descriptor 'get_fname' for '_ObjectBase' objects doesn't apply to a 'BlueprintGraphPin' object
+  try get_full_name: descriptor 'get_full_name' for '_ObjectBase' objects doesn't apply to a 'BlueprintGraphPin' object
+  try get_name: descriptor 'get_name' for '_ObjectBase' objects doesn't apply to a 'BlueprintGraphPin' object
+  try get_outer: descriptor 'get_outer' for '_ObjectBase' objects doesn't apply to a 'BlueprintGraphPin' object
+  try get_outermost: descriptor 'get_outermost' for '_ObjectBase' objects doesn't apply to a 'BlueprintGraphPin' object
+  try get_owning_node(pin) -> <Object '/Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry.BP_WB_Sewer_Entry:ApplySewerView.K2Node_CallFunction_62' (0x0000020E99469C00) Class 'K2Node_CallFunction'>
+  try get_package: descriptor 'get_package' for '_ObjectBase' objects doesn't apply to a 'BlueprintGraphPin' object
+  try get_path_name: descriptor 'get_path_name' for '_ObjectBase' objects doesn't apply to a 'BlueprintGraphPin' object
+  try get_pin_direction(pin) -> <EdGraphPinDirection.EGPD_INPUT: 0>
+  try get_pin_name(pin) -> Tag
+  try get_pin_type(pin) -> <Struct 'EdGraphPinType' (0x00000212A5966350) {}>
+  try get_pin_type_as_json_schema(pin) -> {
+	"type": "string"
+}
+  try get_pin_type_display_string(pin) -> Name
+  try get_pin_value(pin) -> RDL_Sewers
+  try get_typed_outer: descriptor 'get_typed_outer' for '_ObjectBase' objects doesn't apply to a 'BlueprintGraphPin' object
+  try get_world: descriptor 'get_world' for '_ObjectBase' objects doesn't apply to a 'BlueprintGraphPin' object

@@ -1,0 +1,6 @@
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\173047_job797.py", line 250, in <module>
+    T.call(T.UMG, "ToggleWidgetAsVariable", {"widgetBlueprint": LDR, "widget": T.ref(LB + w), "bIsVariable": True})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: ToggleWidgetAsVariable: Parameter error: /Game/Menus/WB_Loading.WB_Loading:WidgetTree.LoadingText is not valid Widget for property 'Widget'.

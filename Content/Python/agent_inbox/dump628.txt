@@ -1,0 +1,3 @@
+meshes under /Game/Houses: 12853; folders: [('/Game/Houses/Meshes', 12853)]
+name patterns: [('SM_Houses', 11343), ('SM_Houses_Irregular', 1367), ('SM_Towers_Towers', 142), ('Towers_Mount', 1)]
+towers 143, house/block meshes 12710

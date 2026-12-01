@@ -1,0 +1,46 @@
+# /Game/Menus/DayButton
+
+## GRAPH EventGraph
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'SetText (Text)'
+    in  execute -> K2Node_Event_0.then
+    in  self -> K2Node_VariableGet_2.DayText
+    in  InText -> K2Node_CallFunction_35.ReturnValue
+- K2Node_Event_0 [K2Node_Event] 'Event PreConstruct'
+    out then -> K2Node_CallFunction_1.execute
+- K2Node_VariableGet_2 [K2Node_VariableGet] 'Get DayText'
+    out DayText -> K2Node_CallFunction_1.self
+- K2Node_Event_1 [K2Node_Event] 'Event Construct'
+- K2Node_CallFunction_35 [K2Node_CallFunction] 'To Text (String)'
+    in  InString -> K2Node_CallFunction_34.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_1.InText
+- K2Node_VariableGet_1 [K2Node_VariableGet] 'Get ButtonNumber'
+    out ButtonNumber = 0 -> K2Node_CallFunction_34.InInt, K2Node_CallDelegate_3.ButtonNumber
+- K2Node_CallFunction_34 [K2Node_CallFunction] 'To String (Integer)'
+    in  InInt = 0 -> K2Node_VariableGet_1.ButtonNumber
+    out ReturnValue -> K2Node_CallFunction_35.InString
+- K2Node_Event_2 [K2Node_Event] 'Event Tick'
+- K2Node_ComponentBoundEvent_0 [K2Node_ComponentBoundEvent] 'On Clicked (DayButton)'
+    out then -> K2Node_CallDelegate_3.execute
+- K2Node_CallDelegate_3 [K2Node_CallDelegate] 'Call On Clicked'
+    in  execute -> K2Node_ComponentBoundEvent_0.then
+    in  ButtonNumber -> K2Node_VariableGet_1.ButtonNumber
+
+## GRAPH OnClicked
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'OnClicked'
+
+## GRAPH BndEvt__DayButton_DayButton_K2Node_ComponentBoundEvent_0_OnButtonClickedEvent__DelegateSignature
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'BndEvt__DayButton_DayButton_K2Node_ComponentBoundEvent_0_OnButtonClickedEvent__DelegateSignature'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph Day Button'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH PreConstruct
+- K2Node_SetVariableOnPersistentFrame_0 [K2Node_SetVariableOnPersistentFrame] 'K2Node_SetVariableOnPersistentFrame'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  K2Node_Event_IsDesignTime -> K2Node_FunctionEntry_0.IsDesignTime
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'PreConstruct'
+    out then -> K2Node_SetVariableOnPersistentFrame_0.execute
+    out IsDesignTime = false -> K2Node_SetVariableOnPersistentFrame_0.K2Node_Event_IsDesignTime
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph Day Button'
+    in  execute -> K2Node_SetVariableOnPersistentFrame_0.then

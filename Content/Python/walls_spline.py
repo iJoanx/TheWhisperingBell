@@ -17,8 +17,9 @@ the same tower's other wall door - through the tower to the next stretch of wall
 the teleport (UseDoor(Player); in The Whispering Bell, BPI_Interactable's OnInteract calls it), using
 the lists DoorBoxes (the door meshes) / DoorTargets this script fills in.
     Door Rotations  : optional, one entry per door (index N = TowerDoors_N): turns that door's
-                      picture around its own centre (yaw / pitch / roll, degrees) to adjust how it
-                      is projected onto the tower; only the doors are redone while you drag
+                      picture around its own centre (yaw / pitch / roll, degrees) on top of the
+                      automatic alignment (each door already turns to face square out of the
+                      tower face it sits on - DOOR_AUTO_ALIGN); only the doors are redone while you drag
 
 Setup (once):   py import importlib, walls_spline; importlib.reload(walls_spline); walls_spline.make_blueprint()
 Live updates:   started by init_unreal.py at editor start  (or walls_spline.start())
@@ -240,7 +241,78 @@ def _tower_yaw(pts, i, closed, path):
         turn = abs((_yaw(us[1]) - _yaw(us[0]) + 180.0) % 360.0 - 180.0)
         if turn > SQUARE_TURN_DEG:
             yaw += 45.0
+    elif ROUND_FACE_FIT:
+        fit = _face_fit_yaw(path, us, yaw)
+        if fit is not None:
+            yaw = fit
     return yaw
+
+
+ROUND_FACE_FIT = True     # round (many-sided) towers turn so every wall meets the middle of a flat face
+_FACES = {}
+
+
+def _face_angles(path):
+    """Directions (degrees, tower space) the tower's flat side faces look out along - one per
+    face, cached. None if the tower has fewer than 5 sides (or no mesh)."""
+    if path in _FACES:
+        return _FACES[path]
+    tris = _tower_tris(path) if path else []
+    if not tris:
+        _FACES[path] = None
+        return None
+    cx = sum(t[k][0] for t in tris for k in range(3)) / (3.0 * len(tris))
+    cy = sum(t[k][1] for t in tris for k in range(3)) / (3.0 * len(tris))
+    bins = {}
+    for a, b, c in tris:
+        u = [b[j] - a[j] for j in range(3)]
+        v = [c[j] - a[j] for j in range(3)]
+        n = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+        ln = math.sqrt(sum(x * x for x in n))
+        if ln < 1e-6 or abs(n[2]) / ln > 0.3:
+            continue                                 # roofs, floors, sloped bits
+        mx, my = (a[0] + b[0] + c[0]) / 3.0 - cx, (a[1] + b[1] + c[1]) / 3.0 - cy
+        if n[0] * mx + n[1] * my < 0:
+            n = (-n[0], -n[1], n[2])                 # outward
+        if math.hypot(mx, my) < 50.0:
+            continue
+        ang = round(math.degrees(math.atan2(n[1], n[0])) * 2.0) / 2.0 % 360.0
+        bins[ang] = bins.get(ang, 0.0) + ln * 0.5
+    if not bins:
+        _FACES[path] = None
+        return None
+    big = max(bins.values())
+    # merge neighbouring bins (within 2 deg) and keep the real sides (not trims / small details)
+    angs = []
+    for ang in sorted(bins, key=lambda x: -bins[x]):
+        if bins[ang] < big * 0.15:
+            break
+        if all(abs((ang - o + 180.0) % 360.0 - 180.0) > 2.0 for o in angs):
+            angs.append(ang)
+    _FACES[path] = sorted(angs) if len(angs) >= 5 else None
+    return _FACES[path]
+
+
+def _face_fit_yaw(path, us, near):
+    """Tower yaw (degrees) for which every wall direction in us points as straight as possible at
+    the middle of a face (worst wall first, then the total); ties go to the yaw nearest 'near'."""
+    faces = _face_angles(path)
+    if not faces:
+        return None
+    dirs = [_yaw(u) for u in us]
+    step = 360.0 / len(faces)
+    best = None
+    k = 0
+    while k * 0.25 < step:
+        y = near + k * 0.25 - step * 0.5
+        errs = []
+        for d in dirs:
+            errs.append(min(abs((d - (y + f) + 180.0) % 360.0 - 180.0) for f in faces))
+        key = (round(max(errs), 2), round(sum(e * e for e in errs), 2), abs(y - near))
+        if best is None or key < best[0]:
+            best = (key, y)
+        k += 1
+    return best[1]
 
 
 def _neighbours(pts, i, closed):
@@ -832,7 +904,7 @@ def rebuild(actor):
                                   rotation=unreal.Rotator(roll=0, pitch=0, yaw=yaws[i]))
             per_mesh.setdefault(path, []).append(xf)
             # a door where each of this spline's walls meets the tower, at wall-walk level
-            for j, seg in (((i - 1) % n_pts, (i - 1) % n_pts), ((i + 1) % n_pts, i)):
+            for j, seg, side in (((i - 1) % n_pts, (i - 1) % n_pts, -1.0), ((i + 1) % n_pts, i, 1.0)):
                 if not closed and (j < 0 or j >= n_pts or (j == n_pts - 1 and i == 0) or (j == 0 and i == n_pts - 1)):
                     continue
                 if j == i or seg >= segs or skips[seg]:
@@ -840,8 +912,10 @@ def rebuild(actor):
                 q = pts[j]
                 L = math.hypot(q[0] - p[0], q[1] - p[1])
                 if L > 1.0:
-                    doors.append((path, xf, yaws[i], p, ((q[0] - p[0]) / L, (q[1] - p[1]) / L), i,
-                                  (q[2] - p[2]) / L))
+                    du = ((q[0] - p[0]) / L, (q[1] - p[1]) / L)
+                    off = side * _walk_centre()          # sideways to the middle of the wall walk
+                    pc = (p[0] - du[1] * off, p[1] + du[0] * off, p[2])
+                    doors.append((path, xf, yaws[i], pc, du, i, (q[2] - p[2]) / L))
     _place_towers(actor, per_mesh)
     try:
         _place_doors(actor, doors)
@@ -865,6 +939,8 @@ DOOR_LIFT = 1.5           # cm the picture sits off the tower surface (no flicke
 DOOR_TEX = ROOT + "/T_TowerDoor"
 DOOR_MAT = ROOT + "/M_TowerDoor"
 DOOR_COMP_PREFIX = "TowerDoors_"
+DOOR_AUTO_ALIGN = True    # turn each door to face square out of the tower face it sits on (Door Rotations add on top)
+DOOR_AUTO_MAX = 75.0      # degrees: faces turned further than this from the wall are left as they are
 _TRIS = {}
 
 
@@ -980,6 +1056,56 @@ def _door_patch(path, dl, c0, z0):
     return polys, (front or 0.0)
 
 
+def _face_normal(path, dl, c0, z0):
+    """Average outward (horizontal) direction of the tower faces the door is cut from, in tower
+    space, weighted by how much of each face the door covers - or None."""
+    el = (-dl[1], dl[0], 0.0)
+    d3 = (dl[0], dl[1], 0.0)
+    cd = c0[0] * dl[0] + c0[1] * dl[1]
+    ce = c0[0] * el[0] + c0[1] * el[1]
+    sx = sy = 0.0
+    for a, b, c in _tower_tris(path):
+        u = [b[j] - a[j] for j in range(3)]
+        v = [c[j] - a[j] for j in range(3)]
+        nrm = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+        ln = math.sqrt(sum(x * x for x in nrm))
+        if ln < 1e-6 or abs(nrm[0] * d3[0] + nrm[1] * d3[1]) / ln < 0.25:
+            continue
+        poly = [a, b, c]
+        for n, dd in ((d3, cd), (el, ce - DOOR_W * 0.5), ((-el[0], -el[1], 0.0), -ce - DOOR_W * 0.5),
+                      ((0.0, 0.0, 1.0), z0), ((0.0, 0.0, -1.0), -z0 - DOOR_H)):
+            poly = _clip3(poly, n, dd)
+            if len(poly) < 3:
+                break
+        if len(poly) < 3:
+            continue
+        area = 0.0
+        for k in range(1, len(poly) - 1):
+            p0, p1, p2 = poly[0], poly[k], poly[k + 1]
+            e1 = [p1[j] - p0[j] for j in range(3)]
+            e2 = [p2[j] - p0[j] for j in range(3)]
+            cr = (e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0])
+            area += 0.5 * math.sqrt(sum(x * x for x in cr))
+        hx, hy = nrm[0] / ln, nrm[1] / ln
+        if hx * dl[0] + hy * dl[1] < 0:                # either winding: point it out along the wall
+            hx, hy = -hx, -hy
+        sx += hx * area
+        sy += hy * area
+    L = math.hypot(sx, sy)
+    return (sx / L, sy / L) if L > 1e-6 else None
+
+
+def _auto_yaw(path, dl, c0, z0):
+    """Degrees to turn the door (around its up axis) so it faces square out of the tower face."""
+    if not DOOR_AUTO_ALIGN:
+        return 0.0
+    n = _face_normal(path, dl, c0, z0)
+    if not n:
+        return 0.0
+    deg = math.degrees(math.atan2(dl[0] * n[1] - dl[1] * n[0], dl[0] * n[0] + dl[1] * n[1]))
+    return deg if 0.5 < abs(deg) <= DOOR_AUTO_MAX else 0.0
+
+
 def _rot(v, k, deg):
     """v turned deg degrees around the unit axis k (Rodrigues)."""
     a = math.radians(deg)
@@ -1044,6 +1170,40 @@ def _door_rotations(actor):
 _WALK = {}
 
 
+def _walk_centre():
+    """How far across the wall (wall module y, cm) the middle of the wall walk is: the flat,
+    upward-facing part of the wall mesh at wall-walk height."""
+    if "y" in _WALK:
+        return _WALK["y"]
+    y = 0.0
+    try:
+        walk = _walk_height()
+        m = _src(WALL_MESH)
+        lo = hi = None
+        for t in range(gs("get_num_triangle_i_ds")(m)):
+            r = gs("get_triangle_positions")(m, t)
+            vs = [x for x in r if isinstance(x, unreal.Vector)] if isinstance(r, tuple) else []
+            if len(vs) != 3:
+                continue
+            a, b, c = vs
+            u, v = b - a, c - a
+            n = unreal.Vector(u.y * v.z - u.z * v.y, u.z * v.x - u.x * v.z, u.x * v.y - u.y * v.x)
+            ln = n.length()
+            if ln < 1e-6 or abs(n.z) / ln < 0.9:
+                continue
+            if any(abs(p.z - walk) > 25.0 for p in vs):
+                continue
+            ys = [p.y for p in vs]
+            lo = min(ys) if lo is None else min(lo, min(ys))
+            hi = max(ys) if hi is None else max(hi, max(ys))
+        if lo is not None:
+            y = (lo + hi) * 0.5
+    except Exception as e:  # noqa
+        unreal.log_warning("Walls: wall walk middle not read (%s)" % e)
+    _WALK["y"] = y
+    return y
+
+
 def _walk_height():
     """Height of the wall walk above the wall's base: top of the wall's solid collision part
     (the UCX body from the foundation up to the walkway)."""
@@ -1097,13 +1257,16 @@ def _place_doors(actor, doors):
         base = (pt[0] + d[0] * front, pt[1] + d[1] * front, pt[2] + walk + rise)   # door sill, middle
         frames.append({"base": base, "dir": d, "tower": tower, "slope": slope, "polys": world,
                        "cut": (path, dl, c0, pt[2] - loc.z + walk + rise, front, loc, cy, sy)})
-    # Door Rotations: turn a door's picture around its own centre (the exit stays where it was)
+    # each door turns to face square out of its tower face (DOOR_AUTO_ALIGN); Door Rotations
+    # turn it further around its own centre (the exit stays where it was)
     rots = _door_rotations(actor)
     for n, k in enumerate(_live_doors(frames)):
-        if n >= len(rots) or not any(abs(x) > 1e-3 for x in rots[n]):
-            continue
         path, dl, c0, z0, front, loc, cy, sy = frames[k]["cut"]
-        polys = _door_patch_rot(path, dl, c0, z0, front, rots[n])
+        user = rots[n] if n < len(rots) else (0.0, 0.0, 0.0)
+        rot = (_auto_yaw(path, dl, c0, z0) + user[0], user[1], user[2])
+        if not any(abs(x) > 1e-3 for x in rot):
+            continue
+        polys = _door_patch_rot(path, dl, c0, z0, front, rot)
         if polys:
             frames[k]["polys"] = [([(loc.x + q[0] * cy - q[1] * sy, loc.y + q[0] * sy + q[1] * cy, loc.z + q[2]) for q in poly], uvs)
                                   for poly, uvs in polys]
@@ -1158,7 +1321,7 @@ def _door_meshes(actor, frames):
     mat = EAL.load_asset(DOOR_MAT) if EAL.does_asset_exist(DOOR_MAT) else None
     xf = actor.get_actor_transform()
     ayaw = xf.rotation.rotator().yaw
-    used, targets = [], []
+    used, targets, centers = [], [], []
     for n, c in enumerate(comps):
         m = c.get_dynamic_mesh()
         m.reset()
@@ -1205,6 +1368,11 @@ def _door_meshes(actor, frames):
         except Exception:
             pass
         used.append(c)
+        pts_ = [q for poly, _uv in f["polys"] for q in poly]
+        mid = unreal.Vector((min(q[0] for q in pts_) + max(q[0] for q in pts_)) * 0.5,
+                            (min(q[1] for q in pts_) + max(q[1] for q in pts_)) * 0.5,
+                            (min(q[2] for q in pts_) + max(q[2] for q in pts_)) * 0.5)
+        centers.append(unreal.MathLibrary.transform_location(xf, mid))
         t = frames[partner[live[n]]]
         (tx, ty, tz), (ux, uy) = t["base"], t["dir"]
         local = unreal.Vector(tx + ux * DOOR_EXIT[0], ty + uy * DOOR_EXIT[0],
@@ -1229,6 +1397,9 @@ def _door_meshes(actor, frames):
             actor.set_editor_property("DoorBoxes", used)
         if not same_t(list(_prop(actor, "DoorTargets", []) or []), targets):
             actor.set_editor_property("DoorTargets", targets)
+        old_c = list(_prop(actor, "DoorCenters", []) or [])
+        if len(old_c) != len(centers) or any((x - y).length() > 0.5 for x, y in zip(old_c, centers)):
+            actor.set_editor_property("DoorCenters", centers)
     except Exception as e:  # noqa
         unreal.log_warning("Walls: door lists not set - run walls_spline.make_blueprint() (%s)" % e)
 
@@ -1352,6 +1523,7 @@ def rebuild_all():
     _SRC.clear()
     _WALK.clear()
     _TRIS.clear()
+    _FACES.clear()
 
     _STATE["sig"].clear()
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

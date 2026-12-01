@@ -1,0 +1,2 @@
+class=StaticMeshActor includeInHLOD=True hlodLayer=None spatiallyLoaded=True dataLayers=?  count=120  e.g. ['Street_SeaWard_29 [Street_SeaWard_29]', 'Street_SeaWard_28 [Street_SeaWard_28]', 'Street_SeaWard_30 [Street_SeaWard_30]', 'Street_SeaWard_09 [Street_SeaWard_09]']
+default HLOD layer: <Object '/Game/Levels/PersistentLevel_HLODLayer_Instanced.PersistentLevel_HLODLayer_Instanced' (0x000002AB2EFDC800) Class 'HLODLayer'>

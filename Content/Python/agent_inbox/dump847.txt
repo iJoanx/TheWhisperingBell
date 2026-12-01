@@ -1,0 +1,13 @@
+tags: {'RDL_Sewers': 600, 'RDL_Walls': 31, 'RDL_Sky': 3, 'RDL_Sea': 7}
+data layers: {'DL_Sewers': 600, 'DL_Walls': 31, 'DL_Sky': 2, 'EDL_TheWhisperingBell': 634, 'DL_TheWhisperingBell': 635, 'DL_Streets': 112, 'DL_Sea': 7, 'DL_Ward_Field': 3369, 'DL_Ward_Sea': 1827, 'DL_Ward_North': 1555, 'DL_Ward_Castle': 2218, 'DL_WalkingStatues': 9, 'DL_TrollskullAlley': 60, 'DL_Ward_Trades': 1755, 'DL_Ward_Dock': 2107, 'DL_Ward_CODD': 91, 'DL_Ward_South': 1222}
+tagged RDL_Sky but not in matching DL: 1 e.g. ['PostProcessVolume(PostProcessVolume)']
+UseEntry:
+(fn UseEntry (Player)
+  (bind _aspawn (Utilities|Casting|CastToPawn Player))
+  (if (Pawn|IsLocallyControlled _aspawn)
+    (|SetbGoingDown (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation Player) (Transformation|GetWorldLocation (Variables|Default|GetBox))) (Math|Vector|Distance(Vector) (Transformation|GetActorLocation Player) (Transformation|GetWorldLocation (Variables|Default|GetLadder)))))
+    (Transformation|SetActorLocation Player (select (|GetbGoingDown) (Transformation|GetWorldLocation (Variables|Default|GetCapsule)) (Transformation|GetWorldLocation (Variables|Default|GetReturnPoint))) false true)
+    (CallFunction|ApplySewerView (|GetbGoingDown))))
+
+/Game/Houses/DataLayers/DL_Sewers exists
+/Game/Levels/DataLayers/DL_Sewers exists

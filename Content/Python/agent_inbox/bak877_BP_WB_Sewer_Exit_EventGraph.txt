@@ -1,0 +1,7 @@
+(event EventBeginPlay)
+
+(event EventOnInteract (Player)
+  (Transformation|SetActorLocation Player (Transformation|GetWorldLocation (Variables|Default|GetCapsule)) false true)
+  (bind _aspawn (Utilities|Casting|CastToPawn Player))
+  (if (Pawn|IsLocallyControlled _aspawn)
+    (Class|BPWBSewerEntry|ApplySewerView false)))

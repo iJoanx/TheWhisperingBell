@@ -1,0 +1,9 @@
+DataLayers|SetDataLayerRuntimeState decl=None -> in=[('execute', 'Exec'), ('self', 'Data Layer Manager Object Reference'), ('InDataLayerAsset', 'Data Layer Asset Object Reference'), ('InState', 'EDataLayerRuntimeState Enum'), ('bInIsRecursive', 'Boolean')] out=[('then', 'Exec'), ('ReturnValue', 'Boolean')] 
+WorldSubsystems|GetDataLayerSubsystem decl=None -> in=[] out=[('ReturnValue', 'Data Layer Subsystem Object Reference')] 
+DataLayers|SetDataLayerRuntimeStatebyLabel decl=None -> in=[('execute', 'Exec'), ('self', 'Data Layer Subsystem Object Reference'), ('InDataLayerLabel', 'Name (by ref)'), ('InState', 'EDataLayerRuntimeState Enum'), ('bInIsRecursive', 'Boolean')] out=[('then', 'Exec')] 
+DataLayers|SetDataLayerRuntimeState decl=DataLayerSubsystem -> in=[('execute', 'Exec'), ('self', 'Data Layer Subsystem Object Reference'), ('InDataLayer', 'Actor Data Layer Structure (by ref)'), ('InState', 'EDataLayerRuntimeState Enum'), ('bInIsRecursive', 'Boolean')] out=[('then', 'Exec')] 
+WorldSubsystems|GetDataLayerSubsystem decl=DataLayerSubsystem -> None
+DataLayers|SetDataLayerRuntimeStatebyLabel decl=DataLayerSubsystem -> in=[('execute', 'Exec'), ('self', 'Data Layer Subsystem Object Reference'), ('InDataLayerLabel', 'Name (by ref)'), ('InState', 'EDataLayerRuntimeState Enum'), ('bInIsRecursive', 'Boolean')] out=[('then', 'Exec')] 
+DataLayers|SetDataLayerRuntimeState decl=DataLayerManager -> in=[('execute', 'Exec'), ('self', 'Data Layer Manager Object Reference'), ('InDataLayerAsset', 'Data Layer Asset Object Reference'), ('InState', 'EDataLayerRuntimeState Enum'), ('bInIsRecursive', 'Boolean')] out=[('then', 'Exec'), ('ReturnValue', 'Boolean')] 
+WorldSubsystems|GetDataLayerSubsystem decl=DataLayerManager -> None
+DataLayers|SetDataLayerRuntimeStatebyLabel decl=DataLayerManager -> None

@@ -1,0 +1,10 @@
+fn ApplySaved written
+fn ToggleShown written
+WB_Controls <BlueprintStatus.BS_UP_TO_DATE: 3>
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\201620_job834.py", line 322, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(PC, "EventGraph"), "code": PC_EV})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: AssertionError: The node could not be created / AddEvent|H does not exist
+  in: (event H)

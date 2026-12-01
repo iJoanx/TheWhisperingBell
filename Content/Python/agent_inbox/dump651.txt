@@ -1,0 +1,3 @@
+WB_Mount self shadow bias = 200.0 cm
+WB_Mount DF resolution scale = 4.0, full precision UVs = True
+done (nothing saved)

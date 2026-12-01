@@ -1,0 +1,3 @@
+found ['/Game/Houses/T_WardPalette']
+before /Game/Houses/T_WardPalette 64x16 {'srgb': True, 'compression_settings': <TextureCompressionSettings.TC_DEFAULT: 0>, 'filter': <TextureFilter.TF_BILINEAR: 1>, 'mip_gen_settings': <TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>, 'lod_group': <TextureGroup.TEXTUREGROUP_WORLD: 0>, 'address_x': <TextureAddress.TA_CLAMP: 1>, 'address_y': <TextureAddress.TA_CLAMP: 1>, 'never_stream': False}
+after  /Game/Houses/T_WardPalette 64x16 src=C:/Users/Admin/Documents/Blender/Whispering Bell/New house method/Waterdeep/textures/T_WardPalette.png

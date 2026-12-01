@@ -1,0 +1,147 @@
+import unreal, json, importlib
+import twbt2 as T
+importlib.reload(T)
+OUT = r"C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\dump750.txt"
+BAK = r"C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\bak750_WB_Options_EventGraph.txt"
+L = []
+WO = "/Game/Menus/WB_Options"
+def bpref(p):
+    return T.ref(p + "." + p.split("/")[-1])
+
+def live(bp, g):
+    return [n["refPath"] for n in T.call(T.BT, "find_nodes", {"graph": T.graph(bp, g), "title": ""})]
+
+def clear(bp, g):
+    n = 0
+    for p in live(bp, g):
+        if "FunctionEntry" in p or "FunctionResult" in p:
+            continue
+        T.call(T.BT, "delete_node", {"node": T.ref(p)}); n += 1
+    return n
+
+def setw(i):
+    return """      (if (== (Variables|Default|GetResolutionindex) %d)
+        (Utilities|Struct|SetmembersinWeightedBlendable (Utilities|Array|Get(aref) _array %d) 1.0)
+        (else
+          (Utilities|Struct|SetmembersinWeightedBlendable (Utilities|Array|Get(aref) _array %d) 0.0)))""" % (i, i, i)
+
+FUNCS = {
+"LoadDither": """(fn LoadDither ()
+  (Variables|Default|SetResolutionindex 2)
+  (if (SaveGame|DoesSaveGameExist "TWBSettings" 0)
+    (bind _assg_twbsettings (Utilities|Casting|CastToSG_TWBSettings (SaveGame|LoadGamefromSlot "TWBSettings" 0))
+      (:then (Variables|Default|SetResolutionindex (Math|Integer|Clamp(Integer) (Class|SGTWBSettings|GetDitherIndex _assg_twbsettings) 0 2))))))""",
+"ApplyDither": """(fn ApplyDither ()
+  (bind _outactors (Actor|GetAllActorsOfClassWithTag "/Script/Engine.PostProcessVolume" "Pixel"))
+  (for _array_element _outactors
+    (bind _aspostprocessvolume (Utilities|Casting|CastToPostProcessVolume _array_element)
+      (:then
+        (bind _settings (Settings|GetSettings _aspostprocessvolume))
+        (bind _weightedblendables (Utilities|Struct|BreakPostProcessSettings _settings))
+        (bind _array (Utilities|Struct|BreakWeightedBlendables _weightedblendables))
+        (if (> (Utilities|Array|Length _array) 2)
+%s
+%s
+%s)))))""" % (setw(0), setw(1), setw(2)),
+"SaveDither": """(fn SaveDither ()
+  (bind _assg_twbsettings (Utilities|Casting|CastToSG_TWBSettings (SaveGame|CreateSaveGameObject "/Game/Menus/SG_TWBSettings.SG_TWBSettings_C"))
+    (:then
+      (Class|SGTWBSettings|SetDitherIndex _assg_twbsettings (Variables|Default|GetResolutionindex))
+      (SaveGame|SaveGametoSlot _assg_twbsettings "TWBSettings" 0))))""",
+}
+
+PAUSE_BACK = """      (Utilities|IsValid (Variables|Default|GetPause)
+        (:"Is Valid"
+          (UserInterface|Viewport|AddToViewport (Variables|Default|SetPause (UserInterface|CreateWidget "/Game/Menus/WB_Pause.WB_Pause_C"))))
+        (:"Is Not Valid"
+          (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Pause.WB_Pause_C"))
+          (bind _output_get (Variables|Default|SetPause _returnvalue))))"""
+
+EVENTS = """(event OnClicked(Button_Back)
+  (Widget|RemoveFromParent)
+  (if (Variables|Default|GetFromMainMenu)
+    (for _mm (UserInterface|GetAllWidgetsOfClass "/Game/Menus/WB_MainMenu.WB_MainMenu_C" false)
+      (Widget|SetVisibility _mm "Visible"))
+    (else
+%s)))
+
+(event OnClicked(Button_WindowLeft)
+  (Variables|Default|SetWindowmode (Utilities|Enum|BytetoEnumEWindowMode (Math|Conversions|ToByte(Integer) (Math|Integer|Clamp(Integer) (- (Math|Conversions|ToInteger(Byte) (Variables|Default|GetWindowmode)) 1) 0 2)))))
+
+(event OnClicked(Button_WindowRigt)
+  (Variables|Default|SetWindowmode (Utilities|Enum|BytetoEnumEWindowMode (Math|Conversions|ToByte(Integer) (Math|Integer|Clamp(Integer) (+ (Math|Conversions|ToInteger(Byte) (Variables|Default|GetWindowmode)) 1) 0 2)))))
+
+(event OnClicked(Button_ResolutionRight)
+  (if (!= (Variables|Default|GetResolutionindex) 2)
+    (Variables|Default|SetResolutionindex (+ (Variables|Default|GetResolutionindex) 1))
+    (else
+      (Variables|Default|SetResolutionindex 0)))
+  (CallFunction|ApplyDither)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_ResolutionLeft)
+  (if (!= (Variables|Default|GetResolutionindex) 0)
+    (Variables|Default|SetResolutionindex (- (Variables|Default|GetResolutionindex) 1))
+    (else
+      (Variables|Default|SetResolutionindex 2)))
+  (CallFunction|ApplyDither)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_Apply)
+  (bind _returnvalue (Settings|GetGameUserSettings))
+  (Settings|SetFullscreenMode _returnvalue (Variables|Default|GetWindowmode))
+  (Settings|ApplyNonResolutionSettings _returnvalue)
+  (Settings|SaveSettings _returnvalue)
+  (CallFunction|SaveDither))
+
+(event UserInterface|EventConstruct
+  (bind _returnvalue (Settings|GetGameUserSettings))
+  (Settings|LoadSettings _returnvalue)
+  (Variables|Default|SetWindowmode (Settings|GetFullscreenMode _returnvalue))
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText))
+  (CallFunction|LoadDither)
+  (CallFunction|ApplyDither))
+
+(event OnClicked(Button_AnimLeft)
+  (TWB|AnimationStyle|CycleAnimStepRate -1)
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText)))
+
+(event OnClicked(Button_AnimRight)
+  (TWB|AnimationStyle|CycleAnimStepRate 1)
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText)))""" % PAUSE_BACK
+
+try:
+    wr = bpref(WO)
+    open(BAK, "w", encoding="utf-8").write(T.call(T.BT, "read_graph_dsl", {"graph": T.graph(WO, "EventGraph")}))
+    vars_ = str(T.call(T.BT, "list_variables", {"blueprint": wr}))
+    if "FromMainMenu" not in vars_:
+        T.call(T.BT, "add_variable", {"blueprint": wr, "name": "FromMainMenu", "type_name": "bool"})
+    L.append("types AllWidgets: %s" % T.call(T.BT, "find_node_types", {"graph": T.graph(WO, "EventGraph"), "type_id_filter": "AllWidgets", "context_pins": []}))
+    graphs = str(T.call(T.BT, "list_graphs", {"blueprint": wr}))
+    # functions first; stop before touching EventGraph if any fails
+    for fn, code in FUNCS.items():
+        if fn not in graphs:
+            T.call(T.BT, "add_function_graph", {"blueprint": wr, "graph_name": fn})
+        clear(WO, fn)
+        T.call(T.BT, "write_graph_dsl", {"graph": T.graph(WO, fn), "code": code})
+        L.append("%s written" % fn)
+    L.append("EventGraph: cleared %d" % clear(WO, "EventGraph"))
+    try:
+        T.call(T.BT, "write_graph_dsl", {"graph": T.graph(WO, "EventGraph"), "code": EVENTS})
+        L.append("EventGraph written")
+    except Exception as e:
+        L.append("EventGraph write FAILED, restoring backup: %s" % str(e)[:1500])
+        clear(WO, "EventGraph")
+        T.call(T.BT, "write_graph_dsl", {"graph": T.graph(WO, "EventGraph"), "code": open(BAK, encoding="utf-8").read()})
+    # default index -> Psx
+    L.append("compile: %s" % T.call(T.BT, "compile_blueprint", {"blueprint": wr}))
+    cdo = unreal.get_default_object(unreal.load_object(None, WO + ".WB_Options_C"))
+    try:
+        cdo.set_editor_property("Resolutionindex", 2)
+    except Exception as e:
+        L.append("cdo idx: %s" % e)
+    for g in list(FUNCS) + ["EventGraph"]:
+        L.append("---- %s\n%s" % (g, T.call(T.BT, "read_graph_dsl", {"graph": T.graph(WO, g)})))
+except Exception:
+    import traceback; L.append("ERROR " + traceback.format_exc())
+open(OUT, "w", encoding="utf-8").write("\n".join(str(x) for x in L))

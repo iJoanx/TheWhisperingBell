@@ -1,0 +1,87 @@
+add Rider: True
+UpdateAnim written
+RideInput FAIL write_graph_dsl: RuntimeError: Could not connect pin ReturnValue to self. The pins may be incompatible types.
+  in: (Pawn|Input|AddControllerYawInput (* dx look))
+  in: (fn RideInput)
+Mount FAIL write_graph_dsl: Unknown input pin "self" on Variables|Character|GetCharacterMovement. Input pins: []. Output pins: ['CharacterMovement'] (use positional bind to capture outputs)
+  in: (Pawn|Components|CharacterMovement|DisableMovement :self (Variables|Character...
+  in: (fn Mount)
+Dismount FAIL write_graph_dsl: Unknown input pin "self" on Variables|Character|GetCharacterMovement. Input pins: []. Output pins: ['CharacterMovement'] (use positional bind to capture outputs)
+  in: (Pawn|Components|CharacterMovement|SetMovementMode :self (Variables|Character...
+  in: (fn Dismount)
+ToggleGallop written
+HorseJump written
+OnUseKey written
+events written
+key E -> OnUseKey wired
+key CapsLock -> ToggleGallop wired
+key SpaceBar -> HorseJump wired
+STATUS <BlueprintStatus.BS_UP_TO_DATE: 3>
+---- UpdateAnim
+(fn UpdateAnim ()
+  (bind _returnvalue (Transformation|GetVelocity))
+  (bind _returnvalue_1 (Math|Vector|VectorLengthXY _returnvalue))
+  (bind _returnvalue_2 4)
+  (bind _charactermovement (Variables|Character|GetCharacterMovement))
+  (bind _returnvalue_3 (AI|Components|NavMovement|IsFalling _charactermovement))
+  (bind _returnvalue_4 15.0)
+  (bind _returnvalue_5 275.0)
+  (bind _returnvalue_6 600.0)
+  (bind _returnvalue_7 2)
+  (bind _returnvalue_8 3)
+  (bind _returnvalue_9 1)
+  (bind _returnvalue_10 0)
+  (bind _returnvalue_11 (< _returnvalue_1 _returnvalue_4))
+  (bind _returnvalue_12 (< _returnvalue_1 _returnvalue_5))
+  (bind _returnvalue_13 (< _returnvalue_1 _returnvalue_6))
+  (bind _returnvalue_14 (select _returnvalue_13 _returnvalue_7 _returnvalue_8))
+  (bind _returnvalue_15 (select _returnvalue_12 _returnvalue_9 _returnvalue_14))
+  (bind _returnvalue_16 (select _returnvalue_11 _returnvalue_10 _returnvalue_15))
+  (bind _returnvalue_17 (select _returnvalue_3 _returnvalue_2 _returnvalue_16))
+  (bind _mesh (Variables|Character|GetMesh))
+  (Components|Animation|SetPlayRate _mesh (select (or (== _returnvalue_17 0) (== _returnvalue_17 4)) 1.0 (Math|Float|Clamp(Float) (/ _returnvalue_1 (select (== _returnvalue_17 1) (Variables|Default|GetWalkSpeed) (select (== _returnvalue_17 2) (Variables|Default|GetTrotSpeed) (Variables|Default|GetGallopSpeed)))) 0.6 1.5)))
+  (if (!= _returnvalue_17 (Variables|Default|GetAnimState))
+    (Variables|Default|SetAnimState _returnvalue_17)
+    (switc
+---- RideInput
+(fn RideInput ())
+
+---- Mount
+(fn Mount ())
+
+---- Dismount
+(fn Dismount ())
+
+---- OnUseKey
+(fn OnUseKey ()
+  (if (Variables|Default|GetMounted)
+    (CallFunction|Dismount)
+    (elif (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation (Game|GetPlayerCharacter 0)) (Transformation|GetActorLocation)) (Variables|Default|GetMountRange))
+      (MobilePatching|Mount))))
+
+---- ToggleGallop
+(fn ToggleGallop ()
+  (if (Variables|Default|GetMounted)
+    (Variables|Default|SetGalloping (not (Variables|Default|GetGalloping)))))
+
+---- HorseJump
+(fn HorseJump ()
+  (if (Variables|Default|GetMounted)
+    (Character|Jump)))
+
+---- EventGraph
+(event EventBeginPlay
+  (Input|EnableInput self (Game|GetPlayerController 0)))
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds)
+  (CallFunction|UpdateAnim)
+  (if (Variables|Default|GetMounted)
+    (CallFunction|RideInput)))
+
+(event E (Key))
+
+(event CapsLock (Key))
+
+(event SpaceBar (Key))

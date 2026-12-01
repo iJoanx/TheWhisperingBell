@@ -1,0 +1,44 @@
+(event OnClicked(Button_Resume)
+  (bind _returnvalue (Game|GetPlayerController 0))
+  (Widget|RemoveFromParent)
+  (Game|SetGamePaused false)
+  (|SetbShowMouseCursor false _returnvalue)
+  (Input|SetInputMode_GameOnly _returnvalue false))
+
+(event OnClicked(Button_Options)
+  (Widget|RemoveFromParent)
+  (Utilities|IsValid (Variables|Default|GetSettings)
+    (:"Is Valid"
+      (UserInterface|Viewport|AddToViewport (Variables|Default|SetSettings (UserInterface|CreateWidget "/Game/Menus/WB_Options.WB_Options_C"))))
+    (:"Is Not Valid"
+      (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Options.WB_Options_C"))
+      (bind _output_get (Variables|Default|SetSettings _returnvalue)))))
+
+(event OnClicked(Button_Quit)
+  (Game|QuitGame 0))
+
+(event OnClicked(Button_Host)
+  (bind _returnvalue (Game|GetPlayerController 0))
+  (Widget|RemoveFromParent)
+  (Game|SetGamePaused false)
+  (|SetbShowMouseCursor false _returnvalue)
+  (Input|SetInputMode_GameOnly _returnvalue false)
+  (Online|Session|CreateSession (Widget|GetOwningPlayer)
+    (:OnSuccess
+      (Game|OpenLevel(byName) "PersistentLevel_WP" true "listen"))))
+
+(event OnTextCommitted(ServerIP) (Text CommitMethod)
+  (Variables|Default|SetValueIP Text))
+
+(event OnClicked(Button_Join)
+  (bind _returnvalue (Game|GetPlayerController 0))
+  (Widget|RemoveFromParent)
+  (Game|SetGamePaused false)
+  (|SetbShowMouseCursor false _returnvalue)
+  (Input|SetInputMode_GameOnly _returnvalue false)
+  (Development|ExecuteConsoleCommand (Utilities|String|Append "Open " (Utilities|String|ToString(Text) (Variables|Default|GetValueIP))) (Widget|GetOwningPlayer)))
+
+SetVisibility pins: [('execute', ''), ('self', ''), ('InVisibility', 'Visible')]
+types Slider|SetValue: ['Class|RadialSlider|SetValue', 'Class|Slider|SetValue', 'AudioWidgets|AudioMaterialSlider|SetValue', 'Class|AudioMaterialSlider|SetValue', 'AudioWidgets|AudioRadialSlider|SetValueTextReadOnly', 'AudioWidgets|AudioSlider|SetValueTextReadOnly']
+types Float|Round: ['Math|Float|RoundtoInteger64', 'Math|Float|Round']
+types SetValue: ['AI|Components|Blackboard|SetValueasVector', 'AI|Components|Blackboard|SetValueasString', 'AI|Components|Blackboard|SetValueasRotator', 'AI|Components|Blackboard|SetValueasObject', 'AI|Components|Blackboard|SetValueasName', 'AI|Components|Blackboard|SetValueasInt', 'AI|Components|Blackboard|SetValueasFloat', 'AI|Components|Blackboard|SetValueasEnum', 'AI|Components|Blackboard|SetValueasClass', 'AI|Components|Blackboard|SetValueasBool', 'Behavior|SetValueTags', 'Behavior|SetValue']

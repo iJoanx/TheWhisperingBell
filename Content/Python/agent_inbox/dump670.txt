@@ -1,0 +1,39 @@
+P SetsPerWard = 4.0  (MaterialExpressionScalarParameter_0)
+P NumWards = 7.0  (MaterialExpressionScalarParameter_1)
+P TexSize = 64.0  (MaterialExpressionScalarParameter_10)
+P GreenStripWidth = 0.30000001192092896  (MaterialExpressionScalarParameter_12)
+P RedChance = 0.25  (MaterialExpressionScalarParameter_13)
+P GreenChance = 0.25  (MaterialExpressionScalarParameter_14)
+P TopSpecialChance = 0.15000000596046448  (MaterialExpressionScalarParameter_15)
+P DebugView = 0.0  (MaterialExpressionScalarParameter_17)
+P WindowGlowStrength = 2.0  (MaterialExpressionScalarParameter_18)
+P TopSpecial2Chance = 0.5  (MaterialExpressionScalarParameter_19)
+P RoofUVScale = 1.0  (MaterialExpressionScalarParameter_20)
+P NightElevationStart = 0.20000000298023224  (MaterialExpressionScalarParameter_3)
+P ColourStride = 17.0  (MaterialExpressionScalarParameter_4)
+P NightElevationEnd = 0.5  (MaterialExpressionScalarParameter_5)
+P MaskStride = 13.0  (MaterialExpressionScalarParameter_6)
+P TintStrength = 1.0  (MaterialExpressionScalarParameter_7)
+P SnowReceive = 1.0  (MaterialExpressionScalarParameter_8)
+C MaterialExpressionConstant_0 = 1.0
+C MaterialExpressionConstant_1 = 0.0
+C MaterialExpressionConstant_10 = 3.0
+C MaterialExpressionConstant_2 = 1.0
+C MaterialExpressionConstant_3 = 0.0
+C MaterialExpressionConstant_4 = 1.0
+C MaterialExpressionConstant_5 = 0.0
+C MaterialExpressionConstant_6 = 0.0
+C MaterialExpressionConstant_7 = 0.0
+C MaterialExpressionConstant_8 = 1.0
+MPC Elevation MaterialExpressionCollectionParameter_0
+SS HideWindows
+SS WindowPairing
+SS EdgeInset
+SS DebugViews
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\003704_job670.py", line 32, in <module>
+    src = ci.get_editor_property("input")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: CustomInput: Property 'Input' for attribute 'input' on 'CustomInput' is protected and cannot be read
+
+done

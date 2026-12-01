@@ -1,0 +1,32 @@
+SM_Towers_Towers_141 SOURCE_MODEL: 158 triangles
+     80 ('cls', (0.0,), 'rows', (0.0,), 'pk', (100000,), 'uv5', ((2.0, 0.91),))
+     32 ('cls', (2.0,), 'rows', (1.0,), 'pk', (100000,), 'uv5', ((2.0, 0.91),))
+     32 ('cls', (1.0,), 'rows', (0.0,), 'pk', (100000,), 'uv5', ((2.0, 0.91),))
+     14 ('cls', (2.0,), 'rows', (0.0,), 'pk', (100000,), 'uv5', ((2.0, 0.91),))
+   raw   80 ('uv1', ((0.0, 1.0),))
+   raw   46 ('uv1', ((0.0, -1.0),))
+   raw   32 ('uv1', ((0.0, 0.0),))
+SM_Towers_Towers_141 RENDER_DATA: 158 triangles
+     80 ('cls', (0.0,), 'rows', (0.0,), 'pk', (100000,), 'uv5', ((2.0, 0.91),))
+     32 ('cls', (2.0,), 'rows', (1.0,), 'pk', (100000,), 'uv5', ((2.0, 0.91),))
+     32 ('cls', (1.0,), 'rows', (0.0,), 'pk', (100000,), 'uv5', ((2.0, 0.91),))
+     14 ('cls', (2.0,), 'rows', (0.0,), 'pk', (100000,), 'uv5', ((2.0, 0.91),))
+   raw   80 ('uv1', ((0.0, 1.0),))
+   raw   46 ('uv1', ((0.0, -1.0),))
+   raw   32 ('uv1', ((0.0, 0.0),))
+SM_Towers_Towers_140 SOURCE_MODEL: 158 triangles
+     80 ('cls', (0.0,), 'rows', (0.0,), 'pk', (100000,), 'uv5', ((0.0, 0.98),))
+     32 ('cls', (2.0,), 'rows', (1.0,), 'pk', (100000,), 'uv5', ((0.0, 0.98),))
+     32 ('cls', (1.0,), 'rows', (0.0,), 'pk', (100000,), 'uv5', ((0.0, 0.98),))
+     14 ('cls', (2.0,), 'rows', (0.0,), 'pk', (100000,), 'uv5', ((0.0, 0.98),))
+   raw   80 ('uv1', ((0.0, 1.0),))
+   raw   46 ('uv1', ((0.0, -1.0),))
+   raw   32 ('uv1', ((0.0, 0.0),))
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\200042_job637.py", line 23, in <module>
+    pk = [round(1.0 - p.y) for p in uv[2]]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\200042_job637.py", line 23, in <listcomp>
+    pk = [round(1.0 - p.y) for p in uv[2]]
+          ^^^^^^^^^^^^^^^^
+OverflowError: cannot convert float infinity to integer

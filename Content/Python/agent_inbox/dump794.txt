@@ -1,0 +1,9 @@
+deleted partial WB_Loading
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\172811_job794.py", line 299, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(LD, "EventGraph"), "code": TICK})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: AssertionError: The node could not be created / Variables|Default|GetElapsed does not exist
+  in: (Variables|Default|SetElapsed (+ (Variables|Default|GetElapsed) InDeltaTime))
+  in: (event UserInterface|EventTick)

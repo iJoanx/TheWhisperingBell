@@ -1,0 +1,70 @@
+HouseArray /Game/Houses/HouseArray slices=544 srgb=True
+   [0] /Game/Houses/Source/Atlas_Sea_01/T_BottomFloor.T_BottomFloor
+   [16] /Game/Houses/Source/Atlas_Sea_01/T_TopSpecial2.T_TopSpecial2
+   [17] /Game/Houses/Source/Atlas_Sea_02/T_BottomFloor.T_BottomFloor
+   [119] /Game/Houses/Source/Atlas_North_04/T_BottomFloor.T_BottomFloor
+   [476] /Game/Houses/Source/Atlas_Field_01/T_BottomFloor.T_BottomFloor
+   [364] /Game/Houses/Source/Atlas_Dock_02/T_Special1.T_Special1
+   [543] /Game/Houses/Source/Atlas_Field_04/T_TopSpecial2.T_TopSpecial2
+MaskArray /Game/Houses/MaskArray slices=364 srgb=False
+   [0] /Game/Houses/Source/Atlas_Sea_01/T_Mask_BottomFloor.T_Mask_BottomFloor
+   [16] /Game/Houses/Source/Atlas_Sea_02/T_Mask_TopFloorNarrow.T_Mask_TopFloorNarrow
+   [17] /Game/Houses/Source/Atlas_Sea_02/T_Mask_TopFloorEmpty.T_Mask_TopFloorEmpty
+   [119] /Game/Houses/Source/Atlas_Castle_02/T_Mask_TopFloor.T_Mask_TopFloor
+   [363] /Game/Houses/Source/Atlas_CODD_04/T_Mask_TopSpecial2.T_Mask_TopSpecial2
+== /Game/Houses/M_Houses_Master Material
+   default scalar WeatherIndoorFlag = 0.0
+   default scalar SetsPerWard = 4.0
+   default scalar NumWards = 7.0
+   default scalar ColourStride = 17.0
+   default scalar MaskStride = 13.0
+   default scalar TintStrength = 1.0
+   default scalar RedChance = 0.25
+   default scalar GreenChance = 0.25
+   default scalar DebugView = 0.0
+   default scalar WindowGlowStrength = 2.0
+   default scalar NightElevationStart = 0.20000000298023224
+   default scalar NightElevationEnd = 0.5
+   default scalar GreenStripWidth = 0.30000001192092896
+   default scalar SnowReceive = 1.0
+   default scalar TexSize = 64.0
+   default scalar TopSpecialChance = 0.15000000596046448
+   default scalar TopSpecial2Chance = 0.5
+   default scalar RoofUVScale = 1.0
+   default tex HouseArray = /Game/Houses/HouseArray.HouseArray
+   default tex MaskArray = /Game/Houses/MaskArray.MaskArray
+   default tex WardPalette = /Game/Houses/T_WardPalette.T_WardPalette
+   custom 0 'Houses VS VTintW' inputs=[Name("UV1"), Name("UV2"), Name("UV5"), Name("Pal"), Name("SetsPerWard"), Name("NumWards"), Name("ColourStride"), Name("MaskStride"), Name("Which")] lines=25
+   custom 1 'HouseTiles' inputs=[Name("UV0"), Name("UV3"), Name("UV4"), Name("Arr"), Name("MaskArr"), Name("TintStrength"), Name("EdgeInset"), Name("HideWindows"), Name("RedChance"), Name("GreenChance"), Name("WindowPairing"), Name("DebugView"), Name("Night"), Name("GreenStripWidth"), Name("Nrm"), Name("VTintW"), Name("VTintR"), Name("VMisc"), Name("WPos"), Name("TexSize"), Name("TopSpecialChance"), Name("TopSpecial2Chance"), Name("RoofUVScale")] lines=293
+   custom 2 'Houses VS VTintR' inputs=[Name("UV1"), Name("UV2"), Name("UV5"), Name("Pal"), Name("SetsPerWard"), Name("NumWards"), Name("ColourStride"), Name("MaskStride"), Name("Which")] lines=25
+   custom 3 'Houses VS VMisc' inputs=[Name("UV1"), Name("UV2"), Name("UV5"), Name("Pal"), Name("SetsPerWard"), Name("NumWards"), Name("ColourStride"), Name("MaskStride"), Name("Which")] lines=5
+== /Game/Houses/MI_Houses_Master MaterialInstanceConstant
+   scalar NumWards = 8.0
+   scalar RoofUVScale = 0.800000011920929
+   scalar RefractionDepthBias = 0.0
+   parent /Game/Houses/M_Houses_Master.M_Houses_Master
+   (all scalar) WeatherIndoorFlag = 0.0
+   (all scalar) SetsPerWard = 4.0
+   (all scalar) NumWards = 8.0
+   (all scalar) ColourStride = 17.0
+   (all scalar) MaskStride = 13.0
+   (all scalar) TintStrength = 1.0
+   (all scalar) RedChance = 0.25
+   (all scalar) GreenChance = 0.25
+   (all scalar) DebugView = 0.0
+   (all scalar) WindowGlowStrength = 2.0
+   (all scalar) NightElevationStart = 0.20000000298023224
+   (all scalar) NightElevationEnd = 0.5
+   (all scalar) GreenStripWidth = 0.30000001192092896
+   (all scalar) SnowReceive = 1.0
+   (all scalar) TexSize = 64.0
+   (all scalar) TopSpecialChance = 0.15000000596046448
+   (all scalar) TopSpecial2Chance = 0.5
+   (all scalar) RoofUVScale = 0.800000011920929
+   (all tex) HouseArray = /Game/Houses/HouseArray.HouseArray
+   (all tex) MaskArray = /Game/Houses/MaskArray.MaskArray
+   (all tex) WardPalette = /Game/Houses/T_WardPalette.T_WardPalette
+   (switch) HideWindows = True
+   (switch) WindowPairing = True
+   (switch) EdgeInset = True
+   (switch) DebugViews = False

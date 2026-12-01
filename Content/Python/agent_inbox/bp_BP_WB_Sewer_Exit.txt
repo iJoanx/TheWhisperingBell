@@ -1,0 +1,67 @@
+# /Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Exit
+
+## GRAPH OnInteract
+- K2Node_SetVariableOnPersistentFrame_0 [K2Node_SetVariableOnPersistentFrame] 'K2Node_SetVariableOnPersistentFrame'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  K2Node_Event_Player -> K2Node_FunctionEntry_0.Player
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'OnInteract'
+    out then -> K2Node_SetVariableOnPersistentFrame_0.execute
+    out Player -> K2Node_SetVariableOnPersistentFrame_0.K2Node_Event_Player
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP WB Sewer Exit'
+    in  execute -> K2Node_SetVariableOnPersistentFrame_0.then
+
+## GRAPH UserConstructionScript
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Construction Script'
+
+## GRAPH EventGraph
+- K2Node_Event_0 [K2Node_Event] 'Event BeginPlay'
+- K2Node_Event_1 [K2Node_Event] 'Event ActorBeginOverlap'
+- K2Node_Event_2 [K2Node_Event] 'Event Tick'
+- K2Node_Knot_2 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_CallFunction_6.then
+    out OutputPin -> K2Node_IfThenElse_0.execute
+- K2Node_Event_3 [K2Node_Event] 'Event OnInteract'
+    out then -> K2Node_CallFunction_6.execute
+    out Player -> K2Node_Knot_1.InputPin
+- K2Node_CallFunction_6 [K2Node_CallFunction] 'Set Actor Location'
+    in  execute -> K2Node_Event_3.then
+    in  self -> K2Node_Knot_0.OutputPin
+    in  NewLocation = 0, 0, 0 -> K2Node_CallFunction_7.ReturnValue
+    in  bTeleport = true
+    out then -> K2Node_Knot_2.InputPin
+- K2Node_IfThenElse_0 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_Knot_2.OutputPin
+    in  Condition = true -> K2Node_CallFunction_0.ReturnValue
+    out then -> K2Node_VariableSet_1.execute
+- K2Node_VariableSet_1 [K2Node_VariableSet] 'Set bShouldBeVisible'
+    in  execute -> K2Node_IfThenElse_0.then
+    in  self -> K2Node_CallFunction_1.ReturnValue
+    out then -> K2Node_VariableSet_0.execute
+- K2Node_VariableSet_0 [K2Node_VariableSet] 'Set bShouldBeVisible'
+    in  execute -> K2Node_VariableSet_1.then
+    in  bShouldBeVisible = true
+    in  self -> K2Node_CallFunction_3.ReturnValue
+- K2Node_CallFunction_7 [K2Node_CallFunction] 'Get World Location'
+    in  self -> K2Node_VariableGet_0.Capsule
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_6.NewLocation
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get Capsule'
+    out Capsule -> K2Node_CallFunction_7.self
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'GetStreamingLevel'
+    in  PackageName = Sewers
+    out ReturnValue -> K2Node_VariableSet_1.self
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'GetStreamingLevel'
+    in  PackageName = Sky
+    out ReturnValue -> K2Node_VariableSet_0.self
+- K2Node_Knot_1 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Event_3.Player
+    out OutputPin -> K2Node_Knot_0.InputPin
+- K2Node_Knot_0 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_1.OutputPin
+    out OutputPin -> K2Node_CallFunction_6.self, K2Node_VariableGet_1.self
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'IsLocallyControlled'
+    in  self -> K2Node_VariableGet_1.Instigator
+    out ReturnValue = false -> K2Node_IfThenElse_0.Condition
+- K2Node_VariableGet_1 [K2Node_VariableGet] 'Get Instigator'
+    in  self -> K2Node_Knot_0.OutputPin
+    out Instigator -> K2Node_CallFunction_0.self

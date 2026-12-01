@@ -1,0 +1,33 @@
+auto align: True
+rebuilt in 8.2s
+BP_WallSpline2 doors=20 centers=20 targets=20
+BP_WallSpline27 doors=4 centers=4 targets=4
+BP_WallSpline12 doors=0 centers=0 targets=0
+BP_WallSpline23 doors=2 centers=2 targets=2
+BP_WallSpline16 doors=10 centers=10 targets=10
+BP_WallSpline14 doors=0 centers=0 targets=0
+BP_WallSpline9 doors=22 centers=22 targets=22
+BP_WallSpline30 doors=2 centers=2 targets=2
+BP_WallSpline doors=14 centers=14 targets=14
+BP_WallSpline5 doors=6 centers=6 targets=6
+BP_WallSpline22 doors=2 centers=2 targets=2
+BP_WallSpline26 doors=22 centers=22 targets=22
+BP_WallSpline11 doors=2 centers=2 targets=2
+BP_WallSpline13 doors=0 centers=0 targets=0
+BP_WallSpline24 doors=4 centers=4 targets=4
+BP_WallSpline7 doors=0 centers=0 targets=0
+BP_WallSpline29 doors=2 centers=2 targets=2
+BP_WallSpline6 doors=16 centers=16 targets=16
+BP_WallSpline18 doors=14 centers=14 targets=14
+BP_WallSpline20 doors=8 centers=8 targets=8
+BP_WallSpline19 doors=4 centers=4 targets=4
+BP_WallSpline8 doors=4 centers=4 targets=4
+BP_WallSpline28 doors=22 centers=22 targets=22
+BP_WallSpline4 doors=10 centers=10 targets=10
+BP_WallSpline15 doors=0 centers=0 targets=0
+BP_WallSpline21 doors=14 centers=14 targets=14
+BP_WallSpline25 doors=2 centers=2 targets=2
+BP_WallSpline3 doors=8 centers=8 targets=8
+BP_WallSpline10 doors=2 centers=2 targets=2
+BP_WallSpline17 doors=16 centers=16 targets=16
+doors turned: 230 of 250; angles: [-41.8, -40.2, -38.5, -37.0, -33.6, -33.1, -33.0, -32.6, -32.2, -30.8, -28.9, -28.9, -27.5, -25.1, -24.8, -23.2, -22.9, -22.5, -22.0, -21.9, -21.3, -20.1, -19.8, -18.2, -17.8, -17.4, -15.0, -14.8, -14.5, -14.1, -13.8, -13.6, -12.9, -12.4, -12.3, -12.2, -11.6, -11.4, -11.3, -11.3, -11.1, -11.1, -10.4, -10.0, -10.0, -9.0, -8.6, -8.3, -8.3, -7.8, -7.5, -7.1, -6.9, -6.9, -6.5, -6.4, -6.3, -6.1, -6.1, -6.0]

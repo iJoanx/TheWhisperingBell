@@ -1,0 +1,7 @@
+SM_Houses_00: min <Struct 'Vector' (0x00000194A6B7DC40) {x: -103292.726562, y: 36178.187500, z: -2978.080566}> max <Struct 'Vector' (0x00000194A6B7DC58) {x: -101287.031250, y: 37665.621094, z: -1048.975464}>
+SM_Houses_Irregular_00: min <Struct 'Vector' (0x00000194A6B787C0) {x: -103408.046875, y: 33668.054688, z: -2903.964111}> max <Struct 'Vector' (0x00000194A6B787D8) {x: -100298.273438, y: 35569.507812, z: -1375.295166}>
+Dock_00: min <Struct 'Vector' (0x00000194A6B7E7C0) {x: -574.578857, y: -3188.574219, z: -0.000519}> max <Struct 'Vector' (0x00000194A6B7E7D8) {x: 574.578857, y: 3188.586426, z: 45.721191}>
+Dock_00_Supports: min <Struct 'Vector' (0x00000194A6B7ED00) {x: -528.070068, y: -2984.436035, z: 105.918053}> max <Struct 'Vector' (0x00000194A6B7ED18) {x: 527.087402, y: 3136.376953, z: 134.874847}>
+DockPost: not found
+SM_Towers_Towers_00: min <Struct 'Vector' (0x00000194A6B7B140) {x: -98296.859375, y: 165868.250000, z: -2276.356201}> max <Struct 'Vector' (0x00000194A6B7B158) {x: -96191.375000, y: 167973.734375, z: -222.065170}>
+done

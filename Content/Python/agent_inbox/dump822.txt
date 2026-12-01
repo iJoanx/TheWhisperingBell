@@ -1,0 +1,18 @@
+== /Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry
+(fn ApplySewerView (InSewer)
+  (bind _returnvalue (not InSewer))
+  (bind _returnvalue_1 (DataLayers|GetDataLayerInstanceFromAsset (WorldPartition|GetDataLayerManager) "/Game/Houses/DataLayers/DL_Mountain.DL_Mountain"))
+  (bind _returnvalue_2 (DataLayers|GetDataLayerInstanceFromAsset (WorldPartition|GetDataLayerManager) "/Game/Houses/DataLayers/DL_Sky.DL_Sky"))
+  (bind _returnvalue_3 (DataLayers|GetDataLayerInstanceFromAsset (WorldPartition|GetDataLayerManager) "/Game/Houses/DataLayers/DL_Sea.DL_Sea"))
+  (bind _returnvalue_4 (DataLayers|GetDataLayerInstanceFromAsset (WorldPartition|GetDataLayerManager) "/Game/Houses/DataLayers/DL_Walls.DL_Walls"))
+  (CallFunction|ShowSewerLoading)
+  (bind _ou
+== /Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Exit
+(fn ApplySewerView (InSewer)
+  (bind _returnvalue (DataLayers|GetDataLayerInstanceFromAsset (WorldPartition|GetDataLayerManager) "/Game/Houses/DataLayers/DL_Mountain.DL_Mountain"))
+  (bind _returnvalue_1 (DataLayers|GetDataLayerInstanceFromAsset (WorldPartition|GetDataLayerManager) "/Game/Houses/DataLayers/DL_Sky.DL_Sky"))
+  (bind _returnvalue_2 (DataLayers|GetDataLayerInstanceFromAsset (WorldPartition|GetDataLayerManager) "/Game/Houses/DataLayers/DL_Sea.DL_Sea"))
+  (bind _returnvalue_3 (DataLayers|GetDataLayerInstanceFromAsset (WorldPartition|GetDataLayerManager) "/Game/Houses/DataLayers/DL_Walls.DL_Walls"))
+  (bind _returnvalue_4 (not InSewer))
+  (Class|BPWBSewerEntry|ShowSewerLoading)
+  (

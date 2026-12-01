@@ -1,0 +1,11 @@
+== BP_Master_PC roll/crouch events: 2, total nodes 161
+  K2Node_CustomEvent_7 [AddEvent|Custom|S_Roll] [] ['then->K2Node_CallFunction_33']
+  K2Node_CustomEvent_10 [AddEvent|Custom|MC_Roll] [] ['then->K2Node_PlayMontage_0']
+  K2Node_CallFunction_33 [|MC_Roll] [] []
+  K2Node_PlayMontage_0 [Animation|Montage|PlayMontage] ['MontageToPlay=/Game/Animations/Paragon/TP_Dash_Montage.TP_Dash_Montage', 'PlayRate=0.800000', 'StartingPosition=0.000000', 'StartingSection=None', 'bShouldStopAllMontages=true'] ['then->K2Node_PlayMontage_1']
+  K2Node_PlayMontage_1 [Animation|Montage|PlayMontage] ['MontageToPlay=/Game/Characters/Hope/Animations/Teleport/TP_Dash_Montage.TP_Dash_Montage', 'PlayRate=0.800000', 'StartingPosition=0.000000', 'StartingSection=None', 'bShouldStopAllMontages=true'] []
+  K2Node_VariableGet_13 [|GetMesh] [] ['Mesh->K2Node_PlayMontage_0']
+  K2Node_VariableGet_2 [|GetMeshOwnerSee] [] ['MeshOwnerSee->K2Node_PlayMontage_1']
+  other roll node K2Node_CallFunction_32 [|S_Roll]
+  other roll node K2Node_EnhancedInputAction_10 [Input|EnhancedActionEvents|EnhancedInputActionIA_Roll]
+== CBP_PC_Hope roll/crouch events: 0, total nodes 95

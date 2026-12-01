@@ -1,0 +1,8 @@
+no is_asset_dirty
+in dirty content list: True
+dirty packages total: 1
+  execute =  connected=1
+  ActorClass = /Script/Engine.Actor connected=0
+  Tag = RDL_Sewers connected=0
+  then =  connected=1
+  OutActors =  connected=1

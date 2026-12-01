@@ -1,0 +1,5 @@
+C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Saved\AgentExport\masks\002_Atlas_Sea_01_T_Mask_TopFloor.png -> True
+C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Saved\AgentExport\masks\011_Atlas_Sea_01_T_Mask_TopSpecial1.png -> True
+C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Saved\AgentExport\masks\012_Atlas_Sea_01_T_Mask_TopSpecial2.png -> True
+C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Saved\AgentExport\masks\067_Atlas_North_02_T_Mask_TopFloor.png -> True
+C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Saved\AgentExport\masks\076_Atlas_North_02_T_Mask_TopSpecial1.png -> True

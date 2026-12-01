@@ -1,0 +1,11 @@
+pixel inputs before: {'UV0': 'MaterialExpressionTextureCoordinate_0', 'UV3': 'MaterialExpressionTextureCoordinate_6', 'UV4': 'MaterialExpressionTextureCoordinate_7', 'Arr': 'MaterialExpressionTextureObjectParameter_0', 'MaskArr': 'MaterialExpressionTextureObjectParameter_2', 'TintStrength': 'MaterialExpressionScalarParameter_7', 'EdgeInset': 'MaterialExpressionStaticSwitchParameter_2', 'HideWindows': 'MaterialExpressionStaticSwitchParameter_0', 'RedChance': 'MaterialExpressionScalarParameter_13', 'GreenChance': 'MaterialExpressionScalarParameter_14', 'WindowPairing': 'MaterialExpressionStaticSwitchParameter_1', 'DebugView': 'MaterialExpressionStaticSwitchParameter_3', 'Night': 'MaterialExpressionOneMinus_0', 'GreenStripWidth': 'MaterialExpressionScalarParameter_12', 'Nrm': 'MaterialExpressionVertexNormalWS_0', 'VTintW': 'MaterialExpressionVertexInterpolator_0', 'VTintR': 'MaterialExpressionVertexInterpolator_1', 'VMisc': 'MaterialExpressionVertexInterpolator_3', 'WPos': 'MaterialExpressionWorldPosition_0'}
+TexSize=64, ColourStride 17, MaskStride 13
+placed 59 of 59 nodes; not placed: []
+old comments removed: 38
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\182354_job623.py", line 129, in <module>
+    comment("MESH UVs  (0 tiles, 1 class/door, 2 rows/special, 3-4 hidden windows, 5 ward/set/random)", -3240, -2080, 330, 820, (0.2, 0.3, 0.45, 1))
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\182354_job623.py", line 127, in comment
+    c.set_editor_property('text', text); c.set_editor_property('size_x', w); c.set_editor_property('size_y', h)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: MaterialExpressionComment: Failed to find property 'size_x' for attribute 'size_x' on 'MaterialExpressionComment'

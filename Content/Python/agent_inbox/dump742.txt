@@ -1,0 +1,11 @@
+PPV PostProcessVolume unbound=True
+  [0] w=0.0 None
+  [1] w=0.0 /Game/dither/core/MI_PPI_Dither_32_NDS.MI_PPI_Dither_32_NDS
+  [2] w=0.0 /Game/dither/core/MI_PPI_Dither_32_PSX.MI_PPI_Dither_32_PSX
+vars /Game/Menus/WB_Options: ['Pause', 'windowmode', 'resolutionindex', 'Weight', 'Pixel', 'Resolution']
+  default resolutionindex = 0
+  default Resolution = 
+  default Weight = -1.0
+  default windowmode = <WindowMode.FULLSCREEN: 0>
+vars /Game/Menus/WB_MainMenu: ['BlinkEnd']
+main menu tree saved

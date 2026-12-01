@@ -1,0 +1,3 @@
+WB_Mount self shadow bias 0 -> 600 cm
+sun ray start offset depth scale 0.0030 -> 0.0100
+done (nothing saved)

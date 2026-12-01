@@ -1,0 +1,75 @@
+# /Game/Menus/WB_MainMenu
+
+## GRAPH InpActEvt_AnyKey_K2Node_InputKeyEvent_0
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] '$$ InpActEvt_AnyKey_K2Node_InputKeyEvent_0 $$'
+    out then -> K2Node_SetVariableOnPersistentFrame_0.execute
+    out Key -> K2Node_SetVariableOnPersistentFrame_0.K2Node_InputKeyEvent_Key
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph WB Main Menu'
+    in  execute -> K2Node_SetVariableOnPersistentFrame_0.then
+- K2Node_SetVariableOnPersistentFrame_0 [K2Node_SetVariableOnPersistentFrame] 'K2Node_SetVariableOnPersistentFrame'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  K2Node_InputKeyEvent_Key -> K2Node_FunctionEntry_0.Key
+    out then -> K2Node_CallFunction_0.execute
+
+## GRAPH PreConstruct
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'PreConstruct'
+    out then -> K2Node_SetVariableOnPersistentFrame_0.execute
+    out IsDesignTime = false -> K2Node_SetVariableOnPersistentFrame_0.K2Node_Event_IsDesignTime
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph WB Main Menu'
+    in  execute -> K2Node_SetVariableOnPersistentFrame_0.then
+- K2Node_SetVariableOnPersistentFrame_0 [K2Node_SetVariableOnPersistentFrame] 'K2Node_SetVariableOnPersistentFrame'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  K2Node_Event_IsDesignTime -> K2Node_FunctionEntry_0.IsDesignTime
+    out then -> K2Node_CallFunction_0.execute
+
+## GRAPH BndEvt__WB_MainMenu_Button__Play_K2Node_ComponentBoundEvent_0_OnButtonClickedEvent__DelegateSignature
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'BndEvt__WB_MainMenu_Button__Play_K2Node_ComponentBoundEvent_0_OnButtonClickedEvent__DelegateSignature'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph WB Main Menu'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH BndEvt__WB_MainMenu_Button_Quit_K2Node_ComponentBoundEvent_1_OnButtonClickedEvent__DelegateSignature
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'BndEvt__WB_MainMenu_Button_Quit_K2Node_ComponentBoundEvent_1_OnButtonClickedEvent__DelegateSignature'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph WB Main Menu'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH EventGraph
+- K2Node_Event_0 [K2Node_Event] 'Event PreConstruct'
+- K2Node_Event_1 [K2Node_Event] 'Event Construct'
+- K2Node_Event_2 [K2Node_Event] 'Event Tick'
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'PlayAnimation'
+    in  execute -> K2Node_MacroInstance_0.Completed
+    in  InAnimation -> K2Node_VariableGet_0.Appear
+    in  StartAtTime = 0.000000
+    in  NumLoopsToPlay = 1
+    in  PlayMode = Forward
+    in  PlaybackSpeed = 1.000000
+    out then -> K2Node_VariableSet_1.execute
+- K2Node_InputKey_0 [K2Node_InputKey] 'Any Key'
+    out Pressed -> K2Node_MacroInstance_0.execute
+- K2Node_MacroInstance_0 [K2Node_MacroInstance] 'Do Once'
+    in  execute -> K2Node_InputKey_0.Pressed
+    out Completed -> K2Node_CallFunction_0.execute
+- K2Node_VariableSet_1 [K2Node_VariableSet] 'Set BlinkEnd'
+    in  execute -> K2Node_CallFunction_0.then
+    in  BlinkEnd = true
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get Appear'
+    out Appear -> K2Node_CallFunction_0.InAnimation
+- K2Node_ComponentBoundEvent_0 [K2Node_ComponentBoundEvent] 'On Clicked (Button__Play)'
+    out then -> K2Node_CallFunction_2.execute
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'Open Level (by Object Reference)'
+    in  execute -> K2Node_ComponentBoundEvent_0.then
+    in  Level = /Game/Levels/PersistentLevel_WP.PersistentLevel_WP
+    in  bAbsolute = true
+    out then -> K2Node_CallFunction_1.execute
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'SetInputMode_GameOnly'
+    in  execute -> K2Node_CallFunction_2.then
+    in  PlayerController -> K2Node_CallFunction_3.ReturnValue
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'GetPlayerController'
+    out ReturnValue -> K2Node_CallFunction_1.PlayerController
+- K2Node_ComponentBoundEvent_1 [K2Node_ComponentBoundEvent] 'On Clicked (Button_Quit)'
+    out then -> K2Node_CallFunction_4.execute
+- K2Node_CallFunction_4 [K2Node_CallFunction] 'QuitGame'
+    in  execute -> K2Node_ComponentBoundEvent_1.then
+    in  QuitPreference = Quit

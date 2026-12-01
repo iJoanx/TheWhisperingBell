@@ -1,0 +1,11 @@
+house/tower meshes: 2203, sampled full=0 not=62
+SM_Houses_Block0093 ?StaticMesh: Failed to find property 'source_models' for attribute 'source_models
+SM_Houses_Block0019 ?StaticMesh: Failed to find property 'source_models' for attribute 'source_models
+SM_Houses_Block0327 ?StaticMesh: Failed to find property 'source_models' for attribute 'source_models
+SM_Houses_Block0395 ?StaticMesh: Failed to find property 'source_models' for attribute 'source_models
+SM_Houses_Block0255 ?StaticMesh: Failed to find property 'source_models' for attribute 'source_models
+SM_Houses_Block0784 ?StaticMesh: Failed to find property 'source_models' for attribute 'source_models
+SM_Houses_Block0665 ?StaticMesh: Failed to find property 'source_models' for attribute 'source_models
+SM_Houses_Block0798 ?StaticMesh: Failed to find property 'source_models' for attribute 'source_models
+Block1087: [('SM_Houses_Block1087', '/Game/Houses/Meshes')]
+done

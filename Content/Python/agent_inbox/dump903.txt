@@ -1,0 +1,110 @@
+assets under /Game/Level/WhisperingBell/Meshes/Props/Horse: 108
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Attack_1  len 1.04s  frames 26  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Attack_2  len 1.80s  frames 45  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Attack_3  len 1.44s  frames 36  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Death_1  len 1.36s  frames 34  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Death_2  len 1.36s  frames 34  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Drink  len 5.00s  frames 125  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Eat  len 5.00s  frames 125  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Fall_high  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Fall_landing  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Fall_low  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Fall_start  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Hit_back  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Hit_front  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Hit_simple  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Idle_1  len 4.16s  frames 104  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Idle_2  len 4.16s  frames 104  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Idle_3  len 4.16s  frames 104  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Idle_4  len 4.16s  frames 104  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Jump_F  len 1.44s  frames 36  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Jump_Run  len 1.64s  frames 41  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Jump_place  len 1.48s  frames 37  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Lie  len 5.00s  frames 125  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Lie_sleep  len 2.48s  frames 62  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Run_F  len 0.64s  frames 16  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Run_L  len 0.64s  frames 16  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Run_R  len 0.64s  frames 16  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Swim_B  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Swim_B_L  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Swim_B_R  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Swim_F  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Swim_F_L  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Swim_F_R  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Swim_Idle  len 1.64s  frames 41  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Swim_Turn_L  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Swim_Turn_R  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Trot_F  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Trot_L  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Trot_R  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Turn_180_L  len 1.64s  frames 41  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Turn_180_R  len 1.64s  frames 41  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Turn_L  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Turn_R  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Walk_B  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Walk_BL  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Walk_BR  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Walk_F  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Walk_L  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/001/horse_Anim_Skeleton_Skeleton_001_Walk_R  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Attack_1  len 1.04s  frames 26  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Attack_2  len 1.80s  frames 45  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Attack_3  len 1.44s  frames 36  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Death_1  len 1.36s  frames 34  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Death_2  len 1.36s  frames 34  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Drink  len 5.00s  frames 125  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Eat  len 5.00s  frames 125  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Fall_high  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Fall_landing  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Fall_low  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Fall_start  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Hit_back  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Hit_front  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Hit_simple  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Idle_1  len 4.16s  frames 104  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Idle_2  len 4.16s  frames 104  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Idle_3  len 4.16s  frames 104  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Idle_4  len 4.16s  frames 104  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Jump_F  len 1.44s  frames 36  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Jump_Run  len 1.64s  frames 41  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Jump_place  len 1.48s  frames 37  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Lie  len 5.00s  frames 125  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Lie_sleep  len 2.48s  frames 62  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Run_F  len 0.64s  frames 16  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Run_L  len 0.64s  frames 16  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Run_R  len 0.64s  frames 16  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Swim_B  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Swim_B_L  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Swim_B_R  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Swim_F  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Swim_F_L  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Swim_F_R  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Swim_Idle  len 1.64s  frames 41  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Swim_Turn_L  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Swim_Turn_R  len 1.08s  frames 27  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Trot_F  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Trot_L  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Trot_R  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Turn_180_L  len 1.64s  frames 41  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Turn_180_R  len 1.64s  frames 41  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Turn_L  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Turn_R  len 0.80s  frames 20  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Walk_B  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Walk_BL  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Walk_BR  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Walk_F  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Walk_L  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+AnimSequence           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_Walk_R  len 1.24s  frames 31  rootmotion False  loop? False  skel horse_Skeleton
+Material               /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/M_Horse
+Material               /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/M_Mane
+Material               /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/M_Saddle
+ObjectRedirector       /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/Horse_body_texture
+ObjectRedirector       /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Anim_Skeleton_Skeleton_001_Idle_1
+PhysicsAsset           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_PhysicsAsset
+SkeletalMesh           /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse  skeleton /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Skeleton.horse_Skeleton  bounds extent <Struct 'Vector' (0x000002E39ACE5F58) {x: 35.185080, y: 133.872536, z: 109.648264}>
+Skeleton               /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/horse_Skeleton  bones 77: ['Skeleton', 'Base_bone_01', 'root_bone_02', 'Spine_base_03', 'Spine_04_04', 'Spine_05_05', 'tail_1_06', 'tail_2_07', 'tail_3_08', 'tail_4_09', 'tail_5_010', 'tail_5_010_end', 'hip_b_L_011', 'thigh_b_L_012', 'shin_b_L_013', 'hoof_b_L_014', 'hoof_b_L_014_end', 'hip_b_R_015', 'thigh_b_R_00', 'shin_b_R_016', 'hoof_b_R_017', 'hoof_b_R_017_end', 'Spine_03_018', 'Spine_02_019', 'neck_01_020', 'neck_02_021', 'head_022', 'mouth_023', 'mouth_023_end', 'Ear_L_024', 'Ear_L_024_end', 'eye_L_025', 'eye_L_025_end', 'Ear_R_026', 'Ear_R_026_end', 'eye_R_027', 'eye_R_027_end', 'hip_1_f_L_028', 'hip_2_f_L_029', 'thigh_f_L_030', 'shin_f_L_031', 'hoof_f_L_032', 'hoof_f_L_032_end', 'hip_1_f_R_033', 'hip_2_f_R_034', 'thigh_f_R_035', 'shin_f_R_036', 'hoof_f_R_037', 'hoof_f_R_037_end', 'hoof_b_Helper_L_038', 'hoof_b_Helper_L_038_end', 'hoof_b_Helper_R_039', 'hoof_b_Helper_R_039_end', 'hoof_f_Helper_L_040', 'hoof_f_Helper_L_040_end', 'hoof_f_Helper_R_041', 'hoof_f_Helper_R_041_end', 'Help_knee_L_042', 'Help_knee_L_042_end', 'Help_knee_R_043']
+Texture2D              /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/Horse_texture
+Texture2D              /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/Mane_and_tail_texture
+Texture2D              /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/Mane_and_tail_texture_ncl1_1
+Texture2D              /Game/Level/WhisperingBell/Meshes/Props/Horse/Animations/T_Horse
+game mode pawn <Object '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope_C' (0x000002DE9441C400) Class 'BlueprintGeneratedClass'>  pc <Object '/Game/ThirdPerson/Blueprints/BP_PlayerController.BP_PlayerController_C' (0x000002DEBBFE4D00) Class 'BlueprintGeneratedClass'>

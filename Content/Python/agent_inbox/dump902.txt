@@ -1,0 +1,49 @@
+DL_Streets (/Game/Houses/DataLayers/DL_Streets): type <DataLayerType.RUNTIME: 0> initial <DataLayerRuntimeState.ACTIVATED: 2>  loaded-in-editor ?
+DL_Streets (/Game/Levels/DataLayers/DL_Streets): type <DataLayerType.RUNTIME: 0> initial <DataLayerRuntimeState.ACTIVATED: 2>  loaded-in-editor ?
+DL_Sewers (/Game/Houses/DataLayers/DL_Sewers): type <DataLayerType.RUNTIME: 0> initial <DataLayerRuntimeState.ACTIVATED: 2>  loaded-in-editor ?
+DL_Sky (/Game/Houses/DataLayers/DL_Sky): type <DataLayerType.RUNTIME: 0> initial <DataLayerRuntimeState.ACTIVATED: 2>  loaded-in-editor ?
+DL_Sky (/Game/Levels/DataLayers/DL_Sky): type <DataLayerType.RUNTIME: 0> initial <DataLayerRuntimeState.ACTIVATED: 2>  loaded-in-editor ?
+DL_Mountain (/Game/Houses/DataLayers/DL_Mountain): type <DataLayerType.RUNTIME: 0> initial <DataLayerRuntimeState.ACTIVATED: 2>  loaded-in-editor ?
+DL_Mountain (/Game/Levels/DataLayers/DL_Mountain): type <DataLayerType.RUNTIME: 0> initial <DataLayerRuntimeState.ACTIVATED: 2>  loaded-in-editor ?
+DL_Sea (/Game/Houses/DataLayers/DL_Sea): type <DataLayerType.RUNTIME: 0> initial <DataLayerRuntimeState.ACTIVATED: 2>  loaded-in-editor ?
+DL_Sea (/Game/Levels/DataLayers/DL_Sea): type <DataLayerType.RUNTIME: 0> initial <DataLayerRuntimeState.ACTIVATED: 2>  loaded-in-editor ?
+DL_Walls (/Game/Houses/DataLayers/DL_Walls): type <DataLayerType.RUNTIME: 0> initial <DataLayerRuntimeState.ACTIVATED: 2>  loaded-in-editor ?
+DL_Walls (/Game/Levels/DataLayers/DL_Walls): type <DataLayerType.RUNTIME: 0> initial <DataLayerRuntimeState.ACTIVATED: 2>  loaded-in-editor ?
+street component materials: ['/Game/Level/Streets/Materials/M_MasterMaskRead_Inst.M_MasterMaskRead_Inst', '/Game/Level/Streets/Materials/M_MasterMaskRead_Inst.M_MasterMaskRead_Inst', '/Game/Level/Streets/Materials/M_MasterMaskRead_Inst.M_MasterMaskRead_Inst']
+street[0] at <Struct 'Vector' (0x000002AAADA83A80) {x: -71806.320312, y: -54486.546875, z: -1254.401733}>
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix (none) dataLayers [] : 20
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix d4577A04E dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_Sea.DL_Ward_Sea' (0x000002AB1B069700) Class 'DataLayerAsset'>"] : 54
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix d476CD550 dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_Trades.DL_Ward_Trades' (0x000002AB1B069740) Class 'DataLayerAsset'>"] : 32
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix d51BF8EFB dataLayers ["<Object '/Game/Houses/DataLayers/DL_Sea.DL_Sea' (0x000002AB1B069E40) Class 'DataLayerAsset'>"] : 5
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix d5DF167C3 dataLayers ["<Object '/Game/Houses/DataLayers/DL_Streets.DL_Streets' (0x000002AB1B069F00) Class 'DataLayerAsset'>"] : 56
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix d64CC88DA dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_Field.DL_Ward_Field' (0x000002AB1B069B40) Class 'DataLayerAsset'>"] : 45
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix d70E6194F dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_CODD.DL_Ward_CODD' (0x000002AB1B069B00) Class 'DataLayerAsset'>"] : 12
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix d71235DC0 dataLayers ["<Object '/Game/Houses/DataLayers/DL_TrollskullAlley.DL_TrollskullAlley' (0x000002AB1B069F80) Class 'DataLayerAsset'>"] : 2
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix dAFB0E87D dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_Castle.DL_Ward_Castle' (0x000002AB1B069D00) Class 'DataLayerAsset'>"] : 67
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix dBF7D42E6 dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_North.DL_Ward_North' (0x000002AB1B069AC0) Class 'DataLayerAsset'>"] : 45
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix dD87D56FB dataLayers ["<Object '/Game/Houses/DataLayers/DL_TheWhisperingBell.DL_TheWhisperingBell' (0x000002AB1B069F40) Class 'DataLayerAsset'>"] : 2
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix dECDED8C6 dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_Dock.DL_Ward_Dock' (0x000002AB1B069B80) Class 'DataLayerAsset'>"] : 31
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix dF20B29EC dataLayers ["<Object '/Game/Houses/DataLayers/DL_WalkingStatues.DL_WalkingStatues' (0x000002AB1B069FC0) Class 'DataLayerAsset'>"] : 3
+HLOD layer PersistentLevel_HLODLayer_Instanced suffix dFB209ADE dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_South.DL_Ward_South' (0x000002AB1B069780) Class 'DataLayerAsset'>"] : 20
+HLOD layer PersistentLevel_HLODLayer_Merged suffix (none) dataLayers [] : 5
+HLOD layer PersistentLevel_HLODLayer_Merged suffix d4577A04E dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_Sea.DL_Ward_Sea' (0x000002AB1B069700) Class 'DataLayerAsset'>"] : 18
+HLOD layer PersistentLevel_HLODLayer_Merged suffix d476CD550 dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_Trades.DL_Ward_Trades' (0x000002AB1B069740) Class 'DataLayerAsset'>"] : 12
+HLOD layer PersistentLevel_HLODLayer_Merged suffix d51BF8EFB dataLayers ["<Object '/Game/Houses/DataLayers/DL_Sea.DL_Sea' (0x000002AB1B069E40) Class 'DataLayerAsset'>"] : 5
+HLOD layer PersistentLevel_HLODLayer_Merged suffix d5DF167C3 dataLayers ["<Object '/Game/Houses/DataLayers/DL_Streets.DL_Streets' (0x000002AB1B069F00) Class 'DataLayerAsset'>"] : 40
+HLOD layer PersistentLevel_HLODLayer_Merged suffix d64CC88DA dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_Field.DL_Ward_Field' (0x000002AB1B069B40) Class 'DataLayerAsset'>"] : 24
+HLOD layer PersistentLevel_HLODLayer_Merged suffix d70E6194F dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_CODD.DL_Ward_CODD' (0x000002AB1B069B00) Class 'DataLayerAsset'>"] : 5
+HLOD layer PersistentLevel_HLODLayer_Merged suffix dAFB0E87D dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_Castle.DL_Ward_Castle' (0x000002AB1B069D00) Class 'DataLayerAsset'>"] : 22
+HLOD layer PersistentLevel_HLODLayer_Merged suffix dBF7D42E6 dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_North.DL_Ward_North' (0x000002AB1B069AC0) Class 'DataLayerAsset'>"] : 17
+HLOD layer PersistentLevel_HLODLayer_Merged suffix dD87D56FB dataLayers ["<Object '/Game/Houses/DataLayers/DL_TheWhisperingBell.DL_TheWhisperingBell' (0x000002AB1B069F40) Class 'DataLayerAsset'>"] : 1
+HLOD layer PersistentLevel_HLODLayer_Merged suffix dECDED8C6 dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_Dock.DL_Ward_Dock' (0x000002AB1B069B80) Class 'DataLayerAsset'>"] : 14
+HLOD layer PersistentLevel_HLODLayer_Merged suffix dF20B29EC dataLayers ["<Object '/Game/Houses/DataLayers/DL_WalkingStatues.DL_WalkingStatues' (0x000002AB1B069FC0) Class 'DataLayerAsset'>"] : 3
+HLOD layer PersistentLevel_HLODLayer_Merged suffix dFB209ADE dataLayers ["<Object '/Game/Houses/DataLayers/DL_Ward_South.DL_Ward_South' (0x000002AB1B069780) Class 'DataLayerAsset'>"] : 9
+HLODs over street[0]:
+  PersistentLevel_HLODLayer_Instanced/PersistentLevel_WP_MainPartition_L1_X-4_Y-2_d5DF167C3  mats ['M_MasterMaskRead_Inst', 'M_MasterMaskRead_Inst1']
+  PersistentLevel_HLODLayer_Merged/PersistentLevel_WP_HLODLayer_Instanced_L0_X-3_Y-3_d4577A04E  mats ['MI_Houses_Master']
+  PersistentLevel_HLODLayer_Instanced/PersistentLevel_WP_MainPartition_L0_X-6_Y-5_d4577A04E  mats ['MI_Houses_Master']
+  PersistentLevel_HLODLayer_Instanced/PersistentLevel_WP_MainPartition_L0_X-6_Y-5_d64CC88DA  mats ['MI_Houses_Master']
+  PersistentLevel_HLODLayer_Merged/PersistentLevel_WP_HLODLayer_Instanced_L0_X-3_Y-3_d64CC88DA  mats ['MI_Houses_Master', 'WorldGridMaterial']
+  PersistentLevel_HLODLayer_Merged/PersistentLevel_WP_HLODLayer_Instanced_L0_X-4_Y-2_d5DF167C3  mats ['M_MasterMaskRead_Inst', 'M_MasterMaskRead_Inst1']
+  PersistentLevel_HLODLayer_Instanced/PersistentLevel_WP_MainPartition_L0_X-6_Y-5_d5DF167C3  mats ['M_MasterMaskRead_Inst']
+  PersistentLevel_HLODLayer_Merged/PersistentLevel_WP_HLODLayer_Instanced_L0_X-3_Y-3_d5DF167C3  mats ['M_MasterMaskRead_Inst']

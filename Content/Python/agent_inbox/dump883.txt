@@ -1,0 +1,8 @@
+SM_Towers_Towers_119 -> ['/Game/Houses/Meshes/SM_Towers_Towers_119']
+SM_Houses_5998 -> ['/Game/Houses/Meshes/SM_Houses_5998']
+==== SM_Towers_Towers_119
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\225223_job883.py", line 16, in <module>
+    L.append("lods %d  uv channels %d" % (m.get_num_lods(), m.get_num_uv_channels(0)))
+                                                            ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'StaticMesh' object has no attribute 'get_num_uv_channels'

@@ -1,0 +1,67 @@
+==== Get Teleport Trace
+(fn GetTeleportTrace ()
+  (bind _impactpoint (Collision|BreakHitResult (Collision|SphereTraceByChannel (Math|Vector|vector+vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Teleport|GetTeleportRange))) 5.000000)) (Math|Vector|vector*vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Teleport|GetTeleportRange))) 5.000000)) (Math|Vector|vector*vector (Variables|Default|GetCapsuleRadius) 1.200000))) (Math|Vector|vector+vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Teleport|GetTeleportRange))) 5.000000)) (Math|Vector|vector*vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Teleport|GetTeleportRange))) 5.000000)) (Math|Vector|vector*vector (Variables|Default|GetCapsuleRadius) 1.200000))) 46.900000)))
+  (bind _normal (Collision|BreakHitResult (Collision|SphereTraceByChannel (Math|Vector|vector+vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Teleport|GetTeleportRange))) 5.000000)) (Math|Vector|vector*vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Teleport|GetTeleportRange))) 5.000000)) (Math|Vector|vector*vector (Variables|Default|GetCapsuleRadius) 1.200000))) (Math|Vector|vector+vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Teleport|GetTeleportRange))) 5.000000)) (Math|Vector|vector*vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Teleport|GetTeleportRange))) 5.000000)) (Math|Vector|vector*vector (Variables|Default|GetCapsuleRadius) 1.200000))) 46.900000)))
+  (bind _normal_1 (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Teleport|GetTeleportRange))) 5.000000)))
+  (bind _location (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Teleport|GetTeleportRange))) 5.000000)))
+  (bind _capsule_radius (Variables|Default|GetCapsuleRadius))
+  (bind _returnvalue (Math|Vector|vector*vector _capsule_radius 1.200000))
+  (bind _returnvalue_1 (Math|Vector|vector*vector _normal_1 _returnvalue))
+  (bind _returnvalue_2 (Math|Vector|vector+vector _location _returnvalue_1))
+  (bind _returnvalue_3 (Math|Vector|vector*vector _normal 46.900000))
+  (bind _returnvalue_4 (Math|Vector|vector+vector _impactpoint _returnvalue_3))
+  (if (Variables|Teleport|GetUseCapsuleTeleportTrace)
+    (CallFunction|GetTeleportTraceCapsule)
+    (else
+      (bind (_outhit _returnvalue_5) (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Teleport|GetTeleportRange))) 5.000000))
+      (if _returnvalue_5
+        (bind (_outhit_1 _returnvalue_6) (Collision|SphereTraceByChannel _returnvalue_2 _returnvalue_2 46.900000))
+        (if _returnvalue_6
+          (bind (_outhit_2 _returnvalue_7) (Collision|SphereTraceByChannel _returnvalue_4 _returnvalue_4 46.800000))
+          (if _returnvalue_7
+            (Variables|Teleport|SetTeleportTrace (Math|Vector|vector+vector (Collision|BreakHitResult _outhit_2) (Math|Vector|vector*vector (Collision|BreakHitResult _outhit_2) 46.900000)))
+            (else
+              (Variables|Teleport|SetTeleportTrace _returnvalue_4)))
+          (else
+            (Variables|Teleport|SetTeleportTrace _returnvalue_2)))
+        (else
+          (Variables|Teleport|SetTeleportTrace (Collision|BreakHitResult _outhit)))))))
+
+==== GetTeleportTraceCapsule
+(fn GetTeleportTraceCapsule ()
+  (bind _returnvalue (Game|GetPlayerCameraManager 0))
+  (Variables|Default|SetCamLoc (Transformation|GetActorLocation _returnvalue))
+  (Variables|Default|SetAimEnd (Math|Vector|vector+vector (Variables|Default|GetCamLoc) (Math|Vector|vector*vector (Transformation|GetActorForwardVector _returnvalue) (Variables|Teleport|GetTeleportRange))))
+  (bind (_outhit _returnvalue_1) (Collision|SphereTraceByChannel (Variables|Default|GetCamLoc) (Variables|Default|GetAimEnd) 5.0))
+  (Variables|Default|SetAimHit _returnvalue_1)
+  (Variables|Default|SetAimPoint (select (Variables|Default|GetAimHit) (Collision|BreakHitResult _outhit) (Variables|Default|GetAimEnd)))
+  (Variables|Default|SetAimNormal (select (Variables|Default|GetAimHit) (Collision|BreakHitResult _outhit) (Math|Vector|MakeVector 0.0)))
+  (Variables|Default|SetSurfaceUp (.z (Variables|Default|GetAimNormal)))
+  (Variables|Default|SetSpot (Math|Vector|vector+vector (Math|Vector|vector+vector (Variables|Default|GetAimPoint) (Math|Vector|vector*vector (Variables|Default|GetAimNormal) (Math|Vector|vector+vector (Variables|Default|GetCapsuleRadius) "2.0,2.0,2.0"))) (Math|Vector|MakeVector 0.0 0.0 (* (Variables|Default|GetSurfaceUp) (- (Variables|Default|GetCapsuleHalfHeight) (Variables|Default|GetCapsuleRadius))))))
+  (bind (_outhit_1 _returnvalue_2) (Collision|CapsuleTraceByChannel (Math|Vector|vector+vector (Variables|Default|GetSpot) (Math|Vector|MakeVector 0.0 0.0 (* (Variables|Default|GetCapsuleHalfHeight) (- 1.0 (Math|Float|Max(Float) (Variables|Default|GetSurfaceUp) (- (Variables|Default|GetSurfaceUp))))))) (Variables|Default|GetSpot) (Variables|Default|GetCapsuleRadius) (Variables|Default|GetCapsuleHalfHeight)))
+  (if _returnvalue_2
+    (if (Collision|BreakHitResult _outhit_1)
+      (bind _returnvalue_3 (Collision|CapsuleTraceByChannel (Variables|Default|GetSpot) (Variables|Default|GetSpot) (Variables|Default|GetCapsuleRadius) (Variables|Default|GetCapsuleHalfHeight)))
+      (if (not _returnvalue_3)
+        (Variables|Teleport|SetTeleportTrace (Variables|Default|GetSpot)))
+      (else
+        (Variables|Teleport|SetTeleportTrace (Collision|BreakHitResult _outhit_1))))
+    (else
+      (Variables|Teleport|SetTeleportTrace (Variables|Default|GetSpot)))))
+
+==== Get Display Destination
+(fn GetDisplayDestination ()
+  (bind (_outhit _returnvalue) (Collision|LineTraceByChannel (Variables|Teleport|GetTeleportTrace) (Math|Vector|vector-vector (Variables|Teleport|GetTeleportTrace) 0.0 0.0 (* (Variables|Default|GetCapsuleHalfHeight) 2.000000))))
+  (if _returnvalue
+    (Variables|Teleport|SetTeleportDisplay (Collision|BreakHitResult _outhit))
+    (else
+      (Variables|Teleport|SetTeleportDisplay (Collision|BreakHitResult _outhit)))))
+
+==== DoTeleport
+(fn DoTeleport (Dest)
+  (Transformation|SetActorLocation Dest false true)
+  (if (AI|Components|NavMovement|IsFalling (Variables|Character|GetCharacterMovement))
+    (Character|LaunchCharacter (Math|Vector|MakeVector (.x (Transformation|GetVelocity)) (.y (Transformation|GetVelocity))) true true)))
+
+graphs: [{'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:UserConstructionScript'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:Get Teleport Trace'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:Get Display Destination'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:Set Display Rotation'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:DoTeleport'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:Teleport Player'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:GetTeleportTraceCapsule'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:EventGraph'}]
+vars: ['Cast2', 'Cast1', 'CanCast', 'TeleportDisplay', 'TeleportRange', 'Teleport Trace', 'Petals', 'Teleport Start Location', 'Teleport  Direction', 'Teleport Start Time', 'Teleport Curve', 'Teleport Duration', 'Teleport Destination', 'Lerp Alpha', 'Elapsed Time', 'Location', 'Field Of View', 'tail_01', 'Capsule Radius', 'Capsule Half Height', 'Trace Radius', 'UseCapsuleTeleportTrace']

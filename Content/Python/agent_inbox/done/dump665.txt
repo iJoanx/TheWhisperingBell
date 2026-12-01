@@ -1,0 +1,9 @@
+master: /Game/Houses/M_Houses_Master.M_Houses_Master
+  master WindowPairing = 0.0
+  master GreenChance = 0.25
+  master RedChance = 0.25
+  master Night = 0.0
+  master HideWindows = 0.0
+  master GreenStripWidth = 0.30000001192092896
+MI /Game/Houses/MI_Houses_Master.MI_Houses_Master: RoofUVScale=0.800000011920929, RefractionDepthBias=0.0
+done

@@ -1,0 +1,19 @@
+TOOL UMGToolSet.UMGToolSet: null
+   desc: UMG widget toolset for AI-driven widget creation and tree manipulation.
+
+IMPORTANT WORKFLOW - for every widget and slot returned by this toolset:
+  1. Call ObjectTools.list_properties(widget) to discover exact property names.
+  2. Call ObjectTools.get_properties(widget, [...]) with those exact names.
+  3. Call ObjectTools.set_properties(widget, {...}) with those exact names.
+Property names vary pe
+types ExecuteConsoleCommand: ['Development|ExecuteConsoleCommand']
+types GetViewportSize: ['Viewport|GetViewportSize', 'HUD|GetViewportSize']
+types SoundMixClassOverride: ['Audio|SetSoundMixClassOverride', 'Audio|ClearSoundMixClassOverride']
+types PushSoundMix: ['Audio|PushSoundMixModifier']
+types ToString(Float): ['Utilities|String|ToString(Float)']
+types Conv_FloatToString: []
+types Float|ToString: []
+types GetScreenResolution: ['Settings|GetScreenResolution']
+types BreakIntPoint: ['Utilities|Struct|BreakIntPoint']
+types IntPoint: ['Utilities|Struct|BreakIntPoint', 'Utilities|Struct|MakeIntPoint', 'Utilities|Struct|SetmembersinIntPoint', 'Utilities|String|ToString(IntPoint)', 'Math|Conversions|ToIntPoint(Vector2D)', 'Math|Conversions|ToVector2D(IntPoint)', 'Math|IntPoint|Constants|IntPointZero', 'Math|IntPoint|Constants|IntPointUp', 'Math|IntPoint|Constants|IntPointRight', 'Math|IntPoint|Constants|IntPointOne', 'Math|IntPoint|Constants|IntPointLeft', 'Math|IntPoint|Constants|IntPointDown', 'Math|IntPoint|Equal(IntPoint)', 'Class|PCGBlueprintPointProcessorSimpleElement|GetInheritMetadata', 'Class|PCGBlueprintPointProcessorSimpleElement|SetInheritMetadata']
+ini audio: 'none'

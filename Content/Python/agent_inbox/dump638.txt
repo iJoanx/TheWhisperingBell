@@ -1,0 +1,4 @@
+first tower (140) still bad - stopping
+towers: {'STILL BAD': 1, 'house value': 1}
+  SM_Towers_Towers_140 -> [1, 0, 0.09] (new) bad=316
+(not saved)

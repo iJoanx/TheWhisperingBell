@@ -1,0 +1,10 @@
+types AllWidgets: ['ToolMenus|RefreshAllWidgets', 'Widget|GetAllWidgetswithInterface', 'Widget|GetAllWidgetsOfClass', 'Viewport|RemoveAllWidgets']
+LoadDither written
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\151451_job750.py", line 126, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(WO, fn), "code": code})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: RuntimeError: Could not connect pin AsPost Process Volume to self. The pins may be incompatible types.
+  in: (bind _settings (Settings|GetSettings _aspostprocessvolume))
+  in: (fn ApplyDither)

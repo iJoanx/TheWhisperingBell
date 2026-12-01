@@ -1,0 +1,8 @@
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\151040_job746.py", line 9, in <module>
+    sch = unreal.ToolsetRegistry.get_toolset_json_schema(T.BT)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ToolsetRegistry: Failed to convert parameter 'toolset_class' when calling function 'ToolsetRegistry.GetToolsetJsonSchema' on 'Default__ToolsetRegistry'
+  TypeError: NativizeProperty: Cannot nativize 'str' as 'InToolsetClass' (ClassProperty)
+    TypeError: NativizeClass: Cannot nativize 'str' as 'Class' (allowed Class type: 'ToolsetDefinition')
+      TypeError: NativizeObject: Cannot nativize 'str' as 'Object' (allowed Class type: 'Class')

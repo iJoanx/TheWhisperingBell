@@ -1,0 +1,2 @@
+two-sided DF = False, DF res scale = 16.0, full precision UVs = True
+done (nothing saved)

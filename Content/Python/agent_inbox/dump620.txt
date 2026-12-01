@@ -1,0 +1,6 @@
+material: /Game/Houses/M_Houses_Master.M_Houses_Master blend=<BlendMode.BLEND_OPAQUE: 0> shading=<MaterialShadingModel.MSM_DEFAULT_LIT: 1> fully_rough=True two_sided=False
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\182003_job620.py", line 10, in <module>
+    exprs = list(mat.get_editor_property('expression_collection').get_editor_property('expressions')) if hasattr(mat, 'get_editor_property') else []
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Material: Failed to find property 'expression_collection' for attribute 'expression_collection' on 'Material'

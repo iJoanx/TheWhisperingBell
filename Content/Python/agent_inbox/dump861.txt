@@ -1,0 +1,22 @@
+Input|KeyboardEvents|F -> ToggleFly
+Input|KeyboardEvents|N -> ToggleCollision
+BP_Master_PC <BlueprintStatus.BS_UP_TO_DATE: 3>
+H   Shrink controls
+W A S D / Arrows   Move
+Mouse   Look
+Space   Jump
+Shift (hold)   Run
+Caps Lock   Sprint on / off
+Ctrl   Crouch
+Ctrl while running   Slide
+Z   Roll
+E   Interact / use doors
+Right Mouse   Aim teleport (Hope)
+1 / 2   Switch character
+C   Switch camera
+K   Toggle dither
+T   Set time
+F   Fly on / off (debug)
+N   Collision on / off (debug)
+L   Torch (debug)
+Esc / P   Pause / back

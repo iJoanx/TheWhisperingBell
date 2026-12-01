@@ -1,0 +1,98 @@
+# /Game/ThirdPerson/Blueprints/BP_PlayerController
+
+## GRAPH EventGraph
+- K2Node_CallFunction_5 [K2Node_CallFunction] 'AddMappingContext'
+    in  execute -> K2Node_ExecutionSequence_0.then_0
+    in  self -> K2Node_GetSubsystem_0.ReturnValue
+    in  MappingContext = /Game/Input/IMC_Default.IMC_Default
+    in  Options = (bIgnoreAllPressedKeysUntilRelease=True,bForceImmediately=False,bNotifyUserSettings=False)
+- K2Node_Event_0 [K2Node_Event] 'Event BeginPlay'
+    out then -> K2Node_IfThenElse_0.execute
+- K2Node_IfThenElse_0 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_Event_0.then
+    in  Condition = true -> K2Node_CallFunction_1.ReturnValue
+    out then -> K2Node_ExecutionSequence_0.execute
+- K2Node_ExecutionSequence_0 [K2Node_ExecutionSequence] 'Sequence'
+    in  execute -> K2Node_IfThenElse_0.then
+    out then_0 -> K2Node_CallFunction_5.execute
+    out then_1 -> K2Node_IfThenElse_1.execute
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'IsLocalPlayerController'
+    out ReturnValue = false -> K2Node_IfThenElse_0.Condition
+- K2Node_GetSubsystem_0 [K2Node_GetSubsystem] 'Get EnhancedInputLocalPlayerSubsystem'
+    out ReturnValue -> K2Node_CallFunction_5.self
+- EdGraphNode_Comment_1 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_2 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_3 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_4 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_5 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'AddToPlayerScreen'
+    in  execute -> K2Node_CreateWidget_0.then
+    in  self -> K2Node_CreateWidget_0.ReturnValue
+- K2Node_IfThenElse_1 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_ExecutionSequence_0.then_1
+    in  Condition = true -> K2Node_CallFunction_3.Use Mobile Controls
+    out then -> K2Node_CreateWidget_0.execute
+    out else -> K2Node_Knot_2.InputPin
+- K2Node_CreateWidget_0 [K2Node_CreateWidget] 'Create Widget'
+    in  execute -> K2Node_IfThenElse_1.then
+    in  Class -> K2Node_VariableGet_2.Touch Controls Widget Class
+    in  OwningPlayer -> K2Node_Self_0.self
+    out then -> K2Node_CallFunction_2.execute
+    out ReturnValue -> K2Node_CallFunction_2.self
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'Should Use Touch Controls'
+    out Use Mobile Controls = false -> K2Node_IfThenElse_1.Condition
+- K2Node_Self_0 [K2Node_Self] 'Self-Reference'
+    out self -> K2Node_CreateWidget_0.OwningPlayer
+- K2Node_VariableGet_2 [K2Node_VariableGet] 'Get Touch Controls Widget Class'
+    out Touch Controls Widget Class -> K2Node_CreateWidget_0.Class
+- K2Node_CallFunction_15 [K2Node_CallFunction] 'AddMappingContext'
+    in  execute -> K2Node_Knot_2.OutputPin
+    in  self -> K2Node_GetSubsystem_2.ReturnValue
+    in  MappingContext = /Game/Input/IMC_MouseLook.IMC_MouseLook
+    in  Options = (bIgnoreAllPressedKeysUntilRelease=True,bForceImmediately=False,bNotifyUserSettings=False)
+- K2Node_Knot_2 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_IfThenElse_1.else
+    out OutputPin -> K2Node_CallFunction_15.execute
+- K2Node_GetSubsystem_2 [K2Node_GetSubsystem] 'Get EnhancedInputLocalPlayerSubsystem'
+    out ReturnValue -> K2Node_CallFunction_15.self
+
+## GRAPH Should Use Touch Controls
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Should Use Touch Controls'
+    out then -> K2Node_SwitchString_0.execute
+- EdGraphNode_Comment_3 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_4 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- K2Node_SwitchString_0 [K2Node_SwitchString] 'Switch on String'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  Selection -> K2Node_CallFunction_0.ReturnValue
+    out Default -> K2Node_Knot_0.InputPin
+    out iOS -> K2Node_FunctionResult_1.execute
+    out Android -> K2Node_FunctionResult_1.execute
+- K2Node_FunctionResult_1 [K2Node_FunctionResult] 'Return Node'
+    in  execute -> K2Node_SwitchString_0.iOS, K2Node_SwitchString_0.Android
+    in  Use Mobile Controls = true
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'GetPlatformName'
+    out ReturnValue -> K2Node_SwitchString_0.Selection
+- K2Node_FunctionResult_0 [K2Node_FunctionResult] 'Return Node'
+    in  execute -> K2Node_Knot_0.OutputPin
+    in  Use Mobile Controls = false -> K2Node_VariableGet_0.Force Touch Controls
+- K2Node_Knot_0 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_SwitchString_0.Default
+    out OutputPin -> K2Node_FunctionResult_0.execute
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get Force Touch Controls'
+    out Force Touch Controls = false -> K2Node_FunctionResult_0.Use Mobile Controls
+
+## GRAPH UserConstructionScript
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Construction Script'
+
+## GRAPH ReceiveBeginPlay
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'BeginPlay'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP Player Controller'
+    in  execute -> K2Node_FunctionEntry_0.then

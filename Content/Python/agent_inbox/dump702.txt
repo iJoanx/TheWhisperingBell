@@ -1,0 +1,10 @@
+M_Houses_Master two_sided=False blend=<BlendMode.BLEND_OPAQUE: 0>
+MI override two_sided: override=False value=False
+  1818 tri 8  vs SM_Houses_Field_1823 tri 4: normals dot -1.00, z -774..-500 / -762..-488
+  1818 tri 8  vs SM_Houses_Field_1823 tri 5: normals dot -1.00, z -774..-500 / -762..-488
+  1818 tri 9  vs SM_Houses_Field_1823 tri 4: normals dot -1.00, z -774..-500 / -762..-488
+SM_Houses_Field_1823: coplanar overlapping wall triangle pairs with 1818: 12
+  1818 tri 4  vs SM_Houses_Field_1816 tri 8: normals dot -1.00, z -774..-500 / -792..-517
+  1818 tri 4  vs SM_Houses_Field_1816 tri 9: normals dot -1.00, z -774..-500 / -792..-517
+  1818 tri 4  vs SM_Houses_Field_1816 tri 18: normals dot -1.00, z -774..-500 / -517..23
+SM_Houses_Field_1816: coplanar overlapping wall triangle pairs with 1818: 17

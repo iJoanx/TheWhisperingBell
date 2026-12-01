@@ -1,0 +1,11 @@
+DL_Sewers used: {'/Game/Houses/DataLayers/DL_Sewers.DL_Sewers'}
+BP_WB_Sewer_Entry <BlueprintStatus.BS_UP_TO_DATE: 3>
+BP_WB_Sewer_Exit <BlueprintStatus.BS_UP_TO_DATE: 3>
+(fn SetSewerLayer (InSewer)
+  (bind _returnvalue (WorldPartition|GetDataLayerManager))
+  (if InSewer
+    (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue (DataLayers|GetDataLayerInstanceFromAsset _returnvalue "/Game/Houses/DataLayers/DL_Sewers.DL_Sewers") "Activated")
+    (else
+      (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue (DataLayers|GetDataLayerInstanceFromAsset _returnvalue "/Game/Houses/DataLayers/DL_Sewers.DL_Sewers") "Loaded"))))
+
+manager node exec in: [1]

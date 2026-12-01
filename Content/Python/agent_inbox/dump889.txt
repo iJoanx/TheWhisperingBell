@@ -1,0 +1,2 @@
+rebuilt, full precision True
+UV2 sample <Struct 'Vector2D' (0x000001D263EE97A0) {x: 0.000000, y: -99999.000000}>  UV4 max x 163840.0  UV5 <Struct 'Vector2D' (0x000001D263EE97E0) {x: 50.000000, y: 0.492000}>

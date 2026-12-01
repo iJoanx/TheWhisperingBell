@@ -1,0 +1,445 @@
+docs 9331 chars
+== editor_toolset.toolsets.blueprint.BlueprintTools.read_graph_dsl
+{
+ "description": "Reads a Blueprint graph and returns a DSL script.\n\n        The returned code uses the same syntax that write_graph_dsl accepts and can\n        be edited and passed back to write_graph_dsl to modify the graph.\n        Call get_graph_dsl_docs() for the full syntax reference.\n\n        Args:\n            graph: The graph to read.\n\n        Returns:\n            An S-expression DSL script representing the graph's logic.",
+ "name": "editor_toolset.toolsets.blueprint.BlueprintTools.read_graph_dsl",
+ "inputSchema": {
+  "type": "object",
+  "properties": {
+   "graph": {
+    "type": "object",
+    "title": "/Script/Engine.EdGraph",
+    "description": "Represents a reference to a UObject or UClass.",
+    "properties": {
+     "refPath": {
+      "type": "string",
+      "description": "The reference stored as a soft path string."
+     }
+    },
+    "required": [
+     "refPath"
+    ]
+   }
+  },
+  "required": [
+   "graph"
+  ]
+ },
+ "outputSchema": {
+  "type": "object",
+  "properties": {
+   "returnValue": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "returnValue"
+  ]
+ }
+}
+== editor_toolset.toolsets.blueprint.BlueprintTools.write_graph_dsl
+{
+ "description": "Populates a Blueprint graph with nodes from a DSL script and compiles the Blueprint.\n\n        Call get_graph_dsl_docs() for the full syntax reference and examples.\n\n        Args:\n            graph: The graph to populate with nodes.\n            code: The S-expression DSL script to convert into Blueprint nodes.",
+ "name": "editor_toolset.toolsets.blueprint.BlueprintTools.write_graph_dsl",
+ "inputSchema": {
+  "type": "object",
+  "properties": {
+   "graph": {
+    "type": "object",
+    "title": "/Script/Engine.EdGraph",
+    "description": "Represents a reference to a UObject or UClass.",
+    "properties": {
+     "refPath": {
+      "type": "string",
+      "description": "The reference stored as a soft path string."
+     }
+    },
+    "required": [
+     "refPath"
+    ]
+   },
+   "code": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "graph",
+   "code"
+  ]
+ }
+}
+== editor_toolset.toolsets.blueprint.BlueprintTools.connect_pins
+{
+ "description": "Makes a connection between source (output) and dest (input) pins.\n\n            Args:\n                output_pin: The PinID of the output pin to connect from.\n                input_pin: The PinID of the input pin to connect to.",
+ "name": "editor_toolset.toolsets.blueprint.BlueprintTools.connect_pins",
+ "inputSchema": {
+  "type": "object",
+  "properties": {
+   "output_pin": {
+    "title": "PinID",
+    "type": "object",
+    "properties": {
+     "direction": {
+      "type": "string",
+      "title": "EEdGraphPinDirection",
+      "enum": [
+       "EGPD_Input",
+       "EGPD_Output"
+      ]
+     },
+     "index_id": {
+      "type": "integer"
+     },
+     "node": {
+      "type": "object",
+      "title": "/Script/Engine.EdGraphNode",
+      "description": "Represents a reference to a UObject or UClass.",
+      "properties": {
+       "refPath": {
+        "type": "string",
+        "description": "The reference stored as a soft path string."
+       }
+      },
+      "required": [
+       "refPath"
+      ]
+     }
+    },
+    "required": [
+     "direction",
+     "index_id",
+     "node"
+    ]
+   },
+   "input_pin": {
+    "title": "PinID",
+    "type": "object",
+    "properties": {
+     "direction": {
+      "type": "string",
+      "title": "EEdGraphPinDirection",
+      "enum": [
+       "EGPD_Input",
+       "EGPD_Output"
+      ]
+     },
+     "index_id": {
+      "type": "integer"
+     },
+     "node": {
+      "type": "object",
+      "title": "/Script/Engine.EdGraphNode",
+      "description": "Represents a reference to a UObject or UClass.",
+      "properties": {
+       "refPath": {
+        "type": "string",
+        "description": "The reference stored as a soft path string."
+       }
+      },
+      "required": [
+       "refPath"
+      ]
+     }
+    },
+    "required": [
+     "direction",
+     "index_id",
+     "node"
+    ]
+   }
+  },
+  "required": [
+   "output_pin",
+   "input_pin"
+  ]
+ }
+}
+== editor_toolset.toolsets.blueprint.BlueprintTools.create_node
+{
+ "description": "Adds a new node to the graph.\n\n        Args:\n            graph: The graph to add a node to\n            type_id: The type of the node to add. Eg 'Development|PrintString',\n                'Utilities|Operators|Add', a macro like 'Utilities|FlowControl|ForLoop', a\n                dispatcher event handler like 'Default|EventDispatcherOnDamaged', an event\n                like 'AddEvent|EventBeginPlay', or a named custom event with\n                'AddEvent|Custom|MyEventName'.\n            pos: The x, y position of the created node\n            declaring_class: The class that should own the created node. Only set this when you need\n                to disambiguate nodes that share the same type_id to ensure the correct one is used.\n\n        Returns:\n            Returns the new node",
+ "name": "editor_toolset.toolsets.blueprint.BlueprintTools.create_node",
+ "inputSchema": {
+  "type": "object",
+  "properties": {
+   "graph": {
+    "type": "object",
+    "title": "/Script/Engine.EdGraph",
+    "description": "Represents a reference to a UObject or UClass.",
+    "properties": {
+     "refPath": {
+      "type": "string",
+      "description": "The reference stored as a soft path string."
+     }
+    },
+    "required": [
+     "refPath"
+    ]
+   },
+   "type_id": {
+    "type": "string"
+   },
+   "pos": {
+    "title": "IntPoint",
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "integer"
+     },
+     "y": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "x",
+     "y"
+    ]
+   },
+   "declaring_class": {
+    "default": null,
+    "type": "object",
+    "title": "/Script/CoreUObject.Class",
+    "description": "Represents a reference to a UObject or UClass.",
+    "properties": {
+     "refPath": {
+      "type": "string",
+      "description": "The reference stored as a soft path string."
+     }
+    },
+    "required": [
+     "refPath"
+    ]
+   }
+  },
+  "required": [
+   "graph",
+   "type_id",
+   "pos"
+  ]
+ },
+ "outputSchema": {
+  "type": "object",
+  "properties": {
+   "returnValue": {
+    "type": "object",
+    "title": "/Script/Engine.EdGraphNode",
+    "description": "Represents a reference to a UObject or UClass.",
+    "properties": {
+     "refPath": {
+      "type": "string",
+      "description": "The reference stored as a soft path string."
+     }
+    },
+    "required": [
+     "refPath"
+    ]
+   }
+  },
+  "required": [
+   "returnValue"
+  ]
+ }
+}
+== editor_toolset.toolsets.blueprint.BlueprintTools.find_node_types
+{
+ "description": "Finds node types that can be created in a particular graph meeting the search criteria.\n\n        Note: there can be thousands of valid node types in a graph, so type_id_filter should be\n        reasonably specific even if that requires multiple searches.\n\n        To list all nodes within a category, use a trailing pipe: e.g. 'Utilities|FlowControl|'\n        returns every node under that category. Without the trailing pipe, 'Utilities|FlowControl'\n        also matches any node whose type_id contains that substring (such as a node with category\n        'Utilities' and title 'FlowControl').\n\n        Args:\n            graph: the graph to make the search for\n            type_id_filter: Substring to match against the node type_id (case-insensitive)\n            context_pins: If set, only returns nodes whose pin types match those specified in this list\n\n        Returns:\n            Returns nodes that match the input criteria",
+ "name": "editor_toolset.toolsets.blueprint.BlueprintTools.find_node_types",
+ "inputSchema": {
+  "type": "object",
+  "properties": {
+   "graph": {
+    "type": "object",
+    "title": "/Script/Engine.EdGraph",
+    "description": "Represents a reference to a UObject or UClass.",
+    "properties": {
+     "refPath": {
+      "type": "string",
+      "description": "The reference stored as a soft path string."
+     }
+    },
+    "required": [
+     "refPath"
+    ]
+   },
+   "type_id_filter": {
+    "type": "string"
+   },
+   "context_pins": {
+    "type": "array",
+    "items": {
+     "title": "PinID",
+     "type": "object",
+     "properties": {
+      "direction": {
+       "type": "string",
+       "title": "EEdGraphPinDirection",
+       "enum": [
+        "EGPD_Input",
+        "EGPD_Output"
+       ]
+      },
+      "index_id": {
+       "type": "integer"
+      },
+      "node": {
+       "type": "object",
+       "title": "/Script/Engine.EdGraphNode",
+       "description": "Represents a reference to a UObject or UClass.",
+       "properties": {
+        "refPath": {
+         "type": "string",
+         "description": "The reference stored as a soft path string."
+        }
+       },
+       "required": [
+        "refPath"
+       ]
+      }
+     },
+     "required": [
+      "direction",
+      "index_id",
+      "node"
+     ]
+    }
+   }
+  },
+  "required": [
+   "graph",
+   "type_id_filter",
+   "context_pins"
+  ]
+ },
+ "outputSchema": {
+  "type": "object",
+  "properties": {
+   "returnValue": {
+    "type": "array",
+    "items": {
+     "type
+== editor_toolset.toolsets.blueprint.BlueprintTools.find_nodes
+{
+ "description": "Finds nodes in a graph by title, class, and/or execution role.\n\n        All filters are optional and ANDed together. Useful for locating specific\n        event chains in large graphs like EventGraph before reading them with\n        get_connected_subgraph.\n\n        Args:\n            graph: The graph to search.\n            title: Case-insensitive substring to match against the node's displayed\n                title. Pass an empty string to match any title.\n            node_class: If provided, only returns nodes that are instances of this\n                class or its subclasses.\n            entry_points_only: If True, only returns entry point nodes - nodes with\n                an exec output but no exec input (event nodes, function entry nodes,\n                macro input tunnels, etc.). Nothing can drive these nodes; they\n                start execution themselves.\n\n        Returns:\n            All nodes in the graph matching the given filters.",
+ "name": "editor_toolset.toolsets.blueprint.BlueprintTools.find_nodes",
+ "inputSchema": {
+  "type": "object",
+  "properties": {
+   "graph": {
+    "type": "object",
+    "title": "/Script/Engine.EdGraph",
+    "description": "Represents a reference to a UObject or UClass.",
+    "properties": {
+     "refPath": {
+      "type": "string",
+      "description": "The reference stored as a soft path string."
+     }
+    },
+    "required": [
+     "refPath"
+    ]
+   },
+   "title": {
+    "type": "string"
+   },
+   "node_class": {
+    "default": null,
+    "type": "object",
+    "title": "/Script/CoreUObject.Class",
+    "description": "Represents a reference to a UObject or UClass.",
+    "properties": {
+     "refPath": {
+      "type": "string",
+      "description": "The reference stored as a soft path string."
+     }
+    },
+    "required": [
+     "refPath"
+    ]
+   },
+   "entry_points_only": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [
+   "graph",
+   "title"
+  ]
+ },
+ "outputSchema": {
+  "type": "object",
+  "properties": {
+   "returnValue": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "title": "/Script/Engine.EdGraphNode",
+     "properties": {
+      "refPath": {
+       "type": "string",
+       "description": "The reference stored as a soft path string."
+      }
+     },
+     "required": [
+      "refPath"
+     ]
+    }
+   }
+  },
+  "required": [
+   "returnValue"
+  ]
+ }
+}
+== editor_toolset.toolsets.blueprint.BlueprintTools.get_graph
+{
+ "description": "Retrieves a specific graph from a Blueprint asset by name.\n\n        Args:\n            blueprint: The Blueprint asset to search within.\n            graph_name: The name of the graph to retrieve (e.g., \"EventGraph\", \"MyFunction\")\n\n        Returns:\n            The graph object matching the specified name.",
+ "name": "editor_toolset.toolsets.blueprint.BlueprintTools.get_graph",
+ "inputSchema": {
+  "type": "object",
+  "properties": {
+   "blueprint": {
+    "type": "object",
+    "title": "/Script/Engine.Blueprint",
+    "description": "Represents a reference to a UObject or UClass.",
+    "properties": {
+     "refPath": {
+      "type": "string",
+      "description": "The reference stored as a soft path string."
+     }
+    },
+    "required": [
+     "refPath"
+    ]
+   },
+   "graph_name": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "blueprint",
+   "graph_name"
+  ]
+ },
+ "outputSchema": {
+  "type": "object",
+  "properties": {
+   "returnValue": {
+    "type": "object",
+    "title": "/Script/Engine.EdGraph",
+    "description": "Represents a reference to a UObject or UClass.",
+    "properties": {
+     "refPath": {
+      "type": "string",
+      "description": "The reference stored as a soft path string."
+     }
+    },
+    "required": [
+     "refPath"
+    ]
+   }
+  },
+  "required": [
+   "returnValue"
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\205501_job646.py", line 28, in <module>
+    log("== %s  parts=%d  actor_loc=%s scale=%s" % (blk, len(parts), T.translation, T.scale3d))
+                                                         ^^^^^^^^^^
+TypeError: object of type 'DynamicMesh' has no len()

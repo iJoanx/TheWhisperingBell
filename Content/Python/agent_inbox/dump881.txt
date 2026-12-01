@@ -1,0 +1,27 @@
+EVENT FAIL write_graph_dsl: RuntimeError: Could not connect pin Player to self. The pins may be incompatible types.
+  in: (CallFunction|UseEntry Player)
+  in: (event EventOnInteract)
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\220323_job881.py", line 209, in <module>
+    wr("EventGraph", ev + "\n\n" + CONFIRM)
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\220323_job881.py", line 201, in wr
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(ENTRY, g), "code": code})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: RuntimeError: Could not connect pin Player to self. The pins may be incompatible types.
+  in: (CallFunction|UseEntry Player)
+  in: (event EventOnInteract)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\220323_job881.py", line 213, in <module>
+    clear_bodies(ENTRY, "EventGraph"); wr("EventGraph", ev); L.append("EventGraph restored")
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\220323_job881.py", line 201, in wr
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(ENTRY, g), "code": code})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: RuntimeError: Could not connect pin Player to self. The pins may be incompatible types.
+  in: (CallFunction|UseEntry Player)
+  in: (event EventOnInteract)

@@ -1,0 +1,8 @@
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\203244_job841.py", line 255, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(LD, "EventGraph"), "code": TICK})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: Unknown exec output "Is Valid" on Utilities|IsValid. Available: []
+  in: (Utilities|IsValid (Game|GetPlayerCharacter 0) (:Is Valid (Pawn|Components|Ch...
+  in: (event UserInterface|EventTick)

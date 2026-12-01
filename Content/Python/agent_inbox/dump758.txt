@@ -1,0 +1,39 @@
+types AllWidgets: ['ToolMenus|RefreshAllWidgets', 'Widget|GetAllWidgetswithInterface', 'Widget|GetAllWidgetsOfClass', 'Viewport|RemoveAllWidgets']
+blendables: [None, '/Game/dither/core/MI_PPI_Dither_32_NDS.MI_PPI_Dither_32_NDS', '/Game/dither/core/MI_PPI_Dither_32_PSX.MI_PPI_Dither_32_PSX']
+AddOrUpdate types: ['Rendering|AddorUpdateBlendable', 'Rendering|AddorUpdateBlendable', 'Rendering|AddorUpdateBlendable', 'Rendering|AddorUpdateBlendable']
+(fn ApplyDither ()
+  (bind _outactors (Actor|GetAllActorsOfClassWithTag "/Script/Engine.PostProcessVolume" "Pixel"))
+  (for _array_element _outactors
+    (bind _aspostprocessvolume (Utilities|Casting|CastToPostProcessVolume _array_element)
+      (:then
+      (if (== (Variables|Default|GetResolutionindex) 1)
+        (Rendering|AddorUpdateBlendable _aspostprocessvolume "/Game/dither/core/MI_PPI_Dither_32_NDS.MI_PPI_Dither_32_NDS" 1.0)
+        (else
+          (Rendering|AddorUpdateBlendable _aspostprocessvolume "/Game/dither/core/MI_PPI_Dither_32_NDS.MI_PPI_Dither_32_NDS" 0.0)))
+      (if (== (Variables|Default|GetResolutionindex) 2)
+        (Rendering|AddorUpdateBlendable _aspostprocessvolume "/Game/dither/core/MI_PPI_Dither_32_PSX.MI_PPI_Dither_32_PSX" 1.0)
+        (else
+          (Rendering|AddorUpdateBlendable _aspostprocessvolume "/Game/dither/core/MI_PPI_Dither_32_PSX.MI_PPI_Dither_32_PSX" 0.0)))))))
+LoadDither written
+ApplyDither written
+SaveDither written
+EventGraph: cleared 102
+EventGraph write FAILED, restoring backup: write_graph_dsl: AssertionError: The node could not be created / AddEvent|OnClicked(Button_Back) does not exist
+  in: (event OnClicked(Button_Back))
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\152142_job758.py", line 152, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(WO, "EventGraph"), "code": EVENTS})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: AssertionError: The node could not be created / AddEvent|OnClicked(Button_Back) does not exist
+  in: (event OnClicked(Button_Back))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\152142_job758.py", line 157, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(WO, "EventGraph"), "code": open(BAK, encoding="utf-8").read()})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: AssertionError: The node could not be created / AddEvent|OnClicked(Button_Back) does not exist
+  in: (event OnClicked(Button_Back))

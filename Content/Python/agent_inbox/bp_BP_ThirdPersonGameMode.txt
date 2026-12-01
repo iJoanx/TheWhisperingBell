@@ -1,0 +1,4 @@
+# /Game/ThirdPerson/Blueprints/BP_ThirdPersonGameMode
+
+## GRAPH UserConstructionScript
+- K2Node_FunctionEntry_34 [K2Node_FunctionEntry] 'Construction Script'

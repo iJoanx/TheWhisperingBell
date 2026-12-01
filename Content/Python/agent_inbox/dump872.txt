@@ -1,0 +1,7 @@
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\214233_job872.py", line 202, in <module>
+    flush()
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\214233_job872.py", line 177, in flush
+    B._BlueprintCache._graph_node_types.clear(); B._BlueprintCache._macros.clear()
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'clear'

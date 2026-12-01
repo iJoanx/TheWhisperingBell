@@ -1,0 +1,15 @@
+// /Game/Menus/WB_MainMenu.WB_MainMenu:EventGraph
+(event UserInterface|EventPreConstruct (IsDesignTime))
+
+(event UserInterface|EventConstruct)
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime))
+
+(event AnyKey (Key))
+
+(event OnClicked(Button__Play)
+  (Game|OpenLevel(byObjectReference) "/Game/Levels/PersistentLevel_WP.PersistentLevel_WP")
+  (Input|SetInputMode_GameOnly (Game|GetPlayerController 0) false))
+
+(event OnClicked(Button_Quit)
+  (Game|QuitGame 0))

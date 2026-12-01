@@ -1,0 +1,22 @@
+== EventGraph
+(event EnhancedInputActionIA_Pause (ActionValue ElapsedSeconds TriggeredSeconds InputAction)
+  (bind _returnvalue (Game|GetPlayerController 0))
+  (bind _returnvalue_1 (Game|GetPlayerController 0))
+  (bind _pausereference (Variables|Menus|GetPauseReference)))
+
+[0] CanvasPanel CanvasPanel_12
+  [1] Image Image_76  Brush:(TintColor=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.200000)))  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.CanvasPanel_12.CanvasPanelSlot_3'  slot:(LayoutData:(Offsets=(Right=0.000000,Bottom=0.000000),Anchors=(Maximum=(X=1.000000,Y=1.000000))))
+  [2] VerticalBox VerticalBox_21  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.CanvasPanel_12.CanvasPanelSlot_0'  slot:(LayoutData:(Offsets=(Left=-300.960938,Top=-364.540527,Right=596.310608,Bottom=686.915466),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000))))
+
+(event OnClicked(Button_Resume)
+  (bind _returnvalue (Game|GetPlayerController 0))
+  (Widget|RemoveFromParent)
+  (Game|SetGamePaused false)
+  (|SetbShowMouseCursor false _returnvalue)
+  (Input|SetInputMode_GameOnly _returnvalue false))
+
+(event OnClicked(Button_Options)
+  (Widget|RemoveFromParent)
+  (Utilities|IsValid (Variables|Default|GetSettings)
+    (:"Is Valid"
+      (UserInterface|Viewport|Ad

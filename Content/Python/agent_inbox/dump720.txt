@@ -1,0 +1,28 @@
+is_available: True
+schemas length 1174371
+execute_tool doc: X.execute_tool(toolset_name, tool_name, json_input) -> ToolCallAsyncResultString
+Execute a registered tool given a toolset and tool name as if it was being executed by an
+AI assistant. If successful, the result's value is a JSON string containing the tool's
+return value. If a failure occurs, the result will contain an error.
+
+Args:
+    toolset_name (str): 
+    tool_name (str): 
+    json_input (str): 
+
+Returns:
+    ToolCallAsyncResultString:
+get_toolset_json_schema doc: X.get_toolset_json_schema(toolset_class) -> str
+Get toolset JSON schema for a toolset class.
+Meant for use while testing.
+
+Args:
+    toolset_class (type(Class)): 
+
+Returns:
+    str:
+get_all_toolset_json_schemas doc: X.get_all_toolset_json_schemas() -> str
+Get JSON schemas for all registered toolsets.
+
+Returns:
+    str:

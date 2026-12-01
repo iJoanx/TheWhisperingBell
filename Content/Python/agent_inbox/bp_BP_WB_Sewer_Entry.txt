@@ -1,0 +1,275 @@
+# /Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry
+
+## GRAPH ApplySewerView
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'ApplySewerView'
+    out then -> K2Node_CallFunction_62.execute
+    out InSewer -> K2Node_CallFunction_63.A, K2Node_CallFunction_67.A, K2Node_CallFunction_71.bNewHidden, K2Node_CallFunction_73.bNewHidden, K2Node_CallFunction_74.A, K2Node_CallFunction_77.bNewHidden, K2Node_CallFunction_78.A, K2Node_CallFunction_81.InPaused
+- K2Node_CallFunction_62 [K2Node_CallFunction] 'GetAllActorsOfClassWithTag'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  ActorClass = /Script/Engine.Actor
+    in  Tag = RDL_Sewers
+    out then -> K2Node_MacroInstance_9.Exec
+    out OutActors -> K2Node_MacroInstance_9.Array
+- K2Node_MacroInstance_9 [K2Node_MacroInstance] 'For Each Loop'
+    in  Exec -> K2Node_CallFunction_62.then
+    in  Array -> K2Node_CallFunction_62.OutActors
+    out LoopBody -> K2Node_CallFunction_64.execute
+    out Array Element -> K2Node_CallFunction_64.self
+    out Completed -> K2Node_CallFunction_65.execute
+- K2Node_CallFunction_65 [K2Node_CallFunction] 'GetAllActorsOfClassWithTag'
+    in  execute -> K2Node_MacroInstance_9.Completed
+    in  ActorClass = /Script/Engine.Actor
+    in  Tag = RDL_Sky
+    out then -> K2Node_MacroInstance_10.Exec
+    out OutActors -> K2Node_MacroInstance_10.Array
+- K2Node_MacroInstance_10 [K2Node_MacroInstance] 'For Each Loop'
+    in  Exec -> K2Node_CallFunction_65.then
+    in  Array -> K2Node_CallFunction_65.OutActors
+    out LoopBody -> K2Node_DynamicCast_6.execute
+    out Array Element -> K2Node_DynamicCast_6.Object, K2Node_CallFunction_71.self
+    out Completed -> K2Node_CallFunction_72.execute
+- K2Node_CallFunction_72 [K2Node_CallFunction] 'GetAllActorsOfClassWithTag'
+    in  execute -> K2Node_MacroInstance_10.Completed
+    in  ActorClass = /Script/Engine.Actor
+    in  Tag = RDL_Sea
+    out then -> K2Node_MacroInstance_13.Exec
+    out OutActors -> K2Node_MacroInstance_13.Array
+- K2Node_MacroInstance_13 [K2Node_MacroInstance] 'For Each Loop'
+    in  Exec -> K2Node_CallFunction_72.then
+    in  Array -> K2Node_CallFunction_72.OutActors
+    out LoopBody -> K2Node_CallFunction_73.execute
+    out Array Element -> K2Node_CallFunction_73.self, K2Node_CallFunction_75.self
+    out Completed -> K2Node_CallFunction_76.execute
+- K2Node_CallFunction_76 [K2Node_CallFunction] 'GetAllActorsOfClassWithTag'
+    in  execute -> K2Node_MacroInstance_13.Completed
+    in  ActorClass = /Script/Engine.Actor
+    in  Tag = RDL_Walls
+    out then -> K2Node_MacroInstance_14.Exec
+    out OutActors -> K2Node_MacroInstance_14.Array
+- K2Node_MacroInstance_14 [K2Node_MacroInstance] 'For Each Loop'
+    in  Exec -> K2Node_CallFunction_76.then
+    in  Array -> K2Node_CallFunction_76.OutActors
+    out LoopBody -> K2Node_CallFunction_77.execute
+    out Array Element -> K2Node_CallFunction_77.self, K2Node_CallFunction_79.self
+    out Completed -> K2Node_CallFunction_80.execute
+- K2Node_CallFunction_80 [K2Node_CallFunction] 'GetActorOfClass'
+    in  execute -> K2Node_MacroInstance_14.Completed
+    in  ActorClass = /Game/Weather/BP_WeatherManager.BP_WeatherManager_C
+    out then -> K2Node_MacroInstance_15.exec
+    out ReturnValue -> K2Node_MacroInstance_15.InputObject, K2Node_CallFunction_81.self
+- K2Node_MacroInstance_15 [K2Node_MacroInstance] 'Is Valid'
+    in  exec -> K2Node_CallFunction_80.then
+    in  InputObject -> K2Node_CallFunction_80.ReturnValue
+    out Is Valid -> K2Node_CallFunction_81.execute
+- K2Node_CallFunction_81 [K2Node_CallFunction] 'SetWeatherPaused'
+    in  execute -> K2Node_MacroInstance_15.Is Valid
+    in  self -> K2Node_CallFunction_80.ReturnValue
+    in  InPaused = false -> K2Node_FunctionEntry_0.InSewer
+- K2Node_CallFunction_71 [K2Node_CallFunction] 'Set Actor Hidden In Game'
+    in  execute -> K2Node_DynamicCast_6.CastFailed
+    in  self -> K2Node_MacroInstance_10.Array Element
+    in  bNewHidden = false -> K2Node_FunctionEntry_0.InSewer
+- K2Node_CallFunction_79 [K2Node_CallFunction] 'SetActorEnableCollision'
+    in  execute -> K2Node_CallFunction_77.then
+    in  self -> K2Node_MacroInstance_14.Array Element
+    in  bNewActorEnableCollision = false -> K2Node_CallFunction_78.ReturnValue
+- K2Node_CallFunction_77 [K2Node_CallFunction] 'Set Actor Hidden In Game'
+    in  execute -> K2Node_MacroInstance_14.LoopBody
+    in  self -> K2Node_MacroInstance_14.Array Element
+    in  bNewHidden = false -> K2Node_FunctionEntry_0.InSewer
+    out then -> K2Node_CallFunction_79.execute
+- K2Node_CallFunction_78 [K2Node_CallFunction] 'NOT Boolean'
+    in  A = false -> K2Node_FunctionEntry_0.InSewer
+    out ReturnValue = false -> K2Node_CallFunction_79.bNewActorEnableCollision
+- K2Node_CallFunction_64 [K2Node_CallFunction] 'Set Actor Hidden In Game'
+    in  execute -> K2Node_MacroInstance_9.LoopBody
+    in  self -> K2Node_MacroInstance_9.Array Element
+    in  bNewHidden = false -> K2Node_CallFunction_63.ReturnValue
+- K2Node_DynamicCast_6 [K2Node_DynamicCast] 'Cast To BP_DayNightCycle'
+    in  execute -> K2Node_MacroInstance_10.LoopBody
+    in  Object -> K2Node_MacroInstance_10.Array Element
+    out then -> K2Node_MacroInstance_11.Exec
+    out CastFailed -> K2Node_CallFunction_71.execute
+    out AsBP Day Night Cycle -> K2Node_CallFunction_66.self, K2Node_CallFunction_69.self
+- K2Node_CallFunction_73 [K2Node_CallFunction] 'Set Actor Hidden In Game'
+    in  execute -> K2Node_MacroInstance_13.LoopBody
+    in  self -> K2Node_MacroInstance_13.Array Element
+    in  bNewHidden = false -> K2Node_FunctionEntry_0.InSewer
+    out then -> K2Node_CallFunction_75.execute
+- K2Node_CallFunction_75 [K2Node_CallFunction] 'SetActorEnableCollision'
+    in  execute -> K2Node_CallFunction_73.then
+    in  self -> K2Node_MacroInstance_13.Array Element
+    in  bNewActorEnableCollision = false -> K2Node_CallFunction_74.ReturnValue
+- K2Node_CallFunction_69 [K2Node_CallFunction] 'Get Components By Class'
+    in  self -> K2Node_DynamicCast_6.AsBP Day Night Cycle
+    in  ComponentClass = /Script/Engine.VolumetricCloudComponent
+    out ReturnValue -> K2Node_MacroInstance_12.Array
+- K2Node_CallFunction_63 [K2Node_CallFunction] 'NOT Boolean'
+    in  A = false -> K2Node_FunctionEntry_0.InSewer
+    out ReturnValue = false -> K2Node_CallFunction_64.bNewHidden
+- K2Node_MacroInstance_11 [K2Node_MacroInstance] 'For Each Loop'
+    in  Exec -> K2Node_DynamicCast_6.then
+    in  Array -> K2Node_CallFunction_66.ReturnValue
+    out LoopBody -> K2Node_CallFunction_68.execute
+    out Array Element -> K2Node_CallFunction_68.self
+    out Completed -> K2Node_MacroInstance_12.Exec
+- K2Node_MacroInstance_12 [K2Node_MacroInstance] 'For Each Loop'
+    in  Exec -> K2Node_MacroInstance_11.Completed
+    in  Array -> K2Node_CallFunction_69.ReturnValue
+    out LoopBody -> K2Node_CallFunction_70.execute
+    out Array Element -> K2Node_CallFunction_70.self
+- K2Node_CallFunction_70 [K2Node_CallFunction] 'SetVisibility'
+    in  execute -> K2Node_MacroInstance_12.LoopBody
+    in  self -> K2Node_MacroInstance_12.Array Element
+- K2Node_CallFunction_66 [K2Node_CallFunction] 'Get Components By Class'
+    in  self -> K2Node_DynamicCast_6.AsBP Day Night Cycle
+    in  ComponentClass = /Script/Engine.SceneComponent
+    out ReturnValue -> K2Node_MacroInstance_11.Array
+- K2Node_CallFunction_74 [K2Node_CallFunction] 'NOT Boolean'
+    in  A = false -> K2Node_FunctionEntry_0.InSewer
+    out ReturnValue = false -> K2Node_CallFunction_75.bNewActorEnableCollision
+- K2Node_CallFunction_68 [K2Node_CallFunction] 'SetVisibility'
+    in  execute -> K2Node_MacroInstance_11.LoopBody
+    in  self -> K2Node_MacroInstance_11.Array Element
+    in  bNewVisibility = false -> K2Node_CallFunction_67.ReturnValue
+- K2Node_CallFunction_67 [K2Node_CallFunction] 'NOT Boolean'
+    in  A = false -> K2Node_FunctionEntry_0.InSewer
+    out ReturnValue = false -> K2Node_CallFunction_68.bNewVisibility
+
+## GRAPH EventGraph
+- K2Node_Event_0 [K2Node_Event] 'Event BeginPlay'
+    out then -> K2Node_CallFunction_10.execute
+- K2Node_CallFunction_10 [K2Node_CallFunction] 'ApplySewerView'
+    in  execute -> K2Node_Event_0.then
+- K2Node_Event_1 [K2Node_Event] 'Event ActorBeginOverlap'
+- K2Node_Event_2 [K2Node_Event] 'Event Tick'
+- K2Node_Event_3 [K2Node_Event] 'Event OnInteract'
+    out then -> K2Node_CallFunction_9.execute
+    out Player -> K2Node_CallFunction_9.Player
+- K2Node_CallFunction_9 [K2Node_CallFunction] 'UseEntry'
+    in  execute -> K2Node_Event_3.then
+    in  Player -> K2Node_Event_3.Player
+- K2Node_CustomEvent_0 [K2Node_CustomEvent] 'SnapToShaft'
+    out then -> K2Node_MacroInstance_24.exec
+- K2Node_MacroInstance_24 [K2Node_MacroInstance] 'Is Valid'
+    in  exec -> K2Node_CustomEvent_0.then
+    in  InputObject -> K2Node_VariableGet_0.Shaft
+    out Is Valid -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Set World Location'
+    in  execute -> K2Node_MacroInstance_24.Is Valid
+    in  self -> K2Node_VariableGet_1.ShaftAnchor
+    in  NewLocation = 0, 0, 0 -> K2Node_CallFunction_1.ReturnValue
+    in  bTeleport = true
+    out then -> K2Node_VariableSet_0.execute
+- K2Node_VariableSet_0 [K2Node_VariableSet] 'Set Shaft'
+    in  execute -> K2Node_CallFunction_0.then
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get Shaft'
+    out Shaft -> K2Node_MacroInstance_24.InputObject, K2Node_CallFunction_1.self
+- K2Node_VariableGet_1 [K2Node_VariableGet] 'Get ShaftAnchor'
+    out ShaftAnchor -> K2Node_CallFunction_0.self
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'Get Actor Location'
+    in  self -> K2Node_VariableGet_0.Shaft
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_0.NewLocation
+
+## GRAPH UseEntry
+- K2Node_VariableGet_18 [K2Node_VariableGet] 'Get Capsule'
+    out Capsule -> K2Node_CallFunction_33.self
+- K2Node_CallFunction_33 [K2Node_CallFunction] 'Get World Location'
+    in  self -> K2Node_VariableGet_18.Capsule
+    out ReturnValue = 0, 0, 0 -> K2Node_Select_2.Option 1
+- K2Node_VariableGet_16 [K2Node_VariableGet] 'Get Ladder'
+    out Ladder -> K2Node_CallFunction_31.self
+- K2Node_VariableGet_19 [K2Node_VariableGet] 'Get ReturnPoint'
+    out ReturnPoint -> K2Node_CallFunction_34.self
+- K2Node_VariableGet_15 [K2Node_VariableGet] 'Get Box'
+    out Box -> K2Node_CallFunction_27.self
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'UseEntry'
+    out then -> K2Node_DynamicCast_3.execute
+    out Player -> K2Node_DynamicCast_3.Object, K2Node_CallFunction_26.self, K2Node_CallFunction_29.self, K2Node_CallFunction_35.self
+- K2Node_CallFunction_26 [K2Node_CallFunction] 'Get Actor Location'
+    in  self -> K2Node_FunctionEntry_0.Player
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_28.V1
+- K2Node_CallFunction_29 [K2Node_CallFunction] 'Get Actor Location'
+    in  self -> K2Node_FunctionEntry_0.Player
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_32.V1
+- K2Node_Select_2 [K2Node_Select] 'Select'
+    in  Option 0 = 0, 0, 0 -> K2Node_CallFunction_34.ReturnValue
+    in  Option 1 = 0, 0, 0 -> K2Node_CallFunction_33.ReturnValue
+    in  Index = false -> K2Node_VariableGet_17.bGoingDown
+    out ReturnValue -> K2Node_CallFunction_35.NewLocation
+- K2Node_CallFunction_35 [K2Node_CallFunction] 'Set Actor Location'
+    in  execute -> K2Node_VariableSet_1.then
+    in  self -> K2Node_FunctionEntry_0.Player
+    in  NewLocation = 0, 0, 0 -> K2Node_Select_2.ReturnValue
+    in  bTeleport = true
+    out then -> K2Node_CallFunction_36.execute
+- K2Node_CallFunction_31 [K2Node_CallFunction] 'Get World Location'
+    in  self -> K2Node_VariableGet_16.Ladder
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_32.V2
+- K2Node_CallFunction_36 [K2Node_CallFunction] 'ApplySewerView'
+    in  execute -> K2Node_CallFunction_35.then
+    in  InSewer = false -> K2Node_VariableGet_21.bGoingDown
+- K2Node_CallFunction_32 [K2Node_CallFunction] 'Distance (Vector)'
+    in  V1 = 0, 0, 0 -> K2Node_CallFunction_29.ReturnValue
+    in  V2 = 0, 0, 0 -> K2Node_CallFunction_31.ReturnValue
+    out ReturnValue = 0.0 -> K2Node_PromotableOperator_1.B
+- K2Node_DynamicCast_3 [K2Node_DynamicCast] 'Cast To Pawn'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  Object -> K2Node_FunctionEntry_0.Player
+    out then -> K2Node_IfThenElse_2.execute
+    out AsPawn -> K2Node_CallFunction_25.self
+- K2Node_VariableGet_21 [K2Node_VariableGet] 'Get bGoingDown'
+    out bGoingDown = false -> K2Node_CallFunction_36.InSewer
+- K2Node_IfThenElse_2 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_DynamicCast_3.then
+    in  Condition = true -> K2Node_CallFunction_25.ReturnValue
+    out then -> K2Node_VariableSet_1.execute
+- K2Node_CallFunction_25 [K2Node_CallFunction] 'IsLocallyControlled'
+    in  self -> K2Node_DynamicCast_3.AsPawn
+    out ReturnValue = false -> K2Node_IfThenElse_2.Condition
+- K2Node_VariableSet_1 [K2Node_VariableSet] 'Set bGoingDown'
+    in  execute -> K2Node_IfThenElse_2.then
+    in  bGoingDown = false -> K2Node_PromotableOperator_1.ReturnValue
+    out then -> K2Node_CallFunction_35.execute
+- K2Node_CallFunction_34 [K2Node_CallFunction] 'Get World Location'
+    in  self -> K2Node_VariableGet_19.ReturnPoint
+    out ReturnValue = 0, 0, 0 -> K2Node_Select_2.Option 0
+- K2Node_PromotableOperator_1 [K2Node_PromotableOperator] 'float < float'
+    in  A -> K2Node_CallFunction_28.ReturnValue
+    in  B -> K2Node_CallFunction_32.ReturnValue
+    out ReturnValue -> K2Node_VariableSet_1.bGoingDown
+- K2Node_CallFunction_28 [K2Node_CallFunction] 'Distance (Vector)'
+    in  V1 = 0, 0, 0 -> K2Node_CallFunction_26.ReturnValue
+    in  V2 = 0, 0, 0 -> K2Node_CallFunction_27.ReturnValue
+    out ReturnValue = 0.0 -> K2Node_PromotableOperator_1.A
+- K2Node_VariableGet_17 [K2Node_VariableGet] 'Get bGoingDown'
+    out bGoingDown = false -> K2Node_Select_2.Index
+- K2Node_CallFunction_27 [K2Node_CallFunction] 'Get World Location'
+    in  self -> K2Node_VariableGet_15.Box
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_28.V2
+
+## GRAPH UserConstructionScript
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Construction Script'
+
+## GRAPH SnapToShaft
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'SnapToShaft'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP WB Sewer Entry'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH OnInteract
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'OnInteract'
+    out then -> K2Node_SetVariableOnPersistentFrame_0.execute
+    out Player -> K2Node_SetVariableOnPersistentFrame_0.K2Node_Event_Player
+- K2Node_SetVariableOnPersistentFrame_0 [K2Node_SetVariableOnPersistentFrame] 'K2Node_SetVariableOnPersistentFrame'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  K2Node_Event_Player -> K2Node_FunctionEntry_0.Player
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP WB Sewer Entry'
+    in  execute -> K2Node_SetVariableOnPersistentFrame_0.then
+
+## GRAPH ReceiveBeginPlay
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'BeginPlay'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP WB Sewer Entry'
+    in  execute -> K2Node_FunctionEntry_0.then

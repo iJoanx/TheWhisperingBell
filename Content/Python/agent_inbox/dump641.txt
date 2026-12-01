@@ -1,0 +1,3 @@
+towers 142: {'full precision ON, render data ok': 58, 'full precision ON, render data BROKEN': 84}
+broken e.g.: ['SM_Towers_Towers_05', 'SM_Towers_Towers_06', 'SM_Towers_Towers_07', 'SM_Towers_Towers_08', 'SM_Towers_Towers_09', 'SM_Towers_Towers_10', 'SM_Towers_Towers_100', 'SM_Towers_Towers_101', 'SM_Towers_Towers_103', 'SM_Towers_Towers_104']
+(read only)

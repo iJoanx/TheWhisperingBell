@@ -1,0 +1,11 @@
+weather/fly BPs: ['/Game/Input/Touch/BPI_TouchInterface', '/Game/ThirdPerson/Blueprints/BP_PlayerController', '/Game/Weather/Footprints/BP_FootprintComponent', '/Game/Weather/BP_WeatherManager']
+widgets: ['/Game/Menus/WB_Loading', '/Game/Input/Touch/UI_Thumbstick', '/Game/Input/Touch/UI_TouchSimple', '/Game/Menus/DayButton', '/Game/Menus/WB_Pause', '/Game/Menus/WB_Options', '/Game/Menus/WB_MainMenu', '/Game/Menus/WB_MenuSettings', '/Game/Menus/WB_SetTime', '/Game/Menus/WB_DropDown']
+MPCs: ['/Game/NightSky/MPC_Date', '/Game/Weather/MPC_Weather', '/Game/Water/MPC_Water']
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\193531_job811.py", line 16, in <module>
+    L.append("  %s scalars=%s" % (x.asset_name, [str(p.parameter_name) for p in m.get_editor_property("scalar_parameters")]))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\193531_job811.py", line 16, in <listcomp>
+    L.append("  %s scalars=%s" % (x.asset_name, [str(p.parameter_name) for p in m.get_editor_property("scalar_parameters")]))
+                                                     ^^^^^^^^^^^^^^^^
+AttributeError: 'CollectionScalarParameter' object has no attribute 'parameter_name'

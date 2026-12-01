@@ -1,0 +1,1424 @@
+# /Game/ThirdPerson/Blueprints/AC_Teleport
+
+## GRAPH ExecuteUbergraph_AC_Teleport
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] '$$ ExecuteUbergraph_AC_Teleport $$'
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get Elapsed Time'
+    out Elapsed Time = 0.0 -> K2Node_CallFunction_4.A
+- K2Node_VariableGet_1 [K2Node_VariableGet] 'Get Player'
+    out Player -> K2Node_VariableGet_19.self, K2Node_CallFunction_70.self
+- K2Node_TemporaryVariable_0 [K2Node_TemporaryVariable] 'Local Boolean'
+    out Variable = false -> K2Node_AssignmentStatement_0.Variable, K2Node_AssignmentStatement_4.Variable
+- K2Node_TemporaryVariable_1 [K2Node_TemporaryVariable] 'Local Float (double-precision)'
+    out Variable -> K2Node_AssignmentStatement_1.Variable, K2Node_AssignmentStatement_5.Variable
+- K2Node_TemporaryVariable_2 [K2Node_TemporaryVariable] 'Local Float (double-precision)'
+    out Variable -> K2Node_AssignmentStatement_2.Variable, K2Node_AssignmentStatement_6.Variable
+- K2Node_TemporaryVariable_3 [K2Node_TemporaryVariable] 'Local Input Action Object Reference'
+    out Variable = /Game/ThirdPerson/Input/Actions/IA_Aim.IA_Aim -> K2Node_AssignmentStatement_3.Variable, K2Node_AssignmentStatement_7.Variable
+- K2Node_EnhancedInputActionEvent_0 [K2Node_EnhancedInputActionEvent] 'InpActEvt_IA_Aim_K2Node_EnhancedInputActionEvent_0'
+    out then -> K2Node_AssignmentStatement_0.execute
+    out ActionValue -> K2Node_CallFunction_30.InValue
+    out ElapsedTime = 0.0 -> K2Node_AssignmentStatement_1.Value
+    out TriggeredTime = 0.0 -> K2Node_AssignmentStatement_2.Value
+    out SourceAction -> K2Node_AssignmentStatement_3.Value
+- K2Node_CallFunction_30 [K2Node_CallFunction] 'Conv_InputActionValueToBool'
+    in  InValue -> K2Node_EnhancedInputActionEvent_0.ActionValue
+    out ReturnValue = false -> K2Node_AssignmentStatement_0.Value
+- K2Node_AssignmentStatement_0 [K2Node_AssignmentStatement] 'Assign'
+    in  execute -> K2Node_EnhancedInputActionEvent_0.then
+    in  Variable -> K2Node_TemporaryVariable_0.Variable
+    in  Value -> K2Node_CallFunction_30.ReturnValue
+    out then -> K2Node_AssignmentStatement_1.execute
+- K2Node_AssignmentStatement_1 [K2Node_AssignmentStatement] 'Assign'
+    in  execute -> K2Node_AssignmentStatement_0.then
+    in  Variable -> K2Node_TemporaryVariable_1.Variable
+    in  Value -> K2Node_EnhancedInputActionEvent_0.ElapsedTime
+    out then -> K2Node_AssignmentStatement_2.execute
+- K2Node_AssignmentStatement_2 [K2Node_AssignmentStatement] 'Assign'
+    in  execute -> K2Node_AssignmentStatement_1.then
+    in  Variable -> K2Node_TemporaryVariable_2.Variable
+    in  Value -> K2Node_EnhancedInputActionEvent_0.TriggeredTime
+    out then -> K2Node_AssignmentStatement_3.execute
+- K2Node_AssignmentStatement_3 [K2Node_AssignmentStatement] 'Assign'
+    in  execute -> K2Node_AssignmentStatement_2.then
+    in  Variable -> K2Node_TemporaryVariable_3.Variable
+    in  Value -> K2Node_EnhancedInputActionEvent_0.SourceAction
+    out then -> K2Node_CallFunction_26.execute
+- K2Node_EnhancedInputActionEvent_1 [K2Node_EnhancedInputActionEvent] 'InpActEvt_IA_Aim_K2Node_EnhancedInputActionEvent_1'
+    out then -> K2Node_AssignmentStatement_4.execute
+    out ActionValue -> K2Node_CallFunction_6.InValue
+    out ElapsedTime = 0.0 -> K2Node_AssignmentStatement_5.Value
+    out TriggeredTime = 0.0 -> K2Node_AssignmentStatement_6.Value
+    out SourceAction -> K2Node_AssignmentStatement_7.Value
+- K2Node_CallFunction_6 [K2Node_CallFunction] 'Conv_InputActionValueToBool'
+    in  InValue -> K2Node_EnhancedInputActionEvent_1.ActionValue
+    out ReturnValue = false -> K2Node_AssignmentStatement_4.Value
+- K2Node_AssignmentStatement_4 [K2Node_AssignmentStatement] 'Assign'
+    in  execute -> K2Node_EnhancedInputActionEvent_1.then
+    in  Variable -> K2Node_TemporaryVariable_0.Variable
+    in  Value -> K2Node_CallFunction_6.ReturnValue
+    out then -> K2Node_AssignmentStatement_5.execute
+- K2Node_AssignmentStatement_5 [K2Node_AssignmentStatement] 'Assign'
+    in  execute -> K2Node_AssignmentStatement_4.then
+    in  Variable -> K2Node_TemporaryVariable_1.Variable
+    in  Value -> K2Node_EnhancedInputActionEvent_1.ElapsedTime
+    out then -> K2Node_AssignmentStatement_6.execute
+- K2Node_AssignmentStatement_6 [K2Node_AssignmentStatement] 'Assign'
+    in  execute -> K2Node_AssignmentStatement_5.then
+    in  Variable -> K2Node_TemporaryVariable_2.Variable
+    in  Value -> K2Node_EnhancedInputActionEvent_1.TriggeredTime
+    out then -> K2Node_AssignmentStatement_7.execute
+- K2Node_AssignmentStatement_7 [K2Node_AssignmentStatement] 'Assign'
+    in  execute -> K2Node_AssignmentStatement_6.then
+    in  Variable -> K2Node_TemporaryVariable_3.Variable
+    in  Value -> K2Node_EnhancedInputActionEvent_1.SourceAction
+    out then -> K2Node_CallFunction_37.execute
+- K2Node_CallFunction_10 [K2Node_CallFunction] 'BeginDeferredActorSpawnFromClass'
+    in  execute -> K2Node_Event_0.then
+    in  ActorClass = /Game/Characters/Hope/Blueprints/Petals.Petals_C
+    in  SpawnTransform -> K2Node_CallFunction_9.ReturnValue
+    in  CollisionHandlingOverride = Undefined
+    in  TransformScaleMethod = MultiplyWithRoot
+    out then -> K2Node_CallFunction_11.execute
+    out ReturnValue -> K2Node_CallFunction_11.Actor
+- K2Node_CallFunction_11 [K2Node_CallFunction] 'FinishSpawningActor'
+    in  execute -> K2Node_CallFunction_10.then
+    in  Actor -> K2Node_CallFunction_10.ReturnValue
+    in  SpawnTransform -> K2Node_CallFunction_9.ReturnValue
+    in  TransformScaleMethod = MultiplyWithRoot
+    out then -> K2Node_VariableSet_12.execute
+    out ReturnValue -> K2Node_VariableSet_12.TP Preview
+- K2Node_VariableGet_2 [K2Node_VariableGet] 'Get CanCast'
+    out CanCast = false -> K2Node_IfThenElse_3.Condition
+- K2Node_ExecutionSequence_0 [K2Node_ExecutionSequence] 'Sequence'
+    in  execute -> K2Node_CallFunction_7.then
+    out then_0 -> K2Node_VariableSet_2.execute
+- K2Node_ExecutionSequence_1 [K2Node_ExecutionSequence] 'Sequence'
+    in  execute -> K2Node_CallFunction_8.then
+    out then_0 -> K2Node_VariableSet_1.execute
+- K2Node_CallFunction_26 [K2Node_CallFunction] 'Get TP Destination'
+    in  execute -> K2Node_AssignmentStatement_3.then
+- K2Node_EnhancedInputAction_0 [K2Node_EnhancedInputAction] 'EnhancedInputAction IA_Aim'
+    out InputAction = /Game/ThirdPerson/Input/Actions/IA_Aim.IA_Aim
+- K2Node_CallFunction_27 [K2Node_CallFunction] 'Set Actor Location'
+    in  NewLocation = 0, 0, 0
+    in  bTeleport = true
+- K2Node_CallFunction_31 [K2Node_CallFunction] 'Activate Petals'
+- K2Node_VariableGet_38 [K2Node_VariableGet] 'Get TP Preview'
+- K2Node_CallFunction_37 [K2Node_CallFunction] 'Handle TP'
+    in  execute -> K2Node_AssignmentStatement_7.then
+- K2Node_VariableGet_9 [K2Node_VariableGet] 'Get TP Preview'
+- K2Node_VariableGet_10 [K2Node_VariableGet] 'Get TP Trace'
+    out TP Trace = 0, 0, 0
+- K2Node_Event_0 [K2Node_Event] 'Event Begin Play'
+    out then -> K2Node_CallFunction_10.execute
+- K2Node_CallFunction_9 [K2Node_CallFunction] 'MakeTransform'
+    in  Location = 0, 0, 0
+    in  Rotation = 0, 0, 0
+    in  Scale = 1.000000,1.000000,1.000000
+    out ReturnValue -> K2Node_CallFunction_10.SpawnTransform, K2Node_CallFunction_11.SpawnTransform
+- K2Node_SpawnActorFromClass_0 [K2Node_SpawnActorFromClass] 'SpawnActor Petals'
+    in  Class = /Game/Characters/Hope/Blueprints/Petals.Petals_C
+    in  CollisionHandlingOverride = Undefined
+    in  TransformScaleMethod = MultiplyWithRoot
+- K2Node_DynamicCast_0 [K2Node_DynamicCast] 'Cast To Character'
+    in  execute -> K2Node_VariableSet_12.then
+    in  Object -> K2Node_CallFunction_43.ReturnValue
+    out then -> K2Node_VariableSet_18.execute
+    out AsCharacter -> K2Node_VariableSet_18.Player
+- K2Node_VariableSet_12 [K2Node_VariableSet] 'Set TP Preview'
+    in  execute -> K2Node_CallFunction_11.then
+    in  TP Preview -> K2Node_CallFunction_11.ReturnValue
+    out then -> K2Node_DynamicCast_0.execute
+- K2Node_VariableSet_18 [K2Node_VariableSet] 'Set Player'
+    in  execute -> K2Node_DynamicCast_0.then
+    in  Player -> K2Node_DynamicCast_0.AsCharacter
+    out then -> K2Node_VariableSet_28.execute
+- K2Node_VariableSet_28 [K2Node_VariableSet] 'Set Camera Component'
+    in  execute -> K2Node_VariableSet_18.then
+    in  Camera Component -> K2Node_CallFunction_70.ReturnValue
+    out then -> K2Node_VariableSet_24.execute
+- K2Node_VariableSet_24 [K2Node_VariableSet] 'Set Capsule Component'
+    in  execute -> K2Node_VariableSet_28.then
+    in  Capsule Component -> K2Node_VariableGet_19.CapsuleComponent
+    out then -> K2Node_VariableSet_25.execute
+- K2Node_VariableSet_25 [K2Node_VariableSet] 'Set Capsule Radius'
+    in  execute -> K2Node_VariableSet_24.then
+    in  Capsule Radius = 0.0 -> K2Node_CallFunction_65.ReturnValue
+    out then -> K2Node_VariableSet_27.execute
+- K2Node_VariableSet_27 [K2Node_VariableSet] 'Set Capsule Half Height'
+    in  execute -> K2Node_VariableSet_25.then
+    in  Capsule Half Height = 0.0 -> K2Node_CallFunction_1.ReturnValue
+    out then -> K2Node_VariableSet_19.execute
+- K2Node_VariableSet_19 [K2Node_VariableSet] 'Set TP Duration'
+    in  execute -> K2Node_VariableSet_27.then
+    in  TP Duration = 0.0 -> K2Node_CallFunction_49.MaxTime
+- K2Node_CallFunction_70 [K2Node_CallFunction] 'GetComponentByClass'
+    in  self -> K2Node_VariableGet_1.Player
+    in  ComponentClass = /Script/Engine.CameraComponent
+    out ReturnValue -> K2Node_VariableSet_28.Camera Component
+- K2Node_VariableGet_19 [K2Node_VariableGet] 'Get CapsuleComponent'
+    in  self -> K2Node_VariableGet_1.Player
+    out CapsuleComponent -> K2Node_VariableSet_24.Capsule Component, K2Node_CallFunction_65.self, K2Node_CallFunction_1.self
+- K2Node_CallFunction_49 [K2Node_CallFunction] 'GetTimeRange'
+    in  self -> K2Node_VariableGet_30.TP Curve
+    out MaxTime = 0.0 -> K2Node_VariableSet_19.TP Duration
+- K2Node_CallFunction_43 [K2Node_CallFunction] 'GetOwner'
+    out ReturnValue -> K2Node_DynamicCast_0.Object
+- K2Node_CallFunction_65 [K2Node_CallFunction] 'GetUnscaledCapsuleRadius'
+    in  self -> K2Node_VariableGet_19.CapsuleComponent
+    out ReturnValue = 0.0 -> K2Node_VariableSet_25.Capsule Radius
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'GetScaledCapsuleHalfHeight'
+    in  self -> K2Node_VariableGet_19.CapsuleComponent
+    out ReturnValue = 0.0 -> K2Node_VariableSet_27.Capsule Half Height
+- K2Node_VariableGet_30 [K2Node_VariableGet] 'Get TP Curve'
+    out TP Curve -> K2Node_CallFunction_49.self
+- K2Node_CustomEvent_0 [K2Node_CustomEvent] 'Get TP Destination'
+    out then -> K2Node_IfThenElse_13.execute
+- K2Node_CallFunction_82 [K2Node_CallFunction] 'Get Teleport Trace'
+    in  execute -> K2Node_IfThenElse_13.then
+    out then -> K2Node_CallFunction_83.execute
+- K2Node_CallFunction_83 [K2Node_CallFunction] 'Get Teleport Destination'
+    in  execute -> K2Node_CallFunction_82.then
+    out then -> K2Node_CallFunction_84.execute
+- K2Node_CallFunction_84 [K2Node_CallFunction] 'Set Actor Location'
+    in  execute -> K2Node_CallFunction_83.then
+    in  self -> K2Node_VariableGet_70.TP Preview
+    in  NewLocation = 0, 0, 0 -> K2Node_VariableGet_71.TP Preview Location
+    out then -> K2Node_CallFunction_95.execute
+- K2Node_CallFunction_95 [K2Node_CallFunction] 'Set Preview Rotation'
+    in  execute -> K2Node_CallFunction_84.then
+    out then -> K2Node_VariableSet_36.execute
+- K2Node_IfThenElse_13 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CustomEvent_0.then
+    in  Condition = true -> K2Node_VariableGet_82.CanCast
+    out then -> K2Node_CallFunction_82.execute
+- K2Node_VariableSet_36 [K2Node_VariableSet] 'Set TP Destination'
+    in  execute -> K2Node_CallFunction_95.then
+    in  TP Destination = 0, 0, 0 -> K2Node_CallFunction_2.ReturnValue
+- K2Node_VariableGet_82 [K2Node_VariableGet] 'Get CanCast'
+    out CanCast = false -> K2Node_IfThenElse_13.Condition
+- K2Node_VariableGet_70 [K2Node_VariableGet] 'Get TP Preview'
+    out TP Preview -> K2Node_CallFunction_84.self
+- K2Node_VariableGet_71 [K2Node_VariableGet] 'Get TP Preview Location'
+    out TP Preview Location = 0, 0, 0 -> K2Node_CallFunction_84.NewLocation
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'MakeVector'
+    in  Z = 0.0 -> K2Node_VariableGet_75.Capsule Half Height
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_2.B
+- K2Node_PromotableOperator_3 [K2Node_PromotableOperator] 'vector + vector'
+- K2Node_VariableGet_76 [K2Node_VariableGet] 'Get TP Preview Location'
+    out TP Preview Location = 0, 0, 0 -> K2Node_CallFunction_2.A
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'vector + vector'
+    in  A -> K2Node_VariableGet_76.TP Preview Location
+    in  B -> K2Node_CallFunction_0.ReturnValue
+    out ReturnValue -> K2Node_VariableSet_36.TP Destination
+- K2Node_VariableGet_75 [K2Node_VariableGet] 'Get Capsule Half Height'
+    out Capsule Half Height = 0.0 -> K2Node_CallFunction_0.Z
+- K2Node_CallFunction_8 [K2Node_CallFunction] 'Delay'
+    in  execute -> K2Node_VariableSet_22.then
+    in  Duration = 0.000000
+    out then -> K2Node_ExecutionSequence_1.execute
+- K2Node_VariableSet_22 [K2Node_VariableSet] 'Set Cast1'
+    in  execute -> K2Node_IfThenElse_2.then
+    out then -> K2Node_CallFunction_8.execute
+- K2Node_VariableSet_1 [K2Node_VariableSet] 'Set Cast1'
+    in  execute -> K2Node_ExecutionSequence_1.then_0
+    in  Cast1 = true
+- K2Node_CustomEvent_2 [K2Node_CustomEvent] 'Handle TP'
+    out then -> K2Node_VariableSet_9.execute
+- K2Node_CallFunction_62 [K2Node_CallFunction] 'Activate Petals'
+    in  execute -> K2Node_IfThenElse_3.then
+    in  self -> K2Node_VariableGet_6.TP Preview
+    out then -> K2Node_VariableSet_15.execute
+- K2Node_CallFunction_42 [K2Node_CallFunction] 'SetComponentTickEnabled'
+    in  execute -> K2Node_VariableSet_16.then
+    in  bEnabled = true
+    out then -> K2Node_CallFunction_48.execute
+- K2Node_CallFunction_48 [K2Node_CallFunction] 'SetMovementMode'
+    in  execute -> K2Node_CallFunction_42.then
+    in  self -> K2Node_VariableGet_27.CharacterMovement
+    in  NewMovementMode = MOVE_Flying
+    out then -> K2Node_IfThenElse_2.execute
+- K2Node_IfThenElse_3 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_VariableSet_9.then
+    in  Condition = true -> K2Node_VariableGet_2.CanCast
+    out then -> K2Node_CallFunction_62.execute
+- K2Node_IfThenElse_2 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_48.then
+    in  Condition = true -> K2Node_VariableGet_37.Cast1
+    out then -> K2Node_VariableSet_22.execute
+    out else -> K2Node_VariableSet_21.execute
+- K2Node_VariableSet_9 [K2Node_VariableSet] 'Set CanCast'
+    in  execute -> K2Node_CustomEvent_2.then
+    in  CanCast = false -> K2Node_CommutativeAssociativeBinaryOperator_1.ReturnValue
+    out then -> K2Node_IfThenElse_3.execute
+- K2Node_VariableSet_15 [K2Node_VariableSet] 'Set TP Start Location'
+    in  execute -> K2Node_CallFunction_62.then
+    in  TP Start Location = 0, 0, 0 -> K2Node_CallFunction_80.ReturnValue
+    out then -> K2Node_VariableSet_26.execute
+- K2Node_VariableSet_26 [K2Node_VariableSet] 'Set TP  Direction'
+    in  execute -> K2Node_VariableSet_15.then
+    in  TP  Direction = 0, 0, 0 -> K2Node_CallFunction_81.ReturnValue
+    out then -> K2Node_VariableSet_16.execute
+- K2Node_VariableSet_16 [K2Node_VariableSet] 'Set TP Start Time'
+    in  execute -> K2Node_VariableSet_26.then
+    in  TP Start Time = 0.0 -> K2Node_CallFunction_41.ReturnValue
+    out then -> K2Node_CallFunction_42.execute
+- K2Node_VariableGet_8 [K2Node_VariableGet] 'Get Cast1'
+    out Cast1 = false -> K2Node_CommutativeAssociativeBinaryOperator_1.A
+- K2Node_CallFunction_7 [K2Node_CallFunction] 'Delay'
+    in  execute -> K2Node_VariableSet_21.then
+    in  Duration = 0.000000
+    out then -> K2Node_ExecutionSequence_0.execute
+- K2Node_CommutativeAssociativeBinaryOperator_1 [K2Node_CommutativeAssociativeBinaryOperator] 'OR Boolean'
+    in  A = false -> K2Node_VariableGet_8.Cast1
+    in  B = false -> K2Node_VariableGet_79.Cast2
+    out ReturnValue = false -> K2Node_VariableSet_9.CanCast
+- K2Node_VariableGet_6 [K2Node_VariableGet] 'Get TP Preview'
+    out TP Preview -> K2Node_CallFunction_62.self
+- K2Node_VariableGet_37 [K2Node_VariableGet] 'Get Cast1'
+    out Cast1 = false -> K2Node_IfThenElse_2.Condition
+- K2Node_VariableSet_21 [K2Node_VariableSet] 'Set Cast2'
+    in  execute -> K2Node_IfThenElse_2.else
+    out then -> K2Node_CallFunction_7.execute
+- K2Node_VariableSet_2 [K2Node_VariableSet] 'Set Cast2'
+    in  execute -> K2Node_ExecutionSequence_0.then_0
+    in  Cast2 = true
+- K2Node_VariableGet_79 [K2Node_VariableGet] 'Get Cast2'
+    out Cast2 = false -> K2Node_CommutativeAssociativeBinaryOperator_1.B
+- K2Node_CallFunction_80 [K2Node_CallFunction] 'Get Actor Location'
+    in  self -> K2Node_CallFunction_79.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_VariableSet_15.TP Start Location
+- K2Node_CallFunction_81 [K2Node_CallFunction] 'GetActorForwardVector'
+    in  self -> K2Node_CallFunction_79.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_VariableSet_26.TP  Direction
+- K2Node_CallFunction_79 [K2Node_CallFunction] 'GetPlayerCameraManager'
+    out ReturnValue -> K2Node_CallFunction_80.self, K2Node_CallFunction_81.self
+- K2Node_CallFunction_41 [K2Node_CallFunction] 'GetTimeSeconds'
+    out ReturnValue = 0.0 -> K2Node_VariableSet_16.TP Start Time
+- K2Node_VariableGet_27 [K2Node_VariableGet] 'Get CharacterMovement'
+    in  self -> K2Node_VariableGet_26.Player
+    out CharacterMovement -> K2Node_CallFunction_48.self
+- K2Node_VariableGet_26 [K2Node_VariableGet] 'Get Player'
+    out Player -> K2Node_VariableGet_27.self
+- K2Node_CallFunction_60 [K2Node_CallFunction] 'Set Actor Location'
+    in  execute -> K2Node_VariableSet_30.then
+    in  self -> K2Node_VariableGet_41.Player
+    in  NewLocation = 0, 0, 0 -> K2Node_VariableGet_60.Location
+    out then -> K2Node_VariableSet_31.execute
+- K2Node_CallFunction_73 [K2Node_CallFunction] 'SetFieldOfView'
+    in  execute -> K2Node_VariableSet_31.then
+    in  self -> K2Node_VariableGet_64.Camera Component
+    in  InFieldOfView = 0.0 -> K2Node_CallFunction_72.ReturnValue
+    out then -> K2Node_IfThenElse_10.execute
+- K2Node_CallFunction_74 [K2Node_CallFunction] 'Deactivate TP'
+    in  execute -> K2Node_IfThenElse_10.then
+- K2Node_Event_1 [K2Node_Event] 'Event Tick'
+    out then -> K2Node_IfThenElse_8.execute
+- K2Node_IfThenElse_8 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_Event_1.then
+    in  Condition = true -> K2Node_VariableGet_28.CanCast
+    out then -> K2Node_VariableSet_20.execute
+- K2Node_IfThenElse_10 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_73.then
+    in  Condition = true -> K2Node_CallFunction_3.ReturnValue
+    out then -> K2Node_CallFunction_74.execute
+- K2Node_VariableSet_20 [K2Node_VariableSet] 'Set Elapsed Time'
+    in  execute -> K2Node_IfThenElse_8.then
+    in  Elapsed Time = 0.0 -> K2Node_CallFunction_5.ReturnValue
+    out then -> K2Node_VariableSet_29.execute
+- K2Node_VariableSet_29 [K2Node_VariableSet] 'Set Lerp Alpha'
+    in  execute -> K2Node_VariableSet_20.then
+    in  Lerp Alpha = 0.0 -> K2Node_CallFunction_52.ReturnValue
+    out then -> K2Node_VariableSet_30.execute
+- K2Node_VariableSet_30 [K2Node_VariableSet] 'Set Location'
+    in  execute -> K2Node_VariableSet_29.then
+    in  Location = 0, 0, 0 -> K2Node_CallFunction_55.ReturnValue
+    out then -> K2Node_CallFunction_60.execute
+- K2Node_VariableSet_31 [K2Node_VariableSet] 'Set Field Of View'
+    in  execute -> K2Node_CallFunction_60.then
+    in  Field Of View = 0.0 -> K2Node_VariableGet_65.FieldOfView
+    out then -> K2Node_CallFunction_73.execute
+- K2Node_VariableGet_28 [K2Node_VariableGet] 'Get CanCast'
+    out CanCast = false -> K2Node_IfThenElse_8.Condition
+- K2Node_PromotableOperator_23 [K2Node_PromotableOperator] 'float >= float'
+    in  B = 1.000000
+- K2Node_VariableGet_41 [K2Node_VariableGet] 'Get Player'
+    out Player -> K2Node_CallFunction_60.self
+- K2Node_CallFunction_50 [K2Node_CallFunction] 'GetTimeSeconds'
+    out ReturnValue = 0.0 -> K2Node_CallFunction_5.A
+- K2Node_VariableGet_60 [K2Node_VariableGet] 'Get Location'
+    out Location = 0, 0, 0 -> K2Node_CallFunction_60.NewLocation
+- K2Node_VariableGet_64 [K2Node_VariableGet] 'Get Camera Component'
+    out Camera Component -> K2Node_CallFunction_73.self
+- K2Node_CallFunction_72 [K2Node_CallFunction] 'Lerp'
+    in  A = 0.0 -> K2Node_VariableGet_67.Field Of View
+    in  B = 150.000000
+    in  Alpha = 0.0 -> K2Node_VariableGet_63.Lerp Alpha
+    out ReturnValue = 0.0 -> K2Node_CallFunction_73.InFieldOfView
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'float >= float'
+    in  A -> K2Node_VariableGet_61.Lerp Alpha
+    in  B = 1.000000
+    out ReturnValue -> K2Node_IfThenElse_10.Condition
+- K2Node_CallFunction_52 [K2Node_CallFunction] 'Clamp (Float)'
+    in  Value = 0.0 -> K2Node_CallFunction_4.ReturnValue
+    in  Max = 1.0
+    out ReturnValue = 0.0 -> K2Node_VariableSet_29.Lerp Alpha
+- K2Node_PromotableOperator_19 [K2Node_PromotableOperator] 'float - float'
+- K2Node_PromotableOperator_20 [K2Node_PromotableOperator] 'float / float'
+- K2Node_VariableGet_61 [K2Node_VariableGet] 'Get Lerp Alpha'
+    out Lerp Alpha = 0.0 -> K2Node_CallFunction_3.A
+- K2Node_VariableGet_67 [K2Node_VariableGet] 'Get Field Of View'
+    out Field Of View = 0.0 -> K2Node_CallFunction_72.A
+- K2Node_VariableGet_32 [K2Node_VariableGet] 'Get TP Start Time'
+    out TP Start Time = 0.0 -> K2Node_CallFunction_5.B
+- K2Node_VariableGet_68 [K2Node_VariableGet] 'Get Camera Component'
+    out Camera Component -> K2Node_VariableGet_65.self
+- K2Node_CallFunction_5 [K2Node_CallFunction] 'float - float'
+    in  A -> K2Node_CallFunction_50.ReturnValue
+    in  B -> K2Node_VariableGet_32.TP Start Time
+    out ReturnValue -> K2Node_VariableSet_20.Elapsed Time
+- K2Node_CallFunction_4 [K2Node_CallFunction] 'float / float'
+    in  A -> K2Node_VariableGet_0.Elapsed Time
+    in  B -> K2Node_VariableGet_33.TP Duration
+    out ReturnValue -> K2Node_CallFunction_52.Value
+- K2Node_VariableGet_33 [K2Node_VariableGet] 'Get TP Duration'
+    out TP Duration = 0.0 -> K2Node_CallFunction_4.B
+- K2Node_VariableGet_65 [K2Node_VariableGet] 'Get FieldOfView'
+    in  self -> K2Node_VariableGet_68.Camera Component
+    out FieldOfView = 0.0 -> K2Node_VariableSet_31.Field Of View
+- K2Node_VariableGet_63 [K2Node_VariableGet] 'Get Lerp Alpha'
+    out Lerp Alpha = 0.0 -> K2Node_CallFunction_72.Alpha
+- K2Node_VariableGet_35 [K2Node_VariableGet] 'Get TP Start Location'
+    out TP Start Location = 0, 0, 0 -> K2Node_CallFunction_55.A
+- K2Node_VariableGet_77 [K2Node_VariableGet] 'Get TP Destination'
+    out TP Destination = 0, 0, 0 -> K2Node_CallFunction_55.B
+- K2Node_CallFunction_55 [K2Node_CallFunction] 'Lerp (Vector)'
+    in  A = 0, 0, 0 -> K2Node_VariableGet_35.TP Start Location
+    in  B = 0, 0, 0 -> K2Node_VariableGet_77.TP Destination
+    in  Alpha = 0.0 -> K2Node_CallFunction_51.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_VariableSet_30.Location
+- K2Node_VariableGet_34 [K2Node_VariableGet] 'Get TP Curve'
+    out TP Curve -> K2Node_CallFunction_51.self
+- K2Node_CallFunction_51 [K2Node_CallFunction] 'GetFloatValue'
+    in  self -> K2Node_VariableGet_34.TP Curve
+    in  InTime = 0.0 -> K2Node_VariableGet_59.Lerp Alpha
+    out ReturnValue = 0.0 -> K2Node_CallFunction_55.Alpha
+- K2Node_VariableGet_59 [K2Node_VariableGet] 'Get Lerp Alpha'
+    out Lerp Alpha = 0.0 -> K2Node_CallFunction_51.InTime
+- K2Node_CustomEvent_3 [K2Node_CustomEvent] 'Deactivate TP'
+    out then -> K2Node_CallFunction_71.execute
+- K2Node_CallFunction_71 [K2Node_CallFunction] 'SetFieldOfView'
+    in  execute -> K2Node_CustomEvent_3.then
+    in  self -> K2Node_VariableGet_62.Camera Component
+    in  InFieldOfView = 0.0 -> K2Node_VariableGet_66.Field Of View
+    out then -> K2Node_CallFunction_64.execute
+- K2Node_CallFunction_64 [K2Node_CallFunction] 'SetComponentTickEnabled'
+    in  execute -> K2Node_CallFunction_71.then
+    out then -> K2Node_CallFunction_47.execute
+- K2Node_CallFunction_47 [K2Node_CallFunction] 'SetMovementMode'
+    in  execute -> K2Node_CallFunction_64.then
+    in  self -> K2Node_VariableGet_22.CharacterMovement
+    in  NewMovementMode = MOVE_Walking
+- K2Node_VariableGet_62 [K2Node_VariableGet] 'Get Camera Component'
+    out Camera Component -> K2Node_CallFunction_71.self
+- K2Node_CustomEvent_1 [K2Node_CustomEvent] 'TP_Over'
+    out then -> K2Node_CallFunction_38.execute
+- K2Node_CallFunction_38 [K2Node_CallFunction] 'Deactivate Petals'
+    in  execute -> K2Node_CustomEvent_1.then
+    in  self -> K2Node_VariableGet_17.TP Preview
+- K2Node_VariableGet_66 [K2Node_VariableGet] 'Get Field Of View'
+    out Field Of View = 0.0 -> K2Node_CallFunction_71.InFieldOfView
+- K2Node_VariableGet_22 [K2Node_VariableGet] 'Get CharacterMovement'
+    in  self -> K2Node_VariableGet_21.Player
+    out CharacterMovement -> K2Node_CallFunction_47.self
+- K2Node_VariableGet_17 [K2Node_VariableGet] 'Get TP Preview'
+    out TP Preview -> K2Node_CallFunction_38.self
+- K2Node_VariableGet_21 [K2Node_VariableGet] 'Get Player'
+    out Player -> K2Node_VariableGet_22.self
+
+## GRAPH Set Preview Rotation_MERGED
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'MakeRotator'
+    in  Yaw = 0.0 -> K2Node_CallFunction_0.Yaw
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_10.None
+- K2Node_CallFunction_10 [K2Node_CallFunction] 'Set Actor Rotation'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  self -> K2Node_VariableGet_80.TP Preview
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] '$$ Set Preview Rotation_MERGED $$'
+    out then -> K2Node_CallFunction_10.execute
+- K2Node_VariableGet_80 [K2Node_VariableGet] 'Get TP Preview'
+    out TP Preview -> K2Node_CallFunction_15.self, K2Node_CallFunction_16.self, K2Node_CallFunction_10.self
+- K2Node_CallFunction_15 [K2Node_CallFunction] 'Get Actor Rotation'
+    in  self -> K2Node_VariableGet_80.TP Preview
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_13.Current
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'BreakRotator'
+    in  InRot = 0, 0, 0 -> K2Node_CallFunction_13.None
+    out Yaw = 0.0 -> K2Node_CallFunction_1.Yaw
+- K2Node_CallFunction_13 [K2Node_CallFunction] 'RInterpTo'
+    in  Current = 0, 0, 0 -> K2Node_CallFunction_15.ReturnValue
+    in  Target = 0, 0, 0 -> K2Node_CallFunction_19.ReturnValue
+    in  DeltaTime = 0.0 -> K2Node_CallFunction_24.ReturnValue
+- K2Node_CallFunction_16 [K2Node_CallFunction] 'Get Actor Location'
+    in  self -> K2Node_VariableGet_80.TP Preview
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_19.Start
+- K2Node_CallFunction_19 [K2Node_CallFunction] 'FindLookAtRotation'
+    in  Start = 0, 0, 0 -> K2Node_CallFunction_16.ReturnValue
+    in  Target = 0, 0, 0 -> K2Node_CallFunction_18.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_13.Target
+- K2Node_CallFunction_18 [K2Node_CallFunction] 'Get Actor Location'
+    in  self -> K2Node_VariableGet_0.Player
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_19.Target
+- K2Node_CallFunction_24 [K2Node_CallFunction] 'GetWorldDeltaSeconds'
+    out ReturnValue = 0.0 -> K2Node_CallFunction_13.DeltaTime
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get Player'
+    out Player -> K2Node_CallFunction_18.self
+
+## GRAPH Get Teleport Destination_MERGED
+- K2Node_TemporaryVariable_0 [K2Node_TemporaryVariable] 'Local Array of Actor Object References'
+    out Variable -> K2Node_CallFunction_2.ActorsToIgnore
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] '$$ Get Teleport Destination_MERGED $$'
+    out then -> K2Node_CallFunction_2.execute
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'Line Trace By Channel'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  Start = 0, 0, 0 -> K2Node_VariableGet_5.TP Trace
+    in  End = 0, 0, 0 -> K2Node_CallFunction_1.ReturnValue
+    in  TraceChannel = TraceTypeQuery1
+    in  ActorsToIgnore -> K2Node_TemporaryVariable_0.Variable
+    in  bIgnoreSelf = true
+    in  TraceColor = (R=1.000000,G=0.000000,B=0.000000,A=1.000000)
+    in  TraceHitColor = (R=0.000000,G=1.000000,B=0.000000,A=1.000000)
+    in  DrawTime = 5.000000
+    out then -> K2Node_IfThenElse_1.execute
+    out OutHit -> K2Node_CallFunction_5.Hit
+    out ReturnValue = false -> K2Node_IfThenElse_1.Condition
+- K2Node_IfThenElse_1 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_2.then
+    in  Condition = true -> K2Node_CallFunction_2.ReturnValue
+    out then -> K2Node_VariableSet_4.execute
+    out else -> K2Node_VariableSet_3.execute
+- K2Node_VariableSet_4 [K2Node_VariableSet] 'Set TP Preview Location'
+    in  execute -> K2Node_IfThenElse_1.then
+    in  TP Preview Location = 0, 0, 0 -> K2Node_CallFunction_5.Location
+- K2Node_VariableGet_5 [K2Node_VariableGet] 'Get TP Trace'
+    out TP Trace = 0, 0, 0 -> K2Node_CallFunction_2.Start
+- K2Node_CallFunction_5 [K2Node_CallFunction] 'BreakHitResult'
+    in  Hit -> K2Node_CallFunction_2.OutHit
+    out Location = 0, 0, 0 -> K2Node_VariableSet_4.TP Preview Location
+    out ImpactPoint = 0, 0, 0
+    out Normal = 0, 0, 0
+    out ImpactNormal = 0, 0, 0
+    out TraceStart = 0, 0, 0
+    out TraceEnd = 0, 0, 0 -> K2Node_VariableSet_3.TP Preview Location
+- K2Node_VariableGet_3 [K2Node_VariableGet] 'Get TP Trace'
+    out TP Trace = 0, 0, 0 -> K2Node_CallFunction_1.A
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'MakeVector'
+    in  Z = 0.0 -> K2Node_CallFunction_3.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_1.B
+- K2Node_PromotableOperator_6 [K2Node_PromotableOperator] 'vector - vector'
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'vector - vector'
+    in  A -> K2Node_VariableGet_3.TP Trace
+    in  B -> K2Node_CallFunction_0.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_2.End
+- K2Node_VariableGet_57 [K2Node_VariableGet] 'Get Capsule Half Height'
+    out Capsule Half Height = 0.0 -> K2Node_CallFunction_3.A
+- K2Node_VariableSet_3 [K2Node_VariableSet] 'Set TP Preview Location'
+    in  execute -> K2Node_IfThenElse_1.else
+    in  TP Preview Location = 0, 0, 0 -> K2Node_CallFunction_5.TraceEnd
+- K2Node_PromotableOperator_0 [K2Node_PromotableOperator] 'float * float'
+    in  B = 2.000000
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'float * float'
+    in  A -> K2Node_VariableGet_57.Capsule Half Height
+    in  B = 2.000000
+    out ReturnValue -> K2Node_CallFunction_0.Z
+
+## GRAPH Get Teleport Trace_MERGED
+- K2Node_TemporaryVariable_0 [K2Node_TemporaryVariable] 'Local Array of Actor Object References'
+    out Variable -> K2Node_CallFunction_6.ActorsToIgnore
+- K2Node_TemporaryVariable_1 [K2Node_TemporaryVariable] 'Local Array of Actor Object References'
+    out Variable -> K2Node_CallFunction_14.ActorsToIgnore
+- K2Node_TemporaryVariable_2 [K2Node_TemporaryVariable] 'Local Array of Actor Object References'
+    out Variable -> K2Node_CallFunction_3.ActorsToIgnore
+- K2Node_CallFunction_12 [K2Node_CallFunction] 'DrawDebugSphere'
+    in  Center = 0, 0, 0
+    in  Radius = 46.800000
+    in  Segments = 12
+    in  LineColor = (R=1.000000,G=0.000000,B=0.446849,A=1.000000)
+    in  Duration = 0.000000
+    in  Thickness = 0.000000
+    in  DepthPriority = World
+- K2Node_IfThenElse_7 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_6.then
+    in  Condition = true -> K2Node_CallFunction_6.ReturnValue
+    out then -> K2Node_VariableSet_11.execute
+    out else -> K2Node_VariableSet_10.execute
+- K2Node_VariableSet_11 [K2Node_VariableSet] 'Set TP Trace'
+    in  execute -> K2Node_IfThenElse_7.then
+    in  TP Trace = 0, 0, 0 -> K2Node_CallFunction_0.ReturnValue
+- K2Node_CallFunction_6 [K2Node_CallFunction] 'Sphere Trace By Channel'
+    in  execute -> K2Node_IfThenElse_5.then
+    in  Start = 0, 0, 0 -> K2Node_CallFunction_4.ReturnValue
+    in  End = 0, 0, 0 -> K2Node_CallFunction_4.ReturnValue
+    in  Radius = 46.800000
+    in  TraceChannel = TraceTypeQuery1
+    in  ActorsToIgnore -> K2Node_TemporaryVariable_0.Variable
+    in  bIgnoreSelf = true
+    in  TraceColor = (R=1.000000,G=0.000000,B=0.000000,A=1.000000)
+    in  TraceHitColor = (R=0.000000,G=1.000000,B=0.000000,A=1.000000)
+    in  DrawTime = 5.000000
+    out then -> K2Node_IfThenElse_7.execute
+    out OutHit -> K2Node_CallFunction_11.Hit
+    out ReturnValue = false -> K2Node_IfThenElse_7.Condition
+- K2Node_CallFunction_15 [K2Node_CallFunction] 'DrawDebugSphere'
+    in  Center = 0, 0, 0
+    in  Radius = 46.900000
+    in  Segments = 12
+    in  LineColor = (R=0.078552,G=0.344092,B=1.000000,A=1.000000)
+    in  Duration = 0.000000
+    in  Thickness = 0.000000
+    in  DepthPriority = World
+- K2Node_CallFunction_11 [K2Node_CallFunction] 'BreakHitResult'
+    in  Hit -> K2Node_CallFunction_6.OutHit
+    out Location = 0, 0, 0
+    out ImpactPoint = 0, 0, 0 -> K2Node_CallFunction_0.A
+    out Normal = 0, 0, 0 -> K2Node_CallFunction_1.A
+    out ImpactNormal = 0, 0, 0
+    out TraceStart = 0, 0, 0
+    out TraceEnd = 0, 0, 0
+- K2Node_PromotableOperator_3 [K2Node_PromotableOperator] 'vector + vector'
+- K2Node_PromotableOperator_7 [K2Node_PromotableOperator] 'vector * vector'
+    in  B = 46.900000
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'To Vector (Float)'
+    in  InDouble = 46.900000
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_1.B
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'vector + vector'
+    in  A -> K2Node_CallFunction_11.ImpactPoint
+    in  B -> K2Node_CallFunction_1.ReturnValue
+    out ReturnValue -> K2Node_VariableSet_11.TP Trace
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'vector * vector'
+    in  A -> K2Node_CallFunction_11.Normal
+    in  B = 0, 0, 0 -> K2Node_CallFunction_2.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_0.B
+- K2Node_IfThenElse_5 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_14.then
+    in  Condition = true -> K2Node_CallFunction_14.ReturnValue
+    out then -> K2Node_CallFunction_6.execute
+    out else -> K2Node_VariableSet_13.execute
+- K2Node_CallFunction_13 [K2Node_CallFunction] 'DrawDebugSphere'
+    in  Center = 0, 0, 0
+    in  Radius = 5.000000
+    in  Segments = 12
+    in  LineColor = (R=1.000000,G=0.536458,B=0.536458,A=1.000000)
+    in  Duration = 0.000000
+    in  Thickness = 0.000000
+    in  DepthPriority = World
+- K2Node_CallFunction_14 [K2Node_CallFunction] 'Sphere Trace By Channel'
+    in  execute -> K2Node_IfThenElse_9.then
+    in  Start = 0, 0, 0 -> K2Node_CallFunction_8.ReturnValue
+    in  End = 0, 0, 0 -> K2Node_CallFunction_8.ReturnValue
+    in  Radius = 46.900000
+    in  TraceChannel = TraceTypeQuery1
+    in  ActorsToIgnore -> K2Node_TemporaryVariable_1.Variable
+    in  bIgnoreSelf = true
+    in  TraceColor = (R=1.000000,G=0.000000,B=0.000000,A=1.000000)
+    in  TraceHitColor = (R=0.000000,G=1.000000,B=0.000000,A=1.000000)
+    in  DrawTime = 5.000000
+    out then -> K2Node_IfThenElse_5.execute
+    out OutHit -> K2Node_CallFunction_16.Hit
+    out ReturnValue = false -> K2Node_IfThenElse_5.Condition
+- K2Node_CallFunction_16 [K2Node_CallFunction] 'BreakHitResult'
+    in  Hit -> K2Node_CallFunction_14.OutHit
+    out Location = 0, 0, 0
+    out ImpactPoint = 0, 0, 0 -> K2Node_CallFunction_4.A
+    out Normal = 0, 0, 0 -> K2Node_CallFunction_5.A
+    out ImpactNormal = 0, 0, 0
+    out TraceStart = 0, 0, 0
+    out TraceEnd = 0, 0, 0
+- K2Node_VariableSet_10 [K2Node_VariableSet] 'Set TP Trace'
+    in  execute -> K2Node_IfThenElse_7.else
+    in  TP Trace = 0, 0, 0 -> K2Node_CallFunction_4.ReturnValue
+- K2Node_PromotableOperator_21 [K2Node_PromotableOperator] 'vector + vector'
+- K2Node_PromotableOperator_8 [K2Node_PromotableOperator] 'vector * vector'
+    in  B = 46.900000
+- K2Node_CallFunction_7 [K2Node_CallFunction] 'To Vector (Float)'
+    in  InDouble = 46.900000
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_5.B
+- K2Node_CallFunction_4 [K2Node_CallFunction] 'vector + vector'
+    in  A -> K2Node_CallFunction_16.ImpactPoint
+    in  B -> K2Node_CallFunction_5.ReturnValue
+    out ReturnValue -> K2Node_VariableSet_10.TP Trace, K2Node_CallFunction_6.Start, K2Node_CallFunction_6.End
+- K2Node_CallFunction_5 [K2Node_CallFunction] 'vector * vector'
+    in  A -> K2Node_CallFunction_16.Normal
+    in  B = 0, 0, 0 -> K2Node_CallFunction_7.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_4.B
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] '$$ Get Teleport Trace_MERGED $$'
+    out then -> K2Node_CallFunction_3.execute
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'Sphere Trace By Channel'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  Start = 0, 0, 0 -> K2Node_CallFunction_80.ReturnValue
+    in  End = 0, 0, 0 -> K2Node_CallFunction_19.ReturnValue
+    in  Radius = 5.000000
+    in  TraceChannel = TraceTypeQuery1
+    in  ActorsToIgnore -> K2Node_TemporaryVariable_2.Variable
+    in  bIgnoreSelf = true
+    in  TraceColor = (R=1.000000,G=0.000000,B=0.000000,A=1.000000)
+    in  TraceHitColor = (R=0.000000,G=1.000000,B=0.000000,A=1.000000)
+    in  DrawTime = 5.000000
+    out then -> K2Node_IfThenElse_9.execute
+    out OutHit -> K2Node_CallFunction_34.Hit
+    out ReturnValue = false -> K2Node_IfThenElse_9.Condition
+- K2Node_IfThenElse_9 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_3.then
+    in  Condition = true -> K2Node_CallFunction_3.ReturnValue
+    out then -> K2Node_CallFunction_14.execute
+    out else -> K2Node_VariableSet_0.execute
+- K2Node_CallFunction_80 [K2Node_CallFunction] 'Get Actor Location'
+    in  self -> K2Node_CallFunction_79.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_3.Start, K2Node_CallFunction_19.A
+- K2Node_Knot_2 [K2Node_Knot] 'Reroute Node'
+- K2Node_CallFunction_79 [K2Node_CallFunction] 'GetPlayerCameraManager'
+    out ReturnValue -> K2Node_CallFunction_80.self, K2Node_CallFunction_81.self
+- K2Node_CallFunction_34 [K2Node_CallFunction] 'BreakHitResult'
+    in  Hit -> K2Node_CallFunction_3.OutHit
+    out Location = 0, 0, 0 -> K2Node_CallFunction_8.A
+    out ImpactPoint = 0, 0, 0
+    out Normal = 0, 0, 0 -> K2Node_CallFunction_9.A
+    out ImpactNormal = 0, 0, 0
+    out TraceStart = 0, 0, 0
+    out TraceEnd = 0, 0, 0 -> K2Node_VariableSet_0.TP Trace
+- K2Node_VariableSet_0 [K2Node_VariableSet] 'Set TP Trace'
+    in  execute -> K2Node_IfThenElse_9.else
+    in  TP Trace = 0, 0, 0 -> K2Node_CallFunction_34.TraceEnd
+- K2Node_PromotableOperator_2 [K2Node_PromotableOperator] 'vector + vector'
+- K2Node_CallFunction_81 [K2Node_CallFunction] 'GetActorForwardVector'
+    in  self -> K2Node_CallFunction_79.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_20.A
+- K2Node_VariableSet_13 [K2Node_VariableSet] 'Set TP Trace'
+    in  execute -> K2Node_IfThenElse_5.else
+    in  TP Trace = 0, 0, 0 -> K2Node_CallFunction_8.ReturnValue
+- K2Node_PromotableOperator_4 [K2Node_PromotableOperator] 'vector + vector'
+- K2Node_CallFunction_19 [K2Node_CallFunction] 'vector + vector'
+    in  A -> K2Node_CallFunction_80.ReturnValue
+    in  B -> K2Node_CallFunction_20.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_3.End
+- K2Node_PromotableOperator_13 [K2Node_PromotableOperator] 'vector * vector'
+- K2Node_CallFunction_8 [K2Node_CallFunction] 'vector + vector'
+    in  A -> K2Node_CallFunction_34.Location
+    in  B -> K2Node_CallFunction_9.ReturnValue
+    out ReturnValue -> K2Node_VariableSet_13.TP Trace, K2Node_CallFunction_14.Start, K2Node_CallFunction_14.End
+- K2Node_PromotableOperator_1 [K2Node_PromotableOperator] 'vector * vector'
+- K2Node_CallFunction_21 [K2Node_CallFunction] 'To Vector (Float)'
+    in  InDouble = 0.0 -> K2Node_VariableGet_39.TP Range
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_20.B
+- K2Node_CallFunction_9 [K2Node_CallFunction] 'vector * vector'
+    in  A -> K2Node_CallFunction_34.Normal
+    in  B -> K2Node_CallFunction_10.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_8.B
+- K2Node_CallFunction_20 [K2Node_CallFunction] 'vector * vector'
+    in  A -> K2Node_CallFunction_81.ReturnValue
+    in  B = 0, 0, 0 -> K2Node_CallFunction_21.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_19.B
+- K2Node_VariableGet_39 [K2Node_VariableGet] 'Get TP Range'
+    out TP Range = 0.0 -> K2Node_CallFunction_21.InDouble
+- K2Node_PromotableOperator_5 [K2Node_PromotableOperator] 'vector * vector'
+    in  B = 1.200000
+- K2Node_CallFunction_18 [K2Node_CallFunction] 'To Vector (Float)'
+    in  InDouble = 1.200000
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_10.B
+- K2Node_CallFunction_17 [K2Node_CallFunction] 'To Vector (Float)'
+    in  InDouble = 0.0 -> K2Node_VariableGet_53.Capsule Radius
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_10.A
+- K2Node_CallFunction_10 [K2Node_CallFunction] 'vector * vector'
+    in  A = 0, 0, 0 -> K2Node_CallFunction_17.ReturnValue
+    in  B = 0, 0, 0 -> K2Node_CallFunction_18.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_9.B
+- K2Node_VariableGet_53 [K2Node_VariableGet] 'Get Capsule Radius'
+    out Capsule Radius = 0.0 -> K2Node_CallFunction_17.InDouble
+
+## GRAPH InpActEvt_IA_Aim_K2Node_EnhancedInputActionEvent_1
+- K2Node_SetVariableOnPersistentFrame_0 [K2Node_SetVariableOnPersistentFrame] 'K2Node_SetVariableOnPersistentFrame'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  K2Node_EnhancedInputActionEvent_ActionValue_1 -> K2Node_FunctionEntry_0.ActionValue
+    in  K2Node_EnhancedInputActionEvent_ElapsedTime_1 -> K2Node_FunctionEntry_0.ElapsedTime
+    in  K2Node_EnhancedInputActionEvent_TriggeredTime_1 -> K2Node_FunctionEntry_0.TriggeredTime
+    in  K2Node_EnhancedInputActionEvent_SourceAction_1 -> K2Node_FunctionEntry_0.SourceAction
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] '$$ InpActEvt_IA_Aim_K2Node_EnhancedInputActionEvent_1 $$'
+    out then -> K2Node_SetVariableOnPersistentFrame_0.execute
+    out ActionValue -> K2Node_SetVariableOnPersistentFrame_0.K2Node_EnhancedInputActionEvent_ActionValue_1
+    out ElapsedTime = 0.0 -> K2Node_SetVariableOnPersistentFrame_0.K2Node_EnhancedInputActionEvent_ElapsedTime_1
+    out TriggeredTime = 0.0 -> K2Node_SetVariableOnPersistentFrame_0.K2Node_EnhancedInputActionEvent_TriggeredTime_1
+    out SourceAction -> K2Node_SetVariableOnPersistentFrame_0.K2Node_EnhancedInputActionEvent_SourceAction_1
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph AC Teleport'
+    in  execute -> K2Node_SetVariableOnPersistentFrame_0.then
+
+## GRAPH InpActEvt_IA_Aim_K2Node_EnhancedInputActionEvent_0
+- K2Node_SetVariableOnPersistentFrame_0 [K2Node_SetVariableOnPersistentFrame] 'K2Node_SetVariableOnPersistentFrame'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  K2Node_EnhancedInputActionEvent_ActionValue -> K2Node_FunctionEntry_0.ActionValue
+    in  K2Node_EnhancedInputActionEvent_ElapsedTime -> K2Node_FunctionEntry_0.ElapsedTime
+    in  K2Node_EnhancedInputActionEvent_TriggeredTime -> K2Node_FunctionEntry_0.TriggeredTime
+    in  K2Node_EnhancedInputActionEvent_SourceAction -> K2Node_FunctionEntry_0.SourceAction
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] '$$ InpActEvt_IA_Aim_K2Node_EnhancedInputActionEvent_0 $$'
+    out then -> K2Node_SetVariableOnPersistentFrame_0.execute
+    out ActionValue -> K2Node_SetVariableOnPersistentFrame_0.K2Node_EnhancedInputActionEvent_ActionValue
+    out ElapsedTime = 0.0 -> K2Node_SetVariableOnPersistentFrame_0.K2Node_EnhancedInputActionEvent_ElapsedTime
+    out TriggeredTime = 0.0 -> K2Node_SetVariableOnPersistentFrame_0.K2Node_EnhancedInputActionEvent_TriggeredTime
+    out SourceAction -> K2Node_SetVariableOnPersistentFrame_0.K2Node_EnhancedInputActionEvent_SourceAction
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph AC Teleport'
+    in  execute -> K2Node_SetVariableOnPersistentFrame_0.then
+
+## GRAPH Get TP Destination
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Get TP Destination'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph AC Teleport'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH TP_Over
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'TP_Over'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph AC Teleport'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH Handle TP
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Handle TP'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph AC Teleport'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH ReceiveBeginPlay
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Begin Play'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph AC Teleport'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH ReceiveTick
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Tick'
+    out then -> K2Node_SetVariableOnPersistentFrame_0.execute
+    out DeltaSeconds = 0.0 -> K2Node_SetVariableOnPersistentFrame_0.K2Node_Event_DeltaSeconds
+- K2Node_SetVariableOnPersistentFrame_0 [K2Node_SetVariableOnPersistentFrame] 'K2Node_SetVariableOnPersistentFrame'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  K2Node_Event_DeltaSeconds -> K2Node_FunctionEntry_0.DeltaSeconds
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph AC Teleport'
+    in  execute -> K2Node_SetVariableOnPersistentFrame_0.then
+
+## GRAPH Deactivate TP
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Deactivate TP'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph AC Teleport'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH EventGraph
+- K2Node_CallFunction_26 [K2Node_CallFunction] 'Get TP Destination'
+    in  execute -> K2Node_EnhancedInputAction_0.Triggered
+- K2Node_EnhancedInputAction_0 [K2Node_EnhancedInputAction] 'EnhancedInputAction IA_Aim'
+    out Triggered -> K2Node_CallFunction_26.execute
+    out Completed -> K2Node_CallFunction_37.execute
+    out InputAction = /Game/ThirdPerson/Input/Actions/IA_Aim.IA_Aim
+- K2Node_CallFunction_27 [K2Node_CallFunction] 'Set Actor Location'
+    in  self -> K2Node_VariableGet_9.TP Preview
+    in  NewLocation = 0, 0, 0 -> K2Node_VariableGet_10.TP Trace
+    in  bTeleport = true
+    out then -> K2Node_CallFunction_31.execute
+- K2Node_CallFunction_31 [K2Node_CallFunction] 'Activate Petals'
+    in  execute -> K2Node_CallFunction_27.then
+    in  self -> K2Node_VariableGet_38.TP Preview
+- K2Node_VariableGet_38 [K2Node_VariableGet] 'Get TP Preview'
+    out TP Preview -> K2Node_CallFunction_31.self
+- K2Node_CallFunction_37 [K2Node_CallFunction] 'Handle TP'
+    in  execute -> K2Node_EnhancedInputAction_0.Completed
+- K2Node_VariableGet_9 [K2Node_VariableGet] 'Get TP Preview'
+    out TP Preview -> K2Node_CallFunction_27.self
+- K2Node_VariableGet_10 [K2Node_VariableGet] 'Get TP Trace'
+    out TP Trace = 0, 0, 0 -> K2Node_CallFunction_27.NewLocation
+- K2Node_Event_0 [K2Node_Event] 'Event Begin Play'
+    out then -> K2Node_SpawnActorFromClass_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'MakeTransform'
+- K2Node_SpawnActorFromClass_0 [K2Node_SpawnActorFromClass] 'SpawnActor Petals'
+    in  execute -> K2Node_Event_0.then
+    in  Class = /Game/Characters/Hope/Blueprints/Petals.Petals_C
+    in  SpawnTransform_Location = 0, 0, 0
+    in  SpawnTransform_Rotation = 0, 0, 0
+    in  SpawnTransform_Scale = 1.000000,1.000000,1.000000
+    in  CollisionHandlingOverride = Undefined
+    in  TransformScaleMethod = MultiplyWithRoot
+    out then -> K2Node_VariableSet_12.execute
+    out ReturnValue -> K2Node_VariableSet_12.TP Preview
+- K2Node_DynamicCast_0 [K2Node_DynamicCast] 'Cast To Character'
+    in  execute -> K2Node_VariableSet_12.then
+    in  Object -> K2Node_CallFunction_43.ReturnValue
+    out then -> K2Node_VariableSet_18.execute
+    out AsCharacter -> K2Node_VariableSet_18.Player
+- K2Node_VariableSet_12 [K2Node_VariableSet] 'Set TP Preview'
+    in  execute -> K2Node_SpawnActorFromClass_0.then
+    in  TP Preview -> K2Node_SpawnActorFromClass_0.ReturnValue
+    out then -> K2Node_DynamicCast_0.execute
+- K2Node_VariableSet_18 [K2Node_VariableSet] 'Set Player'
+    in  execute -> K2Node_DynamicCast_0.then
+    in  Player -> K2Node_DynamicCast_0.AsCharacter
+    out then -> K2Node_VariableSet_28.execute
+    out Output_Get -> K2Node_VariableGet_19.self, K2Node_CallFunction_70.self
+- K2Node_VariableSet_28 [K2Node_VariableSet] 'Set Camera Component'
+    in  execute -> K2Node_VariableSet_18.then
+    in  Camera Component -> K2Node_CallFunction_70.ReturnValue
+    out then -> K2Node_VariableSet_24.execute
+- K2Node_VariableSet_24 [K2Node_VariableSet] 'Set Capsule Component'
+    in  execute -> K2Node_VariableSet_28.then
+    in  Capsule Component -> K2Node_VariableGet_19.CapsuleComponent
+    out then -> K2Node_VariableSet_25.execute
+- K2Node_VariableSet_25 [K2Node_VariableSet] 'Set Capsule Radius'
+    in  execute -> K2Node_VariableSet_24.then
+    in  Capsule Radius = 0.0 -> K2Node_CallFunction_65.ReturnValue
+    out then -> K2Node_VariableSet_27.execute
+- K2Node_VariableSet_27 [K2Node_VariableSet] 'Set Capsule Half Height'
+    in  execute -> K2Node_VariableSet_25.then
+    in  Capsule Half Height = 0.0 -> K2Node_CallFunction_1.ReturnValue
+    out then -> K2Node_VariableSet_19.execute
+- K2Node_VariableSet_19 [K2Node_VariableSet] 'Set TP Duration'
+    in  execute -> K2Node_VariableSet_27.then
+    in  TP Duration = 0.0 -> K2Node_CallFunction_49.MaxTime
+- K2Node_CallFunction_70 [K2Node_CallFunction] 'GetComponentByClass'
+    in  self -> K2Node_VariableSet_18.Output_Get
+    in  ComponentClass = /Script/Engine.CameraComponent
+    out ReturnValue -> K2Node_VariableSet_28.Camera Component
+- K2Node_VariableGet_19 [K2Node_VariableGet] 'Get CapsuleComponent'
+    in  self -> K2Node_VariableSet_18.Output_Get
+    out CapsuleComponent -> K2Node_VariableSet_24.Capsule Component, K2Node_CallFunction_65.self, K2Node_CallFunction_1.self
+- K2Node_CallFunction_49 [K2Node_CallFunction] 'GetTimeRange'
+    in  self -> K2Node_VariableGet_30.TP Curve
+    out MaxTime = 0.0 -> K2Node_VariableSet_19.TP Duration
+- K2Node_CallFunction_43 [K2Node_CallFunction] 'GetOwner'
+    out ReturnValue -> K2Node_DynamicCast_0.Object
+- K2Node_CallFunction_65 [K2Node_CallFunction] 'GetUnscaledCapsuleRadius'
+    in  self -> K2Node_VariableGet_19.CapsuleComponent
+    out ReturnValue = 0.0 -> K2Node_VariableSet_25.Capsule Radius
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'GetScaledCapsuleHalfHeight'
+    in  self -> K2Node_VariableGet_19.CapsuleComponent
+    out ReturnValue = 0.0 -> K2Node_VariableSet_27.Capsule Half Height
+- K2Node_VariableGet_30 [K2Node_VariableGet] 'Get TP Curve'
+    out TP Curve -> K2Node_CallFunction_49.self
+- K2Node_CustomEvent_0 [K2Node_CustomEvent] 'Get TP Destination'
+    out then -> K2Node_IfThenElse_13.execute
+- K2Node_CallFunction_82 [K2Node_CallFunction] 'Get Teleport Trace'
+    in  execute -> K2Node_IfThenElse_13.then
+    out then -> K2Node_CallFunction_83.execute
+- K2Node_CallFunction_83 [K2Node_CallFunction] 'Get Teleport Destination'
+    in  execute -> K2Node_CallFunction_82.then
+    out then -> K2Node_CallFunction_84.execute
+- K2Node_CallFunction_84 [K2Node_CallFunction] 'Set Actor Location'
+    in  execute -> K2Node_CallFunction_83.then
+    in  self -> K2Node_VariableGet_70.TP Preview
+    in  NewLocation = 0, 0, 0 -> K2Node_VariableGet_71.TP Preview Location
+    out then -> K2Node_CallFunction_95.execute
+- K2Node_CallFunction_95 [K2Node_CallFunction] 'Set Preview Rotation'
+    in  execute -> K2Node_CallFunction_84.then
+    out then -> K2Node_VariableSet_36.execute
+- K2Node_IfThenElse_13 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CustomEvent_0.then
+    in  Condition = true -> K2Node_VariableGet_82.CanCast
+    out then -> K2Node_CallFunction_82.execute
+- K2Node_VariableSet_36 [K2Node_VariableSet] 'Set TP Destination'
+    in  execute -> K2Node_CallFunction_95.then
+    in  TP Destination = 0, 0, 0 -> K2Node_PromotableOperator_3.ReturnValue
+    out Output_Get = 0, 0, 0
+- K2Node_VariableGet_82 [K2Node_VariableGet] 'Get CanCast'
+    out CanCast = false -> K2Node_IfThenElse_13.Condition
+- K2Node_VariableGet_70 [K2Node_VariableGet] 'Get TP Preview'
+    out TP Preview -> K2Node_CallFunction_84.self
+- K2Node_VariableGet_71 [K2Node_VariableGet] 'Get TP Preview Location'
+    out TP Preview Location = 0, 0, 0 -> K2Node_CallFunction_84.NewLocation
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'MakeVector'
+    out ReturnValue = 0, 0, 0
+- K2Node_PromotableOperator_3 [K2Node_PromotableOperator] 'vector + vector'
+    in  A -> K2Node_VariableGet_76.TP Preview Location
+    in  B_Z = 0.0 -> K2Node_VariableGet_75.Capsule Half Height
+    out ReturnValue -> K2Node_VariableSet_36.TP Destination
+- K2Node_VariableGet_76 [K2Node_VariableGet] 'Get TP Preview Location'
+    out TP Preview Location = 0, 0, 0 -> K2Node_PromotableOperator_3.A
+- K2Node_VariableGet_75 [K2Node_VariableGet] 'Get Capsule Half Height'
+    out Capsule Half Height = 0.0 -> K2Node_PromotableOperator_3.B_Z
+- K2Node_CallFunction_8 [K2Node_CallFunction] 'Delay'
+    in  execute -> K2Node_VariableSet_22.then
+    in  Duration = 0.000000
+    out then -> K2Node_VariableSet_1.execute
+- K2Node_VariableSet_22 [K2Node_VariableSet] 'Set Cast1'
+    in  execute -> K2Node_IfThenElse_2.then
+    out then -> K2Node_CallFunction_8.execute
+- K2Node_VariableSet_1 [K2Node_VariableSet] 'Set Cast1'
+    in  execute -> K2Node_CallFunction_8.then
+    in  Cast1 = true
+- K2Node_CustomEvent_2 [K2Node_CustomEvent] 'Handle TP'
+    out then -> K2Node_VariableSet_9.execute
+- K2Node_CallFunction_62 [K2Node_CallFunction] 'Activate Petals'
+    in  execute -> K2Node_IfThenElse_3.then
+    in  self -> K2Node_VariableGet_6.TP Preview
+    out then -> K2Node_VariableSet_15.execute
+- K2Node_CallFunction_42 [K2Node_CallFunction] 'SetComponentTickEnabled'
+    in  execute -> K2Node_VariableSet_16.then
+    in  bEnabled = true
+    out then -> K2Node_CallFunction_48.execute
+- K2Node_CallFunction_48 [K2Node_CallFunction] 'SetMovementMode'
+    in  execute -> K2Node_CallFunction_42.then
+    in  self -> K2Node_VariableGet_27.CharacterMovement
+    in  NewMovementMode = MOVE_Flying
+    out then -> K2Node_IfThenElse_2.execute
+- K2Node_IfThenElse_3 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_VariableSet_9.then
+    in  Condition = true -> K2Node_VariableSet_9.Output_Get
+    out then -> K2Node_CallFunction_62.execute
+- K2Node_IfThenElse_2 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_48.then
+    in  Condition = true -> K2Node_VariableGet_37.Cast1
+    out then -> K2Node_VariableSet_22.execute
+    out else -> K2Node_VariableSet_21.execute
+- K2Node_VariableSet_9 [K2Node_VariableSet] 'Set CanCast'
+    in  execute -> K2Node_CustomEvent_2.then
+    in  CanCast = false -> K2Node_CommutativeAssociativeBinaryOperator_1.ReturnValue
+    out then -> K2Node_IfThenElse_3.execute
+    out Output_Get = false -> K2Node_IfThenElse_3.Condition
+- K2Node_VariableSet_15 [K2Node_VariableSet] 'Set TP Start Location'
+    in  execute -> K2Node_CallFunction_62.then
+    in  TP Start Location = 0, 0, 0 -> K2Node_CallFunction_80.ReturnValue
+    out then -> K2Node_VariableSet_26.execute
+    out Output_Get = 0, 0, 0
+- K2Node_VariableSet_26 [K2Node_VariableSet] 'Set TP  Direction'
+    in  execute -> K2Node_VariableSet_15.then
+    in  TP  Direction = 0, 0, 0 -> K2Node_CallFunction_81.ReturnValue
+    out then -> K2Node_VariableSet_16.execute
+    out Output_Get = 0, 0, 0
+- K2Node_VariableSet_16 [K2Node_VariableSet] 'Set TP Start Time'
+    in  execute -> K2Node_VariableSet_26.then
+    in  TP Start Time = 0.0 -> K2Node_CallFunction_41.ReturnValue
+    out then -> K2Node_CallFunction_42.execute
+- K2Node_VariableGet_8 [K2Node_VariableGet] 'Get Cast1'
+    out Cast1 = false -> K2Node_CommutativeAssociativeBinaryOperator_1.A
+- K2Node_CallFunction_7 [K2Node_CallFunction] 'Delay'
+    in  execute -> K2Node_VariableSet_21.then
+    in  Duration = 0.000000
+    out then -> K2Node_VariableSet_2.execute
+- K2Node_CommutativeAssociativeBinaryOperator_1 [K2Node_CommutativeAssociativeBinaryOperator] 'OR Boolean'
+    in  A = false -> K2Node_VariableGet_8.Cast1
+    in  B = false -> K2Node_VariableGet_79.Cast2
+    out ReturnValue = false -> K2Node_VariableSet_9.CanCast
+- K2Node_VariableGet_6 [K2Node_VariableGet] 'Get TP Preview'
+    out TP Preview -> K2Node_CallFunction_62.self
+- K2Node_VariableGet_37 [K2Node_VariableGet] 'Get Cast1'
+    out Cast1 = false -> K2Node_IfThenElse_2.Condition
+- K2Node_VariableSet_21 [K2Node_VariableSet] 'Set Cast2'
+    in  execute -> K2Node_IfThenElse_2.else
+    out then -> K2Node_CallFunction_7.execute
+- K2Node_VariableSet_2 [K2Node_VariableSet] 'Set Cast2'
+    in  execute -> K2Node_CallFunction_7.then
+    in  Cast2 = true
+- K2Node_VariableGet_79 [K2Node_VariableGet] 'Get Cast2'
+    out Cast2 = false -> K2Node_CommutativeAssociativeBinaryOperator_1.B
+- K2Node_CallFunction_80 [K2Node_CallFunction] 'Get Actor Location'
+    in  self -> K2Node_CallFunction_79.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_VariableSet_15.TP Start Location
+- K2Node_CallFunction_81 [K2Node_CallFunction] 'GetActorForwardVector'
+    in  self -> K2Node_CallFunction_79.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_VariableSet_26.TP  Direction
+- K2Node_CallFunction_79 [K2Node_CallFunction] 'GetPlayerCameraManager'
+    out ReturnValue -> K2Node_CallFunction_80.self, K2Node_CallFunction_81.self
+- K2Node_CallFunction_41 [K2Node_CallFunction] 'GetTimeSeconds'
+    out ReturnValue = 0.0 -> K2Node_VariableSet_16.TP Start Time
+- K2Node_VariableGet_27 [K2Node_VariableGet] 'Get CharacterMovement'
+    in  self -> K2Node_VariableGet_26.Player
+    out CharacterMovement -> K2Node_CallFunction_48.self
+- K2Node_VariableGet_26 [K2Node_VariableGet] 'Get Player'
+    out Player -> K2Node_VariableGet_27.self
+- K2Node_CallFunction_60 [K2Node_CallFunction] 'Set Actor Location'
+    in  execute -> K2Node_VariableSet_30.then
+    in  self -> K2Node_VariableGet_41.Player
+    in  NewLocation = 0, 0, 0 -> K2Node_VariableGet_60.Location
+    out then -> K2Node_VariableSet_31.execute
+- K2Node_CallFunction_73 [K2Node_CallFunction] 'SetFieldOfView'
+    in  execute -> K2Node_VariableSet_31.then
+    in  self -> K2Node_VariableGet_64.Camera Component
+    in  InFieldOfView = 0.0 -> K2Node_CallFunction_72.ReturnValue
+    out then -> K2Node_IfThenElse_10.execute
+- K2Node_CallFunction_74 [K2Node_CallFunction] 'Deactivate TP'
+    in  execute -> K2Node_IfThenElse_10.then
+- K2Node_Event_1 [K2Node_Event] 'Event Tick'
+    out then -> K2Node_IfThenElse_8.execute
+- K2Node_IfThenElse_8 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_Event_1.then
+    in  Condition = true -> K2Node_VariableGet_28.CanCast
+    out then -> K2Node_VariableSet_20.execute
+- K2Node_IfThenElse_10 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_73.then
+    in  Condition = true -> K2Node_PromotableOperator_23.ReturnValue
+    out then -> K2Node_CallFunction_74.execute
+- K2Node_VariableSet_20 [K2Node_VariableSet] 'Set Elapsed Time'
+    in  execute -> K2Node_IfThenElse_8.then
+    in  Elapsed Time = 0.0 -> K2Node_PromotableOperator_19.ReturnValue
+    out then -> K2Node_VariableSet_29.execute
+    out Output_Get = 0.0 -> K2Node_PromotableOperator_20.A
+- K2Node_VariableSet_29 [K2Node_VariableSet] 'Set Lerp Alpha'
+    in  execute -> K2Node_VariableSet_20.then
+    in  Lerp Alpha = 0.0 -> K2Node_CallFunction_52.ReturnValue
+    out then -> K2Node_VariableSet_30.execute
+- K2Node_VariableSet_30 [K2Node_VariableSet] 'Set Location'
+    in  execute -> K2Node_VariableSet_29.then
+    in  Location = 0, 0, 0 -> K2Node_CallFunction_55.ReturnValue
+    out then -> K2Node_CallFunction_60.execute
+    out Output_Get = 0, 0, 0
+- K2Node_VariableSet_31 [K2Node_VariableSet] 'Set Field Of View'
+    in  execute -> K2Node_CallFunction_60.then
+    in  Field Of View = 0.0 -> K2Node_VariableGet_65.FieldOfView
+    out then -> K2Node_CallFunction_73.execute
+- K2Node_VariableGet_28 [K2Node_VariableGet] 'Get CanCast'
+    out CanCast = false -> K2Node_IfThenElse_8.Condition
+- K2Node_PromotableOperator_23 [K2Node_PromotableOperator] 'float >= float'
+    in  A -> K2Node_VariableGet_61.Lerp Alpha
+    in  B = 1.000000
+    out ReturnValue -> K2Node_IfThenElse_10.Condition
+- K2Node_VariableGet_41 [K2Node_VariableGet] 'Get Player'
+    out Player -> K2Node_CallFunction_60.self
+- K2Node_CallFunction_50 [K2Node_CallFunction] 'GetTimeSeconds'
+    out ReturnValue = 0.0 -> K2Node_PromotableOperator_19.A
+- K2Node_VariableGet_60 [K2Node_VariableGet] 'Get Location'
+    out Location = 0, 0, 0 -> K2Node_CallFunction_60.NewLocation
+- K2Node_VariableGet_64 [K2Node_VariableGet] 'Get Camera Component'
+    out Camera Component -> K2Node_CallFunction_73.self
+- K2Node_CallFunction_72 [K2Node_CallFunction] 'Lerp'
+    in  A = 0.0 -> K2Node_VariableGet_67.Field Of View
+    in  B = 150.000000
+    in  Alpha = 0.0 -> K2Node_VariableGet_63.Lerp Alpha
+    out ReturnValue = 0.0 -> K2Node_CallFunction_73.InFieldOfView
+- K2Node_CallFunction_52 [K2Node_CallFunction] 'Clamp (Float)'
+    in  Value = 0.0 -> K2Node_PromotableOperator_20.ReturnValue
+    in  Max = 1.0
+    out ReturnValue = 0.0 -> K2Node_VariableSet_29.Lerp Alpha
+- K2Node_PromotableOperator_19 [K2Node_PromotableOperator] 'float - float'
+    in  A -> K2Node_CallFunction_50.ReturnValue
+    in  B -> K2Node_VariableGet_32.TP Start Time
+    out ReturnValue -> K2Node_VariableSet_20.Elapsed Time
+- K2Node_PromotableOperator_20 [K2Node_PromotableOperator] 'float / float'
+    in  A -> K2Node_VariableSet_20.Output_Get
+    in  B -> K2Node_VariableGet_33.TP Duration
+    out ReturnValue -> K2Node_CallFunction_52.Value
+- K2Node_VariableGet_61 [K2Node_VariableGet] 'Get Lerp Alpha'
+    out Lerp Alpha = 0.0 -> K2Node_PromotableOperator_23.A
+- K2Node_VariableGet_67 [K2Node_VariableGet] 'Get Field Of View'
+    out Field Of View = 0.0 -> K2Node_CallFunction_72.A
+- K2Node_VariableGet_32 [K2Node_VariableGet] 'Get TP Start Time'
+    out TP Start Time = 0.0 -> K2Node_PromotableOperator_19.B
+- K2Node_VariableGet_68 [K2Node_VariableGet] 'Get Camera Component'
+    out Camera Component -> K2Node_VariableGet_65.self
+- K2Node_VariableGet_33 [K2Node_VariableGet] 'Get TP Duration'
+    out TP Duration = 0.0 -> K2Node_PromotableOperator_20.B
+- K2Node_VariableGet_65 [K2Node_VariableGet] 'Get FieldOfView'
+    in  self -> K2Node_VariableGet_68.Camera Component
+    out FieldOfView = 0.0 -> K2Node_VariableSet_31.Field Of View
+- K2Node_VariableGet_63 [K2Node_VariableGet] 'Get Lerp Alpha'
+    out Lerp Alpha = 0.0 -> K2Node_CallFunction_72.Alpha
+- K2Node_VariableGet_35 [K2Node_VariableGet] 'Get TP Start Location'
+    out TP Start Location = 0, 0, 0 -> K2Node_CallFunction_55.A
+- K2Node_VariableGet_77 [K2Node_VariableGet] 'Get TP Destination'
+    out TP Destination = 0, 0, 0 -> K2Node_CallFunction_55.B
+- K2Node_CallFunction_55 [K2Node_CallFunction] 'Lerp (Vector)'
+    in  A = 0, 0, 0 -> K2Node_VariableGet_35.TP Start Location
+    in  B = 0, 0, 0 -> K2Node_VariableGet_77.TP Destination
+    in  Alpha = 0.0 -> K2Node_CallFunction_51.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_VariableSet_30.Location
+- K2Node_VariableGet_34 [K2Node_VariableGet] 'Get TP Curve'
+    out TP Curve -> K2Node_CallFunction_51.self
+- K2Node_CallFunction_51 [K2Node_CallFunction] 'GetFloatValue'
+    in  self -> K2Node_VariableGet_34.TP Curve
+    in  InTime = 0.0 -> K2Node_VariableGet_59.Lerp Alpha
+    out ReturnValue = 0.0 -> K2Node_CallFunction_55.Alpha
+- K2Node_VariableGet_59 [K2Node_VariableGet] 'Get Lerp Alpha'
+    out Lerp Alpha = 0.0 -> K2Node_CallFunction_51.InTime
+- K2Node_CustomEvent_3 [K2Node_CustomEvent] 'Deactivate TP'
+    out then -> K2Node_CallFunction_71.execute
+- K2Node_CallFunction_71 [K2Node_CallFunction] 'SetFieldOfView'
+    in  execute -> K2Node_CustomEvent_3.then
+    in  self -> K2Node_VariableGet_62.Camera Component
+    in  InFieldOfView = 0.0 -> K2Node_VariableGet_66.Field Of View
+    out then -> K2Node_CallFunction_64.execute
+- K2Node_CallFunction_64 [K2Node_CallFunction] 'SetComponentTickEnabled'
+    in  execute -> K2Node_CallFunction_71.then
+    out then -> K2Node_CallFunction_47.execute
+- K2Node_CallFunction_47 [K2Node_CallFunction] 'SetMovementMode'
+    in  execute -> K2Node_CallFunction_64.then
+    in  self -> K2Node_VariableGet_22.CharacterMovement
+    in  NewMovementMode = MOVE_Walking
+- K2Node_VariableGet_62 [K2Node_VariableGet] 'Get Camera Component'
+    out Camera Component -> K2Node_CallFunction_71.self
+- K2Node_CustomEvent_1 [K2Node_CustomEvent] 'TP_Over'
+    out then -> K2Node_CallFunction_38.execute
+- K2Node_CallFunction_38 [K2Node_CallFunction] 'Deactivate Petals'
+    in  execute -> K2Node_CustomEvent_1.then
+    in  self -> K2Node_VariableGet_17.TP Preview
+- K2Node_VariableGet_66 [K2Node_VariableGet] 'Get Field Of View'
+    out Field Of View = 0.0 -> K2Node_CallFunction_71.InFieldOfView
+- K2Node_VariableGet_22 [K2Node_VariableGet] 'Get CharacterMovement'
+    in  self -> K2Node_VariableGet_21.Player
+    out CharacterMovement -> K2Node_CallFunction_47.self
+- K2Node_VariableGet_17 [K2Node_VariableGet] 'Get TP Preview'
+    out TP Preview -> K2Node_CallFunction_38.self
+- K2Node_VariableGet_21 [K2Node_VariableGet] 'Get Player'
+    out Player -> K2Node_VariableGet_22.self
+
+## GRAPH Set Preview Rotation
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'MakeRotator'
+    out ReturnValue = 0, 0, 0
+- K2Node_CallFunction_10 [K2Node_CallFunction] 'Set Actor Rotation'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  self -> K2Node_VariableGet_80.TP Preview
+    in  NewRotation_Yaw = 0.0 -> K2Node_CallFunction_13.ReturnValue_Yaw
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Set Preview Rotation'
+    out then -> K2Node_CallFunction_10.execute
+- K2Node_VariableGet_80 [K2Node_VariableGet] 'Get TP Preview'
+    out TP Preview -> K2Node_CallFunction_15.self, K2Node_CallFunction_16.self, K2Node_CallFunction_10.self
+- K2Node_CallFunction_15 [K2Node_CallFunction] 'Get Actor Rotation'
+    in  self -> K2Node_VariableGet_80.TP Preview
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_13.Current
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'BreakRotator'
+    in  InRot = 0, 0, 0
+- K2Node_CallFunction_13 [K2Node_CallFunction] 'RInterpTo'
+    in  Current = 0, 0, 0 -> K2Node_CallFunction_15.ReturnValue
+    in  Target = 0, 0, 0 -> K2Node_CallFunction_19.ReturnValue
+    in  DeltaTime = 0.0 -> K2Node_CallFunction_24.ReturnValue
+    out ReturnValue_Yaw = 0.0 -> K2Node_CallFunction_10.NewRotation_Yaw
+- K2Node_CallFunction_16 [K2Node_CallFunction] 'Get Actor Location'
+    in  self -> K2Node_VariableGet_80.TP Preview
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_19.Start
+- K2Node_CallFunction_19 [K2Node_CallFunction] 'FindLookAtRotation'
+    in  Start = 0, 0, 0 -> K2Node_CallFunction_16.ReturnValue
+    in  Target = 0, 0, 0 -> K2Node_CallFunction_18.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_13.Target
+- K2Node_CallFunction_18 [K2Node_CallFunction] 'Get Actor Location'
+    in  self -> K2Node_VariableGet_0.Player
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_19.Target
+- K2Node_CallFunction_24 [K2Node_CallFunction] 'GetWorldDeltaSeconds'
+    out ReturnValue = 0.0 -> K2Node_CallFunction_13.DeltaTime
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get Player'
+    out Player -> K2Node_CallFunction_18.self
+
+## GRAPH Get Teleport Destination
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Get Teleport Destination'
+    out then -> K2Node_CallFunction_2.execute
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'Line Trace By Channel'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  Start = 0, 0, 0 -> K2Node_VariableGet_5.TP Trace
+    in  End = 0, 0, 0 -> K2Node_PromotableOperator_6.ReturnValue
+    in  TraceChannel = TraceTypeQuery1
+    in  bIgnoreSelf = true
+    in  TraceColor = (R=1.000000,G=0.000000,B=0.000000,A=1.000000)
+    in  TraceHitColor = (R=0.000000,G=1.000000,B=0.000000,A=1.000000)
+    in  DrawTime = 5.000000
+    out then -> K2Node_IfThenElse_1.execute
+    out OutHit -> K2Node_CallFunction_5.Hit
+    out ReturnValue = false -> K2Node_IfThenElse_1.Condition
+- K2Node_IfThenElse_1 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_2.then
+    in  Condition = true -> K2Node_CallFunction_2.ReturnValue
+    out then -> K2Node_VariableSet_4.execute
+    out else -> K2Node_VariableSet_3.execute
+- K2Node_VariableSet_4 [K2Node_VariableSet] 'Set TP Preview Location'
+    in  execute -> K2Node_IfThenElse_1.then
+    in  TP Preview Location = 0, 0, 0 -> K2Node_CallFunction_5.Location
+    out Output_Get = 0, 0, 0
+- K2Node_VariableGet_5 [K2Node_VariableGet] 'Get TP Trace'
+    out TP Trace = 0, 0, 0 -> K2Node_CallFunction_2.Start
+- K2Node_CallFunction_5 [K2Node_CallFunction] 'BreakHitResult'
+    in  Hit -> K2Node_CallFunction_2.OutHit
+    out Location = 0, 0, 0 -> K2Node_VariableSet_4.TP Preview Location
+    out ImpactPoint = 0, 0, 0
+    out Normal = 0, 0, 0
+    out ImpactNormal = 0, 0, 0
+    out TraceStart = 0, 0, 0
+    out TraceEnd = 0, 0, 0 -> K2Node_VariableSet_3.TP Preview Location
+- K2Node_VariableGet_3 [K2Node_VariableGet] 'Get TP Trace'
+    out TP Trace = 0, 0, 0 -> K2Node_PromotableOperator_6.A
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'MakeVector'
+    out ReturnValue = 0, 0, 0
+- K2Node_PromotableOperator_6 [K2Node_PromotableOperator] 'vector - vector'
+    in  A -> K2Node_VariableGet_3.TP Trace
+    in  B_Z = 0.0 -> K2Node_PromotableOperator_0.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_2.End
+- K2Node_VariableGet_57 [K2Node_VariableGet] 'Get Capsule Half Height'
+    out Capsule Half Height = 0.0 -> K2Node_PromotableOperator_0.A
+- K2Node_VariableSet_3 [K2Node_VariableSet] 'Set TP Preview Location'
+    in  execute -> K2Node_IfThenElse_1.else
+    in  TP Preview Location = 0, 0, 0 -> K2Node_CallFunction_5.TraceEnd
+    out Output_Get = 0, 0, 0
+- K2Node_PromotableOperator_0 [K2Node_PromotableOperator] 'float * float'
+    in  A -> K2Node_VariableGet_57.Capsule Half Height
+    in  B = 2.000000
+    out ReturnValue -> K2Node_PromotableOperator_6.B_Z
+
+## GRAPH Get Teleport Trace
+- K2Node_CallFunction_12 [K2Node_CallFunction] 'DrawDebugSphere'
+    in  Center = 0, 0, 0 -> K2Node_PromotableOperator_3.ReturnValue
+    in  Radius = 46.800000
+    in  Segments = 12
+    in  LineColor = (R=1.000000,G=0.000000,B=0.446849,A=1.000000)
+    in  Duration = 0.000000
+    in  Thickness = 0.000000
+    in  DepthPriority = World
+- K2Node_IfThenElse_7 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_6.then
+    in  Condition = true -> K2Node_CallFunction_6.ReturnValue
+    out then -> K2Node_VariableSet_11.execute
+    out else -> K2Node_VariableSet_10.execute
+- K2Node_VariableSet_11 [K2Node_VariableSet] 'Set TP Trace'
+    in  execute -> K2Node_IfThenElse_7.then
+    in  TP Trace = 0, 0, 0 -> K2Node_PromotableOperator_3.ReturnValue
+    out Output_Get = 0, 0, 0
+- K2Node_CallFunction_6 [K2Node_CallFunction] 'Sphere Trace By Channel'
+    in  execute -> K2Node_IfThenElse_5.then
+    in  Start = 0, 0, 0 -> K2Node_PromotableOperator_21.ReturnValue
+    in  End = 0, 0, 0 -> K2Node_PromotableOperator_21.ReturnValue
+    in  Radius = 46.800000
+    in  TraceChannel = TraceTypeQuery1
+    in  bIgnoreSelf = true
+    in  TraceColor = (R=1.000000,G=0.000000,B=0.000000,A=1.000000)
+    in  TraceHitColor = (R=0.000000,G=1.000000,B=0.000000,A=1.000000)
+    in  DrawTime = 5.000000
+    out then -> K2Node_IfThenElse_7.execute
+    out OutHit -> K2Node_CallFunction_11.Hit
+    out ReturnValue = false -> K2Node_IfThenElse_7.Condition
+- K2Node_CallFunction_15 [K2Node_CallFunction] 'DrawDebugSphere'
+    in  Center = 0, 0, 0 -> K2Node_PromotableOperator_21.ReturnValue
+    in  Radius = 46.900000
+    in  Segments = 12
+    in  LineColor = (R=0.078552,G=0.344092,B=1.000000,A=1.000000)
+    in  Duration = 0.000000
+    in  Thickness = 0.000000
+    in  DepthPriority = World
+- K2Node_CallFunction_11 [K2Node_CallFunction] 'BreakHitResult'
+    in  Hit -> K2Node_CallFunction_6.OutHit
+    out Location = 0, 0, 0
+    out ImpactPoint = 0, 0, 0 -> K2Node_PromotableOperator_3.A
+    out Normal = 0, 0, 0 -> K2Node_PromotableOperator_7.A
+    out ImpactNormal = 0, 0, 0
+    out TraceStart = 0, 0, 0
+    out TraceEnd = 0, 0, 0
+- K2Node_PromotableOperator_3 [K2Node_PromotableOperator] 'vector + vector'
+    in  A -> K2Node_CallFunction_11.ImpactPoint
+    in  B -> K2Node_PromotableOperator_7.ReturnValue
+    out ReturnValue -> K2Node_VariableSet_11.TP Trace, K2Node_CallFunction_12.Center
+- K2Node_PromotableOperator_7 [K2Node_PromotableOperator] 'vector * vector'
+    in  A -> K2Node_CallFunction_11.Normal
+    in  B = 46.900000
+    out ReturnValue -> K2Node_PromotableOperator_3.B
+- K2Node_IfThenElse_5 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_14.then
+    in  Condition = true -> K2Node_CallFunction_14.ReturnValue
+    out then -> K2Node_CallFunction_6.execute
+    out else -> K2Node_VariableSet_13.execute
+- K2Node_CallFunction_13 [K2Node_CallFunction] 'DrawDebugSphere'
+    in  Center = 0, 0, 0 -> K2Node_PromotableOperator_4.ReturnValue
+    in  Radius = 5.000000
+    in  Segments = 12
+    in  LineColor = (R=1.000000,G=0.536458,B=0.536458,A=1.000000)
+    in  Duration = 0.000000
+    in  Thickness = 0.000000
+    in  DepthPriority = World
+- K2Node_CallFunction_14 [K2Node_CallFunction] 'Sphere Trace By Channel'
+    in  execute -> K2Node_IfThenElse_9.then
+    in  Start = 0, 0, 0 -> K2Node_PromotableOperator_4.ReturnValue
+    in  End = 0, 0, 0 -> K2Node_PromotableOperator_4.ReturnValue
+    in  Radius = 46.900000
+    in  TraceChannel = TraceTypeQuery1
+    in  bIgnoreSelf = true
+    in  TraceColor = (R=1.000000,G=0.000000,B=0.000000,A=1.000000)
+    in  TraceHitColor = (R=0.000000,G=1.000000,B=0.000000,A=1.000000)
+    in  DrawTime = 5.000000
+    out then -> K2Node_IfThenElse_5.execute
+    out OutHit -> K2Node_CallFunction_16.Hit
+    out ReturnValue = false -> K2Node_IfThenElse_5.Condition
+- K2Node_CallFunction_16 [K2Node_CallFunction] 'BreakHitResult'
+    in  Hit -> K2Node_CallFunction_14.OutHit
+    out Location = 0, 0, 0
+    out ImpactPoint = 0, 0, 0 -> K2Node_PromotableOperator_21.A
+    out Normal = 0, 0, 0 -> K2Node_PromotableOperator_8.A
+    out ImpactNormal = 0, 0, 0
+    out TraceStart = 0, 0, 0
+    out TraceEnd = 0, 0, 0
+- K2Node_VariableSet_10 [K2Node_VariableSet] 'Set TP Trace'
+    in  execute -> K2Node_IfThenElse_7.else
+    in  TP Trace = 0, 0, 0 -> K2Node_PromotableOperator_21.ReturnValue
+    out Output_Get = 0, 0, 0
+- K2Node_PromotableOperator_21 [K2Node_PromotableOperator] 'vector + vector'
+    in  A -> K2Node_CallFunction_16.ImpactPoint
+    in  B -> K2Node_PromotableOperator_8.ReturnValue
+    out ReturnValue -> K2Node_VariableSet_10.TP Trace, K2Node_CallFunction_15.Center, K2Node_CallFunction_6.Start, K2Node_CallFunction_6.End
+- K2Node_PromotableOperator_8 [K2Node_PromotableOperator] 'vector * vector'
+    in  A -> K2Node_CallFunction_16.Normal
+    in  B = 46.900000
+    out ReturnValue -> K2Node_PromotableOperator_21.B
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Get Teleport Trace'
+    out then -> K2Node_CallFunction_3.execute
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'Sphere Trace By Channel'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  Start = 0, 0, 0 -> K2Node_Knot_2.OutputPin
+    in  End = 0, 0, 0 -> K2Node_PromotableOperator_2.ReturnValue
+    in  Radius = 5.000000
+    in  TraceChannel = TraceTypeQuery1
+    in  bIgnoreSelf = true
+    in  TraceColor = (R=1.000000,G=0.000000,B=0.000000,A=1.000000)
+    in  TraceHitColor = (R=0.000000,G=1.000000,B=0.000000,A=1.000000)
+    in  DrawTime = 5.000000
+    out then -> K2Node_IfThenElse_9.execute
+    out OutHit -> K2Node_CallFunction_34.Hit
+    out ReturnValue = false -> K2Node_IfThenElse_9.Condition
+- K2Node_IfThenElse_9 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_CallFunction_3.then
+    in  Condition = true -> K2Node_CallFunction_3.ReturnValue
+    out then -> K2Node_CallFunction_14.execute
+    out else -> K2Node_VariableSet_0.execute
+- K2Node_CallFunction_80 [K2Node_CallFunction] 'Get Actor Location'
+    in  self -> K2Node_CallFunction_79.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_Knot_2.InputPin
+- K2Node_Knot_2 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_CallFunction_80.ReturnValue
+    out OutputPin -> K2Node_PromotableOperator_2.A, K2Node_CallFunction_3.Start
+- K2Node_CallFunction_79 [K2Node_CallFunction] 'GetPlayerCameraManager'
+    out ReturnValue -> K2Node_CallFunction_80.self, K2Node_CallFunction_81.self
+- K2Node_CallFunction_34 [K2Node_CallFunction] 'BreakHitResult'
+    in  Hit -> K2Node_CallFunction_3.OutHit
+    out Location = 0, 0, 0 -> K2Node_PromotableOperator_4.A
+    out ImpactPoint = 0, 0, 0
+    out Normal = 0, 0, 0 -> K2Node_PromotableOperator_13.A
+    out ImpactNormal = 0, 0, 0
+    out TraceStart = 0, 0, 0
+    out TraceEnd = 0, 0, 0 -> K2Node_VariableSet_0.TP Trace
+- K2Node_VariableSet_0 [K2Node_VariableSet] 'Set TP Trace'
+    in  execute -> K2Node_IfThenElse_9.else
+    in  TP Trace = 0, 0, 0 -> K2Node_CallFunction_34.TraceEnd
+    out Output_Get = 0, 0, 0
+- K2Node_PromotableOperator_2 [K2Node_PromotableOperator] 'vector + vector'
+    in  A -> K2Node_Knot_2.OutputPin
+    in  B -> K2Node_PromotableOperator_1.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_3.End
+- K2Node_CallFunction_81 [K2Node_CallFunction] 'GetActorForwardVector'
+    in  self -> K2Node_CallFunction_79.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_PromotableOperator_1.A
+- K2Node_VariableSet_13 [K2Node_VariableSet] 'Set TP Trace'
+    in  execute -> K2Node_IfThenElse_5.else
+    in  TP Trace = 0, 0, 0 -> K2Node_PromotableOperator_4.ReturnValue
+    out Output_Get = 0, 0, 0
+- K2Node_PromotableOperator_4 [K2Node_PromotableOperator] 'vector + vector'
+    in  A -> K2Node_CallFunction_34.Location
+    in  B -> K2Node_PromotableOperator_13.ReturnValue
+    out ReturnValue -> K2Node_VariableSet_13.TP Trace, K2Node_CallFunction_14.Start, K2Node_CallFunction_14.End, K2Node_CallFunction_13.Center
+- K2Node_PromotableOperator_13 [K2Node_PromotableOperator] 'vector * vector'
+    in  A -> K2Node_CallFunction_34.Normal
+    in  B -> K2Node_PromotableOperator_5.ReturnValue
+    out ReturnValue -> K2Node_PromotableOperator_4.B
+- K2Node_PromotableOperator_1 [K2Node_PromotableOperator] 'vector * vector'
+    in  A -> K2Node_CallFunction_81.ReturnValue
+    in  B -> K2Node_VariableGet_39.TP Range
+    out ReturnValue -> K2Node_PromotableOperator_2.B
+- K2Node_VariableGet_39 [K2Node_VariableGet] 'Get TP Range'
+    out TP Range = 0.0 -> K2Node_PromotableOperator_1.B
+- K2Node_PromotableOperator_5 [K2Node_PromotableOperator] 'vector * vector'
+    in  A -> K2Node_VariableGet_53.Capsule Radius
+    in  B = 1.200000
+    out ReturnValue -> K2Node_PromotableOperator_13.B
+- K2Node_VariableGet_53 [K2Node_VariableGet] 'Get Capsule Radius'
+    out Capsule Radius = 0.0 -> K2Node_PromotableOperator_5.A

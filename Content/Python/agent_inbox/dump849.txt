@@ -1,0 +1,11 @@
+DL_Sewers used: {'/Game/Houses/DataLayers/DL_Sewers.DL_Sewers'}
+BP_WB_Sewer_Entry rewritten
+BP_WB_Sewer_Exit rewritten
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\204907_job849.py", line 273, in <module>
+    L.append("entry: %s" % insert_before(ENTRY, "UseEntry", "ApplySewerView", "ShowSewerLoading"))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\204907_job849.py", line 242, in insert_before
+    call = BT_.create_node(g, "CallFunction|" + new_fn, unreal.IntPoint(tgt[0].get_editor_property("node_pos_x"), tgt[0].get_editor_property("node_pos_y") - 160))
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: K2Node_CallFunction: Failed to find property 'node_pos_x' for attribute 'node_pos_x' on 'K2Node_CallFunction'

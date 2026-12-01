@@ -1,0 +1,5 @@
+old comments removed: 1
+comment size attrs: ['__sizeof__']
+comments sized: [False, False, False, False, False, False, False, False, False, False, False]
+pixel inputs now: 22, unconnected: []
+(not saved)

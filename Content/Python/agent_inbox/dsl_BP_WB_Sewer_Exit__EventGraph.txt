@@ -1,0 +1,12 @@
+// /Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Exit.BP_WB_Sewer_Exit:EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (Transformation|SetActorLocation Player (Transformation|GetWorldLocation (Variables|Default|GetCapsule)) false true)
+  (if (Pawn|IsLocallyControlled (Variables|Actor|GetInstigator Player))
+    (|SetbShouldBeVisible false (Game|GetStreamingLevel "Sewers"))
+    (|SetbShouldBeVisible true (Game|GetStreamingLevel "Sky"))))

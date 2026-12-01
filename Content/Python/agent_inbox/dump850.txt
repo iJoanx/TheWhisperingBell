@@ -1,0 +1,75 @@
+DL_Sewers used: {'/Game/Houses/DataLayers/DL_Sewers.DL_Sewers'}
+entry: inserted (1 sources)
+exit: inserted (1 sources)
+BP_WB_Sewer_Entry <BlueprintStatus.BS_UP_TO_DATE: 3>
+BP_WB_Sewer_Exit <BlueprintStatus.BS_UP_TO_DATE: 3>
+---- ApplySewerView
+(fn ApplySewerView (InSewer)
+  (CallFunction|SetSewerLayer InSewer)
+  (CallFunction|SetSurfaceLayers InSewer)
+  (CallFunction|SetSkyEffects InSewer))
+
+---- SetSewerLayer
+(fn SetSewerLayer (InSewer)
+  (if InSewer
+    (bind _returnvalue (WorldPartition|GetDataLayerManager))
+    (bind _returnvalue_1 (WorldPartition|GetDataLayerManager))
+    (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue (DataLayers|GetDataLayerInstanceFromAsset _returnvalue_1 "/Game/Houses/DataLayers/DL_Sewers.DL_Sewers") "Activated")
+    (else
+      (bind _returnvalue (WorldPartition|GetDataLayerManager))
+      (bind _returnvalue_1 (WorldPartition|GetDataLayerManager))
+      (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue (DataLayers|GetDataLayerInstanceFromAsset _returnvalue_1 "/Game/Houses/DataLayers/DL_Sewers.DL_Sewers") "Loaded"))))
+
+---- SetSurfaceLayers
+(fn SetSurfaceLayers (InSewer)
+  (if InSewer
+    (bind _returnvalue (WorldPartition|GetDataLayerManager))
+    (bind _returnvalue_1 (WorldPartition|GetDataLayerManager))
+    (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue (DataLayers|GetDataLayerInstanceFromAsset _returnvalue_1 "/Game/Houses/DataLayers/DL_Mountain.DL_Mountain") "Loaded")
+    (bind _returnvalue_2 (WorldPartition|GetDataLayerManager))
+    (bind _returnvalue_3 (WorldPartition|GetDataLayerManager))
+    (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue_2 (DataLayers|GetDataLayerInstanceFromAsset _returnvalue_3 "/Game/Houses/DataLayers/DL_Sky.DL_Sky") "Loaded")
+    (bind _returnvalue_4 (WorldPartition|GetDataLayerManager))
+    (bind _returnvalue_5 (WorldPartition|GetDataLayerManager))
+    (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue_4 (DataLayers|GetDataLayerInstanceFromAsset _returnvalue_5 "/Game/Houses/DataLayers/DL_Sea.DL_Sea") "Loaded")
+    (bind _returnvalue_6 (WorldPartition|GetDataLayerManager))
+    (bind _returnvalue_7 (WorldPartition|GetDataLayerManager))
+    (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue_6 (DataLayers|GetDataLayerInstanceFromAsset _returnvalue_7 "/Game/Houses/DataLayers/DL_Walls.DL_Walls") "Loaded")
+    (else
+      (bind _returnvalue (WorldPartition|GetDataLayerManager))
+      (bind _returnvalue_1 (WorldPartition|GetDataLayerManager))
+      (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue (DataLayers|GetDataLayerInstanceFromAsset _returnvalue_1 "/Game/Houses/DataLayers/DL_Mountain.DL_Mountain") "Activated")
+      (bind _returnvalue_2 (WorldPartition|GetDataLayerManager))
+      (bind _returnvalue_3 (WorldPartition|GetDataLayerManager))
+      (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue_2 (DataLayers|GetDataLayerInstanceFromAsset _returnvalue_3 "/Game/Houses/DataLayers/DL_Sky.DL_Sky") "Activated")
+      (bind _returnvalue_4 (WorldPartition|GetDataLayerManager))
+      (bind _returnvalue_5 (WorldPartition|GetDataLayerManager))
+      (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue_4 (DataLayers|GetDataLayerInstanceFromAsset _returnvalue_5 "/Game/Houses/DataLayers/DL_Sea.DL_Sea") "Activated")
+      (bind _returnvalue_6 (WorldPartition|GetDataLayerManager))
+      (bind _returnvalue_7 (WorldPartition|GetDataLayerManager))
+      (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue_6 (DataLayers|GetDataLayerInstanceFromAsset _returnvalue_7 "/Game/Houses/DataLayers/DL_Walls.DL_Walls") "Activated"))))
+
+---- SetSkyEffects
+(fn SetSkyEffects (InSewer)
+  (bind _outactors (Actor|GetAllActorsOfClassWithTag "/Script/Engine.Actor" "RDL_Sky"))
+  (for _array_element _outactors
+    (bind _asbp_day_night_cycle (Utilities|Casting|CastToBP_DayNightCycle _array_element)
+      (:then
+        (for _array_element_1 (Actor|GetComponentsByClass _asbp_day_night_cycle "/Script/Engine.SceneComponent")
+          (Rendering|SetVisibility _array_element_1 (not InSewer)))
+        (for _array_element_2 (Actor|GetComponentsByClass _asbp_day_night_cycle "/Script/Engine.VolumetricCloudComponent")
+          (Rendering|SetVisibility _array_element_2 (not InSewer))))
+      (:CastFailed
+        (Rendering|SetActorHiddenInGame _array_element InSewer))))
+  (bind _returnvalue (Actor|GetActorOfClass "/Game/Weather/BP_WeatherManager.BP_WeatherManager_C"))
+  (if (Utilities|IsValid _returnvalue)
+    (Class|BPWeatherManager|SetWeatherPaused _returnvalue InSewer)))
+
+---- UseEntry
+(fn UseEntry (Player)
+  (bind _aspawn (Utilities|Casting|CastToPawn Player))
+  (if (Pawn|IsLocallyControlled _aspawn)
+    (|SetbGoingDown (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation Player) (Transformation|GetWorldLocation (Variables|Default|GetBox))) (Math|Vector|Distance(Vector) (Transformation|GetActorLocation Player) (Transformation|GetWorldLocation (Variables|Default|GetLadder)))))
+    (Transformation|SetActorLocation Player (select (|GetbGoingDown) (Transformation|GetWorldLocation (Variables|Default|GetCapsule)) (Transformation|GetWorldLocation (Variables|Default|GetReturnPoint))) false true)
+    (CallFunction|ShowSewerLoading)
+    (CallFunction|ApplySewerView (|GetbGoingDown))))

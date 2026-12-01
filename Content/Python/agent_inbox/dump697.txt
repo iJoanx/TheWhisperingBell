@@ -1,0 +1,26 @@
+HouseArray: 544 slices, 0 out of place
+MaskArray: 416 slices, 0 out of place
+  Sea_04 T_Tiles src=Atlas_Sea_04/Tiles.png
+  Sea_04 T_TopFloor src=Atlas_Sea_04/TopFloor.png
+  Sea_04 T_BarnRoof src=Atlas_Sea_04/BarnRoof.png
+  North_04 T_Tiles src=Atlas_North_04/Tiles.png
+  North_04 T_TopFloor src=Atlas_North_04/TopFloor.png
+  North_04 T_BarnRoof src=Atlas_North_04/BarnRoof.png
+  Castle_04 T_Tiles src=Atlas_Castle_04/Tiles.png
+  Castle_04 T_TopFloor src=Atlas_Castle_04/TopFloor.png
+  Castle_04 T_BarnRoof src=Atlas_Castle_04/BarnRoof.png
+  Trades_04 T_Tiles src=Atlas_Trades_04/Tiles.png
+  Trades_04 T_TopFloor src=Atlas_Trades_04/TopFloor.png
+  Trades_04 T_BarnRoof src=Atlas_Trades_04/BarnRoof.png
+  South_04 T_Tiles src=Atlas_South_04/Tiles.png
+  South_04 T_TopFloor src=Atlas_South_04/TopFloor.png
+  South_04 T_BarnRoof src=Atlas_South_04/BarnRoof.png
+  Dock_04 T_Tiles src=Atlas_Dock_04/Tiles.png
+  Dock_04 T_TopFloor src=Atlas_Dock_04/TopFloor.png
+  Dock_04 T_BarnRoof src=Atlas_Dock_04/BarnRoof.png
+  CODD_04 T_Tiles src=Atlas_CODD_04/Tiles.png
+  CODD_04 T_TopFloor src=Atlas_CODD_04/TopFloor.png
+  CODD_04 T_BarnRoof src=Atlas_CODD_04/BarnRoof.png
+  Field_04 T_Tiles src=Atlas_Field_04/Tiles.png
+  Field_04 T_TopFloor src=Atlas_Field_04/TopFloor.png
+  Field_04 T_BarnRoof src=Atlas_Field_04/BarnRoof.png

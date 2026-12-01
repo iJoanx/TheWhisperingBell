@@ -1,0 +1,52 @@
+palette before: comp=<TextureCompressionSettings.TC_DEFAULT: 0> mips=<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>
+  set compression_settings = <TextureCompressionSettings.TC_EDITOR_ICON: 7>
+  set mip_gen_settings = <TextureMipGenSettings.TMGS_NO_MIPMAPS: 13>
+  set never_stream = True
+  set lod_group = <TextureGroup.TEXTUREGROUP_PIXELS2D: 28>
+  set address_x = <TextureAddress.TA_CLAMP: 1>
+  set address_y = <TextureAddress.TA_CLAMP: 1>
+/Game/Levels/PersistentLevel_HLODLayer_Instanced
+  set layer_type = <HLODLayerType.MESH_MERGE: 1>
+    before merge_materials = False
+    before merge_physics_data = False
+    before generate_light_map_uv = False
+    before merge_equivalent_materials = True
+    before lod_selection_type = <MeshLODSelectionType.SPECIFIC_LOD: 1>
+    before specific_lod = 0
+    before use_vertex_data_for_baking_material = True
+    before use_landscape_culling = False
+    before include_imposters = True
+    before allow_distance_field = False
+    before reuse_mesh_lightmap_u_vs = True
+    before bake_vertex_data_to_mesh = False
+    before use_texture_binning = False
+    set merge_materials = False
+    skip create_merged_material (MeshMergingSettings: Failed to find property 'create_merged_material' for attribute 'create_merged_material' on 'MeshMergingSettings')
+    set merge_equivalent_materials = True
+    set generate_light_map_uv = False
+    set merge_physics_data = False
+    set allow_distance_field = False
+    now merge_materials = False
+/Game/Levels/PersistentLevel_HLODLayer_Merged
+  set layer_type = <HLODLayerType.MESH_MERGE: 1>
+    before merge_materials = False
+    before merge_physics_data = False
+    before generate_light_map_uv = False
+    before merge_equivalent_materials = True
+    before lod_selection_type = <MeshLODSelectionType.LOWEST_DETAIL_LOD: 3>
+    before specific_lod = 0
+    before use_vertex_data_for_baking_material = True
+    before use_landscape_culling = False
+    before include_imposters = True
+    before allow_distance_field = False
+    before reuse_mesh_lightmap_u_vs = True
+    before bake_vertex_data_to_mesh = False
+    before use_texture_binning = False
+    set merge_materials = False
+    skip create_merged_material (MeshMergingSettings: Failed to find property 'create_merged_material' for attribute 'create_merged_material' on 'MeshMergingSettings')
+    set merge_equivalent_materials = True
+    set generate_light_map_uv = False
+    set merge_physics_data = False
+    set allow_distance_field = False
+    now merge_materials = False
+wp.Runtime.HLOD = 0.0

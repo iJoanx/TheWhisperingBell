@@ -1,0 +1,134 @@
+cleared 0
+bind Master OnValueChanged: BindToEventProperty: BindToEventProperty: The event 'OnValueChanged' is already bound on widget 'MasterSlider' in widget blueprint 'WB_Options'.
+bind Master OnMouseCaptureEnd: BindToEventProperty: BindToEventProperty: The event 'OnMouseCaptureEnd' is already bound on widget 'MasterSlider' in widget blueprint 'WB_Options'.
+bind Master OnControllerCaptureEnd: BindToEventProperty: BindToEventProperty: The event 'OnControllerCaptureEnd' is already bound on widget 'MasterSlider' in widget blueprint 'WB_Options'.
+Master slider ready
+bind Music OnValueChanged: BindToEventProperty: BindToEventProperty: The event 'OnValueChanged' is already bound on widget 'MusicSlider' in widget blueprint 'WB_Options'.
+bind Music OnMouseCaptureEnd: BindToEventProperty: BindToEventProperty: The event 'OnMouseCaptureEnd' is already bound on widget 'MusicSlider' in widget blueprint 'WB_Options'.
+bind Music OnControllerCaptureEnd: BindToEventProperty: BindToEventProperty: The event 'OnControllerCaptureEnd' is already bound on widget 'MusicSlider' in widget blueprint 'WB_Options'.
+Music slider ready
+bind Effects OnValueChanged: BindToEventProperty: BindToEventProperty: The event 'OnValueChanged' is already bound on widget 'EffectsSlider' in widget blueprint 'WB_Options'.
+bind Effects OnMouseCaptureEnd: BindToEventProperty: BindToEventProperty: The event 'OnMouseCaptureEnd' is already bound on widget 'EffectsSlider' in widget blueprint 'WB_Options'.
+bind Effects OnControllerCaptureEnd: BindToEventProperty: BindToEventProperty: The event 'OnControllerCaptureEnd' is already bound on widget 'EffectsSlider' in widget blueprint 'WB_Options'.
+Effects slider ready
+fn RefreshTexts written
+EventGraph written
+WO status <BlueprintStatus.BS_UP_TO_DATE: 3>
+(event OnClicked(Button_Back)
+  (Widget|RemoveFromParent)
+  (if (Variables|Default|GetFromMainMenu)
+    (bind _foundwidgets (Widget|GetAllWidgetsOfClass "/Game/Menus/WB_MainMenu.WB_MainMenu_C" false))
+    (for _array_element _foundwidgets
+      (Widget|SetVisibility _array_element))
+    (else
+      (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Pause.WB_Pause_C"))
+      (Variables|Default|SetPause _returnvalue)
+      (UserInterface|Viewport|AddToViewport _returnvalue))))
+
+(event OnClicked(Button_WindowLeft)
+  (Variables|Default|SetWindowmode (Utilities|Enum|BytetoEnumEWindowMode (Math|Conversions|ToByte(Integer) (Math|Integer|Clamp(Integer) (- (Math|Conversions|ToInteger(Byte) (Variables|Default|GetWindowmode)) 1) 0 2)))))
+
+(event OnClicked(Button_WindowRigt)
+  (Variables|Default|SetWindowmode (Utilities|Enum|BytetoEnumEWindowMode (Math|Conversions|ToByte(Integer) (Math|Integer|Clamp(Integer) (+ (Math|Conversions|ToInteger(Byte) (Variables|Default|GetWindowmode)) 1) 0 2)))))
+
+(event OnClicked(Button_ResolutionRight)
+  (if (!= (Variables|Default|GetResolutionindex) 2)
+    (Variables|Default|SetResolutionindex (+ (Variables|Default|GetResolutionindex) 1))
+    (else
+      (Variables|Default|SetResolutionindex 0)))
+  (CallFunction|ApplyDither)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_ResolutionLeft)
+  (if (!= (Variables|Default|GetResolutionindex) 0)
+    (Variables|Default|SetResolutionindex (- (Variables|Default|GetResolutionindex) 1))
+    (else
+      (Variables|Default|SetResolutionindex 2)))
+  (CallFunction|ApplyDither)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_Apply)
+  (bind _returnvalue (Settings|GetGameUserSettings))
+  (Settings|SetFullscreenMode _returnvalue (Variables|Default|GetWindowmode))
+  (Settings|ApplyNonResolutionSettings _returnvalue)
+  (Settings|SaveSettings _returnvalue)
+  (CallFunction|ApplyAll)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_AnimLeft)
+  (TWB|AnimationStyle|CycleAnimStepRate -1)
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText)))
+
+(event OnClicked(Button_AnimRight)
+  (TWB|AnimationStyle|CycleAnimStepRate 1)
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText)))
+
+(event UserInterface|EventConstruct
+  (bind _returnvalue (Settings|GetGameUserSettings))
+  (Settings|LoadSettings _returnvalue)
+  (Variables|Default|SetWindowmode (Settings|GetFullscreenMode _returnvalue))
+  (Widge
+nStyle|GetAnimStepRateText)))
+
+(event OnClicked(Button_AnimRight)
+  (TWB|AnimationStyle|CycleAnimStepRate 1)
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText)))
+
+(event UserInterface|EventConstruct
+  (bind _returnvalue (Settings|GetGameUserSettings))
+  (Settings|LoadSettings _returnvalue)
+  (Variables|Default|SetWindowmode (Settings|GetFullscreenMode _returnvalue))
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText))
+  (CallFunction|LoadDither)
+  (CallFunction|ApplyAll))
+
+(event OnClicked(Button_RenderResLeft)
+  (if (!= (Variables|Default|GetRenderResIndex) 0)
+    (Variables|Default|SetRenderResIndex (- (Variables|Default|GetRenderResIndex) 1))
+    (else
+      (Variables|Default|SetRenderResIndex 2)))
+  (CallFunction|ApplyRenderRes)
+  (CallFunction|RefreshTexts)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_RenderResRight)
+  (if (!= (Variables|Default|GetRenderResIndex) 2)
+    (Variables|Default|SetRenderResIndex (+ (Variables|Default|GetRenderResIndex) 1))
+    (else
+      (Variables|Default|SetRenderResIndex 0)))
+  (CallFunction|ApplyRenderRes)
+  (CallFunction|RefreshTexts)
+  (CallFunction|SaveDither))
+
+(event OnValueChanged(MasterSlider) (Value)
+  (Variables|Default|SetMasterVol (Math|Float|Round (* Value 10.0)))
+  (CallFunction|ApplyAudio)
+  (Widget|SetText(Text) (Variables|WB_Options|GetMasterText) (Utilities|Text|ToText(Integer) (* 10 (Variables|Default|GetMasterVol)))))
+
+(event OnMouseCaptureEnd(MasterSlider)
+  (CallFunction|SaveDither))
+
+(event OnControllerCaptureEnd(MasterSlider)
+  (CallFunction|SaveDither))
+
+(event OnValueChanged(MusicSlider) (Value)
+  (Variables|Default|SetMusicVol (Math|Float|Round (* Value 10.0)))
+  (CallFunction|ApplyAudio)
+  (Widget|SetText(Text) (Variables|WB_Options|GetMusicText) (Utilities|Text|ToText(Integer) (* 10 (Variables|Default|GetMusicVol)))))
+
+(event OnMouseCaptureEnd(MusicSlider)
+  (CallFunction|SaveDither))
+
+(event OnControllerCaptureEnd(MusicSlider)
+  (CallFunction|SaveDither))
+
+(event OnValueChanged(EffectsSlider) (Value)
+  (Variables|Default|SetEffectsVol (Math|Float|Round (* Value 10.0)))
+  (CallFunction|ApplyAudio)
+  (Widget|SetText(Text) (Variables|WB_Options|GetEffectsText) (Utilities|Text|ToText(Integer) (* 10 (Variables|Default|GetEffectsVol)))))
+
+(event OnMouseCaptureEnd(EffectsSlider)
+  (CallFunction|SaveDither))
+
+(event OnControllerCaptureEnd(EffectsSlider)
+  (CallFunction|SaveDither))

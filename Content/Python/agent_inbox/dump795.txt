@@ -1,0 +1,8 @@
+vars ['Elapsed', 'FadeT', 'Done', 'IsTravel']
+graphs [{'refPath': '/Game/Menus/WB_Loading.WB_Loading:EventGraph'}]
+types: ['EventDispatchers|BindEventtoTimeElapsed', 'EventDispatchers|AssignTimeElapsed', 'EventDispatchers|UnbindEventfromTimeElapsed', 'EventDispatchers|UnbindallEventsfromTimeElapsed', 'Cinematics|Capture|GetCaptureElapsedTime', 'Utilities|Time|GetTimerElapsedTimebyHandle', 'Utilities|Time|GetTimerElapsedTimebyFunctionName', 'Class|GameState|GetElapsedTime', 'Components|GeometryCache|GetElapsedTime', 'Class|CBPPCHope|GetElapsedTime', 'Class|CBPPCHope|SetElapsedTime', 'Class|ACTeleport|GetElapsedTime', 'Class|ACTeleport|SetElapsedTime']
+types bar: []
+[0] CanvasPanel Root  Visibility:HitTestInvisible
+  [1] Image Black  ColorAndOpacity:(R=0.000000,G=0.000000,B=0.000000,A=1.000000)  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_Loading.WB_Loading:WidgetTree.Root.CanvasPanelSlot_0'  slot:(LayoutData:(Offsets=(Right=0.000000,Bottom=0.000000),Anchors=(Maximum=(X=1.000000,Y=1.000000))))
+  [2] VerticalBox Center  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_Loading.WB_Loading:WidgetTree.Root.CanvasPanelSlot_1'  slot:(LayoutData:(Offsets=(Bottom=100.000000),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000)),Alignment=(X=0.500000,Y=0.500000)), bAutoSize:True)
+    [3] Image Bell  Brush:(ResourceObject="/Script/Engine.Texture2D'/Game/Menus/Asset/SVG/UI_Logo.UI_Logo'")  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Loading.WB_Loading:WidgetTree.Center.VerticalBoxSlot_0'

@@ -1,0 +1,190 @@
+EventGraph cleared 0 body nodes
+EventGraph written
+WO status <BlueprintStatus.BS_UP_TO_DATE: 3>
+BP_ThirdPersonGameMode status <BlueprintStatus.BS_UP_TO_DATE: 3>
+(event EventBeginPlay
+  (Utilities|FlowControl|Delay 0.5)
+  (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Options.WB_Options_C"))
+  (Class|WBOptions|LoadDither _returnvalue)
+  (|ApplyAll _returnvalue))
+
+BP_MainMenuGmamemode status <BlueprintStatus.BS_UP_TO_DATE: 3>
+(event EventBeginPlay
+  (Utilities|FlowControl|Delay 0.5)
+  (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Options.WB_Options_C"))
+  (Class|WBOptions|LoadDither _returnvalue)
+  (|ApplyAll _returnvalue))
+
+(event EventTick (DeltaSeconds))
+
+---- LoadDither
+(fn LoadDither ()
+  (Variables|Default|SetResolutionindex 2)
+  (Variables|Default|SetRenderResIndex 2)
+  (Variables|Default|SetMasterVol 10)
+  (Variables|Default|SetMusicVol 10)
+  (Variables|Default|SetEffectsVol 10)
+  (bind _returnvalue (SaveGame|DoesSaveGameExist "TWBSettings2"))
+  (if _returnvalue
+    (bind _returnvalue_1 (SaveGame|LoadGameFromSlot "TWBSettings2"))
+    (bind _assg_twbsettings (Utilities|Casting|CastToSG_TWBSettings _returnvalue_1))
+    (Variables|Default|SetResolutionindex (Math|Integer|Clamp(Integer) (Class|SGTWBSettings|GetDitherIndex _assg_twbsettings) 0 2))
+    (Variables|Default|SetRenderResIndex (Math|Integer|Clamp(Integer) (Variables|Default|GetRenderResIndex _assg_twbsettings) 0 2))
+    (Variables|Default|SetMasterVol (Math|Integer|Clamp(Integer) (Variables|Default|GetMasterVol _assg_twbsettings) 0 10))
+    (Variables|Default|SetMusicVol (Math|Integer|Clamp(Integer) (Variables|Default|GetMusicVol _assg_twbsettings) 0 10))
+    (Variables|Default|SetEffectsVol (Math|Integer|Clamp(Integer) (Variables|Default|GetEffectsVol _assg_twbsettings) 0 10))))
+
+---- SaveDither
+(fn SaveDither ()
+  (bind _returnvalue (SaveGame|CreateSaveGameObject "/Game/Menus/SG_TWBSettings.SG_TWBSettings_C"))
+  (bind _assg_twbsettings (Utilities|Casting|CastToSG_TWBSettings _returnvalue))
+  (Class|SGTWBSettings|SetDitherIndex (Variables|Default|GetResolutionindex) _assg_twbsettings)
+  (Variables|Default|SetRenderResIndex (Variables|Default|GetRenderResIndex) _assg_twbsettings)
+  (Variables|Default|SetMasterVol (Variables|Default|GetMasterVol) _assg_twbsettings)
+  (Variables|Default|SetMusicVol (Variables|Default|GetMusicVol) _assg_twbsettings)
+  (Variables|Default|SetEffectsVol (Variables|Default|GetEffectsVol) _assg_twbsettings)
+  (SaveGame|SaveGameToSlot _assg_twbsettings "TWBSettings2"))
+
+---- ApplyRenderRes
+(fn ApplyRenderRes ()
+  (bind _returnvalue (Viewport|GetViewportSize))
+  (bind _y (Math|Vector2D|BreakVector2D _returnvalue))
+  (if (> _y 1.0)
+    (Development|ExecuteConsoleCommand (Utilities|String|Append "r.ScreenPercentage " (Utilities|String|ToString(Float) (Math|Float|Clamp(Float) (/ (* 100.0 (select (== (Variables|Default|GetRenderResIndex) 0) 480.0 (select (== (Variables|Default|GetRenderResIndex) 1) 720.0 1080.0))) _y) 10.0 100.0))))))
+
+---- ApplyAudio
+(fn ApplyAudio ()
+  (Audio|SetSoundMixClassOverride "/Game/Sounds/Classes/SMix_Settings.SMix_Settings" "/Game/Sounds/Classes/SCl_Music.SCl_Music" (* 0.01 (Math|Conversions|ToFloat(Integer) (* (Variables|Default|GetMasterVol) (Variables|Default|GetMusicVol)))) 1.0 0.0)
+  (Audio|SetSoundMixClassOverride "/Game/Sounds/Classes/SMix_Settings.SMix_Settings" "/Game/Sounds/Classes/SCl_Effects.SCl_Effects" (* 0.01 (Math|Conversions|ToFloat(Integer) (* (Variables|Default|GetMasterVol) (Variables|Default|GetEffectsVol)))) 1.0 0.0)
+  (Audio|PushSoundMixModifier "/Game/Sounds/Classes/SMix_Settings.SMix_Settings"))
+
+---- RefreshTexts
+(fn RefreshTexts ()
+  (Widget|SetText(Text) (Variables|WB_Options|GetRenderResText) (Utilities|Text|ToText(String) (select (== (Variables|Default|GetRenderResIndex) 0) "480p" (select (== (Variables|Default|GetRenderResIndex) 1) "720p" "1080p"))))
+  (Widget|SetText(Text) (Variables|WB_Options|GetMasterText) (Utilities|Text|ToText(Integer) (* 10 (Variables|Default|GetMasterVol))))
+  (Widget|SetText(Text) (Variables|WB_Options|GetMusicText) (Utilities|Text|ToText(Integer) (* 10 (Variables|Default|GetMusicVol))))
+  (Widget|SetText(Text) (Variables|WB_Options|GetEffectsText) (Utilities|Text|ToText(Integer) (* 10 (Variables|Default|GetEffectsVol)))))
+
+---- ApplyAll
+(fn ApplyAll ()
+  (CallFunction|ApplyDither)
+  (CallFunction|ApplyRenderRes)
+  (CallFunction|ApplyAudio)
+  (CallFunction|RefreshTexts))
+
+---- EventGraph
+(event OnClicked(Button_Back)
+  (Widget|RemoveFromParent)
+  (if (Variables|Default|GetFromMainMenu)
+    (bind _foundwidgets (Widget|GetAllWidgetsOfClass "/Game/Menus/WB_MainMenu.WB_MainMenu_C" false))
+    (for _array_element _foundwidgets
+      (Widget|SetVisibility _array_element))
+    (else
+      (Utilities|IsValid (Variables|Default|GetPause)
+        (:"Is Valid"
+          (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Pause.WB_Pause_C"))
+          (bind _output_get (Variables|Default|SetPause _returnvalue))
+          (UserInterface|Viewport|AddToViewport _output_get))
+        (:"Is Not Valid"
+          (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Pause.WB_Pause_C"))
+          (Variables|Default|SetPause _returnvalue))))))
+
+(event OnClicked(Button_WindowLeft)
+  (Variables|Default|SetWindowmode (Utilities|Enum|BytetoEnumEWindowMode (Math|Conversions|ToByte(Integer) (Math|Integer|Clamp(Integer) (- (Math|Conversions|ToInteger(Byte) (Variables|Default|GetWindowmode)) 1) 0 2)))))
+
+(event OnClicked(Button_WindowRigt)
+  (Variables|Default|SetWindowmode (Utilities|Enum|BytetoEnumEWindowMode (Math|Conversions|ToByte(Integer) (Math|Integer|Clamp(Integer) (+ (Math|Conversions|ToInteger(Byte) (Variables|Default|GetWindowmode)) 1) 0 2)))))
+
+(event OnClicked(Button_ResolutionRight)
+  (if (!= (Variables|Default|GetResolutionindex) 2)
+    (Variables|Default|SetResolutionindex (+ (Variables|Default|GetResolutionindex) 1))
+    (else
+      (Variables|Default|SetResolutionindex 0)))
+  (CallFunction|ApplyDither)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_ResolutionLeft)
+  (if (!= (Variables|Default|GetResolutionindex) 0)
+    (Variables|Default|SetResolutionindex (- (Variables|Default|GetResolutionindex) 1))
+    (else
+      (Variables|Default|SetResolutionindex 2)))
+  (CallFunction|ApplyDither)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_Apply)
+  (bind _returnvalue (Settings|GetGameUserSettings))
+  (Settings|SetFullscreenMode _returnvalue (Variables|Default|GetWindowmode))
+  (Settings|ApplyNonResolutionSettings _returnvalue)
+  (Settings|SaveSettings _returnvalue)
+  (CallFunction|ApplyAll)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_AnimLeft)
+  (TWB|AnimationStyle|CycleAnimStepRate -1)
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText)))
+
+(event OnClicked(Button_AnimRight)
+  (TWB|AnimationStyle|CycleAnimStepRate 1)
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText)))
+
+(event UserInterface|EventConstruct
+  (bind _returnvalue (Settings|GetGameUserSettings))
+  (Settings|LoadSettings _returnvalue)
+  (Variables|Default|SetWindowmode (Settings|GetFullscreenMode _returnvalue))
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText))
+  (CallFunction|LoadDither)
+  (CallFunction|ApplyAll))
+
+(event OnClicked(Button_RenderResLeft)
+  (if (!= (Variables|Default|GetRenderResIndex) 0)
+    (Variables|Default|SetRenderResIndex (- (Variables|Default|GetRenderResIndex) 1))
+    (else
+      (Variables|Default|SetRenderResIndex 2)))
+  (CallFunction|ApplyRenderRes)
+  (CallFunction|RefreshTexts)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_RenderResRight)
+  (if (!= (Variables|Default|GetRenderResIndex) 2)
+    (Variables|Default|SetRenderResIndex (+ (Variables|Default|GetRenderResIndex) 1))
+    (else
+      (Variables|Default|SetRenderResIndex 0)))
+  (CallFunction|ApplyRenderRes)
+  (CallFunction|RefreshTexts)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_MasterLeft)
+  (Variables|Default|SetMasterVol (Math|Integer|Clamp(Integer) (- (Variables|Default|GetMasterVol) 1) 0 10))
+  (CallFunction|ApplyAudio)
+  (CallFunction|RefreshTexts)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_MasterRight)
+  (Variables|Default|SetMasterVol (Math|Integer|Clamp(Integer) (+ (Variables|Default|GetMasterVol) 1) 0 10))
+  (CallFunction|ApplyAudio)
+  (CallFunction|RefreshTexts)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_MusicLeft)
+  (Variables|Default|SetMusicVol (Math|Integer|Clamp(Integer) (- (Variables|Default|GetMusicVol) 1) 0 10))
+  (CallFunction|ApplyAudio)
+  (CallFunction|RefreshTexts)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_MusicRight)
+  (Variables|Default|SetMusicVol (Math|Integer|Clamp(Integer) (+ (Variables|Default|GetMusicVol) 1) 0 10))
+  (CallFunction|ApplyAudio)
+  (CallFunction|RefreshTexts)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_EffectsLeft)
+  (Variables|Default|SetEffectsVol (Math|Integer|Clamp(Integer) (- (Variables|Default|GetEffectsVol) 1) 0 10))
+  (CallFunction|ApplyAudio)
+  (CallFunction|RefreshTexts)
+  (CallFunction|SaveDither))
+
+(event OnClicked(Button_EffectsRight)
+  (Variables|Default|SetEffectsVol (Math|Integer|Clamp(Integer) (+ (Variables|Default|GetEffectsVol) 1) 0 10))
+  (CallFunction|ApplyAudio)
+  (CallFunction|RefreshTexts)
+  (CallFunction|SaveDither))

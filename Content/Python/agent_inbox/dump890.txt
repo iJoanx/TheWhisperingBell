@@ -1,0 +1,8 @@
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\230745_job890.py", line 8, in <module>
+    L.append("INPUTS %s" % [i.input_name for i in e.get_editor_property("inputs")])
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\230745_job890.py", line 8, in <listcomp>
+    L.append("INPUTS %s" % [i.input_name for i in e.get_editor_property("inputs")])
+                            ^^^^^^^^^^^^
+AttributeError: 'CustomInput' object has no attribute 'input_name'

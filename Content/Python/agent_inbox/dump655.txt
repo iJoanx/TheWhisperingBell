@@ -1,0 +1,5 @@
+actors overlapping WB_Mount's box with static meshes: 530
+meshes by count: [('Passage12Defo', 55), ('Water12test', 55), ('Water12test_Underside', 55), ('Passage12EndDefo', 40), ('Passage20Defo', 26), ('Water20test', 26), ('Water20test_Underside', 26), ('Passage20EndDefo', 2), ('Cone', 2), ('SM_SewerHubWaterV2_SL_181_Crossing', 1), ('SM_SewerHubWaterV2_SL_181_Crossing_Underside', 1), ('SM_SewerHubWaterV2_SL_183_Crossing', 1), ('SM_SewerHubWaterV2_SL_183_Crossing_Underside', 1), ('SM_SewerHubWaterV2_SL_163_Crossing', 1), ('SM_SewerHubWaterV2_SL_163_Crossing_Underside', 1), ('SM_SewerHubWaterV2_SL_166_Crossing', 1), ('SM_SewerHubWaterV2_SL_166_Crossing_Underside', 1), ('SM_SewerHubWaterV2_SL_224_Crossing', 1), ('SM_SewerHubWaterV2_SL_224_Crossing_Underside', 1), ('SM_SewerHubWaterV2_SL_299_Crossing', 1), ('SM_SewerHubWaterV2_SL_299_Crossing_Underside', 1), ('SM_SewerHubWaterV2_SL_103_Crossing', 1), ('SM_SewerHubWaterV2_SL_103_Crossing_Underside', 1), ('SM_SewerHubWaterV2_SL_047_Crossing', 1), ('SM_SewerHubWaterV2_SL_047_Crossing_Underside', 1)]
+hidden but affecting distance fields: 0
+name matches (convex/hull/ucx/collision/block/rock/cliff): 0
+done

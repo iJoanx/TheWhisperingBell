@@ -1,0 +1,44 @@
+/Game/Input/IMC_Default.default_key_mappings: ['IA_Jump=SpaceBar', 'IA_Jump=Gamepad_FaceButton_Bottom', 'IA_Move=W', 'IA_Move=S', 'IA_Move=A', 'IA_Move=D', 'IA_Move=Up', 'IA_Move=Down', 'IA_Move=Right', 'IA_Move=Left', 'IA_Move=Gamepad_Left2D', 'IA_Look=Mouse2D', 'IA_Look=Gamepad_Right2D', 'IA_Jump=Touch1', 'IA_Aim=RightMouseButton', 'IA_Run=LeftShift', 'IA_ToggleRes=K', 'IA_Interact=E', 'IA_Fly=F', 'IA_SwitchCam=C', 'IA_Pause=P', 'IA_Pause=Escape', 'IA_Crouch=LeftControl', 'IA_Roll=Z']
+/Game/Input/IMC_Default.mappings: []
+/Game/Input/IMC_MouseLook.default_key_mappings: ['IA_MouseLook=Mouse2D']
+/Game/Input/IMC_MouseLook.mappings: []
+/Game/ThirdPerson/Input/IMC_Default.default_key_mappings: ['IA_Jump=SpaceBar', 'IA_Jump=Gamepad_FaceButton_Bottom', 'IA_Move=W', 'IA_Move=S', 'IA_Move=A', 'IA_Move=D', 'IA_Move=Up', 'IA_Move=Down', 'IA_Move=Right', 'IA_Move=Left', 'IA_Move=Gamepad_Left2D', 'IA_Look=Mouse2D', 'IA_Look=Gamepad_Right2D', 'IA_Jump=Touch1', 'IA_Aim=RightMouseButton', 'IA_Run=LeftShift', 'IA_ToggleRes=K', 'IA_Interact=E', 'IA_Fly=F', 'IA_SwitchCam=C', 'IA_Pause=P', 'IA_Pause=Escape', 'IA_Crouch=LeftControl', 'IA_Roll=Z']
+/Game/ThirdPerson/Input/IMC_Default.mappings: []
+[0] CanvasPanel CanvasPanel_12
+  [1] Image Image_76  Brush:(TintColor=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.200000)))  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.CanvasPanel_12.CanvasPanelSlot_3'  slot:(LayoutData:(Offsets=(Right=0.000000,Bottom=0.000000),Anchors=(Maximum=(X=1.000000,Y=1.000000))))
+  [2] VerticalBox VerticalBox_21  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.CanvasPanel_12.CanvasPanelSlot_0'  slot:(LayoutData:(Offsets=(Left=-300.960938,Top=-364.540527,Right=596.310608,Bottom=686.915466),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000))))
+    [3] Button Button_Resume  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.VerticalBox_21.VerticalBoxSlot_0'  slot:(Padding:(Top=16.000000,Bottom=16.000000))
+      [4] TextBlock TextBlock_28  Text:NSLOCTEXT("[899618327A47709B05B9E50CC53C2F91]", "289B2BED4C4D3B94A8B66F9A2B17AA27", "Resume")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",TypefaceFontName="Default",Size=64.000000)  Slot:/Script/UMG.ButtonSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.Button_Resume.ButtonSlot_0'
+    [5] Button Button_Options  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.VerticalBox_21.VerticalBoxSlot_1'  slot:(Padding:(Top=16.000000,Bottom=16.000000))
+      [6] TextBlock TextBlock  Text:NSLOCTEXT("[899618327A47709B05B9E50CC53C2F91]", "D977095147DDE9D9CDD7678218626116", "Options")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",TypefaceFontName="Default",Size=64.000000)  Slot:/Script/UMG.ButtonSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.Button_Options.ButtonSlot_0'
+    [7] Button Button_Host  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.VerticalBox_21.VerticalBoxSlot_3'  slot:(Padding:(Top=16.000000,Bottom=16.000000))
+      [8] TextBlock TextBlock_2  Text:NSLOCTEXT("[899618327A47709B05B9E50CC53C2F91]", "E2A926294C744E550F322CA857BD6A5A", "Host")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",TypefaceFontName="Default",Size=64.000000)  Slot:/Script/UMG.ButtonSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.Button_Host.ButtonSlot_0'
+    [9] HorizontalBox HorizontalBox_0  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.VerticalBox_21.VerticalBoxSlot_11'
+      [10] EditableTextBox ServerIP  WidgetStyle:(TextStyle=(Font=(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",TypefaceFontName="Default"),ColorAndOpacity=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified)),BackgroundColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=0.250000)))  HintText:NSLOCTEXT("[899618327A47709B05B9E50CC53C2F91]", "849787AF40D238615C0BFC9D6742436C", "IP Address")  Justification:Center  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.HorizontalBox_0.HorizontalBoxSlot_5'  slot:(Size:(SizeRule=Fill), Padding:(Left=1.000000,Top=1.000000,Right=1.000000,Bottom=1.000000))
+      [11] Button Button_Join  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.HorizontalBox_0.HorizontalBoxSlot_7'  slot:(Size:(Value=0.500000,SizeRule=Fill), Padding:(Top=16.000000,Bottom=16.000000), HorizontalAlignment:HAlign_Right)
+        [12] TextBlock TextBlock_3  Text:NSLOCTEXT("[899618327A47709B05B9E50CC53C2F91]", "9C74CDB8417692554133ED9F36352668", "Join")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",TypefaceFontName="Default",Size=64.000000)  Justification:Right  Slot:/Script/UMG.ButtonSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.Button_Join.ButtonSlot_1'
+    [13] Button Button_Quit  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.VerticalBox_21.VerticalBoxSlot_6'  slot:(Padding:(Top=16.000000,Bottom=16.000000))
+      [14] TextBlock TextBlock_1  Text:NSLOCTEXT("[899618327A47709B05B9E50CC53C2F91]", "B4EA36AE4BA5A20F4A0353850F2C16D7", "Quit")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",TypefaceFontName="Default",Size=64.000000)  Slot:/Script/UMG.ButtonSlot'/Game/Menus/WB_Pause.WB_Pause:WidgetTree.Button_Quit.ButtonSlot_0'
+
+PC event K2Node_EnhancedInputAction_6 [Input|EnhancedActionEvents|EnhancedInputActionIA_Jump] [('Triggered', 0), ('Started', 1), ('Ongoing', 0), ('Canceled', 0), ('Completed', 1)]
+PC event K2Node_EnhancedInputAction_0 [Input|EnhancedActionEvents|EnhancedInputActionIA_Move] [('Triggered', 1), ('Started', 0), ('Ongoing', 0), ('Canceled', 0), ('Completed', 0)]
+PC event K2Node_EnhancedInputAction_4 [Input|EnhancedActionEvents|EnhancedInputActionIA_Look] [('Triggered', 1), ('Started', 0), ('Ongoing', 0), ('Canceled', 0), ('Completed', 0)]
+PC event K2Node_Event_6 [AddEvent|Touch|EventSecondaryThumbstick] [('then', 1)]
+PC event K2Node_EnhancedInputAction_11 [Input|EnhancedActionEvents|EnhancedInputActionIA_MouseLook] [('Triggered', 1), ('Started', 0), ('Ongoing', 0), ('Canceled', 0), ('Completed', 0)]
+PC event K2Node_Event_2 [AddEvent|Touch|EventPrimaryThumbstick] [('then', 1)]
+PC event K2Node_Event_4 [AddEvent|Touch|EventTouchJumpStart] [('then', 1)]
+PC event K2Node_Event_5 [AddEvent|Touch|EventTouchJumpEnd] [('then', 1)]
+PC event K2Node_EnhancedInputAction_12 [Input|EnhancedActionEvents|EnhancedInputActionIA_SwitchCam] [('Triggered', 0), ('Started', 1), ('Ongoing', 0), ('Canceled', 0), ('Completed', 0)]
+PC event K2Node_EnhancedInputAction_7 [Input|EnhancedActionEvents|EnhancedInputActionIA_Crouch] [('Triggered', 1), ('Started', 0), ('Ongoing', 0), ('Canceled', 0), ('Completed', 1)]
+PC event K2Node_EnhancedInputAction_2 [Input|EnhancedActionEvents|EnhancedInputActionIA_ToggleRes] [('Triggered', 1), ('Started', 0), ('Ongoing', 0), ('Canceled', 0), ('Completed', 0)]
+PC event K2Node_EnhancedInputAction_5 [Input|EnhancedActionEvents|EnhancedInputActionIA_Interact] [('Triggered', 0), ('Started', 1), ('Ongoing', 0), ('Canceled', 0), ('Completed', 0)]
+PC event K2Node_EnhancedInputAction_8 [Input|EnhancedActionEvents|EnhancedInputActionIA_Pause] [('Triggered', 0), ('Started', 1), ('Ongoing', 0), ('Canceled', 0), ('Completed', 0)]
+PC event K2Node_InputKey_0 [Input|KeyboardEvents|T] [('Pressed', 1), ('Released', 0)]
+PC event K2Node_EnhancedInputAction_10 [Input|EnhancedActionEvents|EnhancedInputActionIA_Roll] [('Triggered', 1), ('Started', 0), ('Ongoing', 0), ('Canceled', 0), ('Completed', 0)]
+PC event K2Node_InputKey_1 [Input|KeyboardEvents|CapsLock] [('Pressed', 1), ('Released', 0)]
+PC event K2Node_EnhancedInputAction_9 [Input|EnhancedActionEvents|EnhancedInputActionIA_Run] [('Triggered', 0), ('Started', 1), ('Ongoing', 0), ('Canceled', 0), ('Completed', 1)]
+IMC add: (event EnhancedInputActionIA_SwitchCam (ActionValue ElapsedSeconds TriggeredSeconds InputAction)
+  (bind _firstpersoncamera (Variables|Camera|GetFirstPersonCamera))
+  (bind _mesh (Variables|Character|GetMesh))
+  (bind _followcamera (Variables|Camera|GetFollowCamera))
+  (bind _meshownersee (Variable

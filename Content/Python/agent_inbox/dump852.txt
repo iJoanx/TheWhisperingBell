@@ -1,0 +1,12 @@
+BP_DebugTorch created (fail=)
+fn ToggleTorch written
+BP_Master_PC <BlueprintStatus.BS_UP_TO_DATE: 3>
+fn RefreshDebug written
+WB_Pause <BlueprintStatus.BS_UP_TO_DATE: 3>
+(fn ToggleTorch ()
+  (bind _returnvalue (Actor|GetActorOfClass "/Game/Debug/BP_DebugTorch.BP_DebugTorch_C"))
+  (if (Utilities|IsValid _returnvalue)
+    (Actor|DestroyActor _returnvalue)
+    (else
+      (bind _returnvalue_1 (Game|SpawnActorBPDebugTorch "/Game/Debug/BP_DebugTorch.BP_DebugTorch_C" (Transformation|GetActorTransform) "Undefined" "MultiplyWithRoot" 0 0))
+      (Transformation|AttachActorToComponent _returnvalue_1 (Variables|Character|GetMesh) "head" "SnapToTarget" "KeepWorld" "KeepWorld" false))))

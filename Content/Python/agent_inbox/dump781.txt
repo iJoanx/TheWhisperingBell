@@ -1,0 +1,43 @@
+wrap1: [{'widget': {'refPath': '/Game/Menus/WB_Options.WB_Options:WidgetTree.HorizontalBox_4'}, 'parent': {'refPath': '/Game/Menus/WB_Options.WB_Options:WidgetTree.CanvasPanel_12'}, 'slot': {'refPath': '/Game/Menus/WB_Options.WB_Options:WidgetTree.CanvasPanel_12.CanvasPanelSlot_0'}, 'namedSlotHost': 'None', 'widgetClassPath': {'refPath': '/Script/UMG.HorizontalBox'}, 'widgetName': 'HorizontalBox_4', 'bIs
+columns wrapper: HorizontalBox_4
+outer: VerticalBox_0
+compile True
+status <BlueprintStatus.BS_UP_TO_DATE: 3>
+[0] CanvasPanel CanvasPanel_12
+  [1] Image Image_35  Brush:(TintColor=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.200000)))  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_Options.
+  [2] VerticalBox VerticalBox_0  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_Options.WB_Options:WidgetTree.CanvasPanel_12.CanvasPanelSlot_0'  slot:(LayoutDa
+    [3] HorizontalBox HorizontalBox_4  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Options.WB_Options:WidgetTree.VerticalBox_0.VerticalBoxSlot_0'  slot:(Hor
+      [4] VerticalBox VerticalBox_21  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_Options.WB_Options:WidgetTree.HorizontalBox_4.HorizontalBoxSlot_0'  slot
+        [5] TextBlock TextBlock_28  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "FBD24665424C7D4E060590A3D0CB7A9F", "Window Mode")  Font:(FontObject="/
+        [6] TextBlock TextBlock  Text:INVTEXT("Dither")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",TypefaceFontN
+        [7] TextBlock AnimStyleLabel  Text:INVTEXT("Animation")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",Typef
+        [8] TextBlock RenderResLabel  Text:INVTEXT("Resolution")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",Type
+      [9] VerticalBox VerticalBox  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_Options.WB_Options:WidgetTree.HorizontalBox_4.HorizontalBoxSlot_1'  slot:(V
+        [10] HorizontalBox HorizontalBox_43  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Options.WB_Options:WidgetTree.VerticalBox.VerticalBoxSlot_4'
+          [11] Button Button_WindowLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_Option
+            [12] TextBlock TextBlock_2  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "B12BA8C040C94EF604898B816CFB0902", "<")  Font:(FontObject="/Script
+          [13] TextBlock WindowModeText  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "C60E0F014DB609FFC6F656A4B5336C32", "WM")  Font:(FontObject="/Scri
+          [14] Button Button_WindowRigt  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_Option
+            [15] TextBlock TextBlock_5  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "8365FE714517C70BFA20C18767FB1FFB", ">")  Font:(FontObject="/Script
+        [16] HorizontalBox HorizontalBox  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Options.WB_Options:WidgetTree.VerticalBox.VerticalBoxSlot_5'
+          [17] Button Button_ResolutionLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_Op
+            [18] TextBlock TextBlock_7  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "B12BA8C040C94EF604898B816CFB0902", "<")  Font:(FontObject="/Script
+          [19] TextBlock ResolutionText  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "CE92576C470C581C832DF0861F97A77A", "0x0")  Font:(FontObject="/Scr
+          [20] Button Button_ResolutionRight  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_O
+            [21] TextBlock TextBlock_3  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "8365FE714517C70BFA20C18767FB1FFB", ">")  Font:(FontObject="/Script
+        [22] HorizontalBox AnimStyleRow  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Options.WB_Options:WidgetTree.VerticalBox.VerticalBoxSlot_0'
+          [23] Button Button_AnimLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_Options.
+            [24] TextBlock AnimLeftArrow  Text:INVTEXT("<")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",TypefaceF
+          [25] TextBlock AnimStyleText  Text:INVTEXT("Smooth")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",Typefa
+          [26] Button Button_AnimRight  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_Options
+            [27] TextBlock AnimRightArrow  Text:INVTEXT(">")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",Typeface
+        [28] HorizontalBox RenderResRow  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Options.WB_Options:WidgetTree.VerticalBox.VerticalBoxSlot_1'
+          [29] Button Button_RenderResLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_Opt
+            [30] TextBlock RenderResLeftArrow  Text:INVTEXT("<")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",Type
+          [31] TextBlock RenderResText  Text:INVTEXT("720p")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",Typeface
+          [32] Button Button_RenderResRight  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.HorizontalBoxSlot'/Game/Menus/WB_Op
+            [33] TextBlock RenderResRightArrow  Text:INVTEXT(">")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_Font.Alkhemikal_Font'",Typ
+    [34] Button Button_Apply  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Options.WB_Options:
+      [35] TextBlock TextBlock_4  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "D2966C894BD8EB052F82FF9C14D5450D", "Apply")  Font:(FontObject="/Script/E
+    [36] Button Button_Back  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Options.WB_Options:W
+      [37] TextBlock TextBlock_1  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "0591E45344F0E81FADEE1B8E6478FD60", "Back")  Font:(FontObject="/Script/En

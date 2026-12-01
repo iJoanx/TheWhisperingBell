@@ -1,0 +1,13 @@
+before:
+(fn RevealMenu ()
+  (Widget|SetVisibility (Widget|GetParent (Widget|GetParent (Variables|WB_MainMenu|GetUI_Logo))) "SelfHitTestInvisible"))
+
+logo vis=<SlateVisibility.HIDDEN: 2> opacity=0.0
+status <BlueprintStatus.BS_UP_TO_DATE: 3>
+after:
+(fn RevealMenu ()
+  (Widget|SetVisibility (|GetScaleBoxLogo) "SelfHitTestInvisible"))
+
+|RevealMenu []
+|GetScaleBoxLogo []
+Widget|SetVisibility [('execute', '', 1), ('self', '', 1), ('InVisibility', 'SelfHitTestInvisible', 0)]

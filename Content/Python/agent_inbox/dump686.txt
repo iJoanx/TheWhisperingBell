@@ -1,0 +1,5 @@
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\225458_job686.py", line 12, in <module>
+    L.append("%s %s slices=%d size=%sx%s srgb=%s" % (name, h.package_name, len(srcs), t.blueprint_get_size_x(),
+                                                                                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Texture2DArray' object has no attribute 'blueprint_get_size_x'

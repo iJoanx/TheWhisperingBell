@@ -1,0 +1,12 @@
+emissive MIs: ['/Game/Level/WhisperingBell/Materials/Main/MI_Emissive_2200_50', '/Game/Level/WhisperingBell/Materials/Main/MI_Emissive_2500_2', '/Game/Level/WhisperingBell/Materials/Main/MI_Emissive_6500_3', '/Game/Level/WhisperingBell/Materials/Main/MI_Emissive_2700_7']
+BP_Master_PC mesh /Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Full.Hope_Manny_Rig_Full
+  sockets []
+  head-ish bones ['neck_01', 'neck_02', 'head', 'head_end']
+CBP_PC_Hope mesh /Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Full.Hope_Manny_Rig_Full
+  sockets []
+  head-ish bones ['neck_01', 'neck_02', 'head', 'head_end']
+AttachActorToComponent: ['Transformation|AttachActorToComponent']
+SpawnActorStaticMeshActor: []
+SetStaticMesh: ['Components|StaticMesh|SetStaticMesh', 'Class|Interchange|SetStaticMeshUseSmoothEdgesifSmoothingInformationIsMissing', 'Utilities|Struct|BreakGeometryScriptSetStaticMeshCollisionOptions', 'Utilities|Struct|MakeGeometryScriptSetStaticMeshCollisionOptions', 'Utilities|Struct|SetmembersinGeometryScriptSetStaticMeshCollisionOptions', 'Class|FbxImportUI|SetStaticMeshImportData', 'Class|FbxStaticMeshImportData|SetStaticMeshLODGroup', 'Class|GroomCreateStrandsTexturesOptions|SetStaticMesh']
+SetMaterial: ['Utilities|Casting|CastToMaterialExpressionSetMaterialAttributes', 'Utilities|Casting|CastToMaterialExpressionSetMaterialAttributesClass', 'Class|MaterialExpression|SetMaterialExpressionEditorX', 'Class|MaterialExpression|SetMaterialExpressionEditorY', 'ClothingSimulation|SetMaterialLinear', 'ClothingSimulation|SetMaterialBuckling', 'ClothingSimulation|SetMaterial', 'Rendering|SetMaterial']
+SpawnActorFromClass: ['Game|SpawnActorfromClass']

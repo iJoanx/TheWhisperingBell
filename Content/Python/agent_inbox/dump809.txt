@@ -1,0 +1,3 @@
+has fn True
+baked DoorCenters on 30 walls
+generator scripts: ['C:\\Users\\Admin\\Documents\\Unreal Projects\\TheWhisperingBell\\Content\\Python\\door_wrap.py', 'C:\\Users\\Admin\\Documents\\Unreal Projects\\TheWhisperingBell\\Content\\Python\\walls_spline.py', 'C:\\Users\\Admin\\Documents\\Unreal Projects\\TheWhisperingBell\\Content\\Python\\walls_update.py']

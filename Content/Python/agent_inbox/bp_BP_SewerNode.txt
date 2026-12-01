@@ -1,0 +1,9 @@
+# /Game/Sewers/BP_SewerNode
+
+## GRAPH EventGraph
+- K2Node_Event_0 [K2Node_Event] 'Event BeginPlay'
+- K2Node_Event_1 [K2Node_Event] 'Event ActorBeginOverlap'
+- K2Node_Event_2 [K2Node_Event] 'Event Tick'
+
+## GRAPH UserConstructionScript
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Construction Script'

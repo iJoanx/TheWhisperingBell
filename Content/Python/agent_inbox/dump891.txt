@@ -1,0 +1,10 @@
+after reimport full precision True
+UV5 before [((50.0, 0.9262), 474)]
+built (fast_build off)
+full precision now True
+UV0 unchanged
+UV1 unchanged
+UV2 unchanged
+UV3 unchanged
+UV4 unchanged
+UV5 CHANGED [((50.0, 0.9262), 474)] -> [((50.0, 0.492), 474)]

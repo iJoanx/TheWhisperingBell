@@ -1,0 +1,1 @@
+140 rewritten: before (6, True, 6) after (6, True, 6) (uv channels, full precision, convex collision); uv5 (0.0, 0.9750000238418579) (not saved)

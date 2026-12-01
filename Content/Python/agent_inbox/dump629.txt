@@ -1,0 +1,20 @@
+meshes under /Game/Houses: 12853; folders: [('/Game/Houses/Meshes', 12853)]
+name patterns: [('SM_Houses', 11343), ('SM_Houses_Irregular', 1367), ('SM_Towers_Towers', 142), ('Towers_Mount', 1)]
+towers 142, house/block meshes 12710; skipped (fewer than 6 UV channels): 1 [('Towers_Mount_chunk0000', 2)]
+result: {'no house below': 113, 'differs from its house': 10, 'matches its house': 19}
+  SM_Towers_Towers_07 tower=(-1, 2, 0.2263)  under=None 
+  SM_Towers_Towers_13 tower=(0, 1, 0.5776)  under=None 
+  SM_Towers_Towers_06 tower=(-1, 0, 0.9158)  under=None 
+  SM_Towers_Towers_26 tower=(0, 1, 0.3014)  under=None 
+  SM_Towers_Towers_08 tower=(-1, 0, 0.6264)  under=None 
+  SM_Towers_Towers_38 tower=(-1, 1, 0.1551)  under=None 
+  SM_Towers_Towers_77 tower=(-1, 0, 0.6661)  under=None 
+  SM_Towers_Towers_59 tower=(-1, 3, 0.3212)  under=None 
+  SM_Towers_Towers_64 tower=(0, 0, 0.2168)  under=None 
+  SM_Towers_Towers_51 tower=(-1, 2, 0.22)  under=None 
+  SM_Towers_Towers_63 tower=(-1, 1, 0.2409)  under=None 
+  SM_Towers_Towers_62 tower=(-1, 3, 0.2122)  under=None 
+  SM_Towers_Towers_31 tower=(-1, 0, 0.3165)  under=None 
+  SM_Towers_Towers_67 tower=(-1, 0, 0.5944)  under=None 
+  SM_Towers_Towers_80 tower=(0, 0, 0.7405)  under=None 
+(read only)

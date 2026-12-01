@@ -1,0 +1,6 @@
+LD status <BlueprintStatus.BS_UP_TO_DATE: 3>
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\195037_job820.py", line 259, in <module>
+    BT_.connect_pins(cout.pin_id, t.pin_id)
+                                  ^^^^^^^^
+AttributeError: 'PinID' object has no attribute 'pin_id'

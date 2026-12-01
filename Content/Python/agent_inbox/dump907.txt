@@ -1,0 +1,29 @@
+mesh bounds origin <Struct 'Vector' (0x000002EA1BC60040) {x: 0.022093, y: 16.882515, z: 110.213964}> extent <Struct 'Vector' (0x000002EA1BC60058) {x: 35.185080, y: 133.872536, z: 109.648264}>
+Skeleton       loc <Struct 'Vector' (0x000002E681007320) {x: 0.000000, y: 0.000000, z: 0.000000}> rot <Struct 'Rotator' (0x000002E68100D870) {pitch: -0.000000, yaw: 0.000000, roll: 0.000014}>
+Base_bone_01   loc <Struct 'Vector' (0x000002E6810073B0) {x: 0.000000, y: 0.000000, z: 0.000000}> rot <Struct 'Rotator' (0x000002E68100D820) {pitch: 0.000000, yaw: -180.000000, roll: -0.000014}>
+root_bone_02   loc <Struct 'Vector' (0x000002E681007320) {x: -0.000000, y: -0.000000, z: -0.000000}> rot <Struct 'Rotator' (0x000002E68100D870) {pitch: -0.000000, yaw: 0.000009, roll: 90.000004}>
+Spine_base_03  loc <Struct 'Vector' (0x000002E6810073B0) {x: -0.000000, y: 1.413320, z: 142.698973}> rot <Struct 'Rotator' (0x000002E68100D820) {pitch: -0.000000, yaw: -0.000001, roll: 90.000004}>
+Spine_04_04    loc <Struct 'Vector' (0x000002E681007320) {x: -0.000000, y: 1.413344, z: 142.699186}> rot <Struct 'Rotator' (0x000002E68100D870) {pitch: -0.000000, yaw: 0.000000, roll: 3.981194}>
+Spine_05_05    loc <Struct 'Vector' (0x000002E6810073B0) {x: -0.000000, y: -39.090206, z: 145.518077}> rot <Struct 'Rotator' (0x000002E68100D820) {pitch: -0.000000, yaw: 0.000000, roll: 2.953081}>
+Spine_03_018   loc <Struct 'Vector' (0x000002E681007320) {x: -0.000000, y: 1.413358, z: 142.699354}> rot <Struct 'Rotator' (0x000002E68100D870) {pitch: -0.001006, yaw: -179.999824, roll: -9.945844}>
+Spine_02_019   loc <Struct 'Vector' (0x000002E6810073B0) {x: -0.000000, y: 38.093657, z: 136.266771}> rot <Struct 'Rotator' (0x000002E68100D820) {pitch: -0.000607, yaw: 179.999858, roll: 13.187229}>
+neck_01_020    loc <Struct 'Vector' (0x000002E681007320) {x: -0.000000, y: 73.489375, z: 144.560856}> rot <Struct 'Rotator' (0x000002E68100D870) {pitch: -0.000047, yaw: 179.999923, roll: 58.791869}>
+head_022       loc <Struct 'Vector' (0x000002E6810073B0) {x: -0.000000, y: 107.488950, z: 192.139850}> rot <Struct 'Rotator' (0x000002E68100D820) {pitch: -0.000033, yaw: -179.999986, roll: -22.588795}>
+tail_1_06      loc <Struct 'Vector' (0x000002E681007320) {x: -0.000000, y: -79.702749, z: 147.613319}> rot <Struct 'Rotator' (0x000002E68100D870) {pitch: -0.000011, yaw: 0.000008, roll: -35.929625}>
+hoof_b_L_014   loc <Struct 'Vector' (0x000002E6810073B0) {x: 17.319770, y: -68.548005, z: 21.248889}> rot <Struct 'Rotator' (0x000002E68100D820) {pitch: 0.000010, yaw: 179.999992, roll: -72.334968}>
+hoof_f_L_032   loc <Struct 'Vector' (0x000002E681007320) {x: 13.839222, y: 58.977744, z: 18.870060}> rot <Struct 'Rotator' (0x000002E68100D870) {pitch: 0.000019, yaw: 179.999974, roll: -69.108795}>
+hoof_f_R_037   loc <Struct 'Vector' (0x000002E6810073B0) {x: -13.839213, y: 58.977846, z: 18.870045}> rot <Struct 'Rotator' (0x000002E68100D820) {pitch: -0.000012, yaw: -179.999985, roll: -69.108750}>
+Idle_1 t0: spine4 <Struct 'Vector' (0x000002E681007440) {x: -0.000000, y: 1.413344, z: 142.699186}> head <Struct 'Vector' (0x000002E6810073B0) {x: 0.000002, y: 121.841985, z: 177.315785}> hoofF <Struct 'Vector' (0x000002E681007320) {x: 14.004967, y: 60.900882, z: 18.870003}>
+Walk_F t0: spine4 <Struct 'Vector' (0x000002E681007560) {x: 0.574684, y: 2.421970, z: 135.949988}> head <Struct 'Vector' (0x000002E681007440) {x: 0.134834, y: 117.116005, z: 181.887631}> hoofF <Struct 'Vector' (0x000002E6810073B0) {x: 12.260199, y: 28.272922, z: 18.830649}>
+Run_F t0: spine4 <Struct 'Vector' (0x000002E6810074D0) {x: -0.549148, y: 1.413319, z: 131.798972}> head <Struct 'Vector' (0x000002E681007560) {x: -7.375649, y: 105.166309, z: 190.541722}> hoofF <Struct 'Vector' (0x000002E681007440) {x: 10.107692, y: 68.511840, z: 19.497334}>
+Hope root <Struct 'Vector' (0x000002E6810073B0) {x: 0.000000, y: 0.000000, z: 0.000000}>
+Hope pelvis <Struct 'Vector' (0x000002E681007320) {x: -0.000000, y: 2.230163, z: 93.765743}>
+Hope foot_l <Struct 'Vector' (0x000002E6810073B0) {x: 13.774616, y: -0.972176, z: 8.054586}>
+Hope head <Struct 'Vector' (0x000002E681007320) {x: -0.000006, y: 0.648384, z: 158.962297}>
+Hope crouch pelvis <Struct 'Vector' (0x000002E6810073B0) {x: 28.800893, y: -5.246144, z: 40.826388}>
+BlendSpace1DFactory True  BlendSample True
+factory: AimOffsetBlendSpaceFactory1D
+factory: AimOffsetBlendSpaceFactoryNew
+factory: AnimSequenceTransformProviderBlendSpaceListFactory
+factory: BlendSpaceFactory1D
+factory: BlendSpaceFactoryNew

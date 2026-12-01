@@ -1,0 +1,55 @@
+MPC_Weather referencers: ['/Game/Houses/M_Houses_Master', '/Game/Weather/MF_WeatherSurface', '/Game/Level/waterdeep_map_Mat1', '/Game/Level/Streets/Materials/M_MasterMaskRead', '/Game/Smoke/Material/NewMaterial', '/Game/Level/Houses/Alley/House_1/M_Master_House', '/Game/Level/Houses/Alley/House_1/M_Barn_Roof', '/Game/Level/Houses/Alley/House_1/M_Wall_Top_01', '/Game/Level/WhisperingBell/Meshes/Alley/BaseRoof_01', '/Game/Level/WhisperingBell/Meshes/Alley/Baseroof_02', '/Game/Walls/M_Walls', '/Game/NightSky/M_SkySphere', '/Game/Weather/BP_WeatherManager', '/Game/Level/WhisperingBell/Meshes/Main/Test/M_WB_Master', '/Game/Weather/M_WeatherGlass', '/Game/Weather/M_WeatherParticle', '/Game/Weather/M_WeatherRipple', '/Game/Level/NorthWard/M_Master_House', '/Game/Level/NorthWard/M_Master_Tower', '/Game/Level/WhisperingBell/Materials/Main/M_Master', '/Game/Weather/Clouds/M_WeatherClouds', '/Game/Weather/Footprints/M_Footprint', '/Game/Level/WhisperingBell/Materials/Sky/Clouds', '/Game/Level/Houses/Alley/House_1/Roof_Window_Mat', '/Game/Level/WhisperingBell/Materials/Main/M_Master_VertexLayers', '/Game/Level/WhisperingBell/Materials/Main/M_Master_DistanceField']
+== /Game/Houses/M_Houses_Master (Material) exprs=61
+== /Game/Weather/MF_WeatherSurface (MaterialFunction) exprs=-1
+== /Game/Level/waterdeep_map_Mat1 (Material) exprs=4
+== /Game/Level/Streets/Materials/M_MasterMaskRead (Material) exprs=31
+== /Game/Smoke/Material/NewMaterial (Material) exprs=16
+== /Game/Level/Houses/Alley/House_1/M_Master_House (Material) exprs=21
+== /Game/Level/Houses/Alley/House_1/M_Barn_Roof (Material) exprs=3
+== /Game/Level/Houses/Alley/House_1/M_Wall_Top_01 (Material) exprs=16
+== /Game/Level/WhisperingBell/Meshes/Alley/BaseRoof_01 (Material) exprs=5
+== /Game/Level/WhisperingBell/Meshes/Alley/Baseroof_02 (Material) exprs=3
+== /Game/Walls/M_Walls (Material) exprs=18
+== /Game/NightSky/M_SkySphere (Material) exprs=119
+== /Game/Level/WhisperingBell/Meshes/Main/Test/M_WB_Master (Material) exprs=127
+== /Game/Weather/M_WeatherGlass (Material) exprs=6
+== /Game/Weather/M_WeatherParticle (Material) exprs=14
+== /Game/Weather/M_WeatherRipple (Material) exprs=17
+== /Game/Level/NorthWard/M_Master_House (Material) exprs=151
+== /Game/Level/NorthWard/M_Master_Tower (Material) exprs=112
+== /Game/Level/WhisperingBell/Materials/Main/M_Master (Material) exprs=5
+== /Game/Weather/Clouds/M_WeatherClouds (Material) exprs=283
+== /Game/Weather/Footprints/M_Footprint (Material) exprs=18
+== /Game/Level/WhisperingBell/Materials/Sky/Clouds (Material) exprs=28
+== /Game/Level/Houses/Alley/House_1/Roof_Window_Mat (Material) exprs=3
+== /Game/Level/WhisperingBell/Materials/Main/M_Master_VertexLayers (Material) exprs=34
+== /Game/Level/WhisperingBell/Materials/Main/M_Master_DistanceField (Material) exprs=16
+/Game/Walls/M_Walls deps: ['/Game/Weather/MPC_Weather', '/Game/Weather/MF_WeatherSurface', '/Game/Walls/T_Walls_Array']
+landscape materials: []
+SetWeather:
+(fn SetWeather (Weather TransitionTime)
+  (if (Networking|HasAuthority)
+    (Variables|WeatherState|SetCurrentWeather (Variables|GetWeather))
+    (Variables|WeatherState|SetTransitionSeconds (Math|Float|Max(Float) (Variables|GetTransitionTime) 0.1))
+    (switch Utilities|FlowControl|Switch|SwitchonInt (Variables|GetWeather)
+      (:Default
+        (CallFunction|SetWeatherTargets 0.0 0.0 0.1))
+      (:0
+        (CallFunction|SetWeatherTargets 0.0 0.0 0.1))
+      (:1
+        (CallFunction|SetWeatherTargets 0.6 0.0 0.3))
+      (:2
+        (CallFunction|SetWeatherTargets 0.0 0.6 0.2))
+      (:3
+        (CallFunction|SetWeatherTargets 1.0 0.0 0.8 true))
+      (:4
+        (CallFunction|SetWeatherTargets 0.0 1.0 1.0)))
+    (else
+      (Variables|Default|SetPrints (Actor|GetComponentByClass (Game|GetPlayerCharacter 0) "/Game/Weather/Footprints/BP_FootprintComponent.BP_FootprintComponent_C"))
+      (Utilities|IsValid (Variables|Default|GetPrints)
+        (:"Is Valid"
+          (Class|BPFootprintComponent|RequestWeather (Variables|Default|GetPrints) (Variables|GetWeather) (Variables|GetTransitionTime)))))))
+
+IMC /Game/Input/IMC_Default: []
+IMC /Game/Input/IMC_MouseLook: []
+IMC /Game/ThirdPerson/Input/IMC_Default: []

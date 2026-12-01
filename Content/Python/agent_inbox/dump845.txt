@@ -1,0 +1,17 @@
+H   Shrink controls
+W A S D / Arrows   Move
+Mouse   Look
+Space   Jump
+Shift (hold)   Run
+Caps Lock   Sprint on / off
+Ctrl   Crouch
+Ctrl while running   Slide
+Z   Roll
+E   Interact / use doors
+Right Mouse   Aim teleport (Hope)
+1 / 2   Switch character
+C   Switch camera
+F   Fly
+K   Toggle dither
+T   Set time
+Esc / P   Pause / back

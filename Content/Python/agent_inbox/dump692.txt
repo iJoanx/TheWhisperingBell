@@ -1,0 +1,4 @@
+C:\Users\Admin\Documents\Blender\Whispering Bell\New house method\Atlas\North\Atlas_North_01\T_Mask_BottomFloorEmpty.png exists=True
+C:\Users\Admin\Documents\Blender\Whispering Bell\New house method\Atlas\North\Atlas_North_01\T_Mask_Special2.png exists=True
+C:\Users\Admin\Documents\Blender\Whispering Bell\New house method\Atlas\North\Atlas_North_01\T_Mask_TopFloorNarrowEmpty.png exists=True
+folders 31 (skipped ['Atlas_North_02']), textures replaced 93 / 93

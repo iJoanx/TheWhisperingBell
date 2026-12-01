@@ -1,0 +1,3 @@
+no class WorldPartitionRuntimeSpatialHash
+no class WorldPartitionRuntimeHashSet
+no class WorldPartitionRuntimeHash

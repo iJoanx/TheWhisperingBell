@@ -1,0 +1,80 @@
+HouseArray: 544 slices
+  [489] T_Tiles (64, 64) src=C:/Users/Admin/Documents/Blender/Whispering Bell/New house method/Waterdeep/textures/Atlas_Field_01/T_Tiles.png
+  [490] T_Chimney (64, 64) src=C:/Users/Admin/Documents/Blender/Whispering Bell/New house method/Waterdeep/textures/Atlas_Field_01/Chimney.png
+  [506] T_Tiles (64, 64) src=C:/Users/Admin/Documents/Blender/Whispering Bell/New house method/Waterdeep/textures/Atlas_Field_02/Tiles.png
+  [507] T_Chimney (64, 64) src=C:/Users/Admin/Documents/Blender/Whispering Bell/New house method/Waterdeep/textures/Atlas_Field_02/Chimney.png
+  [523] T_Tiles (64, 64) src=C:/Users/Admin/Documents/Blender/Whispering Bell/New house method/Waterdeep/textures/Atlas_Field_03/Tiles.png
+  [524] T_Chimney (64, 64) src=C:/Users/Admin/Documents/Blender/Whispering Bell/New house method/Waterdeep/textures/Atlas_Field_03/Chimney.png
+  [540] T_Tiles (64, 64) src=C:/Users/Admin/Documents/Blender/Whispering Bell/New house method/Waterdeep/textures/Atlas_Field_04/Tiles.png
+  [541] T_Chimney (64, 64) src=C:/Users/Admin/Documents/Blender/Whispering Bell/New house method/Waterdeep/textures/Atlas_Field_04/Chimney.png
+  Atlas_Sea_01 {((64, 64), True): 17}
+  Atlas_Sea_02 {((64, 64), True): 17}
+  Atlas_Sea_03 {((64, 64), True): 17}
+  Atlas_Sea_04 {((64, 64), True): 17}
+  Atlas_North_01 {((64, 64), True): 17}
+  Atlas_North_02 {((64, 64), True): 17}
+  Atlas_North_03 {((64, 64), True): 17}
+  Atlas_North_04 {((64, 64), True): 17}
+  Atlas_Castle_01 {((64, 64), True): 17}
+  Atlas_Castle_02 {((64, 64), True): 17}
+  Atlas_Castle_03 {((64, 64), True): 17}
+  Atlas_Castle_04 {((64, 64), True): 17}
+  Atlas_Trades_01 {((64, 64), True): 17}
+  Atlas_Trades_02 {((64, 64), True): 17}
+  Atlas_Trades_03 {((64, 64), True): 17}
+  Atlas_Trades_04 {((64, 64), True): 17}
+  Atlas_South_01 {((64, 64), True): 17}
+  Atlas_South_02 {((64, 64), True): 17}
+  Atlas_South_03 {((64, 64), True): 17}
+  Atlas_South_04 {((64, 64), True): 17}
+  Atlas_Dock_01 {((64, 64), True): 17}
+  Atlas_Dock_02 {((64, 64), True): 17}
+  Atlas_Dock_03 {((64, 64), True): 17}
+  Atlas_Dock_04 {((64, 64), True): 17}
+  Atlas_CODD_01 {((64, 64), True): 17}
+  Atlas_CODD_02 {((64, 64), True): 17}
+  Atlas_CODD_03 {((64, 64), True): 17}
+  Atlas_CODD_04 {((64, 64), True): 17}
+  Atlas_Field_01 {((64, 64), True): 17}
+  Atlas_Field_02 {((64, 64), True): 17}
+  Atlas_Field_03 {((64, 64), True): 17}
+  Atlas_Field_04 {((64, 64), True): 17}
+MaskArray: 416 slices
+  Atlas_Sea_01 {((64, 64), False): 13}
+  Atlas_Sea_02 {((64, 64), False): 13}
+  Atlas_Sea_03 {((64, 64), False): 13}
+  Atlas_Sea_04 {((64, 64), False): 13}
+  Atlas_North_01 {((64, 64), False): 13}
+  Atlas_North_02 {((64, 64), False): 13}
+  Atlas_North_03 {((64, 64), False): 13}
+  Atlas_North_04 {((64, 64), False): 13}
+  Atlas_Castle_01 {((64, 64), False): 13}
+  Atlas_Castle_02 {((64, 64), False): 13}
+  Atlas_Castle_03 {((64, 64), False): 13}
+  Atlas_Castle_04 {((64, 64), False): 13}
+  Atlas_Trades_01 {((64, 64), False): 13}
+  Atlas_Trades_02 {((64, 64), False): 13}
+  Atlas_Trades_03 {((64, 64), False): 13}
+  Atlas_Trades_04 {((64, 64), False): 13}
+  Atlas_South_01 {((64, 64), False): 13}
+  Atlas_South_02 {((64, 64), False): 13}
+  Atlas_South_03 {((64, 64), False): 13}
+  Atlas_South_04 {((64, 64), False): 13}
+  Atlas_Dock_01 {((64, 64), False): 13}
+  Atlas_Dock_02 {((64, 64), False): 13}
+  Atlas_Dock_03 {((64, 64), False): 13}
+  Atlas_Dock_04 {((64, 64), False): 13}
+  Atlas_CODD_01 {((64, 64), False): 13}
+  Atlas_CODD_02 {((64, 64), False): 13}
+  Atlas_CODD_03 {((64, 64), False): 13}
+  Atlas_CODD_04 {((64, 64), False): 13}
+  Atlas_Field_01 {((64, 64), False): 13}
+  Atlas_Field_02 {((64, 64), False): 13}
+  Atlas_Field_03 {((64, 64), False): 13}
+  Atlas_Field_04 {((64, 64), False): 13}
+SM_Towers_Field_00 uvch=6 fullprec=True mat=MI_Houses_Master
+SM_Towers_Field_01 uvch=6 fullprec=True mat=MI_Houses_Master
+SM_Towers_Towers_00 uvch=6 fullprec=True mat=MI_Houses_Master
+SM_Houses_Field_00 uvch=6 fullprec=True mat=MI_Houses_Master
+/Game/Houses/Meshes/SM_Houses_0000 missing
+SM_Houses_Irregular_00 uvch=6 fullprec=True mat=MI_Houses_Master

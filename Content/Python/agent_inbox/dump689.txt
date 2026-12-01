@@ -1,0 +1,4 @@
+SM_Houses_Block actors loaded: 0
+WorldPartitionHLOD actors loaded: 0
+other static mesh actors by label: [('SM_Houses_Field', 3055), ('SM_Houses_Irregular_Field', 277), ('SewerNetwork_GENERATED_-', 95), ('Whispering_Bell_Parts_WB_Parts', 67), ('SewerNetwork_GENERATED', 41), ('Street_SeaWard', 33), ('Dock', 23), ('Street_CastleWard', 22), ('Cube', 22), ('WB_F3_Wall', 22), ('WB_P_Barchair', 19), ('Street_NorthWard', 18), ('Sphere', 18), ('WB_F2_Wall', 15), ('Street_DockWard', 14), ('WB_P_BookBig', 14), ('WB_F1_Wall', 12), ('TA_P', 11), ('WB_F4_Wall', 10), ('SM_Towers_Field', 10), ('WB_P_Aloe', 9), ('WB_F3_Roof', 9), ('Street_TradesWard', 8), ('WB_P_BedStorage', 8), ('Curve', 7), ('TA_CorellonBars', 7), ('WB_P_Box', 6), ('WB_P_Pillow', 6), ('SewerNetwork_GENERATED_-6_-', 5), ('Street_SouthWard', 5)]
+SM_Houses_Block mesh assets: 2046

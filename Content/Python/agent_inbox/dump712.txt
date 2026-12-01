@@ -1,0 +1,27 @@
+actor descs: 16272
+desc props sample: actor_is_editor_only, actor_package, actor_path, assign, bounds, cast, class_, copy, data_layer_assets, export_text, get_editor_property, guid, import_text, is_spatially_loaded, label, name, native_class, runtime_grid, set_editor_properties, set_editor_property, static_struct, to_dict, to_tuple
+loaded actors: 15663
+tags: {'RDL_Sewers': 600, 'RDL_Sky': 3, 'RDL_Sea': 7}
+layers of loaded actors: {}
+  tags=['RDL_Sewers'] layers=[] : 600  e.g. ['SewerNetwork_GENERATED_-5_1(StaticMeshActor)', 'SewerNetwork_GENERATED_-2_-2(StaticMeshActor)', 'SewerNetwork_GENERATED_1_-1(StaticMeshActor)']
+  tags=['RDL_Sea'] layers=[] : 7  e.g. ['OutsideWaterdeeptest(StaticMeshActor)', 'WaterdeepWater(StaticMeshActor)', 'Ship(StaticMeshActor)']
+  tags=['RDL_Sky'] layers=[] : 3  e.g. ['PostProcessVolume(PostProcessVolume)', 'BP_DayNightCycle(BP_DayNightCycle_C)', 'Cloud(StaticMeshActor)']
+DL DataLayer_43CCB0B745AF28DC35E4F4860B84DA81 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_E5218AA34F45D8E76173219CB4896D72 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_6756218D4B7C31D079EF8FADA90C71D8 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_531D4CBE4B092F5B0890A09A06D94BD3 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_448481D246CF0EC988422E9038C9FB7A ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_19B87A8540C33D9C46C22EB1DF5B31DC ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_74A252BC484A91A949650BB581E537B9 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_56EA2BE546826D775BE098B6943663CD ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_FF4183C74B3A3D47B351B39492FE1834 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_D73F739E4F13DFA86AE20F90E7B54F7A ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_A23B8897465313DDF45768B5E9A7B74F ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_42E9C9A44FE1F9B285C96581377EFD94 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_B3708A6B47A95A0FC78371877CB4EBF2 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_51C3BE304F42EFD38E7612A352B82F02 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_FB2CDCC340F100C9FB44B8852E871944 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_E300CA37494FEB0D99D181A837DA32A2 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_82B91D5449A22A0469E3AAB4F0BDEDF2 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_1D71CB5A44CCF287A5F950B46FC3E134 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'
+DL DataLayer_FBAB22A648D85687910C5C943EA28CC9 ? 'DataLayerInstanceWithAsset' object has no attribute 'is_loaded_in_editor'

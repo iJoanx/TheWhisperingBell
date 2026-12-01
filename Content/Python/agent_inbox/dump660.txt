@@ -1,0 +1,1 @@
+WB_Mount: DF res scale 16.0, two-sided False, cap 1024

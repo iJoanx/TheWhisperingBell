@@ -1,0 +1,7 @@
+HouseArray first set: [(0, 'T_BottomFloor'), (1, 'T_BottomFloorEmpty'), (2, 'T_TopFloor'), (3, 'T_TopFloorNarrow'), (4, 'T_TopFloorEmpty'), (5, 'T_TopFloorNarrowEmpty'), (6, 'T_Door'), (7, 'T_Special1'), (8, 'T_Special2'), (9, 'T_BarnRoof'), (10, 'T_GableFlat'), (11, 'T_Foundation'), (12, 'T_FoundationStairs'), (13, 'T_Tiles'), (14, 'T_Chimney'), (15, 'T_TopSpecial1'), (16, 'T_TopSpecial2')]
+   second set starts: ['T_BottomFloor', 'T_BottomFloorEmpty', 'T_TopFloor']
+MaskArray first set: [(0, 'T_Mask_BottomFloor'), (1, 'T_Mask_BottomFloorEmpty'), (2, 'T_Mask_TopFloor'), (3, 'T_Mask_TopFloorNarrow'), (4, 'T_Mask_TopFloorEmpty'), (5, 'T_Mask_TopFloorNarrowEmpty'), (6, 'T_Mask_Door'), (7, 'T_Mask_Special1'), (8, 'T_Mask_Special2'), (9, 'T_Mask_BarnRoof'), (10, 'T_Mask_GableFlat'), (11, 'T_Mask_TopSpecial1'), (12, 'T_Mask_TopSpecial2')]
+   second set starts: ['T_Mask_BottomFloor', 'T_Mask_BottomFloorEmpty', 'T_Mask_TopFloor']
+mask slice 2 T_Mask_TopFloor: path /Game/Houses/Source/Atlas_Sea_01/T_Mask_TopFloor.T_Mask_TopFloor
+mask slice 11 T_Mask_TopSpecial1: path /Game/Houses/Source/Atlas_Sea_01/T_Mask_TopSpecial1.T_Mask_TopSpecial1
+mask slice 12 T_Mask_TopSpecial2: path /Game/Houses/Source/Atlas_Sea_01/T_Mask_TopSpecial2.T_Mask_TopSpecial2

@@ -1,0 +1,5 @@
+house-folder static meshes: 10808
+folders: [('/Game/Houses/Meshes', 10808)]
+  ('/Game/Houses/Meshes', 6, True) : 301 sampled (e.g. SM_Towers_Towers_07)
+/Game/Houses/HouseArray: 476 slices, first T_BottomFloor
+/Game/Houses/MaskArray: 364 slices, first T_Mask_BottomFloor

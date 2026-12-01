@@ -1,0 +1,24 @@
+UseEntry FAIL write_graph_dsl: AssertionError: The node could not be created / |SetbGoingDown does not exist
+  in: (|SetbGoingDown (< (Math|Vector|Distance(Vector) (Transformation|GetActorLoca...
+  in: (fn UseEntry)
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\215446_job878.py", line 267, in <module>
+    put(ENTRY, "UseEntry", USE_ENTRY)
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\215446_job878.py", line 261, in put
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(bp, name), "code": code})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: AssertionError: The node could not be created / |SetbGoingDown does not exist
+  in: (|SetbGoingDown (< (Math|Vector|Distance(Vector) (Transformation|GetActorLoca...
+  in: (fn UseEntry)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\215446_job878.py", line 273, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(ENTRY, "UseEntry"), "code": bk})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: AssertionError: The node could not be created / |SetbGoingDown does not exist
+  in: (|SetbGoingDown (< (Math|Vector|Distance(Vector) (Transformation|GetActorLoca...
+  in: (fn UseEntry)

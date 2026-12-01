@@ -1,0 +1,6 @@
+actors using SM_Houses_Field_1818: 1
+ SM_Houses_Field_1818 tags=['HouseExportField', 'FieldJob_1818'] folder=Houses/Field
+   overlaps SM_Houses_Field_1823 mesh=SM_Houses_Field_1823 centre dist 328.6 cm tags=['HouseExportField', 'FieldJob_1823'] folder=Houses/Field
+   overlaps SM_Houses_Field_1816 mesh=SM_Houses_Field_1816 centre dist 360.0 cm tags=['HouseExportField', 'FieldJob_1816'] folder=Houses/Field
+Field actors: 3369; spots with 2+ actors on the same bounds centre: 0
+Field actors by tag: [('HouseExportField', 3342), ('HouseExport', 27)]

@@ -1,0 +1,5 @@
+patched 'Houses VS VTintW' (512 left: 0)
+patched 'HouseTiles' (512 left: 0)
+patched 'Houses VS VTintR' (512 left: 0)
+unchanged 'Houses VS VMisc'
+recompiled

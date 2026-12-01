@@ -1,0 +1,12 @@
+exists already
+param err: add_function_param: Param InSewer already exists!
+write1: None  nodes=13
+write2: None  nodes=18
+read back:
+(fn ZZ_Test (InSewer)
+  (bind _returnvalue (DataLayers|GetDataLayerInstanceFromAsset (WorldPartition|GetDataLayerManager) "/Game/Houses/DataLayers/DL_Walls.DL_Walls"))
+  (bind _returnvalue_1 (WorldPartition|GetDataLayerManager))
+  (if InSewer
+    (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue_1 _returnvalue "Loaded")
+    (else
+      (DataLayers|SetDataLayerInstanceRuntimeState _returnvalue_1 _returnvalue "Activated"))))

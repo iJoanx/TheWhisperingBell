@@ -1,0 +1,9 @@
+un-hidden: 56 actors (the sewers are visible again)
+actor WB_Mount  mesh /Game/Level/Mount/WB_Mount.WB_Mount  visible True  DF True  cast True  extent 849x1442x227 m
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\152913_job657.py", line 32, in <module>
+    log("WB_Mount collision: %s convex pieces, trace flag %s" % (len(cv) if cv != "?" else "?", gp(bsu, "collision_trace_flag")))
+                                                                 ^^^
+TypeError: NativizeProperty: Cannot nativize 'str' as 'TransientPythonProperty' (StructProperty)
+  TypeError: NativizeStructInstance: Cannot nativize 'str' as 'KConvexElem'
+    Exception: KConvexElem: Struct has 0 initialization parameters, but the given sequence had 1 elements

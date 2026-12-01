@@ -1,0 +1,13 @@
+MenuRef type WB_MainMenu failed: add_variable: Unknown type "WB_MainMenu". Supported: bool, int, float, byte, name, string, text, Vector, Rotator, Transform, Vector2D, LinearColor.
+MenuRef type /Game/Menus/WB_MainMenu.WB_MainMenu_C failed: add_variable: Unknown type "/Game/Menus/WB_MainMenu.WB_MainMenu_C". Supported: bool, int, float, byte, name, string, text, Vector, Rotator, Transform, Vector2D, LinearColor.
+MenuRef type UserWidget failed: add_variable: Unknown type "UserWidget". Supported: bool, int, float, byte, name, string, text, Vector, Rotator, Transform, Vector2D, LinearColor.
+MenuRef type /Script/UMG.UserWidget failed: add_variable: Unknown type "/Script/UMG.UserWidget". Supported: bool, int, float, byte, name, string, text, Vector, Rotator, Transform, Vector2D, LinearColor.
+LoadDither written
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\151348_job749.py", line 129, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(WO, fn), "code": code})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: RuntimeError: Could not connect pin Array Element to self. The pins may be incompatible types.
+  in: (bind _settings (Settings|GetSettings _array_element))
+  in: (fn ApplyDither)

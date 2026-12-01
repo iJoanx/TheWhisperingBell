@@ -1,0 +1,63 @@
+duplicated WB_Options -> WB_MenuSettings
+MS parents: {'VerticalBox_0': None, 'HorizontalBox_4': 'VerticalBox_0', 'VerticalBox_21': 'HorizontalBox_4', 'TextBlock_28': 'VerticalBox_21', 'TextBlock': 'VerticalBox_21', 'AnimStyleLabel': 'VerticalBox_21', 'RenderResLabel': 'VerticalBox_21', 'VerticalBox': 'HorizontalBox_4', 'HorizontalBox_43': 'VerticalBox', 'Button_WindowLeft': 'HorizontalBox_43', 'TextBlock_2': 'Button_WindowLeft', 'WindowModeText': 'HorizontalBox_43', 'Button_WindowRigt': 'HorizontalBox_43', 'TextBlock_5': 'Button_WindowRigt', 'HorizontalBox': 'VerticalBox', 'Button_ResolutionLeft': 'HorizontalBox', 'TextBlock_7': 'Button_ResolutionLeft', 'ResolutionText': 'HorizontalBox', 'Button_ResolutionRight': 'HorizontalBox', 'TextBlock_3': 'Button_ResolutionRight', 'AnimStyleRow': 'VerticalBox', 'Button_AnimLeft': 'AnimStyleRow', 'AnimLeftArrow': 'Button_AnimLeft', 'AnimStyleText': 'AnimStyleRow', 'Button_AnimRight': 'AnimStyleRow', 'AnimRightArrow': 'Button_AnimRight', 'RenderResRow': 'VerticalBox', 'Button_RenderResLeft': 'RenderResRow', 'RenderResLeftArrow': 'Button_RenderResLeft', 'RenderResText': 'RenderResRow', 'Button_RenderResRight': 'RenderResRow', 'RenderResRightArrow': 'Button_RenderResRight', 'Button_Apply': 'VerticalBox_0', 'TextBlock_4': 'Button_Apply', 'Button_Back': 'VerticalBox_0', 'TextBlock_1': 'Button_Back'}
+MS compile True
+[0] VerticalBox VerticalBox_0
+  [1] VerticalBox Stack  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_MenuSettings.WB_MenuSettings:WidgetTree.Vertica
+    [2] TextBlock TextBlock_28  Text:NSLOCTEXT("[00CD0E8A35A1B930B2E374A27145C294]", "D9D42797438A1FF2F43C449C8DE00CA9",
+    [3] HorizontalBox HorizontalBox_43  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_MenuSettings.WB_MenuSettings:Wid
+      [4] Button Button_WindowLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.Hori
+        [5] TextBlock TextBlock_2  Text:NSLOCTEXT("[00CD0E8A35A1B930B2E374A27145C294]", "A5FE2AD1486DF19F0C2BB19AB3F516B
+      [6] TextBlock WindowModeText  Text:NSLOCTEXT("[00CD0E8A35A1B930B2E374A27145C294]", "F70D3DAF4394592D0BF9EAB48F99E8
+      [7] Button Button_WindowRigt  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.Hori
+        [8] TextBlock TextBlock_5  Text:NSLOCTEXT("[00CD0E8A35A1B930B2E374A27145C294]", "52AD333C40EFFC5BD1CF9B9619A94EA
+    [9] TextBlock TextBlock  Text:INVTEXT("Dither")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemikal_
+    [10] HorizontalBox HorizontalBox  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_MenuSettings.WB_MenuSettings:Widge
+      [11] Button Button_ResolutionLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG
+        [12] TextBlock TextBlock_7  Text:NSLOCTEXT("[00CD0E8A35A1B930B2E374A27145C294]", "DE4B1ADD452232F4A99250A2CB3B03
+      [13] TextBlock ResolutionText  Text:NSLOCTEXT("[00CD0E8A35A1B930B2E374A27145C294]", "C0C1F93D44E5E198005EBF8DBE6BD
+      [14] Button Button_ResolutionRight  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UM
+        [15] TextBlock TextBlock_3  Text:NSLOCTEXT("[00CD0E8A35A1B930B2E374A27145C294]", "E3F7354142AA8019AD921F9F7237C9
+    [16] TextBlock AnimStyleLabel  Text:INVTEXT("Animation")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Al
+    [17] HorizontalBox AnimStyleRow  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_MenuSettings.WB_MenuSettings:Widget
+      [18] Button Button_AnimLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.Horiz
+        [19] TextBlock AnimLeftArrow  Text:INVTEXT("<")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhemi
+      [20] TextBlock AnimStyleText  Text:INVTEXT("Smooth")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkh
+      [21] Button Button_AnimRight  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.Hori
+        [22] TextBlock AnimRightArrow  Text:INVTEXT(">")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhem
+    [23] TextBlock RenderResLabel  Text:INVTEXT("Resolution")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/A
+    [24] HorizontalBox RenderResRow  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_MenuSettings.WB_MenuSettings:Widget
+      [25] Button Button_RenderResLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.
+        [26] TextBlock RenderResLeftArrow  Text:INVTEXT("<")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Al
+      [27] TextBlock RenderResText  Text:INVTEXT("720p")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/Alkhem
+      [28] Button Button_RenderResRight  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG
+        [29] TextBlock RenderResRightArrow  Text:INVTEXT(">")  Font:(FontObject="/Script/Engine.Font'/Game/Menus/Fonts/A
+  [30] Button Button_Apply  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.VerticalBoxS
+    [31] TextBlock TextBlock_4  Text:NSLOCTEXT("[00CD0E8A35A1B930B2E374A27145C294]", "EF9521784C5433DC61D33A83EF13C678",
+  [32] Button Button_Back  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.VerticalBoxSl
+    [33] TextBlock TextBlock_1  Text:NSLOCTEXT("[00CD0E8A35A1B930B2E374A27145C294]", "D88BE56B4CA2C127EC647CB287E3F0F7",
+MM compile True
+[0] CanvasPanel CanvasPanel_27
+  [1] Image BackgtoundDarken  Brush:(ImageType=FullColor,ResourceObject="/Script/Engine.Material'/Game/Menus/Asset/Blur_
+  [2] ScaleBox ScaleBox_324  Stretch:ScaleToFitY  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_MainMenu.WB_MainMenu:W
+    [3] TextBlock PressAnyButton_1  Text:NSLOCTEXT("[B96630089236CD2E0935524B48C3BA2A]", "8B3E1B4E47BAB4AD5CE9319D72B2B8
+  [4] ScaleBox ScaleBoxLogo  Stretch:ScaleToFitY  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_MainMenu.WB_MainMenu:W
+    [5] Overlay MenuOverlay  Slot:/Script/UMG.ScaleBoxSlot'/Game/Menus/WB_MainMenu.WB_MainMenu:WidgetTree.ScaleBoxLogo.S
+      [6] VerticalBox MenuVerticalBox  Slot:/Script/UMG.OverlaySlot'/Game/Menus/WB_MainMenu.WB_MainMenu:WidgetTree.MenuO
+        [7] SizeBox SizeBox_3  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_MainMenu.WB_MainMenu:WidgetTree.MenuVerti
+          [8] Image UI_Logo  Brush:(ImageType=FullColor,ImageSize=(X=143.000000,Y=68.000000),ResourceObject="/Script/Eng
+        [9] SizeBox SizeBox  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_MainMenu.WB_MainMenu:WidgetTree.MenuVertica
+        [10] SizeBox SizeBox_4  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_MainMenu.WB_MainMenu:WidgetTree.MenuVert
+        [11] VerticalBox VerticalBox_321  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_MainMenu.WB_MainMenu:WidgetTre
+          [12] SizeBox SizeBox_1  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_MainMenu.WB_MainMenu:WidgetTree.Vertic
+            [13] Image UI_Horizontal_Top  Brush:(ImageSize=(X=67.500000,Y=11.000000),ResourceObject="/Script/Engine.Text
+          [14] Button Button__Play  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.Vert
+            [15] TextBlock TextBlock  Text:NSLOCTEXT("[B96630089236CD2E0935524B48C3BA2A]", "7C8C07534A9AE21564A3DCA348AE
+          [16] Button Button_Settings  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.V
+            [17] TextBlock TextBlock_1  Text:NSLOCTEXT("[B96630089236CD2E0935524B48C3BA2A]", "2340F13E41B1292379BC94A423
+          [18] Button Button_Quit  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)  Slot:/Script/UMG.Verti
+            [19] TextBlock TextBlock_5  Text:NSLOCTEXT("[B96630089236CD2E0935524B48C3BA2A]", "D08A077E4A4C90ED0C34578003
+          [20] SizeBox SizeBox_2  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_MainMenu.WB_MainMenu:WidgetTree.Vertic
+            [21] Image UI_Horizontal_Bottom  Brush:(ImageSize=(X=67.500000,Y=11.000000),ResourceObject="/Script/Engine.T
+      [22] CanvasPanel SettingsCanvas  Slot:/Script/UMG.OverlaySlot'/Game/Menus/WB_MainMenu.WB_MainMenu:WidgetTree.MenuO
+        [23] ScaleBox SettingsScale  StretchDirection:DownOnly  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_MainMenu
+          [24] WB_MenuSettings_C MenuSettings  Slot:/Script/UMG.ScaleBoxSlot'/Game/Menus/WB_MainMenu.WB_MainMenu:WidgetT

@@ -1,0 +1,46 @@
+UseEntry written
+entry BeginPlay call removed
+BP_WB_Sewer_Entry <BlueprintStatus.BS_UP_TO_DATE: 3>
+BP_WB_Sewer_Exit <BlueprintStatus.BS_UP_TO_DATE: 3>
+DL_Sewers initial <DataLayerRuntimeState.ACTIVATED: 2>
+---- ApplySewerView
+(fn ApplySewerView (InSewer)
+  (CallFunction|SetLayers InSewer)
+  (CallFunction|SetTaggedActors InSewer)
+  (CallFunction|SetSkyandWeather InSewer)
+  (Utilities|IsValid (WorldSubsystems|GetDataLayerSubsystem)))
+
+---- SetLayers
+(fn SetLayers (InSewer)
+  (bind _returnvalue (WorldSubsystems|GetDataLayerSubsystem))
+  (if InSewer
+    (DataLayers|SetDataLayerRuntimeStateByLabel _returnvalue (Utilities|Name|MakeLiteralName "DL_Sewers") "Activated")
+    (DataLayers|SetDataLayerRuntimeStateByLabel _returnvalue (Utilities|Name|MakeLiteralName "DL_Mountain") "Loaded")
+    (DataLayers|SetDataLayerRuntimeStateByLabel _returnvalue (Utilities|Name|MakeLiteralName "DL_Sky") "Loaded")
+    (DataLayers|SetDataLayerRuntimeStateByLabel _returnvalue (Utilities|Name|MakeLiteralName "DL_Sea") "Loaded")
+    (DataLayers|SetDataLayerRuntimeStateByLabel _returnvalue (Utilities|Name|MakeLiteralName "DL_Walls") "Loaded")
+    (else
+      (DataLayers|SetDataLayerRuntimeStateByLabel _returnvalue (Utilities|Name|MakeLiteralName "DL_Sewers") "Loaded")
+      (DataLayers|SetDataLayerRuntimeStateByLabel _returnvalue (Utilities|Name|MakeLiteralName "DL_Mountain") "Activated")
+      (DataLayers|SetDataLayerRuntimeStateByLabel _returnvalue (Utilities|Name|MakeLiteralName "DL_Sky") "Activated")
+      (DataLayers|SetDataLayerRuntimeStateByLabel _returnvalue (Utilities|Name|MakeLiteralName "DL_Sea") "Activated")
+      (DataLayers|SetDataLayerRuntimeStateByLabel _returnvalue (Utilities|Name|MakeLiteralName "DL_Walls") "Activated"))))
+
+---- UseEntry
+(fn UseEntry (Player)
+  (bind _aspawn (Utilities|Casting|CastToPawn Player))
+  (if (Pawn|IsLocallyControlled _aspawn)
+    (|SetbGoingDown (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation Player) (Transformation|GetWorldLocation (Variables|Default|GetBox))) (Math|Vector|Distance(Vector) (Transformation|GetActorLocation Player) (Transformation|GetWorldLocation (Variables|Default|GetLadder)))))
+    (Transformation|SetActorLocation Player (select (|GetbGoingDown) (Transformation|GetWorldLocation (Variables|Default|GetCapsule)) (Transformation|GetWorldLocation (Variables|Default|GetReturnPoint))) false true)
+    (CallFunction|ShowSewerLoading)
+    (CallFunction|ApplySewerView (|GetbGoingDown))))
+
+---- exit
+(event EventBeginPlay)
+
+(event EventOnInteract (Player)
+  (Transformation|SetActorLocation Player (Transformation|GetWorldLocation (Variables|Default|GetCapsule)) false true)
+  (bind _aspawn (Utilities|Casting|CastToPawn Player))
+  (if (Pawn|IsLocallyControlled _aspawn)
+    (Class|BPWBSewerEntry|ShowSewerLoading)
+    (Class|BPWBSewerEntry|ApplySewerView false)))

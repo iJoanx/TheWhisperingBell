@@ -1,0 +1,72 @@
+== DataLayerAsset
+  /Game/Houses/DataLayers/DL_Sewers type=<DataLayerType.RUNTIME: 0>
+  /Game/Houses/DataLayers/DL_TheWhisperingBell type=<DataLayerType.RUNTIME: 0>
+  /Game/Houses/DataLayers/DL_TrollskullAlley type=<DataLayerType.RUNTIME: 0>
+  /Game/Houses/DataLayers/DL_Ward_Castle type=<DataLayerType.RUNTIME: 0>
+  /Game/Houses/DataLayers/DL_Ward_CODD type=<DataLayerType.RUNTIME: 0>
+  /Game/Houses/DataLayers/DL_Ward_Dock type=<DataLayerType.RUNTIME: 0>
+  /Game/Houses/DataLayers/DL_Ward_Field type=<DataLayerType.RUNTIME: 0>
+  /Game/Houses/DataLayers/DL_Ward_North type=<DataLayerType.RUNTIME: 0>
+  /Game/Houses/DataLayers/DL_Ward_Sea type=<DataLayerType.RUNTIME: 0>
+  /Game/Houses/DataLayers/DL_Ward_South type=<DataLayerType.RUNTIME: 0>
+  /Game/Houses/DataLayers/DL_Ward_Trades type=<DataLayerType.RUNTIME: 0>
+  /Game/Levels/DataLayers/EDL_Mountain type=<DataLayerType.EDITOR: 1>
+  /Game/Levels/DataLayers/EDL_ReferenceMap type=<DataLayerType.EDITOR: 1>
+  /Game/Levels/DataLayers/EDL_Scene type=<DataLayerType.EDITOR: 1>
+  /Game/Levels/DataLayers/EDL_Sea type=<DataLayerType.EDITOR: 1>
+  /Game/Levels/DataLayers/EDL_Sky type=<DataLayerType.EDITOR: 1>
+  /Game/Levels/DataLayers/EDL_Streets type=<DataLayerType.EDITOR: 1>
+  /Game/Levels/DataLayers/EDL_WalkingStatues type=<DataLayerType.EDITOR: 1>
+  /Game/Levels/DataLayers/EDL_Walls type=<DataLayerType.EDITOR: 1>
+  /Game/ThirdPerson/DataLayer/Waterdeep type=<DataLayerType.RUNTIME: 0>
+  /Game/ThirdPerson/DataLayer/TrollskullAlley type=<DataLayerType.RUNTIME: 0>
+  /Game/ThirdPerson/DataLayer/TheWhisperingBell type=<DataLayerType.RUNTIME: 0>
+  /Game/ThirdPerson/DataLayer/Streets type=<DataLayerType.RUNTIME: 0>
+  /Game/ThirdPerson/DataLayer/Sewers type=<DataLayerType.RUNTIME: 0>
+  /Game/DayNight type=<DataLayerType.RUNTIME: 0>
+  /Game/ThirdPerson/DataLayer/Sea type=<DataLayerType.RUNTIME: 0>
+  /Game/ThirdPerson/DataLayer/NorthWard type=<DataLayerType.RUNTIME: 0>
+  /Game/ThirdPerson/DataLayer/Mountain type=<DataLayerType.RUNTIME: 0>
+  /Game/ThirdPerson/DataLayer/Characters type=<DataLayerType.RUNTIME: 0>
+  /Game/Levels/DataLayers/EDL_TrollskullAlley type=<DataLayerType.EDITOR: 1>
+  /Game/Levels/DataLayers/EDL_TheWhisperingBell type=<DataLayerType.EDITOR: 1>
+  /Game/Levels/DataLayers/EDL_Sewers type=<DataLayerType.EDITOR: 1>
+== DataLayerInstances in world
+  DL_TrollskullAlley cls=DataLayerInstanceWithAsset type=<DataLayerType.RUNTIME: 0> asset=/Game/Houses/DataLayers/DL_TrollskullAlley.DL_TrollskullAlley init_runtime=<DataLayerRuntimeState.ACTIVATED: 2> loaded_in_editor=True
+  DL_Sewers cls=DataLayerInstanceWithAsset type=<DataLayerType.RUNTIME: 0> asset=/Game/Houses/DataLayers/DL_Sewers.DL_Sewers init_runtime=<DataLayerRuntimeState.UNLOADED: 0> loaded_in_editor=False
+  EDL_Mountain cls=DataLayerInstanceWithAsset type=<DataLayerType.EDITOR: 1> asset=/Game/Levels/DataLayers/EDL_Mountain.EDL_Mountain init_runtime=<DataLayerRuntimeState.UNLOADED: 0> loaded_in_editor=True
+  EDL_Sea cls=DataLayerInstanceWithAsset type=<DataLayerType.EDITOR: 1> asset=/Game/Levels/DataLayers/EDL_Sea.EDL_Sea init_runtime=<DataLayerRuntimeState.UNLOADED: 0> loaded_in_editor=True
+  EDL_Sky cls=DataLayerInstanceWithAsset type=<DataLayerType.EDITOR: 1> asset=/Game/Levels/DataLayers/EDL_Sky.EDL_Sky init_runtime=<DataLayerRuntimeState.UNLOADED: 0> loaded_in_editor=True
+  EDL_Streets cls=DataLayerInstanceWithAsset type=<DataLayerType.EDITOR: 1> asset=/Game/Levels/DataLayers/EDL_Streets.EDL_Streets init_runtime=<DataLayerRuntimeState.UNLOADED: 0> loaded_in_editor=True
+  EDL_Walls cls=DataLayerInstanceWithAsset type=<DataLayerType.EDITOR: 1> asset=/Game/Levels/DataLayers/EDL_Walls.EDL_Walls init_runtime=<DataLayerRuntimeState.UNLOADED: 0> loaded_in_editor=False
+  EDL_WalkingStatues cls=DataLayerInstanceWithAsset type=<DataLayerType.EDITOR: 1> asset=/Game/Levels/DataLayers/EDL_WalkingStatues.EDL_WalkingStatues init_runtime=<DataLayerRuntimeState.UNLOADED: 0> loaded_in_editor=True
+  EDL_ReferenceMap cls=DataLayerInstanceWithAsset type=<DataLayerType.EDITOR: 1> asset=/Game/Levels/DataLayers/EDL_ReferenceMap.EDL_ReferenceMap init_runtime=<DataLayerRuntimeState.UNLOADED: 0> loaded_in_editor=False
+  DL_TheWhisperingBell cls=DataLayerInstanceWithAsset type=<DataLayerType.RUNTIME: 0> asset=/Game/Houses/DataLayers/DL_TheWhisperingBell.DL_TheWhisperingBell init_runtime=<DataLayerRuntimeState.ACTIVATED: 2> loaded_in_editor=True
+  EDL_Scene cls=DataLayerInstanceWithAsset type=<DataLayerType.EDITOR: 1> asset=/Game/Levels/DataLayers/EDL_Scene.EDL_Scene init_runtime=<DataLayerRuntimeState.UNLOADED: 0> loaded_in_editor=True
+  DL_Ward_Castle cls=DataLayerInstanceWithAsset type=<DataLayerType.RUNTIME: 0> asset=/Game/Houses/DataLayers/DL_Ward_Castle.DL_Ward_Castle init_runtime=<DataLayerRuntimeState.ACTIVATED: 2> loaded_in_editor=False
+  DL_Ward_Sea cls=DataLayerInstanceWithAsset type=<DataLayerType.RUNTIME: 0> asset=/Game/Houses/DataLayers/DL_Ward_Sea.DL_Ward_Sea init_runtime=<DataLayerRuntimeState.ACTIVATED: 2> loaded_in_editor=False
+  DL_Ward_Field cls=DataLayerInstanceWithAsset type=<DataLayerType.RUNTIME: 0> asset=/Game/Houses/DataLayers/DL_Ward_Field.DL_Ward_Field init_runtime=<DataLayerRuntimeState.ACTIVATED: 2> loaded_in_editor=False
+  DL_Ward_Dock cls=DataLayerInstanceWithAsset type=<DataLayerType.RUNTIME: 0> asset=/Game/Houses/DataLayers/DL_Ward_Dock.DL_Ward_Dock init_runtime=<DataLayerRuntimeState.ACTIVATED: 2> loaded_in_editor=False
+  DL_Ward_North cls=DataLayerInstanceWithAsset type=<DataLayerType.RUNTIME: 0> asset=/Game/Houses/DataLayers/DL_Ward_North.DL_Ward_North init_runtime=<DataLayerRuntimeState.ACTIVATED: 2> loaded_in_editor=False
+  DL_Ward_Trades cls=DataLayerInstanceWithAsset type=<DataLayerType.RUNTIME: 0> asset=/Game/Houses/DataLayers/DL_Ward_Trades.DL_Ward_Trades init_runtime=<DataLayerRuntimeState.ACTIVATED: 2> loaded_in_editor=False
+  DL_Ward_CODD cls=DataLayerInstanceWithAsset type=<DataLayerType.RUNTIME: 0> asset=/Game/Houses/DataLayers/DL_Ward_CODD.DL_Ward_CODD init_runtime=<DataLayerRuntimeState.ACTIVATED: 2> loaded_in_editor=False
+  DL_Ward_South cls=DataLayerInstanceWithAsset type=<DataLayerType.RUNTIME: 0> asset=/Game/Houses/DataLayers/DL_Ward_South.DL_Ward_South init_runtime=<DataLayerRuntimeState.ACTIVATED: 2> loaded_in_editor=False
+== interesting blueprints
+  /Game/ThirdPerson/Blueprints/BP_PlayerController (Blueprint)
+  /Game/Level/WhisperingBell/Blueprints/BPI_SolarTime (Blueprint)
+  /Game/Menus/BPI_SetTime (Blueprint)
+  /Game/NightSky/BP_DayNightCycle (Blueprint)
+  /Game/Weather/BP_WeatherManager (Blueprint)
+  /Game/ThirdPerson/Blueprints/BP_ThirdPersonGameMode (Blueprint)
+  /Game/Sewers/BP_SewerNode (Blueprint)
+  /Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry (Blueprint)
+  /Game/Menus/DayButton (WidgetBlueprint)
+  /Game/Menus/WB_SetTime (WidgetBlueprint)
+  /Game/Menus/WB_MainMenu (WidgetBlueprint)
+  /Game/Maps/Menus/BP_MainMenuGmamemode (Blueprint)
+  /Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Exit (Blueprint)
+GameMaps game_default_map = <Struct 'SoftObjectPath' (0x0000020D51065690) {}>
+GameMaps editor_startup_map = <Struct 'SoftObjectPath' (0x0000020D510655F0) {}>
+GameMaps game_instance_class = <Struct 'SoftClassPath' (0x0000020D51065668) {}>
+GameMaps default_game_mode = ?
+world /Game/Levels/PersistentLevel_WP.PersistentLevel_WP gamemode override <Object '/Game/ThirdPerson/Blueprints/BP_ThirdPersonGameMode.BP_ThirdPersonGameMode_C' (0x0000020DD6479300) Class 'BlueprintGeneratedClass'>

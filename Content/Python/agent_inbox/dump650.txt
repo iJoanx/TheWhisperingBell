@@ -1,0 +1,6 @@
+MaxPerMeshResolution 256 -> 256  (read-only at runtime: needs the ini line + an editor restart)
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\142403_job650.py", line 17, in <module>
+    c.mark_render_state_dirty()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'StaticMeshComponent' object has no attribute 'mark_render_state_dirty'

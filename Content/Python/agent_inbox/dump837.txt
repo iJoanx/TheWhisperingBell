@@ -1,0 +1,11 @@
+fn ToggleControls written
+H -> ToggleControls wired
+BP_Master_PC <BlueprintStatus.BS_UP_TO_DATE: 3>
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\202011_job837.py", line 304, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(GM, "EventGraph"), "code": GM_CODE})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: AssertionError: The node could not be created / Input|SetInputMode_GameOnly does not exist
+  in: (Input|SetInputMode_GameOnly pc false)
+  in: (event EventBeginPlay)

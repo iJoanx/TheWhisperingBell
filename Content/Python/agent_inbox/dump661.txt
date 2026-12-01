@@ -1,0 +1,2 @@
+sun ray start offset depth scale back to 0.0030
+WB_Mount self shadow bias back to 0

@@ -1,0 +1,60 @@
+MS cleared 0
+MS status <BlueprintStatus.BS_UP_TO_DATE: 3>
+MM status <BlueprintStatus.BS_UP_TO_DATE: 3>
+---- OpenSettings
+(fn OpenSettings ()
+  (Variables|Default|SetOrnamentLift (- (Math|Vector2D|BreakVector2D (UserInterface|Geometry|GetLocalSize (Widget|GetCachedGeometry (Variables|WB_MainMenu|GetMenuVerticalBox)))) (Math|Vector2D|BreakVector2D (UserInterface|Geometry|GetLocalSize (Widget|GetCachedGeometry (Variables|WB_MainMenu|GetVerticalBox_321))))))
+  (Variables|Default|SetSettingsTarget 1.0)
+  (Widget|SetVisibility (Variables|WB_MainMenu|GetButton__Play) "HitTestInvisible")
+  (Widget|SetVisibility (Variables|WB_MainMenu|GetButton_Settings) "HitTestInvisible")
+  (Widget|SetVisibility (Variables|WB_MainMenu|GetButton_Quit) "HitTestInvisible")
+  (Widget|SetVisibility (Variables|WB_MainMenu|GetSettingsCanvas) "SelfHitTestInvisible"))
+
+---- ApplyMenuAnim
+(fn ApplyMenuAnim ()
+  (bind _returnvalue 2.0)
+  (bind _returnvalue_1 1.0)
+  (bind _settingsalpha (Variables|Default|GetSettingsAlpha))
+  (bind _returnvalue_2 (* _returnvalue _settingsalpha))
+  (bind _returnvalue_3 (- _returnvalue_1 _returnvalue_2))
+  (bind _returnvalue_4 (Math|Float|Clamp(Float) _returnvalue_3))
+  (Widget|SetRenderOpacity (Variables|WB_MainMenu|GetSizeBox_3) _returnvalue_4)
+  (Widget|SetRenderOpacity (Variables|WB_MainMenu|GetButton__Play) _returnvalue_4)
+  (Widget|SetRenderOpacity (Variables|WB_MainMenu|GetButton_Settings) _returnvalue_4)
+  (Widget|SetRenderOpacity (Variables|WB_MainMenu|GetButton_Quit) _returnvalue_4)
+  (Widget|Transform|SetRenderTranslation (Variables|WB_MainMenu|GetSizeBox_1) (Math|Vector2D|MakeVector2D 0.0 (* -1.0 (* (* (* (Math|Float|Clamp(Float) (* 2.0 (- _settingsalpha 0.25))) (Math|Float|Clamp(Float) (* 2.0 (- _settingsalpha 0.25)))) (- 3.0 (* 2.0 (Math|Float|Clamp(Float) (* 2.0 (- _settingsalpha 0.25)))))) (Variables|Default|GetOrnamentLift)))))
+  (Widget|SetRenderOpacity (Variables|WB_MainMenu|GetSettingsCanvas) (Math|Float|Clamp(Float) (- (* 2.0 _settingsalpha) 1.0))))
+
+---- EventGraph
+(event UserInterface|EventPreConstruct (IsDesignTime))
+
+(event UserInterface|EventConstruct)
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (if (!= (Variables|Default|GetSettingsAlpha) (Variables|Default|GetSettingsTarget))
+    (Variables|Default|SetSettingsAlpha (Math|Interpolation|FInterpTo_Constant (Variables|Default|GetSettingsAlpha) (Variables|Default|GetSettingsTarget) InDeltaTime 2.0))
+    (CallFunction|ApplyMenuAnim)))
+
+(event AnyKey (Key))
+
+(event OnClicked(Button__Play)
+  (Game|OpenLevel(byObjectReference) "/Game/Levels/PersistentLevel_WP.PersistentLevel_WP")
+  (Input|SetInputMode_GameOnly (Game|GetPlayerController 0) false))
+
+(event OnClicked(Button_Quit)
+  (Game|QuitGame 0))
+
+(event OnClicked(Button_Settings)
+  (CallFunction|OpenSettings))
+
+---- MS back
+(event OnClicked(Button_Back)
+  (bind _foundwidgets (Widget|GetAllWidgetsOfClass "/Game/Menus/WB_MainMenu.WB_MainMenu_C" false))
+  (for _array_element _foundwidgets
+    (Class|WBMainMenu|CloseSettings _array_element)))
+
+(event OnClicked(Button_WindowLeft)
+  (Variables|Default|SetWindowmode (Utilities|Enum|BytetoEnumEWindowMode (Math|Conversions|ToByte(Integer) (Math|Integer|Clamp(Integer) (- (Math|Conversions|ToInteger(Byte) (Variables|Default|GetWindowmode)) 1) 0 2)))))
+
+(event OnClicked(Button_WindowRigt)
+  (Variables|Default|SetWindowmode (Utilities|Enum|BytetoEnumEWindowMode (Math|Conversi

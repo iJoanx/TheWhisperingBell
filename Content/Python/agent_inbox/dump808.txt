@@ -1,0 +1,6 @@
+UseDoorNet rewritten
+status <BlueprintStatus.BS_UP_TO_DATE: 3>
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\181409_job808.py", line 62, in <module>
+    a.set_editor_property("DoorCenters", cs)
+Exception: Actor: Property 'DoorCenters' for attribute 'DoorCenters' on 'BP_WallSpline_C' cannot be edited on instances

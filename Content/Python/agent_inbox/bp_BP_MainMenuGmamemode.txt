@@ -1,0 +1,8 @@
+# /Game/Maps/Menus/BP_MainMenuGmamemode
+
+## GRAPH UserConstructionScript
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Construction Script'
+
+## GRAPH EventGraph
+- K2Node_Event_0 [K2Node_Event] 'Event BeginPlay'
+- K2Node_Event_1 [K2Node_Event] 'Event Tick'

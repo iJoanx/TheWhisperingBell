@@ -1,0 +1,17 @@
+removed BeginPlay call K2Node_CallFunction_10
+entry <BlueprintStatus.BS_UP_TO_DATE: 3>
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (CallFunction|UseEntry Player))
+
+(event Custom|SnapToShaft
+  (bind _shaft (Variables|Default|GetShaft))
+  (Utilities|IsValid _shaft
+    (:"Is Valid"
+    
+/Game/Houses/DataLayers/DL_Sewers initial state -> <DataLayerRuntimeState.LOADED: 1>

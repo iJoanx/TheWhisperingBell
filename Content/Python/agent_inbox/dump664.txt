@@ -1,0 +1,27 @@
+== custom HouseTiles (289 lines)
+   //   VTintR = roof tint,                      w = face class + 16 * one-tile-wide + 32 * door column + 4096 * tile rows
+   float cls = pkR - oneTile * 16.0;                   // face class (stored in Blender as UV1.v)
+   float isWall  = abs(cls - 1.0) < 0.5 ? 1.0 : 0.0;
+   float isFound = abs(cls - 2.0) < 0.5 ? 1.0 : 0.0;
+   float isAlt   = abs(cls - 3.0) < 0.5 ? 1.0 : 0.0;
+   float isCTop  = abs(cls - 4.0) < 0.5 ? 1.0 : 0.0;
+   float isChim  = abs(cls - 5.0) < 0.5 ? 1.0 : 0.0;
+   float isCler  = abs(cls - 6.0) < 0.5 ? 1.0 : 0.0;
+   float isMans  = abs(cls - 7.0) < 0.5 ? 1.0 : 0.0;
+   float isGFlat = abs(cls - 8.0) < 0.5 ? 1.0 : 0.0;
+   float isCGab  = abs(cls - 9.0) < 0.5 ? 1.0 : 0.0;
+   slotI = 10.0;                                                   // GableFlat
+   slotI = 9.0;                                                    // BarnRoof
+   float maskSlot = (slotI < 10.5) ? slotI : ((slotI > 14.5) ? slotI - 4.0 : -1.0);     // slots 15, 16 -> mask slots 11, 12
+   if (abs(slotI - 10.0) < 0.5)
+   float winTile = ((isWall > 0.5 && hid < 0.5 && (slotI < 0.5 || (slotI > 1.5 && slotI < 3.5))) || abs(slotI - 10.0) < 0.5) ? 1.0 : 0.0;   // BottomFloor / TopFlo
+== custom Houses VS VMisc (4 lines)
+== custom Houses VS VTintR (24 lines)
+   // Which = 0: wall tint, w = colour slice + 512 * mask slice; 1: roof tint, w = class + 16 * one-tile + 32 * door column + 4096 * rows
+   float cls = 1.0 - UV1.y;
+   return float4(lerp(float3(0.5, 0.5, 0.5), t, hasWard), floor(cls + 0.5) + 16.0 * oneTile + 32.0 * floor(special + 0.5) + 4096.0 * floor(rows + 0.5));
+== custom Houses VS VTintW (24 lines)
+   // Which = 0: wall tint, w = colour slice + 512 * mask slice; 1: roof tint, w = class + 16 * one-tile + 32 * door column + 4096 * rows
+   float cls = 1.0 - UV1.y;
+   return float4(lerp(float3(0.5, 0.5, 0.5), t, hasWard), floor(cls + 0.5) + 16.0 * oneTile + 32.0 * floor(special + 0.5) + 4096.0 * floor(rows + 0.5));
+done

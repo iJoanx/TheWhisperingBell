@@ -1,0 +1,10 @@
+build use_full_precision_u_vs = True
+build use_high_precision_tangent_basis = False
+build remove_degenerates = False
+build recompute_normals = False
+build recompute_tangents = True
+build use_mikk_t_space = True
+build generate_lightmap_u_vs = False
+build compute_weighted_normals = True
+uv channels 6, lods 1, nanite False
+triangles 28; with differing corners: UV3 0, UV4 0; triangles with |UV3/4| > 2048: 18

@@ -1,0 +1,10 @@
+BP_WB_Sewer_Entry cloud vis wired: True
+BP_WB_Sewer_Entry cloud vis wired: True
+BP_WB_Sewer_Entry cloud vis wired: True
+BP_WB_Sewer_Entry cloud vis wired: True
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\145839_job735.py", line 43, in <module>
+    T.call(T.BT, "compile_blueprint", {"blueprint": T.ref(bp + "." + bp.split("/")[-1])})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: compile_blueprint: Blueprint <Object '/Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry.BP_WB_Sewer_Entry' (0x0000020E97F77200) Class 'Blueprint'> failed to compile. Compile Errors: []

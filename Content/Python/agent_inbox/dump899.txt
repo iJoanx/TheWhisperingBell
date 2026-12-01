@@ -1,0 +1,11 @@
+after reimport full precision True
+UV5 before [((34.0, 0.492), 132)]
+SM_Houses_Irregular_871 UV5 50.0 0.9262000322341919
+built (fast_build off)
+full precision now True
+UV0 unchanged
+UV1 unchanged
+UV2 unchanged
+UV3 unchanged
+UV4 unchanged
+UV5 CHANGED [((34.0, 0.492), 132)] -> [((50.0, 0.9262), 132)]

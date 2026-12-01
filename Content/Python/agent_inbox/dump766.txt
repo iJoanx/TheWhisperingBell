@@ -1,0 +1,7 @@
+ScaleBoxLogo visibility -> <SlateVisibility.HIDDEN: 2>
+RevealMenu written
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\153146_job766.py", line 49, in <module>
+    call = BT_.create_node(g_obj, "CallFunction|RevealMenu", unreal.IntPoint(setb.get_editor_property("node_pos_x") + 300, setb.get_editor_property("node_pos_y")))
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: K2Node_VariableSet: Failed to find property 'node_pos_x' for attribute 'node_pos_x' on 'K2Node_VariableSet'

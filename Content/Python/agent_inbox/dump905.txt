@@ -1,0 +1,24 @@
+parent err Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' on 'Blueprint'
+sewer entry EventGraph head: (event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (CallFunction|UseEntry Player))
+
+(event Custom|SnapToShaft
+  (bind _shaft (Variables|Default|GetShaft))
+  (Utilities|IsValid _shaft
+    (:"Is Valid"
+    
+chain err Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' on 'Blueprint'
+   graphs [{'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:UserConstructionScript'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:Get Teleport Trace'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:Get Display Destination'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:Set Display Rotation'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:DoTeleport'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:Teleport Player'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:GetTeleportTraceCapsule'}, {'refPath': '/Game/ThirdPerson/Blueprints/CBP_PC_Hope.CBP_PC_Hope:EventGraph'}]
+chain err Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' on 'Blueprint'
+   graphs [{'refPath': '/Game/ThirdPerson/Blueprints/BP_PlayerController.BP_PlayerController:UserConstructionScript'}, {'refPath': '/Game/ThirdPerson/Blueprints/BP_PlayerController.BP_PlayerController:Should Use Touch Controls'}, {'refPath': '/Game/ThirdPerson/Blueprints/BP_PlayerController.BP_PlayerController:EventGraph'}]
+InputAction: ['/Game/Input/Actions/IA_Aim', '/Game/Input/Actions/IA_Crouch', '/Game/Input/Actions/IA_Fly', '/Game/Input/Actions/IA_Hope_TeleportResolve', '/Game/Input/Actions/IA_Interact', '/Game/Input/Actions/IA_Jump', '/Game/Input/Actions/IA_Look', '/Game/Input/Actions/IA_MouseLook', '/Game/Input/Actions/IA_Move', '/Game/Input/Actions/IA_Pause', '/Game/Input/Actions/IA_Roll', '/Game/Input/Actions/IA_Run', '/Game/Input/Actions/IA_SwitchCam', '/Game/Input/Actions/IA_ToggleRes', '/Game/ThirdPerson/Input/Actions/IA_Aim', '/Game/ThirdPerson/Input/Actions/IA_Crouch', '/Game/ThirdPerson/Input/Actions/IA_Fly', '/Game/ThirdPerson/Input/Actions/IA_Hope_TeleportResolve', '/Game/ThirdPerson/Input/Actions/IA_Interact', '/Game/ThirdPerson/Input/Actions/IA_Jump', '/Game/ThirdPerson/Input/Actions/IA_Look', '/Game/ThirdPerson/Input/Actions/IA_Move', '/Game/ThirdPerson/Input/Actions/IA_Pause', '/Game/ThirdPerson/Input/Actions/IA_Roll', '/Game/ThirdPerson/Input/Actions/IA_Run', '/Game/ThirdPerson/Input/Actions/IA_SwitchCam', '/Game/ThirdPerson/Input/Actions/IA_ToggleRes']
+InputMappingContext: ['/Game/Input/IMC_Default', '/Game/Input/IMC_MouseLook', '/Game/ThirdPerson/Input/IMC_Default']
+Hope mesh /Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Full.Hope_Manny_Rig_Full skeleton /Game/Characters/Hope/Meshes/Head/Hope_Manny_Rig_Skeleton.Hope_Manny_Rig_Skeleton animclass <Object '/Game/Characters/Mannequins/Anims/Unarmed/ABP_PC_Hope.ABP_PC_Hope_C' (0x000002DEC0949A00) Class 'AnimBlueprintGeneratedClass'>
+Hope capsule 90.0 / 30.0
+rider candidate anims (22): ['/Game/Characters/Hope/Animations/MovementSystem/Crouch/Crouch_Idle', '/Game/Characters/Hope/Animations/MovementSystem/Crouch/Crouch_Bwd', '/Game/Characters/Hope/Animations/MovementSystem/Crouch/Crouch_Fwd', '/Game/Characters/Hope/Animations/MovementSystem/Crouch/Crouch_L', '/Game/Characters/Hope/Animations/MovementSystem/Crouch/Crouch_L135', '/Game/Characters/Hope/Animations/MovementSystem/Crouch/Crouch_L45', '/Game/Characters/Hope/Animations/MovementSystem/Crouch/Crouch_R', '/Game/Characters/Hope/Animations/MovementSystem/Crouch/Crouch_R135', '/Game/Characters/Hope/Animations/MovementSystem/Crouch/Crouch_R45', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_RR', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_RL', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_LR', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_LL', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_F_R_20', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_F_L_20', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_FR', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_FL', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_F', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_BR', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_BL', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Loop_B', '/Game/Characters/Hope/Animations/UEFN/Crouch/M_Neutral_Crouch_Idle_Loop']

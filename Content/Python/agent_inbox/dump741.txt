@@ -1,0 +1,13 @@
+Get Teleport Trace: wired (mul B now <- ['vector + vector'])
+GetTeleportTraceCapsule: wired (mul B now <- ['vector + vector'])
+CBP_PC_Hope status <BlueprintStatus.BS_UP_TO_DATE: 3>
+(fn GetTeleportTraceCapsule ()
+  (bind _returnvalue (Game|GetPlayerCameraManager 0))
+  (Variables|Default|SetCamLoc (Transformation|GetActorLocation _returnvalue))
+  (Variables|Default|SetAimEnd (Math|Vector|vector+vector (Variables|Default|GetCamLoc) (Math|Vector|vector*vector (Transformation|GetActorForwardVector _returnvalue) (Math|Vector|vector+vector (Variables|Teleport|GetTeleportRange) (Math|Float|SelectFloat (Math|Vector|Distance(Vector) (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Transformation|GetActorLocation)) 0.0 (Components|Activation|IsActive (Variables|Camera|GetFollowCamera)))))))
+  (bind (_outhit _returnvalue_1) (Collision|SphereTraceByChannel (Variables|Default|GetCamLoc) (Variables|Default|GetAimEnd) 5.0))
+  (Variables|Default|SetAimHit _returnvalue_1)
+  (Variables|Default|SetAimPoint (select (Variables|Default|GetAimHit) (Collision|BreakHitResult _outhit) (Variables|Default|GetAimEnd)))
+  (Variables|Default|SetAimNormal (select (Variables|Default|GetAimHit) (Collision|BreakHitResult _outhit) (Math|Vector|MakeVector 0.0)))
+  (Variables|Default|SetSurfaceUp (.z (Variables|Default|GetAimNormal)))
+  (Variables|Default|SetSpot (Math|Vector|vector+vector (Math|Vector|vector+vector (Variables|Default|GetAimPoint) (Math|Vector|vector*vector (Variables|Default|GetAimNormal) (Math|Vector|vector+vector (Variables|Default|GetCapsuleRadius) "2.0,2.0,2.0"))) (Math|Vector|MakeVector 0.0 0.0 (* (Variables|Default|GetSurfaceUp) (- (Variables|Default

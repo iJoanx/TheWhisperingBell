@@ -1,0 +1,9 @@
+SG graph types: ['Variables|Default|GetDitherIndex', 'Variables|Default|SetDitherIndex']
+WO LoadDither types cast: ['Utilities|Casting|CastToSG_TWBSettings', 'Utilities|Casting|CastToSG_TWBSettingsClass']
+WO LoadDither types dither: ['Class|SGTWBSettings|GetDitherIndex', 'Class|SGTWBSettings|SetDitherIndex']
+cand 0 fail: write_graph_dsl: AssertionError: The node could not be created / Variables|Default|GetDitherIndex does not exist
+  in: (Variables|Default|SetResolutionindex (Variables|Default|GetDitherIndex _assg...
+  in: (fn LoadDither)
+cand 1 fail: write_graph_dsl: AssertionError: The node could not be created / Variables|SG_TWBSettings|GetDitherIndex does not exist
+  in: (Variables|Default|SetResolutionindex (Variables|SG_TWBSettings|GetDitherInde...
+  in: (fn LoadDither)

@@ -1,0 +1,17 @@
+// /Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry.BP_WB_Sewer_Entry:EventGraph
+(event EventBeginPlay
+  (CallFunction|ApplySewerView false))
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (CallFunction|UseEntry Player))
+
+(event Custom|SnapToShaft
+  (bind _shaft (Variables|Default|GetShaft))
+  (Utilities|IsValid _shaft
+    (:"Is Valid"
+      (Transformation|SetWorldLocation (Variables|Default|GetShaftAnchor) (Transformation|GetActorLocation _shaft) false true)
+      (Variables|Default|SetShaft 0))))

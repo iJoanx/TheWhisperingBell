@@ -1,0 +1,17 @@
+T: Is Valid checks Get PauseReference
+T: rewired to TimeReference: True, now ['Get TimeReference']
+BP_Master_PC status <BlueprintStatus.BS_UP_TO_DATE: 3>
+Get Teleport Trace: K2Node_VariableGet_1.TeleportRange -> K2Node_PromotableOperator_1 'vector * vector'.B
+      pin A Vector -> ["K2Node_CallFunction_2 'GetActorForwardVector'"]
+      pin B Float (double-precision) -> ["K2Node_VariableGet_1 'Get TeleportRange'"]
+      pin ReturnValue Vector -> ["K2Node_PromotableOperator_2 'vector + vector'"]
+GetTeleportTraceCapsule: K2Node_VariableGet_19.TeleportRange -> K2Node_PromotableOperator_20 'vector * vector'.B
+      pin A Vector -> ["K2Node_CallFunction_44 'GetActorForwardVector'"]
+      pin B Float (double-precision) -> ["K2Node_VariableGet_19 'Get TeleportRange'"]
+      pin ReturnValue Vector -> ["K2Node_PromotableOperator_21 'vector + vector'"]
+types Distance: ['Utilities|Casting|CastToMaterialExpressionDistance', 'Utilities|Casting|CastToMaterialExpressionDistanceClass', 'Utilities|Casting|CastToMaterialExpressionDistanceCullFade', 'Utilities|Casting|CastToMaterialExpressionDistanceCullFadeClass', 'Utilities|Casting|CastToMaterialExpressionDistanceFieldApproxAO', 'Utilities|Casting|CastToMaterialExpressionDistanceFieldApproxAOClass', 'Utilities|Casting|CastToMaterialExpressionDistanceFieldGradient', 'Utilities|Casting|CastToMaterialExpressionDistanceFieldGradientClass', 'Utilities|Casting|CastToMaterialExpressionDistanceFieldsRenderingSwitch', 'Utilities|Casting|CastToMaterialExpressionDistanceFieldsRenderingSwitchClass', 'Utilities|Casting|CastToMaterialExpressionDistanceToNearestSurface', 'Utilities|Casting|CastToMaterialExpressionDistanceToNearestSurfaceClass']
+types IsActive: ['Interchange|ImportManager|WarnifInterchangeIsActive', 'Components|Activation|IsActive', 'Sequencer|Section|SetIsActive', 'Sequencer|Section|IsActive', 'Utilities|Struct|MakeSceneViewExtensionIsActiveFunctor', 'Utilities|Struct|SetmembersinSceneViewExtensionIsActiveFunctor', 'Animation|Utilities|IsActive', 'Animation|Montage|MontageIsActive', 'AsyncAction|IsActive', 'Variant|IsActive', 'Class|BlueprintCameraNodeEvaluator|GetIsActiveCameraRig', 'Ability|GameplayEffect|IsActiveGameplayEffectHandleValid']
+types GetFollowCamera: ['Variables|Camera|GetFollowCamera']
+types Select: ['Utilities|Casting|CastToTypedElementSelectionSet', 'Utilities|Casting|CastToTypedElementSelectionSetClass', 'Utilities|Casting|CastToTypedElementSelectionInterface', 'Utilities|Casting|CastToTypedElementSelectionInterfaceClass', 'Utilities|Casting|CastToInputKeySelector', 'Utilities|Casting|CastToInputKeySelectorClass', 'Utilities|Casting|CastToEditorUtilityInputKeySelector', 'Utilities|Casting|CastToEditorUtilityInputKeySelectorClass', 'Utilities|Casting|CastToMaterialExpressionSubstrateSelect', 'Utilities|Casting|CastToMaterialExpressionSubstrateSelectClass', 'Utilities|Casting|CastToPCGBooleanSelectSettings', 'Utilities|Casting|CastToPCGBooleanSelectSettingsClass']
+types float+float: []
+types Float|Add: []

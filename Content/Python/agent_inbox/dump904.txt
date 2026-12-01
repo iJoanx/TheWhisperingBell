@@ -1,0 +1,5 @@
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\122817_job904.py", line 33, in <module>
+    L.append("sewer entry interfaces: %s" % [str(i.get_editor_property("interface")) for i in entry.get_editor_property("implemented_interfaces")])
+                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Blueprint: Failed to find property 'implemented_interfaces' for attribute 'implemented_interfaces' on 'Blueprint'

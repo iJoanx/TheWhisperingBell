@@ -1,0 +1,25 @@
+types AllWidgets: ['ToolMenus|RefreshAllWidgets', 'Widget|GetAllWidgetswithInterface', 'Widget|GetAllWidgetsOfClass', 'Viewport|RemoveAllWidgets']
+blendables: [None, '/Game/dither/core/MI_PPI_Dither_32_NDS.MI_PPI_Dither_32_NDS', '/Game/dither/core/MI_PPI_Dither_32_PSX.MI_PPI_Dither_32_PSX']
+AddOrUpdate types: ['Rendering|AddorUpdateBlendable', 'Rendering|AddorUpdateBlendable', 'Rendering|AddorUpdateBlendable', 'Rendering|AddorUpdateBlendable']
+(fn ApplyDither ()
+  (bind _outactors (Actor|GetAllActorsOfClassWithTag "/Script/Engine.PostProcessVolume" "Pixel"))
+  (for _array_element _outactors
+    (bind _aspostprocessvolume (Utilities|Casting|CastToPostProcessVolume _array_element)
+      (:then
+      (if (== (Variables|Default|GetResolutionindex) 1)
+        (Rendering|AddorUpdateBlendable _aspostprocessvolume "/Game/dither/core/MI_PPI_Dither_32_NDS.MI_PPI_Dither_32_NDS" 1.0)
+        (else
+          (Rendering|AddorUpdateBlendable _aspostprocessvolume "/Game/dither/core/MI_PPI_Dither_32_NDS.MI_PPI_Dither_32_NDS" 0.0)))
+      (if (== (Variables|Default|GetResolutionindex) 2)
+        (Rendering|AddorUpdateBlendable _aspostprocessvolume "/Game/dither/core/MI_PPI_Dither_32_PSX.MI_PPI_Dither_32_PSX" 1.0)
+        (else
+          (Rendering|AddorUpdateBlendable _aspostprocessvolume "/Game/dither/core/MI_PPI_Dither_32_PSX.MI_PPI_Dither_32_PSX" 0.0)))))))
+LoadDither written
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\151715_job753.py", line 136, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(WO, fn), "code": code})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: RuntimeError: Could not connect pin AsPost Process Volume to self. The pins may be incompatible types.
+  in: (Rendering|AddorUpdateBlendable _aspostprocessvolume "/Game/dither/core/MI_PP...
+  in: (fn ApplyDither)

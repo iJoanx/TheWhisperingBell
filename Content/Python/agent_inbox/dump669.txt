@@ -1,0 +1,5 @@
+materials on first 40 SM_Houses_Block meshes: {'/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial': 117}
+open editors: ["?'AssetEditorSubsystem' object has no attribute 'get_all_edited_assets'"]
+scalar params in master: 17
+changed: []
+done

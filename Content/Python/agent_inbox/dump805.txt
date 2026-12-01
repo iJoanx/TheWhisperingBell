@@ -1,0 +1,85 @@
+count 30
+== BP_WallSpline16 (BP_WallSpline_C) loc=(24803,-23407,-1735) rot=<Struct 'Rotator' (0x0000013B50287530) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+  DoorTargets[10]: [('(17417,-30196,-580)', -134), ('(18819,-28814,-555)', 44), ('(12609,-34949,-760)', -141), ('(14062,-33627,-703)', 46), ('(7129,-39241,-965)', -148), ('(8724,-38096,-921)', 39), ('(913,-43119,-1045)', -151), ('(2602,-42108,-1029)', 32), ('(-4617,-46091,-1038)', -158), ('(-2847,-45244,-1063)', 29)]
+  DoorRotations: []
+  DoorBoxes[10]: [('TowerDoors_0', '(24803,-23407,-1735)'), ('TowerDoors_1', '(24803,-23407,-1735)'), ('TowerDoors_2', '(24803,-23407,-1735)'), ('TowerDoors_3', '(24803,-23407,-1735)'), ('TowerDoors_4', '(24803,-23407,-1735)'), ('TowerDoors_5', '(24803,-23407,-1735)'), ('TowerDoors_6', '(24803,-23407,-1735)'), ('TowerDoors_7', '(24803,-23407,-1735)'), ('TowerDoors_8', '(24803,-23407,-1735)'), ('TowerDoors_9', '(24803,-23407,-1735)')]
+  BestDoor: 0
+  NoWall: [False, False, False, False, False, False, False]
+  boxes in actor: 0 []
+== BP_WallSpline14 (BP_WallSpline_C) loc=(-95892,223664,-3823) rot=<Struct 'Rotator' (0x0000013B502875D0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+  DoorTargets[0]: []
+  DoorRotations: []
+  DoorBoxes[0]: []
+  BestDoor: 0
+  NoWall: [False, False]
+  boxes in actor: 0 []
+== BP_WallSpline9 (BP_WallSpline_C) loc=(-104391,31069,-1328) rot=<Struct 'Rotator' (0x0000013B50287800) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+  DoorTargets[22]: [('(-106138,35359,-1774)', 87), ('(-105925,34011,-1772)', -62), ('(-105159,38409,-1672)', 13), ('(-106045,37342,-1731)', -93), ('(-100895,39774,-1447)', 50), ('(-102104,39129,-1522)', -167), ('(-97983,43374,-1186)', 59), ('(-98760,42285,-1256)', -130), ('(-95196,48156,-926)', 70), ('(-95842,46984,-990)', -121), ('(-93554,50513,-714)', 6), ('(-94649,49662,-841)', -110)]
+  DoorRotations: []
+  DoorBoxes[22]: [('TowerDoors_0', '(-104391,31069,-1328)'), ('TowerDoors_1', '(-104391,31069,-1328)'), ('TowerDoors_2', '(-104391,31069,-1328)'), ('TowerDoors_3', '(-104391,31069,-1328)'), ('TowerDoors_4', '(-104391,31069,-1328)'), ('TowerDoors_5', '(-104391,31069,-1328)'), ('TowerDoors_6', '(-104391,31069,-1328)'), ('TowerDoors_7', '(-104391,31069,-1328)'), ('TowerDoors_8', '(-104391,31069,-1328)'), ('TowerDoors_9', '(-104391,31069,-1328)'), ('TowerDoors_10', '(-104391,31069,-1328)'), ('TowerDoors_11', '(-104391,31069,-1328)')]
+  BestDoor: 0
+  NoWall: [False, False, False, False, False, False, False, False, False, False, False, False, False]
+  boxes in actor: 0 []
+== BP_WallSpline30 (BP_WallSpline_C) loc=(47816,137853,-1605) rot=<Struct 'Rotator' (0x0000013B502878F0) {pitch: 0.000000, yaw: 180.000000, roll: 0.000000}>
+  DoorTargets[2]: [('(48111,143411,-425)', 117), ('(48397,141600,-425)', -99)]
+  DoorRotations: []
+  DoorBoxes[2]: [('TowerDoors_0', '(47816,137853,-1605)'), ('TowerDoors_1', '(47816,137853,-1605)')]
+  BestDoor: 0
+  NoWall: [False, False, False]
+  boxes in actor: 0 []
+== BP_WallSpline (BP_WallSpline_C) loc=(38384,39390,-71) rot=<Struct 'Rotator' (0x0000013B502879E0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+  DoorTargets[14]: [('(25648,20217,1109)', -92), ('(25908,22154,1109)', 77), ('(25001,7070,1117)', -100), ('(25212,9021,1109)', 88), ('(23308,-2178,1180)', -103), ('(23698,-248,1175)', 80), ('(21032,-10873,1153)', -121), ('(21746,-9089,1162)', 77), ('(6128,-23802,1170)', -163), ('(7947,-23079,1162)', 26), ('(-2572,-26618,1176)', -153), ('(-753,-25894,1176)', 17)]
+  DoorRotations: []
+  DoorBoxes[14]: [('TowerDoors_0', '(38384,39390,-71)'), ('TowerDoors_1', '(38384,39390,-71)'), ('TowerDoors_2', '(38384,39390,-71)'), ('TowerDoors_3', '(38384,39390,-71)'), ('TowerDoors_4', '(38384,39390,-71)'), ('TowerDoors_5', '(38384,39390,-71)'), ('TowerDoors_6', '(38384,39390,-71)'), ('TowerDoors_7', '(38384,39390,-71)'), ('TowerDoors_8', '(38384,39390,-71)'), ('TowerDoors_9', '(38384,39390,-71)'), ('TowerDoors_10', '(38384,39390,-71)'), ('TowerDoors_11', '(38384,39390,-71)')]
+  BestDoor: 0
+  NoWall: [False, False, False, False, False, False, False, False, False, False]
+  boxes in actor: 0 []
+== BP_WallSpline5 (BP_WallSpline_C) loc=(-72832,166958,-3937) rot=<Struct 'Rotator' (0x0000013B50287B20) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+  DoorTargets[6]: [('(-67968,177437,-2757)', 96), ('(-68869,175365,-2757)', -143), ('(-68832,182319,-2757)', 111), ('(-68222,179822,-2757)', -84), ('(-71549,188478,-2757)', 124), ('(-70347,186187,-2757)', -69)]
+  DoorRotations: []
+  DoorBoxes[6]: [('TowerDoors_0', '(-72832,166958,-3937)'), ('TowerDoors_1', '(-72832,166958,-3937)'), ('TowerDoors_2', '(-72832,166958,-3937)'), ('TowerDoors_3', '(-72832,166958,-3937)'), ('TowerDoors_4', '(-72832,166958,-3937)'), ('TowerDoors_5', '(-72832,166958,-3937)')]
+  BestDoor: 0
+  NoWall: [False, False, False, False, False, False]
+  boxes in actor: 0 []
+== BP_WallSpline22 (BP_WallSpline_C) loc=(-96669,195327,-3823) rot=<Struct 'Rotator' (0x0000013B50287C10) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+  DoorTargets[2]: [('(-93652,183660,-1927)', -116), ('(-93635,185042,-2396)', 114)]
+  DoorRotations: []
+  DoorBoxes[2]: [('TowerDoors_0', '(-96669,195327,-3823)'), ('TowerDoors_1', '(-96669,195327,-3869)')]
+  BestDoor: 0
+  NoWall: [False, False, False, False]
+  boxes in actor: 0 []
+== BP_WallSpline26 (BP_WallSpline_C) loc=(-5999,248569,-3228) rot=<Struct 'Rotator' (0x0000013B50287CB0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+  DoorTargets[22]: [('(-10258,252637,-986)', 156), ('(-9146,251860,-1125)', -46), ('(-16409,255308,-997)', 162), ('(-15164,254789,-995)', -24), ('(-24483,257519,-990)', -171), ('(-23122,257453,-988)', -18), ('(-33080,256301,-1010)', 168), ('(-31725,256319,-1011)', 9), ('(-39648,257460,-978)', -178), ('(-38305,257424,-981)', -12), ('(-47108,256514,-966)', -117), ('(-45940,257261,-966)', 2)]
+  DoorRotations: []
+  DoorBoxes[22]: [('TowerDoors_0', '(-5999,248569,-3228)'), ('TowerDoors_1', '(-5999,248569,-3228)'), ('TowerDoors_2', '(-5999,248569,-3228)'), ('TowerDoors_3', '(-5999,248569,-3228)'), ('TowerDoors_4', '(-5999,248569,-3228)'), ('TowerDoors_5', '(-5999,248569,-3228)'), ('TowerDoors_6', '(-5999,248569,-3228)'), ('TowerDoors_7', '(-5999,248569,-3228)'), ('TowerDoors_8', '(-5999,248569,-3228)'), ('TowerDoors_9', '(-5999,248569,-3228)'), ('TowerDoors_10', '(-5999,248569,-3228)'), ('TowerDoors_11', '(-5999,248569,-3228)')]
+  BestDoor: 0
+  NoWall: [False, False, False, False, False, False, False, False, False, False, False, False, False]
+  boxes in actor: 0 []
+== BP_WallSpline11 (BP_WallSpline_C) loc=(22644,226463,-3677) rot=<Struct 'Rotator' (0x0000013B50287DF0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+  DoorTargets[2]: [('(20283,227564,-2497)', 136), ('(21448,226861,-2497)', -18)]
+  DoorRotations: []
+  DoorBoxes[2]: [('TowerDoors_0', '(22644,226463,-3677)'), ('TowerDoors_1', '(22644,226463,-3677)')]
+  BestDoor: 0
+  NoWall: [False, False, False]
+  boxes in actor: 0 []
+== BP_WallSpline13 (BP_WallSpline_C) loc=(-99027,197052,-3823) rot=<Struct 'Rotator' (0x0000013B50287B70) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+  DoorTargets[0]: []
+  DoorRotations: []
+  DoorBoxes[0]: []
+  BestDoor: 0
+  NoWall: [False, False]
+  boxes in actor: 0 []
+== BP_WallSpline24 (BP_WallSpline_C) loc=(36460,233332,-2696) rot=<Struct 'Rotator' (0x0000013B50287F30) {pitch: 0.000000, yaw: 110.000000, roll: -0.000000}>
+  DoorTargets[4]: [('(41430,230347,-1905)', -40), ('(39870,231542,-1768)', 145), ('(44892,226870,-2194)', -66), ('(43766,228369,-2142)', 140)]
+  DoorRotations: []
+  DoorBoxes[4]: [('TowerDoors_0', '(36460,233332,-2696)'), ('TowerDoors_1', '(36460,233332,-2696)'), ('TowerDoors_2', '(36460,233332,-2696)'), ('TowerDoors_3', '(36460,233332,-2696)')]
+  BestDoor: 0
+  NoWall: [False, False, False, False]
+  boxes in actor: 0 []
+== BP_WallSpline7 (BP_WallSpline_C) loc=(-81311,-54601,-1328) rot=<Struct 'Rotator' (0x0000013B50287C60) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+  DoorTargets[0]: []
+  DoorRotations: []
+  DoorBoxes[0]: []
+  BestDoor: 0
+  NoWall: [False, False]
+  boxes in actor: 0 []

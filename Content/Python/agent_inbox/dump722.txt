@@ -1,0 +1,8 @@
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\144526_job722.py", line 9, in <module>
+    d = T.call(T.BT, "get_graph_dsl_docs", {}, raw=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twb_tools.py", line 25, in call
+    if not r.is_complete():
+           ^^^^^^^^^^^^^^^
+TypeError: 'bool' object is not callable

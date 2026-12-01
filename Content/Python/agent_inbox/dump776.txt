@@ -1,0 +1,17 @@
+fn LoadDither written
+WO status <BlueprintStatus.BS_UP_TO_DATE: 3>
+(fn LoadDither ()
+  (Variables|Default|SetResolutionindex 2)
+  (Variables|Default|SetRenderResIndex 1)
+  (Variables|Default|SetMasterVol 10)
+  (Variables|Default|SetMusicVol 10)
+  (Variables|Default|SetEffectsVol 10)
+  (bind _returnvalue (SaveGame|DoesSaveGameExist "TWBSettings2"))
+  (if _returnvalue
+    (bind _returnvalue_1 (SaveGame|LoadGameFromSlot "TWBSettings2"))
+    (bind _assg_twbsettings (Utilities|Casting|CastToSG_TWBSettings _returnvalue_1))
+    (Variables|Default|SetResolutionindex (Math|Integer|Clamp(Integer) (Class|SGTWBSettings|GetDitherIndex _assg_twbsettings) 0 2))
+    (Variables|Default|SetRenderResIndex (Math|Integer|Clamp(Integer) (Variables|Default|GetRenderResIndex _assg_twbsettings) 0 2))
+    (Variables|Default|SetMasterVol (Math|Integer|Clamp(Integer) (Variables|Default|GetMasterVol _assg_twbsettings) 0 10))
+    (Variables|Default|SetMusicVol (Math|Integer|Clamp(Integer) (Variables|Default|GetMusicVol _assg_twbsettings) 0 10))
+    (Variables|Default|SetEffectsVol (Math|Integer|Clamp(Integer) (Variables|Default|GetEffectsVol _assg_twbsettings) 0 10))))

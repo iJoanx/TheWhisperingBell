@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\205413_job645.py", line 26, in <module>
+    parts = DEC.split_mesh_by_components(dm, [], unreal.DynamicMeshPool())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: GeometryScript_MeshDecomposition: Failed to convert parameter 'mesh_pool' when calling function 'GeometryScriptLibrary_MeshDecompositionFunctions.SplitMeshByComponents' on 'Default__GeometryScriptLibrary_MeshDecompositionFunctions'
+  TypeError: NativizeProperty: Cannot nativize 'list' as 'MeshPool' (ObjectProperty)
+    TypeError: NativizeObject: Cannot nativize 'list' as 'Object' (allowed Class type: 'DynamicMeshPool')

@@ -1,0 +1,57 @@
+cleared 134
+deleted event AddEvent|OnValueChanged(MasterSlider)
+deleted event AddEvent|OnMouseCaptureEnd(MasterSlider)
+deleted event AddEvent|OnControllerCaptureEnd(MasterSlider)
+deleted event AddEvent|OnValueChanged(MusicSlider)
+deleted event AddEvent|OnMouseCaptureEnd(MusicSlider)
+deleted event AddEvent|OnControllerCaptureEnd(MusicSlider)
+deleted event AddEvent|OnValueChanged(EffectsSlider)
+deleted event AddEvent|OnMouseCaptureEnd(EffectsSlider)
+deleted event AddEvent|OnControllerCaptureEnd(EffectsSlider)
+fn RefreshTexts written
+fn ApplyAll written
+removed MasterRow
+removed MasterLabel
+removed MusicRow
+removed MusicLabel
+removed EffectsRow
+removed EffectsLabel
+EventGraph written
+ApplyAudio kept (unused): Unknown tool editor_toolset.toolsets.blueprint.BlueprintTools.delete_graph
+WO status <BlueprintStatus.BS_UP_TO_DATE: 3>
+[0] CanvasPanel CanvasPanel_12
+  [1] Image Image_35  Brush:(TintColor=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A
+  [2] VerticalBox VerticalBox_21  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_Options.
+    [3] TextBlock TextBlock_28  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "FBD2
+    [4] TextBlock TextBlock  Text:INVTEXT("Dither")  Font:(FontObject="/Script/Engine.Font
+    [5] TextBlock AnimStyleLabel  Text:INVTEXT("Animation")  Font:(FontObject="/Script/Eng
+    [6] TextBlock RenderResLabel  Text:INVTEXT("Resolution")  Font:(FontObject="/Script/En
+    [7] Button Button_Apply  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000)
+      [8] TextBlock TextBlock_4  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "D29
+    [9] Button Button_Back  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.000000) 
+      [10] TextBlock TextBlock_1  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "05
+  [11] VerticalBox VerticalBox  Slot:/Script/UMG.CanvasPanelSlot'/Game/Menus/WB_Options.WB
+    [12] HorizontalBox HorizontalBox_43  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_O
+      [13] Button Button_WindowLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0
+        [14] TextBlock TextBlock_2  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "
+      [15] TextBlock WindowModeText  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", 
+      [16] Button Button_WindowRigt  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0
+        [17] TextBlock TextBlock_5  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "
+    [18] HorizontalBox HorizontalBox  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Opti
+      [19] Button Button_ResolutionLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000
+        [20] TextBlock TextBlock_7  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "
+      [21] TextBlock ResolutionText  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", 
+      [22] Button Button_ResolutionRight  BackgroundColor:(R=1.000000,G=1.000000,B=1.00000
+        [23] TextBlock TextBlock_3  Text:NSLOCTEXT("[FAB117E1F39A4A1520137A9D1B0A97E3]", "
+    [24] HorizontalBox AnimStyleRow  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Optio
+      [25] Button Button_AnimLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.0
+        [26] TextBlock AnimLeftArrow  Text:INVTEXT("<")  Font:(FontObject="/Script/Engine.
+      [27] TextBlock AnimStyleText  Text:INVTEXT("Smooth")  Font:(FontObject="/Script/Engi
+      [28] Button Button_AnimRight  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,A=0.
+        [29] TextBlock AnimRightArrow  Text:INVTEXT(">")  Font:(FontObject="/Script/Engine
+    [30] HorizontalBox RenderResRow  Slot:/Script/UMG.VerticalBoxSlot'/Game/Menus/WB_Optio
+      [31] Button Button_RenderResLeft  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000,
+        [32] TextBlock RenderResLeftArrow  Text:INVTEXT("<")  Font:(FontObject="/Script/En
+      [33] TextBlock RenderResText  Text:INVTEXT("720p")  Font:(FontObject="/Script/Engine
+      [34] Button Button_RenderResRight  BackgroundColor:(R=1.000000,G=1.000000,B=1.000000
+        [35] TextBlock RenderResRightArrow  Text:INVTEXT(">")  Font:(FontObject="/Script/E

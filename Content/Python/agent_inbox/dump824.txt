@@ -1,0 +1,26 @@
+MF desc: Weather layer: darkens surfaces when wet, adds chunky snow on upward faces. Driven by MPC_Weather.
+MF users: ['/Game/Houses/M_Houses_Master', '/Game/Level/waterdeep_map_Mat1', '/Game/Level/Streets/Materials/M_MasterMaskRead', '/Game/Level/Houses/Alley/House_1/M_Master_House', '/Game/Level/Houses/Alley/House_1/M_Barn_Roof', '/Game/Level/Houses/Alley/House_1/M_Wall_Top_01', '/Game/Level/WhisperingBell/Meshes/Alley/BaseRoof_01', '/Game/Level/WhisperingBell/Meshes/Alley/Baseroof_02', '/Game/Walls/M_Walls', '/Game/Level/WhisperingBell/Meshes/Main/Test/M_WB_Master', '/Game/Level/NorthWard/M_Master_House', '/Game/Level/NorthWard/M_Master_Tower', '/Game/Level/WhisperingBell/Materials/Main/M_Master', '/Game/Level/Houses/Alley/House_1/Roof_Window_Mat', '/Game/Level/WhisperingBell/Materials/Main/M_Master_VertexLayers', '/Game/Level/WhisperingBell/Materials/Main/M_Master_DistanceField']
+  MaterialExpressionCollectionParameter_0 @(-800,300) MaterialExpressionCollectionParameter parameter_name=SnowAmount collection=MPC_Weather desc=
+  MaterialExpressionCollectionParameter_1 @(-800,420) MaterialExpressionCollectionParameter parameter_name=Wetness collection=MPC_Weather desc=
+  MaterialExpressionCollectionParameter_2 @(-800,540) MaterialExpressionCollectionParameter parameter_name=SnowColor collection=MPC_Weather desc=
+  MaterialExpressionCollectionParameter_3 @(-800,900) MaterialExpressionCollectionParameter parameter_name=SnowStyle collection=MPC_Weather desc=
+  MaterialExpressionCollectionParameter_32 @(-900,700) MaterialExpressionCollectionParameter parameter_name=SnowPatchOffset collection=MPC_Weather desc=
+  MaterialExpressionCollectionParameter_33 @(-900,900) MaterialExpressionCollectionParameter parameter_name=WaterLevel collection=MPC_Weather desc=
+  MaterialExpressionCollectionParameter_4 @(-800,1010) MaterialExpressionCollectionParameter parameter_name=SnowHardness collection=MPC_Weather desc=
+  MaterialExpressionCollectionParameter_5 @(-800,1120) MaterialExpressionCollectionParameter parameter_name=SnowHeight collection=MPC_Weather desc=
+  MaterialExpressionCustom_0 @(-300,100) MaterialExpressionCustom desc=
+  MaterialExpressionCustom_1 @(-300,700) MaterialExpressionCustom desc=
+  MaterialExpressionFunctionInput_0 @(-260,0) MaterialExpressionFunctionInput input_name=Color desc=
+  MaterialExpressionFunctionInput_1 @(-260,162) MaterialExpressionFunctionInput input_name=SnowReceive desc=
+  MaterialExpressionFunctionInput_2 @(-260,324) MaterialExpressionFunctionInput input_name=CoverageMask desc=
+  MaterialExpressionFunctionOutput_0 @(100,100) MaterialExpressionFunctionOutput output_name=Result desc=
+  MaterialExpressionFunctionOutput_1 @(100,700) MaterialExpressionFunctionOutput output_name=SnowOffset desc=
+  MaterialExpressionPixelNormalWS_0 @(-800,1230) MaterialExpressionPixelNormalWS desc=
+  MaterialExpressionScalarParameter_0 @(-800,1340) MaterialExpressionScalarParameter parameter_name=WeatherIndoorFlag desc=Per-mesh: set Custom Primitive Data index 15 = 1 on a mesh to block snow/wetness (indoors).
+  MaterialExpressionVertexNormalWS_0 @(-800,660) MaterialExpressionVertexNormalWS desc=
+  MaterialExpressionWorldPosition_0 @(-800,780) MaterialExpressionWorldPosition desc=
+/Game/Houses/M_Houses_Master uses MF_WeatherSurface=True
+/Game/Level/Streets/Materials/M_MasterMaskRead uses MF_WeatherSurface=True
+/Game/Level/waterdeep_map_Mat1 uses MF_WeatherSurface=True
+/Game/Level/WhisperingBell/Materials/Main/M_Master_VertexLayers uses MF_WeatherSurface=True
+/Game/Level/WhisperingBell/Meshes/Main/Test/M_WB_Master uses MF_WeatherSurface=True

@@ -1,0 +1,21 @@
+types BreakVector2D: ['Utilities|Struct|BreakVector2dCameraParameter', 'Math|Vector2D|BreakVector2D']
+types ToText(String): ['Utilities|Text|ToText(String)']
+types ToText(Integer): ['Utilities|Text|ToText(Integer)']
+types ToFloat(Integer): ['Math|Conversions|ToFloat(Integer)']
+types ToString(Integer): ['Utilities|String|ToString(Integer)']
+types Float|Clamp: ['Math|Float|Clamp(Float)', 'Math|Float|ClampAngle']
+types SetSoundMixClassOverride: ['Audio|SetSoundMixClassOverride']
+types PushSoundMixModifier: ['Audio|PushSoundMixModifier']
+pins Audio|SetSoundMixClassOverride in=[('execute', 'Exec', ''), ('InSoundMixModifier', 'Sound Mix Object Reference', ''), ('InSoundClass', 'Sound Class Object Reference', ''), ('Volume', 'Float (single-precision)', '1.000000'), ('Pitch', 'Float (single-precision)', '1.000000'), ('FadeInTime', 'Float (single-precision)', '1.000000'), ('bApplyToChildren', 'Boolean', 'true')] out=[('then', 'Exec')]
+pins Audio|PushSoundMixModifier in=[('execute', 'Exec', ''), ('InSoundMixModifier', 'Sound Mix Object Reference', '')] out=[('then', 'Exec')]
+pins Viewport|GetViewportSize in=[] out=[('ReturnValue', 'Vector 2D Structure')]
+created <Object '/Game/Sounds/Classes/SCl_Music.SCl_Music' (0x0000021664DBAB00) Class 'SoundClass'>
+created <Object '/Game/Sounds/Classes/SCl_Effects.SCl_Effects' (0x0000021664DB5A00) Class 'SoundClass'>
+created <Object '/Game/Sounds/Classes/SMix_Settings.SMix_Settings' (0x000002190693F960) Class 'SoundMix'>
+MS_Journeys class before: None
+MS_Journeys class now: <Object '/Game/Sounds/Classes/SCl_Music.SCl_Music' (0x0000021664DBAB00) Class 'SoundClass'>
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\155028_job771.py", line 31, in <module>
+    aus = unreal.get_default_object(unreal.AudioSettings)
+                                    ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'unreal' has no attribute 'AudioSettings'

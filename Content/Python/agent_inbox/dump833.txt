@@ -1,0 +1,48 @@
+GetCharacterMovement: ['Class|Character|GetCharacterMovement']
+IsFlying: ['Class|ABPBolita|GetIsFlying', 'Class|ABPBolita|SetIsFlying', 'Movement|IsFlying', 'Movement|IsFlying(Message)', 'AI|Components|NavMovement|IsFlying']
+SetMovementMode: ['Pawn|Components|CharacterMovement|SetMovementMode']
+ActorEnableCollision: ['Collision|SetActorEnableCollision', 'Collision|GetActorEnableCollision']
+GetActorOfClass: ['Actor|GetActorOfClass']
+BPWeatherManager|SetWeather: ['Class|BPWeatherManager|SetWeather', 'Class|BPWeatherManager|SetWeatherPaused', 'Class|BPWeatherManager|SetWeatherTargets']
+GetPlayerCharacter: ['Game|GetPlayerCharacter']
+H key: ['Input|KeyboardEvents|Home', 'Input|KeyboardEvents|H', 'Input|KeyboardEvents|Hyphen']
+pause dsl:
+(event OnClicked(Button_Resume)
+  (bind _returnvalue (Game|GetPlayerController 0))
+  (Widget|RemoveFromParent)
+  (Game|SetGamePaused false)
+  (|SetbShowMouseCursor false _returnvalue)
+  (Input|SetInputMode_GameOnly _returnvalue false))
+
+(event OnClicked(Button_Options)
+  (Widget|RemoveFromParent)
+  (Utilities|IsValid (Variables|Default|GetSettings)
+    (:"Is Valid"
+      (UserInterface|Viewport|AddToViewport (Variables|Default|SetSettings (UserInterface|CreateWidget "/Game/Menus/WB_Options.WB_Options_C"))))
+    (:"Is Not Valid"
+      (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Options.WB_Options_C"))
+      (bind _output_get (Variables|Default|SetSettings _returnvalue)))))
+
+(event OnClicked(Button_Quit)
+  (Game|QuitGame 0))
+
+(event OnClicked(Button_Host)
+  (bind _returnvalue (Game|GetPlayerController 0))
+  (Widget|RemoveFromParent)
+  (Game|SetGamePaused false)
+  (|SetbShowMouseCursor false _returnvalue)
+  (Input|SetInputMode_GameOnly _returnvalue false)
+  (Online|Session|CreateSession (Widget|GetOwningPlayer)
+    (:OnSuccess
+      (Game|OpenLevel(byName) "PersistentLevel_WP" true "listen"))))
+
+(event OnTextCommitted(ServerIP) (Text CommitMethod)
+  (Variables|Default|SetValueIP Text))
+
+(event OnClicked(Button_Join)
+  (bind _returnvalue (Game|GetPlayerController 0))
+  (Widget|RemoveFromParent)
+  (Game|SetGamePaused false)
+  (|SetbShowMouseCursor false _returnvalue)
+  (Input|SetInputMode_GameOnly _returnvalue false)
+  (Development|ExecuteConsoleCommand (Utilities|String|Append "Open " (Utilities|String|ToString(Text) (Variables|Default|GetValueIP))) (Widget|GetOwningPlayer)))

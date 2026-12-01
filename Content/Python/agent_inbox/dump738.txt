@@ -1,0 +1,6 @@
+BP_WB_Sewer_Entry/ApplySewerView: live 46, ghosts 28, links to ghosts broken 2
+BP_WB_Sewer_Exit/ApplySewerView: live 46, ghosts 0, links to ghosts broken 0
+BP_WB_Sewer_Exit/EventGraph: live 9, ghosts 18, links to ghosts broken 0
+exit cloud vis wired: True
+BP_WB_Sewer_Entry status <BlueprintStatus.BS_UP_TO_DATE: 3>
+BP_WB_Sewer_Exit status <BlueprintStatus.BS_UP_TO_DATE: 3>

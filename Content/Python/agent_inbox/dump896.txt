@@ -1,0 +1,56 @@
+SM_Towers_Towers_122 -> ['/Game/Houses/Meshes/SM_Towers_Towers_122']
+SM_Houses_6633 -> ['/Game/Houses/Meshes/SM_Houses_6633']
+SM_Towers_Towers_119 -> ['/Game/Houses/Meshes/SM_Towers_Towers_119']
+SM_Houses_5998 -> ['/Game/Houses/Meshes/SM_Houses_5998']
+==== SM_Towers_Towers_122
+lods 1  uv channels 6
+materials [(Name("M_Houses_Master"), '/Game/Houses/MI_Houses_Master.MI_Houses_Master')]
+nanite False
+build settings err 'StaticMesh' object has no attribute 'get_source_models'
+vertex instances 474
+UV0 unique 148  x[-0.0227..12.0227] y[-7.0000..1.0000] top [((1.0, 1.0), 96), ((0.0381, 0.3087), 7), ((0.75, 1.0), 6), ((1.5, 1.0), 6), ((2.25, 1.0), 6), ((3.0, 1.0), 6), ((3.75, 1.0), 6), ((4.5, 1.0), 6)]
+UV1 unique 3  x[0.0000..0.0000] y[-1.0000..1.0000] top [((0.0, 1.0), 240), ((0.0, -1.0), 138), ((0.0, 0.0), 96)]
+UV2 unique 2  x[0.0000..1.0000] y[-99999.0000..-99999.0000] top [((0.0, -99999.0), 378), ((1.0, -99999.0), 96)]
+UV3 unique 2  x[0.0000..163840.0000] y[-373.0000..1.0000] top [((0.0, 1.0), 378), ((163840.0, -373.0), 96)]
+UV4 unique 2  x[0.0000..0.0000] y[-11.0000..0.0000] top [((0.0, 0.0), 378), ((0.0, -11.0), 96)]
+UV5 unique 1  x[2.0000..2.0000] y[0.0899..0.0899] top [((2.0, 0.0899), 474)]
+vcol err 'StaticMeshDescription' object has no attribute 'get_vertex_instance_color'
+==== SM_Houses_6633
+lods 1  uv channels 6
+materials [(Name("M_Houses_Master"), '/Game/Houses/MI_Houses_Master.MI_Houses_Master')]
+nanite False
+build settings err 'StaticMesh' object has no attribute 'get_source_models'
+vertex instances 132
+UV0 unique 19  x[0.0000..4.0000] y[-3.0000..1.0000] top [((0.0, 1.0), 31), ((1.0, 1.0), 30), ((2.0, 1.0), 12), ((0.0, 0.0), 10), ((0.0, -3.0), 8), ((1.0, -3.0), 8), ((1.0, 0.0), 6), ((2.0, -3.0), 6)]
+UV1 unique 8  x[0.0000..3.0000] y[-7.0000..1.0000] top [((0.0, 1.0), 42), ((0.0, -4.0), 24), ((0.0, -1.0), 18), ((0.0, 0.0), 18), ((0.0, -3.0), 12), ((3.0, -1.0), 6), ((3.0, 0.0), 6), ((0.0, -7.0), 6)]
+UV2 unique 3  x[0.0000..1.0000] y[-1001.0000..1.0000] top [((0.0, 1.0), 102), ((1.0, 1.0), 24), ((0.0, -1001.0), 6)]
+UV3 unique 3  x[0.0000..262143.0000] y[-262142.0000..1.0000] top [((0.0, 1.0), 120), ((32767.0, 1.0), 6), ((262143.0, -262142.0), 6)]
+UV4 unique 6  x[0.0000..262143.0000] y[-3.0000..1.0000] top [((0.0, 0.0), 72), ((0.0, 1.0), 36), ((0.0, -1.0), 6), ((131072.0, -1.0), 6), ((262080.0, -3.0), 6), ((262143.0, -1.0), 6)]
+UV5 unique 1  x[2.0000..2.0000] y[0.0899..0.0899] top [((2.0, 0.0899), 132)]
+vcol err 'StaticMeshDescription' object has no attribute 'get_vertex_instance_color'
+==== SM_Towers_Towers_119
+lods 1  uv channels 6
+materials [(Name("M_Houses_Master"), '/Game/Houses/MI_Houses_Master.MI_Houses_Master')]
+nanite False
+build settings err 'StaticMesh' object has no attribute 'get_source_models'
+vertex instances 474
+UV0 unique 148  x[-0.0227..12.0227] y[-6.0000..1.0000] top [((1.0, 1.0), 96), ((0.5, 0.0), 9), ((0.75, 1.0), 6), ((1.5, 1.0), 6), ((2.25, 1.0), 6), ((3.0, 1.0), 6), ((3.75, 1.0), 6), ((4.5, 1.0), 6)]
+UV1 unique 3  x[0.0000..0.0000] y[-1.0000..1.0000] top [((0.0, 1.0), 240), ((0.0, -1.0), 138), ((0.0, 0.0), 96)]
+UV2 unique 2  x[0.0000..1.0000] y[-99999.0000..-99999.0000] top [((0.0, -99999.0), 378), ((1.0, -99999.0), 96)]
+UV3 unique 2  x[0.0000..23989.0000] y[1.0000..1.0000] top [((0.0, 1.0), 378), ((23989.0, 1.0), 96)]
+UV4 unique 2  x[0.0000..163840.0000] y[-11.0000..0.0000] top [((0.0, 0.0), 378), ((163840.0, -11.0), 96)]
+UV5 unique 1  x[50.0000..50.0000] y[0.9262..0.9262] top [((50.0, 0.9262), 474)]
+vcol err 'StaticMeshDescription' object has no attribute 'get_vertex_instance_color'
+==== SM_Houses_5998
+lods 1  uv channels 6
+materials [(Name("M_Houses_Master"), '/Game/Houses/MI_Houses_Master.MI_Houses_Master')]
+nanite False
+build settings err 'StaticMesh' object has no attribute 'get_source_models'
+vertex instances 132
+UV0 unique 16  x[0.0000..4.0000] y[-3.0000..1.0000] top [((1.0, 1.0), 38), ((0.0, 1.0), 28), ((4.0, 1.0), 16), ((0.0, 0.0), 12), ((1.0, -2.0), 8), ((4.0, -3.0), 8), ((0.0, -2.0), 4), ((4.0, 0.0), 4)]
+UV1 unique 9  x[0.0000..3.0000] y[-4.0000..1.0000] top [((0.0, 1.0), 48), ((0.0, -4.0), 24), ((0.0, -3.0), 12), ((0.0, -1.0), 12), ((0.0, 0.0), 12), ((2.0, -1.0), 6), ((3.0, -1.0), 6), ((2.0, 0.0), 6)]
+UV2 unique 2  x[0.0000..1.0000] y[1.0000..1.0000] top [((0.0, 1.0), 108), ((1.0, 1.0), 24)]
+UV3 unique 3  x[0.0000..262143.0000] y[-261631.0000..1.0000] top [((0.0, 1.0), 120), ((0.0, -261631.0), 6), ((262143.0, -510.0), 6)]
+UV4 unique 4  x[0.0000..262143.0000] y[-3.0000..1.0000] top [((0.0, 0.0), 72), ((0.0, 1.0), 36), ((0.0, -3.0), 18), ((262143.0, -3.0), 6)]
+UV5 unique 1  x[34.0000..34.0000] y[0.4920..0.4920] top [((34.0, 0.492), 132)]
+vcol err 'StaticMeshDescription' object has no attribute 'get_vertex_instance_color'

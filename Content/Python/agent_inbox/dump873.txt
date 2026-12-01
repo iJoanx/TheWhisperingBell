@@ -1,0 +1,10 @@
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\214557_job873.py", line 7, in <module>
+    g = T.graph("/Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry", "SetSewerLayer")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 60, in graph
+    g = call(BT, "get_graph", {"blueprint": ref(bp_path + "." + bp_path.split("/")[-1]), "graph_name": name})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: get_graph: Cannot find graph SetSewerLayer in Blueprint <Object '/Game/Level/WhisperingBell/Blueprints/BP_WB_Sewer_Entry.BP_WB_Sewer_Entry' (0x000001BC93686C00) Class 'Blueprint'>

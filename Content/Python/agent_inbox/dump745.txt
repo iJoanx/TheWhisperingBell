@@ -1,0 +1,52 @@
+types SaveGame: ["Utilities|Casting|CastToSaveGame", "Utilities|Casting|CastToSaveGameClass", "Utilities|Casting|CastToLocalPlayerSaveGame", "Utilities|Casting|CastToLocalPlayerSaveGameClass", "SaveGame|AsyncSaveGametoSlot", "SaveGame|AsyncLoadGamefromSlot", "SaveGame|SaveGametoSlot", "SaveGame|LoadGamefromSlot", "SaveGame|DoesSaveGameExist", "SaveGame|DeleteGameinSlot", "SaveGame|CreateSaveGameObject", "SaveGame|LocalPlayer|WasSaveRequested", "SaveGame|LocalPlayer|WasLoaded", "SaveGame|LocalPlayer|WasLastSaveSuccessful", "SaveGame|LocalPlayer|SaveGametoSlotforLocalPlayer", "SaveGame|LocalPlayer|ResettoDefault", "SaveGame|LocalPlayer|LoadorCreateSaveGameforLocalPlayer", "SaveGame|LocalPlayer|IsSaveinProgress", "SaveGame|LocalPlayer|GetSaveSlotName", "SaveGame|LocalPlayer|GetSavedDataVersion", "SaveGame|LocalPlayer|GetPlatformUserIndex", "SaveGame|LocalPlayer|GetPlatformUserId", "SaveGame|LocalPlayer|GetLocalPlayerController", "SaveGame|LocalPlayer|GetLatestDataVersion", "SaveGame|LocalPlayer|GetInvalidDataVersion", "SaveGame|LocalPlayer|AsyncSaveGametoSlotforLocalPlayer", "SaveGame|LocalPlayer|AsyncLoadorCreateSaveGameforLocalPlayer"]
+types CastToSG_TWB: []
+types DitherIndex: []
+types GetLength: ["Animation|GetLength", "AI|Navigation|GetLengthfromPosition", "PolylineData|GetLength"]
+types Delay: ["Utilities|Casting|CastToGameplayTask_WaitDelay", "Utilities|Casting|CastToGameplayTask_WaitDelayClass", "Utilities|Casting|CastToAbilityTask_WaitDelay", "Utilities|Casting|CastToAbilityTask_WaitDelayClass", "Utilities|Casting|CastToSourceEffectSimpleDelayPreset", "Utilities|Casting|CastToSourceEffectSimpleDelayPresetClass", "Utilities|Casting|CastToSourceEffectStereoDelayPreset", "Utilities|Casting|CastToSourceEffectStereoDelayPresetClass", "Utilities|Casting|CastToSubmixEffectDelayPreset", "Utilities|Casting|CastToSubmixEffectDelayPresetClass", "Utilities|Casting|CastToSubmixEffectStereoDelayPreset", "Utilities|Casting|CastToSubmixEffectStereoDelayPresetClass", "Utilities|Casting|CastToSubmixEffectTapDelayPreset", "Utilities|Casting|CastToSubmixEffectTapDelayPresetClass", "Delay|StopAnimationsandLatentActions", "Delay|CancelLatentActions", "GameplayTasks|TaskWaitDelay", "Class|AutomatedLevelSequenceCapture|GetDelayBeforeWarmUp", "Class|AutomatedLevelSequenceCapture|SetDelayBeforeWarmUp", "Class|AutomatedLevelSequenceCapture|GetDelayBeforeShotWarmUp", "Class|AutomatedLevelSequenceCapture|SetDelayBeforeShotWarmUp", "Class|AutomatedLevelSequenceCapture|GetDelayEveryFrame", "Class|AutomatedLevelSequenceCapture|SetDelayEveryFrame", "Utilities|Struct|BreakRigVMNodeLayout", "Utilities|Struct|BreakSourceEffectSimpleDelaySettings", "Utilities|Struct|BreakSourceEffectStereoDelaySettings", "Utilities|Struct|BreakSubmixEffectDelaySettings", "Utilities|Struct|BreakSubmixEffectStereoDel
+types SetVisibility: ["Rendering|SetVisibility", "Widget|SetVisibility", "Variables|Behavior|SetVisibility", "Sequencer|Section|SetVisibility", "Class|SkinnedMeshComponent|SetVisibilityBasedAnimTickOption"]
+types WB_MainMenu: ["Utilities|Casting|CastToWB_MainMenu", "Utilities|Casting|CastToWB_MainMenuClass"]
+types Percent: ["Widget|GetOverscrollPercentage", "EventDispatchers|BindEventtoOnAudioPlaybackPercent", "EventDispatchers|AssignOnAudioPlaybackPercent", "EventDispatchers|UnbindEventfromOnAudioPlaybackPercent", "EventDispatchers|UnbindallEventsfromOnAudioPlaybackPercent", "Class|CustomRenderPasses|GetDisableScreenPercentage", "Class|CustomRenderPasses|SetDisableScreenPercentage", "Class|TextLayoutWidget|GetLineHeightPercentage", "Class|TextLayoutWidget|SetLineHeightPercentage", "Progress|SetPercent", "Class|ProgressBar|GetPercent", "Class|ProgressBar|SetPercent", "Utilities|Text|AsPercent", "Synth|Components|Audio|GetCurrentPlaybackProgressPercent", "Quantization|GetBeatProgressPercent", "Class|SceneCaptureComponent2D|GetIgnoreScreenPercentage", "Class|SceneCaptureComponent2D|SetIgnoreScreenPercentage", "Class|FontFace|GetStrikeBrushHeightPercentage", "Class|FontFace|SetStrikeBrushHeightPercentage", "Interchange|Node|StaticMesh|SetCustomNaniteKeepPercentTriangles", "Interchange|Node|StaticMesh|SetCustomNaniteFallbackPercentTriangles", "Interchange|Node|StaticMesh|GetCustomNaniteKeepPercentTriangles", "Interchange|Node|StaticMesh|GetCustomNaniteFallbackPercentTriangles"]
+types Modulo: ["Utilities|Casting|CastToMaterialExpressionModulo", "Utilities|Casting|CastToMaterialExpressionModuloClass"]
+describe err type object 'ToolsetRegistry' has no attribute 'describe_tool'
+TR.acquire_editor_element_handle
+TR.call_method
+TR.cast
+TR.execute_tool
+TR.get_all_toolset_json_schemas
+TR.get_class
+TR.get_default_object
+TR.get_editor_property
+TR.get_fname
+TR.get_full_name
+TR.get_name
+TR.get_outer
+TR.get_outermost
+TR.get_package
+TR.get_path_name
+TR.get_toolset_json_schema
+TR.get_typed_outer
+TR.get_world
+TR.is_available
+TR.is_editor_property_overridden
+TR.is_package_external
+TR.is_toolset_class_registered
+TR.is_toolset_registered
+TR.modify
+TR.register_toolset_class
+TR.rename
+TR.reset_editor_property
+TR.set_editor_properties
+TR.set_editor_property
+TR.static_class
+TR.unregister_toolset_class
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\150958_job745.py", line 21, in <module>
+    nodes = T.call(T.BT, "find_nodes", {"graph": mg})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: find_nodes: Function "find_nodes", input param "title" is required by the function input schema Json, but is missing from the incoming function input params Json.
+Function schema Json -
+{"type":"object","properties":{"graph":{"type":"object","title":"/Script/Engine.EdGraph","description":"Represents a reference to a UObject or UClass.","properties":{"refPath":{"type":"string","description":"The reference stored as a soft path string."}},"required":["refPath"]},"title":{"type":"string"},"node_class":{"default":null,"type":"object","title":"/Script/CoreUObject.Class","description":"Represents a reference to a UObject or UClass.","properties":{"refPath":{"type":"string","description":"The reference stored as a soft path string."}},"required":["refPath"]},"entry_points_only":{"type":"boolean","default":false}},"required":["graph","title"]}
+Function input params Json -
+{"graph":{"refPath":"/Game/Menus/WB_MainMenu.WB_MainMenu:EventGraph"}}

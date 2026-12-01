@@ -1,0 +1,26 @@
+(fn ApplySewerView (InSewer)
+  (bind _outactors (Actor|GetAllActorsOfClassWithTag "/Script/Engine.Actor" "RDL_Sewers"))
+  (for _array_element _outactors
+    (Rendering|SetActorHiddenInGame _array_element (not InSewer)))
+  (bind _outactors_1 (Actor|GetAllActorsOfClassWithTag "/Script/Engine.Actor" "RDL_Sky"))
+  (for _array_element_1 _outactors_1
+    (bind _asbp_day_night_cycle (Utilities|Casting|CastToBP_DayNightCycle _array_element_1)
+      (:then
+        (for _array_element_2 (Actor|GetComponentsByClass _asbp_day_night_cycle "/Script/Engine.SceneComponent")
+          (Rendering|SetVisibility _array_element_2 (not InSewer)))
+        (for _array_element_3 (Actor|GetComponentsByClass _asbp_day_night_cycle "/Script/Engine.VolumetricCloudComponent")
+          (Rendering|SetVisibility _array_element_3)))
+      (:CastFailed
+        (Rendering|SetActorHiddenInGame _array_element_1 InSewer))))
+  (bind _outactors_2 (Actor|GetAllActorsOfClassWithTag "/Script/Engine.Actor" "RDL_Sea"))
+  (for _array_element_2 _outactors_2
+    (Rendering|SetActorHiddenInGame _array_element_2 InSewer)
+    (Collision|SetActorEnableCollision _array_element_2 (not InSewer)))
+  (bind _outactors_3 (Actor|GetAllActorsOfClassWithTag "/Script/Engine.Actor" "RDL_Walls"))
+  (for _array_element_3 _outactors_3
+    (Rendering|SetActorHiddenInGame _array_element_3 InSewer)
+    (Collision|SetActorEnableCollision _array_element_3 (not InSewer)))
+  (bind _returnvalue (Actor|GetActorOfClass "/Game/Weather/BP_WeatherManager.BP_WeatherManager_C"))
+  (Utilities|IsValid _returnvalue
+    (:"Is Valid"
+      (Class|BPWeatherManager|SetWeatherPaused _returnvalue InSewer))))

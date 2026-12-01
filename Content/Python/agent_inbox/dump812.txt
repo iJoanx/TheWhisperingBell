@@ -1,0 +1,71 @@
+weather/fly BPs: ['/Game/Input/Touch/BPI_TouchInterface', '/Game/ThirdPerson/Blueprints/BP_PlayerController', '/Game/Weather/Footprints/BP_FootprintComponent', '/Game/Weather/BP_WeatherManager']
+widgets: ['/Game/Menus/WB_Loading', '/Game/Input/Touch/UI_Thumbstick', '/Game/Input/Touch/UI_TouchSimple', '/Game/Menus/DayButton', '/Game/Menus/WB_Pause', '/Game/Menus/WB_Options', '/Game/Menus/WB_MainMenu', '/Game/Menus/WB_MenuSettings', '/Game/Menus/WB_SetTime', '/Game/Menus/WB_DropDown']
+MPCs: ['/Game/NightSky/MPC_Date', '/Game/Weather/MPC_Weather', '/Game/Water/MPC_Water']
+  MPC_Date scalars=['Time', 'HalfIndex', 'HalfFlag', 'Elevation']
+  MPC_Weather scalars=['SnowAmount', 'Wetness', 'WindStrength', 'RainAmount', 'LightningFlash', 'WindTime', 'SnowStyle', 'SnowHardness', 'SnowHeight', 'Overcast', 'OvercastFade', 'WaterLevel']
+  MPC_Water scalars=['SeaUnderwater', 'SewageUnderwater', 'UnderwaterDepth']
+input actions: ['IA_Aim', 'IA_Jump', 'IA_Look', 'IA_Move', 'IA_Crouch', 'IA_Fly', 'IA_Interact', 'IA_Pause', 'IA_Roll', 'IA_Run', 'IA_SwitchCam', 'IA_ToggleRes', 'IA_MouseLook', 'IA_Jump', 'IA_Look', 'IA_Move', 'IA_Hope_TeleportResolve', 'IA_Aim', 'IA_Crouch', 'IA_Fly', 'IA_Hope_TeleportResolve', 'IA_Interact', 'IA_Pause', 'IA_Roll', 'IA_Run', 'IA_SwitchCam', 'IA_ToggleRes']
+== /Game/ThirdPerson/Blueprints/BP_Master_PC graphs=['UserConstructionScript', 'Move', 'Aim', 'Start Running', 'Stop Running', 'Interact', 'ServerApplyTime', 'EventGraph', 'SetTimeSignature']
+   vars=['OwnerNoSee', 'IsRunning', 'PauseReference', 'Paused', 'Weight', 'ResolutionIndex', 'TimeReference', 'Roll', 'Montage to Play', 'MouseSensitivity', 'Hit Actor', 'SetTimeSignature']
+   [Move] ...(fn Move (X Axis Y Axis)
+  (Pawn|Input|AddMovementInput (Math|Vector|GetRightVector (Pawn|GetControlRotation) 0.0 (Pawn|GetControlRotation)) X Axis)
+  (if (AI|Components|NavMovement|IsFlying (Variables|Character|GetCharacterMovement))
+    (Pawn|Input|AddMovementInput (Transformation|GetForwardVector (Variables|Camera|GetFirstPersonCamera)) Y Axis)
+    (else
+      (Pawn|Input|AddMovementInput (Math|Vector|GetForwardVector 0.0 0.0 (Pawn|GetControlRotation)) Y Axis))))
+...
+   EventGraph: (event EnhancedInputActionIA_SwitchCam (ActionValue ElapsedSeconds TriggeredSeconds InputAction)
+   EventGraph: (event EnhancedInputActionIA_Look (ActionValue_X ActionValue_Y ElapsedSeconds TriggeredSeconds InputAction))
+   EventGraph: (event EnhancedInputActionIA_MouseLook (ActionValue_X ActionValue_Y ElapsedSeconds TriggeredSeconds InputAction))
+   EventGraph: (event EnhancedInputActionIA_Jump (ActionValue ElapsedSeconds TriggeredSeconds InputAction))
+   EventGraph: (event EnhancedInputActionIA_Move (ActionValue_X ActionValue_Y ElapsedSeconds TriggeredSeconds InputAction))
+   EventGraph: (event EnhancedInputActionIA_Run (ActionValue ElapsedSeconds TriggeredSeconds InputAction)
+   EventGraph: (event EnhancedInputActionIA_Roll (ActionValue ElapsedSeconds TriggeredSeconds InputAction))
+   EventGraph: (event EnhancedInputActionIA_Crouch (ActionValue ElapsedSeconds TriggeredSeconds InputAction))
+   EventGraph: (event EnhancedInputActionIA_ToggleRes (ActionValue ElapsedSeconds TriggeredSeconds InputAction)
+   EventGraph: (event EnhancedInputActionIA_Interact (ActionValue ElapsedSeconds TriggeredSeconds InputAction))
+   EventGraph: (event EnhancedInputActionIA_Pause (ActionValue ElapsedSeconds TriggeredSeconds InputAction)
+== /Game/ThirdPerson/Blueprints/CBP_PC_Hope graphs=['UserConstructionScript', 'Get Teleport Trace', 'Get Display Destination', 'Set Display Rotation', 'DoTeleport', 'Teleport Player', 'GetTeleportTraceCapsule', 'EventGraph']
+   vars=['Cast2', 'Cast1', 'CanCast', 'TeleportDisplay', 'TeleportRange', 'Teleport Trace', 'Petals', 'Teleport Start Location', 'Teleport  Direction', 'Teleport Start Time', 'Teleport Curve', 'Teleport Duration', 'Teleport Destination', 'Lerp Alpha', 'Elapsed Time', 'Location', 'Field Of View', 'tail_01', 'Capsule Radius', 'Capsule Half Height', 'Trace Radius', 'UseCapsuleTeleportTrace']
+   [Teleport Player] ...(fn TeleportPlayer (Elapsed Time)
+  (Pawn|Components|CharacterMovement|SetMovementMode (Variables|Movement|GetTWBCharacterMovementComponent) "MOVE_Flying")
+  (bind _output_get (Variables|Default|SetElapsedTime Elapsed Time))
+  (Variables|Default|SetLerpAlpha (Math|Float|Clamp(Float) _output_get))
+  (Variables|Default|SetLocation (Math|Vector|Lerp(Vector) (Variables|Default|GetTeleportStartLocation) (Variables|Default|GetTeleportDestination) (Variables|Default|GetLerpAlpha)))
+  (Transformation|SetActorLocation (Variables|Default|GetLocation) false true))
+...
+   EventGraph: (event Custom|S_TeleportCompleted
+   EventGraph: (event EnhancedInputActionIA_Aim (ActionValue ElapsedSeconds TriggeredSeconds InputAction)
+   [EventGraph] ...(Variables|Character|GetCapsuleComponent))))
+
+(event Custom|MC_PlayMontage
+  (if (not (Pawn|IsLocallyControlled))
+    (Animation|Montage|PlayMontage (Variables|Character|GetMesh) "/Game/Characters/Hope/Animations/Teleport/AM_TP_Dash.AM_TP_Dash")
+    (Animation|Montage|PlayMontage (Variables|Default|GetMeshOwnerSee) "/Game/Characters/Hope/Animations/Teleport/AM_TP_Dash.AM_TP_Dash")))
+
+(event Custom|S_TeleportCompleted
+  (bind _twbcharactermovementcomponent (Variables|Movement|GetTWBCharacterMovementComponent))
+  (Pawn|Components|CharacterMovement|SetMovementMode _twbcharactermovementcomponent "MOVE_Flying")
+  (|MC_PlayMontage)
+  (Utilities|FlowControl|Delay (Math|Curves|GetTimeRange (Variables|Default|GetTeleportCurve)))
+  (Pawn|Components|CharacterMovement|SetMovementMode _twbcharactermovementcomponent "MOVE_Walking"))
+
+(event EnhancedInputActionIA_Aim (ActionValue ElapsedSeconds TriggeredSeconds InputAction)
+  (bind _teleportdisplay (Variables|Teleport|GetTeleportDisplay))
+  (bind _cancast (Variables|Cast|GetCanCast)))
+
+(event 1 (Key))
+
+(event Custom|S_Swap_Gol'Kosh
+  (bind _returnvalue (Game|SpawnActorCBPPCGolKosh "/Game/ThirdPerson/Blueprints/CBP_PC_GolKosh.CBP_PC_GolKosh_C" (Transformation|GetActorTransform) "AlwaysSpawn" "MultiplyWithRoot" 0 0))
+  (Pawn|Possess (Pawn|GetController) _returnvalue)
+  (Actor|DestroyActor))
+
+(event 2 (Key))
+
+(event Custom|S_Swap_Fishgut
+  (bind _returnvalue (Game|SpawnActorCBPPCFishgut "/Game/ThirdPerson/Blueprints/CBP_PC_Fishgut.CBP_PC_Fishg...
+== /Game/ThirdPerson/Blueprints/BP_PlayerController graphs=['UserConstructionScript', 'Should Use Touch Controls', 'EventGraph']
+   vars=['Touch Controls Widget Class', 'Force Touch Controls']
+== /Game/Weather/BP_WeatherManager graphs=['UserConstructionScript', 'SetWeather', 'UpdateAmounts', 'FollowCamera', 'UpdateLightning', 'ApplyWeather', 'FindFog', 'FindSun', 'FindSkyLight', 'FindAtmos', 'ApplySun', 'ApplySkyLight', 'ApplyAtmos', 'FindDayNight', 'UpdateSeason', 'AutoPickWeather', 'ApplyDayNight', 'SetWeatherPaused', 'ServerLightningTimer', 'CheckNewStrike', 'FadeFlash', 'InitWaterLevel', 'ReadNetState', 'EaseTowardTargets', 'ServerSimulate', 'PushSnowPatch', 'UpdateParticles', 'UpdateMaterialParams', 'UpdateLighting', 'UpdateFog', 'SetWeatherTargets', 'EventGraph']
+   vars=['StartWeather', 'TransitionSeconds', 'SnowBuildRate', 'SnowMeltRate', 'MaxRainRate', 'MaxSnowRate', 'MaxWindSpeed', 'WindYaw', 'FogBoost', 'bAutoCycle', 'AutoCycleSeconds', 'CurrentWeather', 'TargetRain', 'TargetSnow', 'TargetWind', 'RainAmt', 'SnowFall', 'Wind', 'Wetness', 'SnowCover', 'Gust', 'GustTarget', 'GustTimer', 'Flash', 'LightningTimer', 'BaseFogDensity', 'AutoCycleTimer', 'bLightning', 'Fog', 'StartSnowCover', 'bDebugKeys', 'Sun', 'SkyLightC', 'Atmos', 'SunBase', 'SkyBase', 'RayBase', 'MieBase', 'Overcast', 'SunDim', 'bUseSeasons', 'SeasonOverride', 'Winter', 'DayNight', 'OvercastSunAngle', 'ShadowsOffAt', 'OvercastSamplesPerPixel', 'OvercastFade', 'OvercastSkyLightBoost', 'SnowPatchOffset', 'WaterLevel', 'bPaused', 'NetTargets', 'NetState', 'LightningCount', 'LastLightningSeen', 'bNetInit']

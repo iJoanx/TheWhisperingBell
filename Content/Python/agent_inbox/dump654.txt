@@ -1,0 +1,10 @@
+verts 742 tris 1480
+get_is_closed_mesh = True
+get_num_open_border_edges = 0
+get_num_open_border_loops = (0, False)
+get_is_dense_mesh = True
+get_num_connected_components = 1
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\152422_job654.py", line 21, in <module>
+    for t in tri_ids.list if hasattr(tri_ids, "list") else tri_ids:
+TypeError: 'DynamicMesh' object is not iterable

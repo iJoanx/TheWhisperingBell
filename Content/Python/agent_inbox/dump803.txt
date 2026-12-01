@@ -1,0 +1,6 @@
+candidates: ['/Game/Walls/BP_WallSpline', '/Game/Walls/BP_DoorPair']
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\180907_job803.py", line 13, in <module>
+    L.append("==== %s parent=%s" % (p, bp.get_editor_property("parent_class").get_name() if bp else None))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' on 'Blueprint'

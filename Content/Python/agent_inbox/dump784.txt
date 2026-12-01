@@ -1,0 +1,12 @@
+K2Node_Event_1 [AddEvent|UserInterface|EventConstruct] in=[] out=[]
+K2Node_InputKey_0 [Input|KeyboardEvents|AnyKey] in=[] out=['Pressed->K2Node_MacroInstance_0.0']
+K2Node_MacroInstance_0 [Utilities|FlowControl|DoOnce] in=['execute<-K2Node_InputKey_0'] out=['Completed->K2Node_CallFunction_0.0']
+K2Node_CallFunction_0 [UserInterface|Animation|PlayAnimation] in=['execute<-K2Node_MacroInstance_0', 'InAnimation<-K2Node_VariableGet_0', 'StartAtTime=0.000000', 'NumLoopsToPlay=1', 'PlayMode=Forward', 'PlaybackSpeed=1.000000', 'bRestoreState=false'] out=['then->K2Node_VariableSet_1.0']
+K2Node_VariableSet_1 [|SetBlinkEnd] in=['execute<-K2Node_CallFunction_0', 'BlinkEnd=true'] out=['then->K2Node_CallFunction_11.0']
+K2Node_VariableGet_0 [|GetAppear] in=[] out=['Appear->K2Node_CallFunction_0.2']
+K2Node_CallFunction_11 [|RevealMenu] in=['execute<-K2Node_VariableSet_1'] out=[]
+ERR2 Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\170909_job784.py", line 43, in <module>
+    for a in wbp.get_editor_property("animations"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: WidgetBlueprint: Property 'Animations' for attribute 'animations' on 'WidgetBlueprint' is protected and cannot be read

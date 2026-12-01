@@ -1,0 +1,4 @@
+WindowPairing = 1.0
+HideWindows = 1.0
+RoofUVScale = 0.800000011920929
+done

@@ -1,0 +1,10 @@
+switch HideWindows default = True
+switch WindowPairing default = True
+switch EdgeInset default = True
+switch DebugViews default = False
+master switches turned on: []
+MI WindowPairing before = True
+MI WindowPairing now = True
+MI HideWindows before = True
+MI HideWindows now = True
+done

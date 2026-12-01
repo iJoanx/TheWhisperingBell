@@ -1,0 +1,7 @@
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\172704_job793.py", line 267, in <module>
+    br.image_size = unreal.Vector2D(572.0, 272.0)
+    ^^^^^^^^^^^^^
+TypeError: SlateBrush: Failed to convert type 'Vector2D' to property 'ImageSize' (StructProperty) for attribute 'image_size' on 'SlateBrush'
+  TypeError: NativizeProperty: Cannot nativize 'Vector2D' as 'ImageSize' (StructProperty)
+    TypeError: NativizeStructInstance: Cannot nativize 'Vector2D' as 'DeprecateSlateVector2D'

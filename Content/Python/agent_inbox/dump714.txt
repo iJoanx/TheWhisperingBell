@@ -1,0 +1,8 @@
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\142949_job714.py", line 10, in <module>
+    dls = [x.get_name() for x in (d.get_editor_property("data_layer_assets") or []) if x]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\142949_job714.py", line 10, in <listcomp>
+    dls = [x.get_name() for x in (d.get_editor_property("data_layer_assets") or []) if x]
+           ^^^^^^^^^^
+AttributeError: 'SoftObjectPath' object has no attribute 'get_name'

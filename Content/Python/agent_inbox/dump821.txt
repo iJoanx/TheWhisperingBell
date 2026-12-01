@@ -1,0 +1,5 @@
+BP_WB_Sewer_Entry heads ['K2Node_CallFunction_16']
+   reconnected to K2Node_CallFunction_16
+BP_WB_Sewer_Entry status <BlueprintStatus.BS_UP_TO_DATE: 3>
+BP_WB_Sewer_Exit: entry -> ShowSewerLoading -> 1 old targets
+BP_WB_Sewer_Exit status <BlueprintStatus.BS_UP_TO_DATE: 3>

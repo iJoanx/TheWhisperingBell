@@ -1,0 +1,2 @@
+towers 142: {'needs change (nearest)': 86, 'already right (nearest)': 25, 'needs change (under)': 10, 'already right (under)': 19, 'no house near': 2}
+140: [-1, 0, 0.025] -> [1, 0, 0.0891] ; UV0-4 unchanged in render data: False ; infinities: 570 ; render UV5 now [1, 0, 0.0889] ; full precision True (not saved)

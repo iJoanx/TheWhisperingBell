@@ -1,0 +1,15 @@
+meshes: 142 towers, 10666 houses
+result: {'no house below': 86, 'differs from its house': 56}
+  SM_Towers_Towers_07  tower ward/set/rand=(-1, 2, 0.2263)  house None=None
+  SM_Towers_Towers_13  tower ward/set/rand=(0, 1, 0.5776)  house SM_Houses_Irregular_83=(0, 3, 0.8648)
+  SM_Towers_Towers_06  tower ward/set/rand=(-1, 0, 0.9158)  house None=None
+  SM_Towers_Towers_26  tower ward/set/rand=(0, 1, 0.3014)  house SM_Houses_Irregular_101=(0, 1, 0.5007)
+  SM_Towers_Towers_08  tower ward/set/rand=(-1, 0, 0.6264)  house None=None
+  SM_Towers_Towers_38  tower ward/set/rand=(-1, 1, 0.1551)  house None=None
+  SM_Towers_Towers_77  tower ward/set/rand=(-1, 0, 0.6661)  house None=None
+  SM_Towers_Towers_59  tower ward/set/rand=(-1, 3, 0.3212)  house None=None
+  SM_Towers_Towers_64  tower ward/set/rand=(0, 0, 0.2168)  house SM_Houses_1030=(0, 1, 0.2634)
+  SM_Towers_Towers_51  tower ward/set/rand=(-1, 2, 0.22)  house None=None
+  SM_Towers_Towers_63  tower ward/set/rand=(-1, 1, 0.2409)  house None=None
+  SM_Towers_Towers_62  tower ward/set/rand=(-1, 3, 0.2122)  house None=None
+(read only; plan saved to tower_plan625.json)

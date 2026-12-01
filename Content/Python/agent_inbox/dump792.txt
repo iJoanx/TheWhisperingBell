@@ -1,0 +1,8 @@
+types |Sin: ['Math|Trig|Sin(Radians)', 'Math|Trig|Sin(Degrees)', 'Class|BPMasterPC|SInteract', 'Class|BPPCMasterDepecrated|SInteract']
+types WorldPartitionSubsystem: ['WorldSubsystems|GetWorldPartitionSubsystem']
+types StreamingCompleted: ['Streaming|IsStreamingCompleted', 'Streaming|IsStreamingCompleted', 'Streaming|IsAllStreamingCompleted']
+types Truncate: ['Math|Float|Truncate(Vector2D)', 'Math|Float|Truncate(Vector)', 'Math|Float|TruncatetoInteger64', 'Math|Float|Truncate']
+types Floor: ['Utilities|Struct|BreakFindFloorResult', 'Utilities|Struct|BreakFloor', 'Utilities|Struct|BreakFloor', 'Utilities|Struct|BreakFloorConstraintToeDefinition', 'Utilities|Struct|BreakFloorConstraintToesDefinition', 'Utilities|Struct|BreakFloorConstraintFootDefinition', 'Utilities|Struct|BreakFloorConstraintChainSettings', 'Utilities|Struct|BreakFloorGoalOpSettings', 'Utilities|Struct|MakeFindFloorResult', 'Utilities|Struct|MakeFloor', 'Utilities|Struct|MakeFloor', 'Utilities|Struct|MakeFloorConstraintToeDefinition']
+pins Streaming|IsAllStreamingCompleted in=[('execute', 'Exec', ''), ('self', 'World Partition Subsystem Object Reference', '')] out=[('then', 'Exec'), ('ReturnValue', 'Boolean')]
+pins Streaming|IsStreamingCompleted in=[('self', 'World Partition Streaming Source Component Object Reference', '')] out=[('ReturnValue', 'Boolean')]
+pins Progress|SetPercent in=[('execute', 'Exec', ''), ('self', 'Progress Bar Object Reference', ''), ('InPercent', 'Float (single-precision)', '0.0')] out=[('then', 'Exec')]

@@ -1,0 +1,16 @@
+types ['Input|SetInputModeUIOnly', 'Input|SetInputModeGameOnly', 'Input|SetInputModeGameAndUI', 'Input|SetInputMode']
+first try failed: write_graph_dsl: AssertionError: The node could not be created / |SetbShowMouseCursor does not exist
+  in: (|SetbShowMouseCursor false pc)
+  in: (event EventBeginPlay)
+cursor types ['Class|PlayerController|GetShowMouseCursor', 'Class|PlayerController|SetShowMouseCursor']
+status <BlueprintStatus.BS_UP_TO_DATE: 3>
+(event EventBeginPlay
+  (bind _returnvalue (Game|GetPlayerController 0))
+  (Input|SetInputMode_GameOnly _returnvalue false)
+  (|SetbShowMouseCursor false _returnvalue)
+  (bind _returnvalue_1 (UserInterface|CreateWidget "/Game/Menus/WB_Loading.WB_Loading_C"))
+  (UserInterface|Viewport|AddToViewport _returnvalue_1 100)
+  (Utilities|FlowControl|Delay 0.5)
+  (bind _returnvalue_2 (UserInterface|CreateWidget "/Game/Menus/WB_Options.WB_Options_C"))
+  (Class|WBOptions|LoadDither _returnvalue_2)
+  (Class|WBOptions|ApplyAll _returnvalue_2))

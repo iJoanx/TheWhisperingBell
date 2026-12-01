@@ -1,0 +1,5 @@
+selected BP_WallSpline9
+doors 22
+frame 8 tower 5 path SM_Tower_Square_3 yaw 59.7 dir (-0.51, -0.86) slope -0.047: walk band (dist: lo, hi, mid) [(150.0, None), (400.0, None), (800.0, None)]
+frame 9 tower 5 path SM_Tower_Square_3 yaw 59.7 dir (0.341, 0.94) slope 0.053: walk band (dist: lo, hi, mid) [(150.0, (-230.0, 230.0, 0.0)), (400.0, (-230.0, 225.0, -2.5)), (800.0, (-230.0, 230.0, 0.0))]
+frame 10 tower 6 path SM_Tower_Square_3 yaw 127.8 dir (-0.341, -0.94) slope -0.053: walk band (dist: lo, hi, mid) [(150.0, None), (400.0, (-225.0, 225.0, 0.0)), (800.0, (-225.0, 230.0, 2.5))]

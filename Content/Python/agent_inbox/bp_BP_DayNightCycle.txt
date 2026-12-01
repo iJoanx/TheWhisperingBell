@@ -1,0 +1,1564 @@
+# /Game/NightSky/BP_DayNightCycle
+
+## GRAPH Date
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Date'
+
+## GRAPH EventGraph
+- K2Node_Event_0 [K2Node_Event] 'Event OnActivate'
+- K2Node_CallFunction_8 [K2Node_CallFunction] 'EnableInput'
+    in  execute -> K2Node_Event_1.then
+    in  PlayerController -> K2Node_CallFunction_9.ReturnValue
+    out then -> K2Node_CallFunction_10.execute
+- K2Node_CallFunction_10 [K2Node_CallFunction] 'SetPlayRate'
+    in  execute -> K2Node_CallFunction_8.then
+    in  self -> K2Node_VariableGet_9.DayNightCycleTimeline
+    in  NewRate = 0.0 -> K2Node_PromotableOperator_4.ReturnValue
+    out then -> K2Node_CallFunction_7.execute
+- K2Node_CallFunction_7 [K2Node_CallFunction] 'UpdateDayOfYear'
+    in  execute -> K2Node_CallFunction_10.then
+    out then -> K2Node_CallFunction_13.execute
+- K2Node_CallFunction_13 [K2Node_CallFunction] 'MoonIndex'
+    in  execute -> K2Node_CallFunction_7.then
+    out then -> K2Node_CallFunction_11.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'UpdateSun'
+    in  execute -> K2Node_SwitchEnum_0.Movable
+    out then -> K2Node_CallFunction_2.execute
+- K2Node_Event_1 [K2Node_Event] 'Event BeginPlay'
+    out then -> K2Node_CallFunction_8.execute
+- K2Node_Timeline_0 [K2Node_Timeline] 'DayNightCycleTimeline'
+    in  Play -> K2Node_CallFunction_12.then
+    in  SetNewTime -> K2Node_VariableSet_4.then
+    in  NewTime = 0.0 -> K2Node_VariableGet_0.SolarTime
+    out Update -> K2Node_VariableSet_26.execute
+    out Time -> K2Node_VariableSet_26.SolarTime
+    out DayEnded -> K2Node_CallFunction_15.execute
+    out StarsTime -> K2Node_Knot_0.InputPin
+- K2Node_SwitchEnum_0 [K2Node_SwitchEnum] 'Switch on EComponentMobility'
+    in  execute -> K2Node_VariableSet_26.then
+    in  Selection = Static -> K2Node_VariableGet_16.Mobility
+    out Movable -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'Set Relative Location And Rotation'
+    in  execute -> K2Node_CallFunction_0.then
+    in  self -> K2Node_VariableGet_11.Cone
+    in  NewLocation = 0, 0, 0
+    in  NewRotation_Yaw = 0.0 -> K2Node_Knot_1.OutputPin
+    out then -> K2Node_CallMaterialParameterCollectionFunction_2.execute
+- K2Node_CallFunction_32 [K2Node_CallFunction] 'UpdateDayNight'
+    in  execute -> K2Node_CallMaterialParameterCollectionFunction_3.then
+    out then -> K2Node_VariableSet_0.execute
+- K2Node_VariableSet_26 [K2Node_VariableSet] 'Set SolarTime'
+    in  execute -> K2Node_Timeline_0.Update
+    in  SolarTime = 0.0 -> K2Node_Timeline_0.Time
+    out then -> K2Node_SwitchEnum_0.execute
+- K2Node_CallMaterialParameterCollectionFunction_2 [K2Node_CallMaterialParameterCollectionFunction] 'SetScalarParameterValue'
+    in  execute -> K2Node_CallFunction_2.then
+    in  Collection = /Game/NightSky/MPC_Date.MPC_Date
+    in  ParameterName = HalfIndex
+    in  ParameterValue = 0.0 -> K2Node_CallFunction_24.ReturnValue
+    out then -> K2Node_CallMaterialParameterCollectionFunction_1.execute
+- K2Node_CallMaterialParameterCollectionFunction_1 [K2Node_CallMaterialParameterCollectionFunction] 'SetScalarParameterValue'
+    in  execute -> K2Node_CallMaterialParameterCollectionFunction_2.then
+    in  Collection = /Game/NightSky/MPC_Date.MPC_Date
+    in  ParameterName = HalfFlag
+    in  ParameterValue = 0.0 -> K2Node_CallFunction_4.ReturnValue
+    out then -> K2Node_CallMaterialParameterCollectionFunction_3.execute
+- K2Node_CallMaterialParameterCollectionFunction_3 [K2Node_CallMaterialParameterCollectionFunction] 'SetScalarParameterValue'
+    in  execute -> K2Node_CallMaterialParameterCollectionFunction_1.then
+    in  Collection = /Game/NightSky/MPC_Date.MPC_Date
+    in  ParameterName = Time
+    in  ParameterValue = 0.0 -> K2Node_VariableGet_18.SolarTime
+    out then -> K2Node_CallFunction_32.execute
+- K2Node_CallMaterialParameterCollectionFunction_0 [K2Node_CallMaterialParameterCollectionFunction] 'SetScalarParameterValue'
+    in  execute -> K2Node_VariableSet_0.then
+    in  Collection = /Game/NightSky/MPC_Date.MPC_Date
+    in  ParameterName = Elevation
+    in  ParameterValue = 0.0 -> K2Node_VariableGet_2.ElevationAlpha
+- K2Node_Composite_0 [K2Node_Composite] 'ElevationCalculation'
+    out ReturnValue -> K2Node_VariableSet_0.ElevationAlpha
+- K2Node_VariableSet_0 [K2Node_VariableSet] 'Set ElevationAlpha'
+    in  execute -> K2Node_CallFunction_32.then
+    in  ElevationAlpha = 0.0 -> K2Node_Composite_0.ReturnValue
+    out then -> K2Node_CallMaterialParameterCollectionFunction_0.execute
+- K2Node_VariableGet_9 [K2Node_VariableGet] 'Get DayNightCycleTimeline'
+    out DayNightCycleTimeline -> K2Node_CallFunction_10.self
+- K2Node_CallFunction_15 [K2Node_CallFunction] 'UpdateDate'
+    in  execute -> K2Node_Timeline_0.DayEnded
+- K2Node_CallFunction_9 [K2Node_CallFunction] 'GetPlayerController'
+    out ReturnValue -> K2Node_CallFunction_8.PlayerController
+- K2Node_VariableGet_6 [K2Node_VariableGet] 'Get DirectionalLight'
+    out DirectionalLight -> K2Node_VariableGet_16.self
+- K2Node_VariableGet_16 [K2Node_VariableGet] 'Get Mobility'
+    in  self -> K2Node_VariableGet_6.DirectionalLight
+    out Mobility = Static -> K2Node_SwitchEnum_0.Selection
+- K2Node_VariableGet_11 [K2Node_VariableGet] 'Get Cone'
+    out Cone -> K2Node_CallFunction_2.self
+- K2Node_VariableGet_5 [K2Node_VariableGet] 'Get TotalDayTime'
+    out TotalDayTime = 0.0 -> K2Node_PromotableOperator_10.A
+- K2Node_PromotableOperator_10 [K2Node_PromotableOperator] 'float * float'
+    in  A -> K2Node_VariableGet_5.TotalDayTime
+    in  B = 60.000000
+    out ReturnValue -> K2Node_PromotableOperator_3.B
+- K2Node_PromotableOperator_3 [K2Node_PromotableOperator] 'float / float'
+    in  A = 1.000000
+    in  B -> K2Node_PromotableOperator_10.ReturnValue
+    out ReturnValue -> K2Node_PromotableOperator_4.A
+- K2Node_PromotableOperator_4 [K2Node_PromotableOperator] 'float * float'
+    in  A -> K2Node_PromotableOperator_3.ReturnValue
+    in  B = 24.000000
+    out ReturnValue -> K2Node_CallFunction_10.NewRate
+- K2Node_VariableGet_2 [K2Node_VariableGet] 'Get ElevationAlpha'
+    out ElevationAlpha = 0.0 -> K2Node_CallMaterialParameterCollectionFunction_0.ParameterValue
+- K2Node_CallFunction_11 [K2Node_CallFunction] 'Set Timer by Function Name'
+    in  execute -> K2Node_CallFunction_13.then
+    in  FunctionName = ResyncTime
+    in  Time = 30.0
+    in  bLooping = true
+    in  InitialStartDelay = 0.000000
+    in  InitialStartDelayVariance = 0.000000
+    out then -> K2Node_CallFunction_12.execute
+- K2Node_CallFunction_12 [K2Node_CallFunction] 'ResyncTime'
+    in  execute -> K2Node_CallFunction_11.then
+    out then -> K2Node_Timeline_0.Play
+- K2Node_CallFunction_24 [K2Node_CallFunction] 'To Float (Integer)'
+    in  InInt = 0 -> K2Node_VariableGet_33.HalfIndex
+    out ReturnValue = 0.0 -> K2Node_CallMaterialParameterCollectionFunction_2.ParameterValue
+- K2Node_CallFunction_4 [K2Node_CallFunction] 'To Float (Integer)'
+    in  InInt = 0 -> K2Node_VariableGet_34.HalfFlag
+    out ReturnValue = 0.0 -> K2Node_CallMaterialParameterCollectionFunction_1.ParameterValue
+- K2Node_VariableGet_18 [K2Node_VariableGet] 'Get SolarTime'
+    out SolarTime = 0.0 -> K2Node_CallMaterialParameterCollectionFunction_3.ParameterValue
+- K2Node_Knot_0 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Timeline_0.StarsTime
+    out OutputPin -> K2Node_Knot_1.InputPin
+- K2Node_Knot_1 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_0.OutputPin
+    out OutputPin -> K2Node_CallFunction_2.NewRotation_Yaw
+- K2Node_VariableGet_33 [K2Node_VariableGet] 'Get HalfIndex'
+    out HalfIndex = 0 -> K2Node_CallFunction_24.InInt
+- K2Node_VariableGet_34 [K2Node_VariableGet] 'Get HalfFlag'
+    out HalfFlag = 0 -> K2Node_CallFunction_4.InInt
+- K2Node_Event_2 [K2Node_Event] 'Event GetTime'
+    out then -> K2Node_VariableSet_3.execute
+    out Hour = 0.0 -> K2Node_VariableSet_4.SolarTime
+    out Day = 0 -> K2Node_CallFunction_14.DaysOfYear
+    out Year = 0 -> K2Node_VariableSet_3.Year
+- K2Node_CallFunction_14 [K2Node_CallFunction] 'SetDate'
+    in  execute -> K2Node_VariableSet_3.then
+    in  DaysOfYear = 0 -> K2Node_Event_2.Day
+    out then -> K2Node_CallFunction_5.execute
+- K2Node_CallFunction_5 [K2Node_CallFunction] 'MoonIndex'
+    in  execute -> K2Node_CallFunction_14.then
+    out then -> K2Node_VariableSet_4.execute
+- K2Node_VariableSet_3 [K2Node_VariableSet] 'Set Year'
+    in  execute -> K2Node_Event_2.then
+    in  Year = 0 -> K2Node_Event_2.Year
+    out then -> K2Node_CallFunction_14.execute
+- K2Node_VariableSet_4 [K2Node_VariableSet] 'Set SolarTime'
+    in  execute -> K2Node_CallFunction_5.then
+    in  SolarTime = 0.0 -> K2Node_Event_2.Hour
+    out then -> K2Node_Timeline_0.SetNewTime
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get SolarTime'
+    out SolarTime = 0.0 -> K2Node_Timeline_0.NewTime
+- K2Node_VariableSet_5 [K2Node_VariableSet] 'Set Month'
+    in  Month = 0 -> K2Node_CallFunction_6.ReturnValue_Month
+    out then -> K2Node_VariableSet_2.execute
+- K2Node_CallFunction_6 [K2Node_CallFunction] 'Now'
+    out ReturnValue_Month = 0 -> K2Node_VariableSet_5.Month
+    out ReturnValue_Day = 0 -> K2Node_VariableSet_2.Day
+    out ReturnValue_Hour = 0 -> K2Node_CallFunction_22.InInt
+    out ReturnValue_Minute = 0 -> K2Node_CallFunction_23.InInt
+- K2Node_VariableSet_2 [K2Node_VariableSet] 'Set Day'
+    in  execute -> K2Node_VariableSet_5.then
+    in  Day = 0 -> K2Node_CallFunction_6.ReturnValue_Day
+    out then -> K2Node_VariableSet_1.execute
+- K2Node_VariableSet_1 [K2Node_VariableSet] 'Set SolarTime'
+    in  execute -> K2Node_VariableSet_2.then
+    in  SolarTime = 0.0 -> K2Node_PromotableOperator_6.ReturnValue
+- K2Node_CallFunction_22 [K2Node_CallFunction] 'To Float (Integer)'
+    in  InInt = 0 -> K2Node_CallFunction_6.ReturnValue_Hour
+    out ReturnValue = 0.0 -> K2Node_PromotableOperator_6.A
+- K2Node_PromotableOperator_6 [K2Node_PromotableOperator] 'float + float'
+    in  A -> K2Node_CallFunction_22.ReturnValue
+    in  B -> K2Node_PromotableOperator_0.ReturnValue
+    out ReturnValue -> K2Node_VariableSet_1.SolarTime
+- K2Node_CallFunction_23 [K2Node_CallFunction] 'To Float (Integer)'
+    in  InInt = 0 -> K2Node_CallFunction_6.ReturnValue_Minute
+    out ReturnValue = 0.0 -> K2Node_PromotableOperator_0.A
+- K2Node_PromotableOperator_0 [K2Node_PromotableOperator] 'float / float'
+    in  A -> K2Node_CallFunction_23.ReturnValue
+    in  B = 60.000000
+    out ReturnValue -> K2Node_PromotableOperator_6.B
+- EdGraphNode_Comment_0 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_1 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_4 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+
+## GRAPH ElevationCalculation
+- K2Node_Tunnel_0 [K2Node_Tunnel] 'Inputs'
+- K2Node_Tunnel_1 [K2Node_Tunnel] 'Outputs'
+    in  ReturnValue -> K2Node_PromotableOperator_5.ReturnValue
+- K2Node_VariableGet_52 [K2Node_VariableGet] 'Get Elevation'
+    out Elevation = 0.0 -> K2Node_PromotableOperator_4.A
+- K2Node_PromotableOperator_4 [K2Node_PromotableOperator] 'float - float'
+    in  A -> K2Node_VariableGet_52.Elevation
+    in  B = 180.000000
+    out ReturnValue -> K2Node_PromotableOperator_5.A
+- K2Node_PromotableOperator_5 [K2Node_PromotableOperator] 'float / float'
+    in  A -> K2Node_PromotableOperator_4.ReturnValue
+    in  B = 21.300000
+    out ReturnValue -> K2Node_Tunnel_1.ReturnValue
+
+## GRAPH GetHMSFromSolarTime
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'GetHMSFromSolarTime'
+    out then -> K2Node_Knot_10.InputPin
+    out SolarTime -> K2Node_Knot_2.InputPin
+- K2Node_Knot_2 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_FunctionEntry_0.SolarTime
+    out OutputPin -> K2Node_CallFunction_1.A, K2Node_Knot_8.InputPin
+- K2Node_Knot_8 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_2.OutputPin
+    out OutputPin -> K2Node_CallFunction_27.A, K2Node_Knot_1.InputPin
+- K2Node_Knot_10 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_FunctionEntry_0.then
+    out OutputPin -> K2Node_FunctionResult_0.execute
+- K2Node_Knot_1 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_8.OutputPin
+    out OutputPin -> K2Node_CallFunction_3.A
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'float - float'
+    in  A = 0.0 -> K2Node_Knot_1.OutputPin
+    in  B = 1.000000 -> K2Node_CallFunction_2.ReturnValue
+    out ReturnValue = 0.0 -> K2Node_CallFunction_0.A
+- K2Node_CallFunction_9 [K2Node_CallFunction] 'Truncate'
+    in  A = 0.0 -> K2Node_CallFunction_29.ReturnValue
+    out ReturnValue = 0 -> K2Node_CallFunction_11.A
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'Truncate'
+    in  A = 0.0 -> K2Node_Knot_2.OutputPin
+    out ReturnValue = 0 -> K2Node_CallFunction_5.A
+- K2Node_CallFunction_29 [K2Node_CallFunction] 'int * float'
+    in  A = 60
+    in  B = 0.0 -> K2Node_CallFunction_27.ReturnValue
+    out ReturnValue = 0.0 -> K2Node_CallFunction_9.A
+- K2Node_CallFunction_15 [K2Node_CallFunction] 'Truncate'
+    in  A = 0.0 -> K2Node_CommutativeAssociativeBinaryOperator_3.ReturnValue
+    out ReturnValue = 0 -> K2Node_CallFunction_10.A
+- K2Node_CallFunction_5 [K2Node_CallFunction] '% (Integer)'
+    in  A = 0 -> K2Node_CallFunction_1.ReturnValue
+    in  B = 24
+    out ReturnValue = 0 -> K2Node_Knot_3.InputPin
+- K2Node_CallFunction_31 [K2Node_CallFunction] 'int * float'
+    in  A = 3600
+    in  B = 0.0 -> K2Node_CallFunction_0.ReturnValue
+    out ReturnValue = 0.0 -> K2Node_CommutativeAssociativeBinaryOperator_3.A
+- K2Node_CallFunction_11 [K2Node_CallFunction] '% (Integer)'
+    in  A = 0 -> K2Node_CallFunction_9.ReturnValue
+    in  B = 60
+    out ReturnValue = 0 -> K2Node_Knot_5.InputPin
+- K2Node_CallFunction_27 [K2Node_CallFunction] 'float - float'
+    in  A = 0.0 -> K2Node_Knot_8.OutputPin
+    in  B = 1.000000 -> K2Node_CallFunction_7.ReturnValue
+    out ReturnValue = 0.0 -> K2Node_CallFunction_29.B
+- K2Node_CommutativeAssociativeBinaryOperator_3 [K2Node_CommutativeAssociativeBinaryOperator] 'float + float'
+    in  A = 0.0 -> K2Node_CallFunction_31.ReturnValue
+    in  B = 0.500000
+    out ReturnValue = 0.0 -> K2Node_CallFunction_15.A
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'float - float'
+    in  A = 0.0 -> K2Node_CallFunction_3.ReturnValue
+    in  B = 1.000000 -> K2Node_CallFunction_30.ReturnValue
+    out ReturnValue = 0.0 -> K2Node_CallFunction_31.B
+- EdGraphNode_Comment_0 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_1 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_2 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- K2Node_CallFunction_10 [K2Node_CallFunction] '% (Integer)'
+    in  A = 0 -> K2Node_CallFunction_15.ReturnValue
+    in  B = 60
+    out ReturnValue = 0 -> K2Node_Knot_7.InputPin
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'To Float (Integer)'
+    in  InInt = 0 -> K2Node_Knot_4.OutputPin
+    out ReturnValue = 0.0 -> K2Node_CallFunction_3.B
+- K2Node_CallFunction_30 [K2Node_CallFunction] 'float / float'
+    in  A = 0.0 -> K2Node_CallFunction_4.ReturnValue
+    in  B = 60.000000
+    out ReturnValue = 0.0 -> K2Node_CallFunction_0.B
+- K2Node_CallFunction_7 [K2Node_CallFunction] 'To Float (Integer)'
+    in  InInt = 0 -> K2Node_Knot_3.OutputPin
+    out ReturnValue = 0.0 -> K2Node_CallFunction_27.B
+- K2Node_CallFunction_4 [K2Node_CallFunction] 'To Float (Integer)'
+    in  InInt = 0 -> K2Node_Knot_6.OutputPin
+    out ReturnValue = 0.0 -> K2Node_CallFunction_30.A
+- K2Node_FunctionResult_0 [K2Node_FunctionResult] 'Return Node'
+    in  execute -> K2Node_Knot_10.OutputPin
+    in  Hour = 0 -> K2Node_Knot_4.OutputPin
+    in  Minute = 0 -> K2Node_Knot_6.OutputPin
+    in  Second = 0 -> K2Node_Knot_7.OutputPin
+- K2Node_Knot_3 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_CallFunction_5.ReturnValue
+    out OutputPin -> K2Node_Knot_4.InputPin, K2Node_CallFunction_7.InInt
+- K2Node_Knot_4 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_3.OutputPin
+    out OutputPin -> K2Node_FunctionResult_0.Hour, K2Node_CallFunction_2.InInt
+- K2Node_Knot_5 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_CallFunction_11.ReturnValue
+    out OutputPin -> K2Node_Knot_6.InputPin
+- K2Node_Knot_6 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_5.OutputPin
+    out OutputPin -> K2Node_FunctionResult_0.Minute, K2Node_CallFunction_4.InInt
+- K2Node_Knot_7 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_CallFunction_10.ReturnValue
+    out OutputPin -> K2Node_FunctionResult_0.Second
+
+## GRAPH GetSunYear
+- K2Node_VariableGet_6 [K2Node_VariableGet] 'Get Year'
+    out Year = 0 -> K2Node_FunctionResult_1.SunYear
+- K2Node_FunctionResult_1 [K2Node_FunctionResult] 'Return Node'
+    in  execute -> K2Node_IfThenElse_0.then
+    in  SunYear = 0 -> K2Node_VariableGet_6.Year
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'GetSunYear'
+    out then -> K2Node_IfThenElse_0.execute
+- K2Node_IfThenElse_0 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  Condition = true -> K2Node_CommutativeAssociativeBinaryOperator_3.ReturnValue
+    out then -> K2Node_FunctionResult_1.execute
+    out else -> K2Node_FunctionResult_2.execute
+- K2Node_VariableGet_8 [K2Node_VariableGet] 'Get Year'
+    out Year = 0 -> K2Node_PromotableOperator_0.A
+- K2Node_PromotableOperator_0 [K2Node_PromotableOperator] 'integer >= integer'
+    in  A -> K2Node_VariableGet_8.Year
+    in  B = 1
+    out ReturnValue -> K2Node_CommutativeAssociativeBinaryOperator_0.A
+- K2Node_CommutativeAssociativeBinaryOperator_0 [K2Node_CommutativeAssociativeBinaryOperator] 'AND Boolean'
+    in  A = false -> K2Node_PromotableOperator_0.ReturnValue
+    in  B = false -> K2Node_PromotableOperator_1.ReturnValue
+    out ReturnValue = false -> K2Node_CommutativeAssociativeBinaryOperator_3.A
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get Year'
+    out Year = 0 -> K2Node_CallFunction_7.A
+- K2Node_CallFunction_7 [K2Node_CallFunction] '% (Integer)'
+    in  A = 0 -> K2Node_VariableGet_0.Year
+    in  B = 100
+    out ReturnValue = 0 -> K2Node_PromotableOperator_4.A
+- K2Node_PromotableOperator_4 [K2Node_PromotableOperator] 'int + int'
+    in  A -> K2Node_CallFunction_7.ReturnValue
+    in  B = 100
+    out ReturnValue -> K2Node_CallFunction_9.A
+- K2Node_CallFunction_9 [K2Node_CallFunction] '% (Integer)'
+    in  A = 0 -> K2Node_PromotableOperator_4.ReturnValue
+    in  B = 100
+    out ReturnValue = 0 -> K2Node_PromotableOperator_5.B
+- K2Node_PromotableOperator_5 [K2Node_PromotableOperator] 'int + int'
+    in  A = 2000
+    in  B -> K2Node_CallFunction_9.ReturnValue
+    out ReturnValue -> K2Node_FunctionResult_2.SunYear
+- K2Node_FunctionResult_2 [K2Node_FunctionResult] 'Return Node'
+    in  execute -> K2Node_IfThenElse_0.else
+    in  SunYear = 0 -> K2Node_PromotableOperator_5.ReturnValue
+- K2Node_VariableGet_7 [K2Node_VariableGet] 'Get Year'
+    out Year = 0 -> K2Node_PromotableOperator_1.A
+- K2Node_PromotableOperator_1 [K2Node_PromotableOperator] 'integer <= integer'
+    in  A -> K2Node_VariableGet_7.Year
+    in  B = 9999
+    out ReturnValue -> K2Node_CommutativeAssociativeBinaryOperator_0.B
+- K2Node_CommutativeAssociativeBinaryOperator_3 [K2Node_CommutativeAssociativeBinaryOperator] 'AND Boolean'
+    in  A = false -> K2Node_CommutativeAssociativeBinaryOperator_0.ReturnValue
+    in  B = false -> K2Node_CallFunction_6.ReturnValue
+    out ReturnValue = false -> K2Node_IfThenElse_0.Condition
+- K2Node_VariableGet_1 [K2Node_VariableGet] 'Get Month'
+    out Month = 0 -> K2Node_PromotableOperator_2.A
+- K2Node_PromotableOperator_2 [K2Node_PromotableOperator] 'Equal (Integer)'
+    in  A -> K2Node_VariableGet_1.Month
+    in  B = 2
+    out ReturnValue -> K2Node_CommutativeAssociativeBinaryOperator_1.A
+- K2Node_CommutativeAssociativeBinaryOperator_1 [K2Node_CommutativeAssociativeBinaryOperator] 'AND Boolean'
+    in  A = false -> K2Node_PromotableOperator_2.ReturnValue
+    in  B = false -> K2Node_PromotableOperator_3.ReturnValue
+    out ReturnValue = false -> K2Node_CommutativeAssociativeBinaryOperator_2.A
+- K2Node_CommutativeAssociativeBinaryOperator_2 [K2Node_CommutativeAssociativeBinaryOperator] 'AND Boolean'
+    in  A = false -> K2Node_CommutativeAssociativeBinaryOperator_1.ReturnValue
+    in  B = false -> K2Node_CallFunction_5.ReturnValue
+    out ReturnValue = false -> K2Node_CallFunction_6.A
+- K2Node_VariableGet_2 [K2Node_VariableGet] 'Get Day'
+    out Day = 0 -> K2Node_PromotableOperator_3.A
+- K2Node_PromotableOperator_3 [K2Node_PromotableOperator] 'Equal (Integer)'
+    in  A -> K2Node_VariableGet_2.Day
+    in  B = 29
+    out ReturnValue -> K2Node_CommutativeAssociativeBinaryOperator_1.B
+- K2Node_CallFunction_6 [K2Node_CallFunction] 'NOT Boolean'
+    in  A = false -> K2Node_CommutativeAssociativeBinaryOperator_2.ReturnValue
+    out ReturnValue = false -> K2Node_CommutativeAssociativeBinaryOperator_3.B
+- K2Node_VariableGet_9 [K2Node_VariableGet] 'Get Year'
+    out Year = 0 -> K2Node_CallFunction_4.Year
+- K2Node_CallFunction_4 [K2Node_CallFunction] 'Is Leap Year'
+    in  Year = 0 -> K2Node_VariableGet_9.Year
+    out ReturnValue = false -> K2Node_CallFunction_5.A
+- K2Node_CallFunction_5 [K2Node_CallFunction] 'NOT Boolean'
+    in  A = false -> K2Node_CallFunction_4.ReturnValue
+    out ReturnValue = false -> K2Node_CommutativeAssociativeBinaryOperator_2.B
+
+## GRAPH IsDST
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'GetHMSFromSolarTime'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  SolarTime = 0.0 -> K2Node_VariableGet_0.SolarTime
+    out then -> K2Node_FunctionResult_0.execute
+    out Hour = 0 -> K2Node_CallFunction_25.Hour
+    out Minute = 0 -> K2Node_CallFunction_25.Minute
+    out Second = 0 -> K2Node_CallFunction_25.Second
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get SolarTime'
+    out SolarTime = 0.0 -> K2Node_CallFunction_0.SolarTime
+- K2Node_FunctionResult_0 [K2Node_FunctionResult] 'Return Node'
+    in  execute -> K2Node_CallFunction_0.then
+    in  IsDST = false -> K2Node_CommutativeAssociativeBinaryOperator_13.ReturnValue
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'IsDST'
+    out then -> K2Node_CallFunction_0.execute
+    out DSTEnable -> K2Node_CommutativeAssociativeBinaryOperator_13.A
+    out DSTStartMonth -> K2Node_CallFunction_28.Month
+    out DSTStartDay -> K2Node_CallFunction_28.Day
+    out DSTEndMonth -> K2Node_Knot_15.InputPin
+    out DSTEndDay -> K2Node_Knot_13.InputPin
+    out DSTSwitchHour -> K2Node_Knot_9.InputPin
+- K2Node_CommutativeAssociativeBinaryOperator_13 [K2Node_CommutativeAssociativeBinaryOperator] 'AND Boolean'
+    in  A = false -> K2Node_FunctionEntry_0.DSTEnable
+    in  B = false -> K2Node_CommutativeAssociativeBinaryOperator_11.ReturnValue
+    out ReturnValue = false -> K2Node_FunctionResult_0.IsDST
+- K2Node_CommutativeAssociativeBinaryOperator_11 [K2Node_CommutativeAssociativeBinaryOperator] 'AND Boolean'
+    in  A = false -> K2Node_CallFunction_26.ReturnValue
+    in  B = false -> K2Node_CallFunction_29.ReturnValue
+    out ReturnValue = false -> K2Node_CommutativeAssociativeBinaryOperator_13.B
+- K2Node_CallFunction_25 [K2Node_CallFunction] 'MakeDateTime'
+    in  Year = 0 -> K2Node_CallFunction_5.SunYear
+    in  Month = 0 -> K2Node_VariableGet_2.Month
+    in  Day = 0 -> K2Node_VariableGet_3.Day
+    in  Hour = 0 -> K2Node_CallFunction_0.Hour
+    in  Minute = 0 -> K2Node_CallFunction_0.Minute
+    in  Second = 0 -> K2Node_CallFunction_0.Second
+    out ReturnValue -> K2Node_Knot_7.InputPin
+- K2Node_VariableGet_2 [K2Node_VariableGet] 'Get Month'
+    out Month = 0 -> K2Node_CallFunction_25.Month
+- K2Node_Knot_7 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_CallFunction_25.ReturnValue
+    out OutputPin -> K2Node_CallFunction_29.A, K2Node_CallFunction_26.A
+- K2Node_VariableGet_3 [K2Node_VariableGet] 'Get Day'
+    out Day = 0 -> K2Node_CallFunction_25.Day
+- K2Node_CallFunction_29 [K2Node_CallFunction] 'DateTime <= DateTime'
+    in  A -> K2Node_Knot_7.OutputPin
+    in  B -> K2Node_CallFunction_24.ReturnValue
+    out ReturnValue = false -> K2Node_CommutativeAssociativeBinaryOperator_11.B
+- K2Node_CallFunction_5 [K2Node_CallFunction] 'GetSunYear'
+    out SunYear = 0 -> K2Node_CallFunction_25.Year
+- K2Node_CallFunction_26 [K2Node_CallFunction] 'DateTime >= DateTime'
+    in  A -> K2Node_Knot_7.OutputPin
+    in  B -> K2Node_CallFunction_28.ReturnValue
+    out ReturnValue = false -> K2Node_CommutativeAssociativeBinaryOperator_11.A
+- K2Node_CallFunction_6 [K2Node_CallFunction] 'GetSunYear'
+    out SunYear = 0 -> K2Node_CallFunction_28.Year
+- K2Node_CallFunction_28 [K2Node_CallFunction] 'MakeDateTime'
+    in  Year = 0 -> K2Node_CallFunction_6.SunYear
+    in  Month = 0 -> K2Node_FunctionEntry_0.DSTStartMonth
+    in  Day = 0 -> K2Node_FunctionEntry_0.DSTStartDay
+    in  Hour = 0 -> K2Node_Knot_10.OutputPin
+    out ReturnValue -> K2Node_CallFunction_26.B
+- K2Node_CallFunction_24 [K2Node_CallFunction] 'MakeDateTime'
+    in  Year = 0 -> K2Node_CallFunction_7.SunYear
+    in  Month = 0 -> K2Node_Knot_14.OutputPin
+    in  Day = 0 -> K2Node_Knot_12.OutputPin
+    in  Hour = 0 -> K2Node_Knot_11.OutputPin
+    out ReturnValue -> K2Node_CallFunction_29.B
+- K2Node_VariableGet_23 [K2Node_VariableGet] 'Get Year'
+- K2Node_Knot_15 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_FunctionEntry_0.DSTEndMonth
+    out OutputPin -> K2Node_Knot_14.InputPin
+- K2Node_Knot_14 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_15.OutputPin
+    out OutputPin -> K2Node_CallFunction_24.Month
+- K2Node_Knot_13 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_FunctionEntry_0.DSTEndDay
+    out OutputPin -> K2Node_Knot_12.InputPin
+- K2Node_Knot_12 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_13.OutputPin
+    out OutputPin -> K2Node_CallFunction_24.Day
+- K2Node_Knot_9 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_FunctionEntry_0.DSTSwitchHour
+    out OutputPin -> K2Node_Knot_10.InputPin
+- K2Node_Knot_10 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_9.OutputPin
+    out OutputPin -> K2Node_CallFunction_28.Hour, K2Node_Knot_11.InputPin
+- K2Node_Knot_11 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_10.OutputPin
+    out OutputPin -> K2Node_CallFunction_24.Hour
+- K2Node_CallFunction_7 [K2Node_CallFunction] 'GetSunYear'
+    out SunYear = 0 -> K2Node_CallFunction_24.Year
+
+## GRAPH MoonIndex
+- K2Node_CallArrayFunction_3 [K2Node_CallArrayFunction] 'Set Array Elem'
+    in  execute -> K2Node_IfThenElse_2.then
+    in  TargetArray -> K2Node_VariableGet_12.MoonCycleDays
+    in  Index = 7
+    in  Item = 32
+    out then -> K2Node_MacroInstance_0.Execute
+- K2Node_Knot_4 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_3.OutputPin
+    out OutputPin -> K2Node_MacroInstance_0.Break
+- K2Node_Knot_3 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_IfThenElse_0.else
+    out OutputPin -> K2Node_Knot_4.InputPin
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'MoonIndex'
+    out then -> K2Node_VariableSet_30.execute
+- K2Node_IfThenElse_2 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_VariableSet_31.then
+    in  Condition = true -> K2Node_PromotableOperator_7.ReturnValue
+    out then -> K2Node_CallArrayFunction_3.execute
+    out else -> K2Node_CallArrayFunction_4.execute
+- K2Node_VariableSet_30 [K2Node_VariableSet] 'Set MoonDay'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  MoonDay = 0 -> K2Node_VariableGet_13.DaysOfYear
+    out then -> K2Node_VariableSet_31.execute
+- K2Node_VariableSet_31 [K2Node_VariableSet] 'Set MoonMonth'
+    in  execute -> K2Node_VariableSet_30.then
+    in  MoonMonth = 1
+    out then -> K2Node_IfThenElse_2.execute
+- K2Node_MacroInstance_0 [K2Node_MacroInstance] 'For Loop with Break'
+    in  Execute -> K2Node_CallArrayFunction_3.then, K2Node_CallArrayFunction_4.then
+    in  LastIndex = 11
+    in  Break -> K2Node_Knot_4.OutputPin
+    out LoopBody -> K2Node_IfThenElse_0.execute
+    out Index -> K2Node_GetArrayItem_1.Dimension 1
+    out Completed -> K2Node_IfThenElse_4.execute
+- K2Node_IfThenElse_0 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_MacroInstance_0.LoopBody
+    in  Condition = true -> K2Node_PromotableOperator_2.ReturnValue
+    out then -> K2Node_VariableSet_0.execute
+    out else -> K2Node_Knot_3.InputPin
+- K2Node_VariableSet_0 [K2Node_VariableSet] 'Set MoonDay'
+    in  execute -> K2Node_IfThenElse_0.then
+    in  MoonDay = 0 -> K2Node_PromotableOperator_8.ReturnValue
+    out then -> K2Node_VariableSet_4.execute
+- K2Node_VariableSet_4 [K2Node_VariableSet] 'Set MoonMonth'
+    in  execute -> K2Node_VariableSet_0.then
+    in  MoonMonth = 0 -> K2Node_PromotableOperator_9.ReturnValue
+- K2Node_VariableGet_12 [K2Node_VariableGet] 'Get MoonCycleDays'
+    out MoonCycleDays -> K2Node_CallArrayFunction_3.TargetArray, K2Node_CallArrayFunction_4.TargetArray
+- K2Node_VariableGet_13 [K2Node_VariableGet] 'Get DaysOfYear'
+    out DaysOfYear = 0 -> K2Node_VariableSet_30.MoonDay
+- K2Node_CallArrayFunction_4 [K2Node_CallArrayFunction] 'Set Array Elem'
+    in  execute -> K2Node_IfThenElse_2.else
+    in  TargetArray -> K2Node_VariableGet_12.MoonCycleDays
+    in  Index = 7
+    in  Item = 31
+    out then -> K2Node_MacroInstance_0.Execute
+- K2Node_VariableGet_1 [K2Node_VariableGet] 'Get MoonDay'
+    out MoonDay = 0 -> K2Node_PromotableOperator_2.A, K2Node_PromotableOperator_8.A
+- K2Node_VariableGet_9 [K2Node_VariableGet] 'Get MoonMonth'
+    out MoonMonth = 0 -> K2Node_PromotableOperator_9.A
+- K2Node_PromotableOperator_9 [K2Node_PromotableOperator] 'int + int'
+    in  A -> K2Node_VariableGet_9.MoonMonth
+    in  B = 1
+    out ReturnValue -> K2Node_VariableSet_4.MoonMonth
+- K2Node_VariableGet_4 [K2Node_VariableGet] 'Get Year'
+    out Year = 0 -> K2Node_CallFunction_6.A
+- K2Node_CallFunction_6 [K2Node_CallFunction] '% (Integer)'
+    in  A = 0 -> K2Node_VariableGet_4.Year
+    in  B = 4
+    out ReturnValue = 0 -> K2Node_PromotableOperator_7.A
+- K2Node_PromotableOperator_7 [K2Node_PromotableOperator] 'Equal (Integer)'
+    in  A -> K2Node_CallFunction_6.ReturnValue
+    out ReturnValue -> K2Node_IfThenElse_2.Condition
+- K2Node_VariableGet_14 [K2Node_VariableGet] 'Get MoonCycleDays'
+    out MoonCycleDays -> K2Node_GetArrayItem_1.Array
+- K2Node_PromotableOperator_2 [K2Node_PromotableOperator] 'integer > integer'
+    in  A -> K2Node_VariableGet_1.MoonDay
+    in  B -> K2Node_GetArrayItem_1.Output
+    out ReturnValue -> K2Node_IfThenElse_0.Condition
+- K2Node_PromotableOperator_8 [K2Node_PromotableOperator] 'int - int'
+    in  A -> K2Node_VariableGet_1.MoonDay
+    in  B -> K2Node_GetArrayItem_1.Output
+    out ReturnValue -> K2Node_VariableSet_0.MoonDay
+- K2Node_GetArrayItem_1 [K2Node_GetArrayItem] 'Get (a ref)'
+    in  Array -> K2Node_VariableGet_14.MoonCycleDays
+    in  Dimension 1 = 0 -> K2Node_MacroInstance_0.Index
+    out Output -> K2Node_PromotableOperator_2.B, K2Node_PromotableOperator_8.B
+- K2Node_IfThenElse_4 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_MacroInstance_0.Completed
+    in  Condition = true -> K2Node_PromotableOperator_12.ReturnValue
+    out then -> K2Node_IfThenElse_7.execute
+    out else -> K2Node_IfThenElse_1.execute
+- K2Node_IfThenElse_7 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_IfThenElse_4.then
+    in  Condition = true -> K2Node_PromotableOperator_13.ReturnValue
+    out then -> K2Node_VariableSet_32.execute
+    out else -> K2Node_VariableSet_36.execute
+- K2Node_IfThenElse_8 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_VariableSet_32.then
+    in  Condition = true -> K2Node_PromotableOperator_27.ReturnValue
+    out then -> K2Node_VariableSet_34.execute
+    out else -> K2Node_VariableSet_21.execute
+- K2Node_VariableSet_32 [K2Node_VariableSet] 'Set AdjustedMoonDay'
+    in  execute -> K2Node_IfThenElse_7.then
+    in  AdjustedMoonDay = 0 -> K2Node_PromotableOperator_19.ReturnValue
+    out then -> K2Node_IfThenElse_8.execute
+    out Output_Get = 0 -> K2Node_PromotableOperator_27.A
+- K2Node_VariableSet_34 [K2Node_VariableSet] 'Set HalfIndex'
+    in  execute -> K2Node_IfThenElse_8.then
+    in  HalfIndex = 0 -> K2Node_VariableGet_31.AdjustedMoonDay
+    out then -> K2Node_VariableSet_18.execute
+- K2Node_VariableSet_18 [K2Node_VariableSet] 'Set HalfFlag'
+    in  execute -> K2Node_VariableSet_34.then
+- K2Node_VariableSet_36 [K2Node_VariableSet] 'Set HalfIndex'
+    in  execute -> K2Node_IfThenElse_7.else
+    in  HalfIndex = 1
+    out then -> K2Node_VariableSet_37.execute
+- K2Node_VariableSet_37 [K2Node_VariableSet] 'Set HalfFlag'
+    in  execute -> K2Node_VariableSet_36.then
+- K2Node_VariableGet_19 [K2Node_VariableGet] 'Get MoonCycleDays'
+    out MoonCycleDays -> K2Node_GetArrayItem_2.Array
+- K2Node_PromotableOperator_27 [K2Node_PromotableOperator] 'integer <= integer'
+    in  A -> K2Node_VariableSet_32.Output_Get
+    in  B = 15
+    out ReturnValue -> K2Node_IfThenElse_8.Condition
+- K2Node_GetArrayItem_2 [K2Node_GetArrayItem] 'Get (a ref)'
+    in  Array -> K2Node_VariableGet_19.MoonCycleDays
+    in  Dimension 1 = 0 -> K2Node_PromotableOperator_11.ReturnValue
+    out Output -> K2Node_PromotableOperator_12.A
+- K2Node_VariableGet_31 [K2Node_VariableGet] 'Get AdjustedMoonDay'
+    out AdjustedMoonDay = 0 -> K2Node_VariableSet_34.HalfIndex, K2Node_PromotableOperator_26.A
+- K2Node_PromotableOperator_12 [K2Node_PromotableOperator] 'Equal (Integer)'
+    in  A -> K2Node_GetArrayItem_2.Output
+    in  B = 31
+    out ReturnValue -> K2Node_IfThenElse_4.Condition
+- K2Node_VariableSet_21 [K2Node_VariableSet] 'Set HalfIndex'
+    in  execute -> K2Node_IfThenElse_8.else
+    in  HalfIndex = 0 -> K2Node_PromotableOperator_26.ReturnValue
+    out then -> K2Node_VariableSet_35.execute
+- K2Node_VariableSet_35 [K2Node_VariableSet] 'Set HalfFlag'
+    in  execute -> K2Node_VariableSet_21.then
+    in  HalfFlag = 1
+- K2Node_VariableGet_20 [K2Node_VariableGet] 'Get MoonMonth'
+    out MoonMonth = 0 -> K2Node_PromotableOperator_11.A
+- K2Node_PromotableOperator_11 [K2Node_PromotableOperator] 'int - int'
+    in  A -> K2Node_VariableGet_20.MoonMonth
+    in  B = 1
+    out ReturnValue -> K2Node_GetArrayItem_2.Dimension 1
+- K2Node_PromotableOperator_26 [K2Node_PromotableOperator] 'int - int'
+    in  A -> K2Node_VariableGet_31.AdjustedMoonDay
+    in  B = 15
+    out ReturnValue -> K2Node_VariableSet_21.HalfIndex
+- K2Node_VariableGet_29 [K2Node_VariableGet] 'Get MoonDay'
+    out MoonDay = 0 -> K2Node_PromotableOperator_13.A
+- K2Node_PromotableOperator_13 [K2Node_PromotableOperator] 'integer > integer'
+    in  A -> K2Node_VariableGet_29.MoonDay
+    in  B = 1
+    out ReturnValue -> K2Node_IfThenElse_7.Condition
+- K2Node_VariableGet_26 [K2Node_VariableGet] 'Get MoonDay'
+    out MoonDay = 0 -> K2Node_PromotableOperator_19.A
+- K2Node_PromotableOperator_19 [K2Node_PromotableOperator] 'int - int'
+    in  A -> K2Node_VariableGet_26.MoonDay
+    in  B = 1
+    out ReturnValue -> K2Node_VariableSet_32.AdjustedMoonDay
+- K2Node_IfThenElse_1 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_IfThenElse_4.else
+    in  Condition = true -> K2Node_PromotableOperator_18.ReturnValue
+    out then -> K2Node_IfThenElse_6.execute
+    out else -> K2Node_VariableSet_2.execute
+- K2Node_IfThenElse_6 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_IfThenElse_1.then
+    in  Condition = true -> K2Node_PromotableOperator_22.ReturnValue
+    out then -> K2Node_VariableSet_14.execute
+    out else -> K2Node_VariableSet_19.execute
+- K2Node_IfThenElse_11 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_VariableSet_14.then
+    in  Condition = true -> K2Node_PromotableOperator_6.ReturnValue
+    out then -> K2Node_VariableSet_27.execute
+    out else -> K2Node_VariableSet_29.execute
+- K2Node_VariableSet_14 [K2Node_VariableSet] 'Set AdjustedMoonDay'
+    in  execute -> K2Node_IfThenElse_6.then
+    in  AdjustedMoonDay = 0 -> K2Node_PromotableOperator_0.ReturnValue
+    out then -> K2Node_IfThenElse_11.execute
+    out Output_Get = 0 -> K2Node_PromotableOperator_6.A
+- K2Node_VariableSet_27 [K2Node_VariableSet] 'Set HalfIndex'
+    in  execute -> K2Node_IfThenElse_11.then
+    in  HalfIndex = 0 -> K2Node_VariableGet_8.AdjustedMoonDay
+    out then -> K2Node_VariableSet_26.execute
+- K2Node_VariableSet_26 [K2Node_VariableSet] 'Set HalfFlag'
+    in  execute -> K2Node_VariableSet_27.then
+- K2Node_VariableGet_2 [K2Node_VariableGet] 'Get MoonCycleDays'
+    out MoonCycleDays -> K2Node_GetArrayItem_0.Array
+- K2Node_VariableSet_19 [K2Node_VariableSet] 'Set HalfIndex'
+    in  execute -> K2Node_IfThenElse_6.else
+    in  HalfIndex = 1
+    out then -> K2Node_VariableSet_20.execute
+- K2Node_VariableSet_20 [K2Node_VariableSet] 'Set HalfFlag'
+    in  execute -> K2Node_VariableSet_19.then
+- K2Node_GetArrayItem_0 [K2Node_GetArrayItem] 'Get (a ref)'
+    in  Array -> K2Node_VariableGet_2.MoonCycleDays
+    in  Dimension 1 = 0 -> K2Node_PromotableOperator_5.ReturnValue
+    out Output -> K2Node_PromotableOperator_18.A
+- K2Node_PromotableOperator_18 [K2Node_PromotableOperator] 'Equal (Integer)'
+    in  A -> K2Node_GetArrayItem_0.Output
+    in  B = 32
+    out ReturnValue -> K2Node_IfThenElse_1.Condition
+- K2Node_VariableGet_15 [K2Node_VariableGet] 'Get MoonMonth'
+    out MoonMonth = 0 -> K2Node_PromotableOperator_5.A
+- K2Node_PromotableOperator_5 [K2Node_PromotableOperator] 'int - int'
+    in  A -> K2Node_VariableGet_15.MoonMonth
+    in  B = 1
+    out ReturnValue -> K2Node_GetArrayItem_0.Dimension 1
+- K2Node_VariableGet_23 [K2Node_VariableGet] 'Get MoonDay'
+    out MoonDay = 0 -> K2Node_PromotableOperator_22.A
+- K2Node_PromotableOperator_22 [K2Node_PromotableOperator] 'integer > integer'
+    in  A -> K2Node_VariableGet_23.MoonDay
+    in  B = 2
+    out ReturnValue -> K2Node_IfThenElse_6.Condition
+- K2Node_PromotableOperator_6 [K2Node_PromotableOperator] 'integer <= integer'
+    in  A -> K2Node_VariableSet_14.Output_Get
+    in  B = 15
+    out ReturnValue -> K2Node_IfThenElse_11.Condition
+- K2Node_VariableGet_8 [K2Node_VariableGet] 'Get AdjustedMoonDay'
+    out AdjustedMoonDay = 0 -> K2Node_VariableSet_27.HalfIndex, K2Node_PromotableOperator_4.A
+- K2Node_VariableSet_29 [K2Node_VariableSet] 'Set HalfIndex'
+    in  execute -> K2Node_IfThenElse_11.else
+    in  HalfIndex = 0 -> K2Node_PromotableOperator_4.ReturnValue
+    out then -> K2Node_VariableSet_28.execute
+- K2Node_VariableSet_28 [K2Node_VariableSet] 'Set HalfFlag'
+    in  execute -> K2Node_VariableSet_29.then
+    in  HalfFlag = 1
+- K2Node_PromotableOperator_4 [K2Node_PromotableOperator] 'int - int'
+    in  A -> K2Node_VariableGet_8.AdjustedMoonDay
+    in  B = 15
+    out ReturnValue -> K2Node_VariableSet_29.HalfIndex
+- K2Node_IfThenElse_10 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_VariableSet_2.then
+    in  Condition = true -> K2Node_PromotableOperator_3.ReturnValue
+    out then -> K2Node_VariableSet_5.execute
+    out else -> K2Node_VariableSet_9.execute
+- K2Node_VariableGet_6 [K2Node_VariableGet] 'Get MoonDay'
+    out MoonDay = 0 -> K2Node_PromotableOperator_0.A
+- K2Node_PromotableOperator_0 [K2Node_PromotableOperator] 'int - int'
+    in  A -> K2Node_VariableGet_6.MoonDay
+    in  B = 1
+    out ReturnValue -> K2Node_VariableSet_14.AdjustedMoonDay
+- K2Node_VariableSet_2 [K2Node_VariableSet] 'Set AdjustedMoonDay'
+    in  execute -> K2Node_IfThenElse_1.else
+    in  AdjustedMoonDay = 0 -> K2Node_VariableGet_3.MoonDay
+    out then -> K2Node_IfThenElse_10.execute
+    out Output_Get = 0 -> K2Node_PromotableOperator_3.A
+- K2Node_VariableSet_5 [K2Node_VariableSet] 'Set HalfIndex'
+    in  execute -> K2Node_IfThenElse_10.then
+    in  HalfIndex = 0 -> K2Node_VariableGet_5.AdjustedMoonDay
+    out then -> K2Node_VariableSet_3.execute
+- K2Node_VariableSet_3 [K2Node_VariableSet] 'Set HalfFlag'
+    in  execute -> K2Node_VariableSet_5.then
+- K2Node_VariableGet_3 [K2Node_VariableGet] 'Get MoonDay'
+    out MoonDay = 0 -> K2Node_VariableSet_2.AdjustedMoonDay
+- K2Node_PromotableOperator_3 [K2Node_PromotableOperator] 'integer <= integer'
+    in  A -> K2Node_VariableSet_2.Output_Get
+    in  B = 15
+    out ReturnValue -> K2Node_IfThenElse_10.Condition
+- K2Node_VariableGet_5 [K2Node_VariableGet] 'Get AdjustedMoonDay'
+    out AdjustedMoonDay = 0 -> K2Node_VariableSet_5.HalfIndex, K2Node_PromotableOperator_1.A
+- K2Node_VariableSet_9 [K2Node_VariableSet] 'Set HalfIndex'
+    in  execute -> K2Node_IfThenElse_10.else
+    in  HalfIndex = 0 -> K2Node_PromotableOperator_1.ReturnValue
+    out then -> K2Node_VariableSet_6.execute
+- K2Node_VariableSet_6 [K2Node_VariableSet] 'Set HalfFlag'
+    in  execute -> K2Node_VariableSet_9.then
+    in  HalfFlag = 1
+- K2Node_PromotableOperator_1 [K2Node_PromotableOperator] 'int - int'
+    in  A -> K2Node_VariableGet_5.AdjustedMoonDay
+    in  B = 15
+    out ReturnValue -> K2Node_VariableSet_9.HalfIndex
+
+## GRAPH OnRep_NetTime
+- K2Node_CallFunction_10 [K2Node_CallFunction] 'GetTime'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  Hour = 0.0 -> K2Node_CallFunction_5.X
+    in  Day = 0 -> K2Node_CallFunction_7.ReturnValue
+    in  Year = 0 -> K2Node_CallFunction_9.ReturnValue
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'OnRep_NetTime'
+    out then -> K2Node_CallFunction_10.execute
+- K2Node_VariableGet_2 [K2Node_VariableGet] 'Get NetTime'
+    out NetTime = 0, 0, 0 -> K2Node_CallFunction_5.InVec
+- K2Node_CallFunction_5 [K2Node_CallFunction] 'BreakVector'
+    in  InVec = 0, 0, 0 -> K2Node_VariableGet_2.NetTime
+    out X = 0.0 -> K2Node_CallFunction_10.Hour
+- K2Node_VariableGet_3 [K2Node_VariableGet] 'Get NetTime'
+    out NetTime = 0, 0, 0 -> K2Node_CallFunction_6.InVec
+- K2Node_CallFunction_6 [K2Node_CallFunction] 'BreakVector'
+    in  InVec = 0, 0, 0 -> K2Node_VariableGet_3.NetTime
+    out Y = 0.0 -> K2Node_CallFunction_7.A
+- K2Node_CallFunction_7 [K2Node_CallFunction] 'Truncate'
+    in  A = 0.0 -> K2Node_CallFunction_6.Y
+    out ReturnValue = 0 -> K2Node_CallFunction_10.Day
+- K2Node_VariableGet_4 [K2Node_VariableGet] 'Get NetTime'
+    out NetTime = 0, 0, 0 -> K2Node_CallFunction_8.InVec
+- K2Node_CallFunction_8 [K2Node_CallFunction] 'BreakVector'
+    in  InVec = 0, 0, 0 -> K2Node_VariableGet_4.NetTime
+    out Z = 0.0 -> K2Node_CallFunction_9.A
+- K2Node_CallFunction_9 [K2Node_CallFunction] 'Truncate'
+    in  A = 0.0 -> K2Node_CallFunction_8.Z
+    out ReturnValue = 0 -> K2Node_CallFunction_10.Year
+
+## GRAPH ResyncTime
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'SetNetTime'
+    in  execute -> K2Node_IfThenElse_0.then
+    in  Hour = 0.0 -> K2Node_VariableGet_9.SolarTime
+    in  Day = 0 -> K2Node_VariableGet_10.DaysOfYear
+    in  Year = 0 -> K2Node_VariableGet_11.Year
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'ResyncTime'
+    out then -> K2Node_IfThenElse_0.execute
+- K2Node_IfThenElse_0 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  Condition = true -> K2Node_CallFunction_1.ReturnValue
+    out then -> K2Node_CallFunction_2.execute
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'HasAuthority'
+    out ReturnValue = false -> K2Node_IfThenElse_0.Condition
+- K2Node_VariableGet_9 [K2Node_VariableGet] 'Get SolarTime'
+    out SolarTime = 0.0 -> K2Node_CallFunction_2.Hour
+- K2Node_VariableGet_10 [K2Node_VariableGet] 'Get DaysOfYear'
+    out DaysOfYear = 0 -> K2Node_CallFunction_2.Day
+- K2Node_VariableGet_11 [K2Node_VariableGet] 'Get Year'
+    out Year = 0 -> K2Node_CallFunction_2.Year
+
+## GRAPH SetDate
+- K2Node_CallArrayFunction_3 [K2Node_CallArrayFunction] 'Set Array Elem'
+    in  execute -> K2Node_IfThenElse_3.then
+    in  TargetArray -> K2Node_VariableGet_8.DaysInMonths
+    in  Index = 1
+    in  Item = 29
+    out then -> K2Node_MacroInstance_0.Execute
+- K2Node_Knot_4 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_Knot_3.OutputPin
+    out OutputPin -> K2Node_MacroInstance_0.Break
+- K2Node_Knot_3 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_IfThenElse_0.else
+    out OutputPin -> K2Node_Knot_4.InputPin
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'SetDate'
+    out then -> K2Node_VariableSet_11.execute
+    out DaysOfYear -> K2Node_VariableSet_11.DaysOfYear
+- K2Node_VariableSet_11 [K2Node_VariableSet] 'Set DaysOfYear'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  DaysOfYear = 0 -> K2Node_FunctionEntry_0.DaysOfYear
+    out then -> K2Node_VariableSet_2.execute
+- K2Node_VariableSet_2 [K2Node_VariableSet] 'Set Month'
+    in  execute -> K2Node_VariableSet_11.then
+    in  Month = 1
+    out then -> K2Node_VariableSet_13.execute
+- K2Node_VariableSet_13 [K2Node_VariableSet] 'Set RemainingDays'
+    in  execute -> K2Node_VariableSet_2.then
+    in  RemainingDays = 0 -> K2Node_VariableGet_19.DaysOfYear
+    out then -> K2Node_IfThenElse_3.execute
+- K2Node_IfThenElse_3 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_VariableSet_13.then
+    in  Condition = true -> K2Node_PromotableOperator_0.ReturnValue
+    out then -> K2Node_CallArrayFunction_3.execute
+    out else -> K2Node_CallArrayFunction_4.execute
+- K2Node_MacroInstance_0 [K2Node_MacroInstance] 'For Loop with Break'
+    in  Execute -> K2Node_CallArrayFunction_3.then, K2Node_CallArrayFunction_4.then
+    in  LastIndex = 11
+    in  Break -> K2Node_Knot_4.OutputPin
+    out LoopBody -> K2Node_IfThenElse_0.execute
+    out Index -> K2Node_GetArrayItem_0.Dimension 1
+    out Completed -> K2Node_Knot_5.InputPin
+- K2Node_IfThenElse_0 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_MacroInstance_0.LoopBody
+    in  Condition = true -> K2Node_PromotableOperator_2.ReturnValue
+    out then -> K2Node_VariableSet_3.execute
+    out else -> K2Node_Knot_3.InputPin
+- K2Node_VariableSet_3 [K2Node_VariableSet] 'Set RemainingDays'
+    in  execute -> K2Node_IfThenElse_0.then
+    in  RemainingDays = 0 -> K2Node_PromotableOperator_8.ReturnValue
+    out then -> K2Node_VariableSet_14.execute
+- K2Node_VariableSet_14 [K2Node_VariableSet] 'Set Month'
+    in  execute -> K2Node_VariableSet_3.then
+    in  Month = 0 -> K2Node_PromotableOperator_9.ReturnValue
+- K2Node_VariableGet_19 [K2Node_VariableGet] 'Get DaysOfYear'
+    out DaysOfYear = 0 -> K2Node_VariableSet_13.RemainingDays
+- K2Node_VariableGet_8 [K2Node_VariableGet] 'Get DaysInMonths'
+    out DaysInMonths -> K2Node_CallArrayFunction_3.TargetArray, K2Node_CallArrayFunction_4.TargetArray
+- K2Node_VariableGet_1 [K2Node_VariableGet] 'Get RemainingDays'
+    out RemainingDays = 0 -> K2Node_PromotableOperator_2.A, K2Node_PromotableOperator_8.A
+- K2Node_CallArrayFunction_4 [K2Node_CallArrayFunction] 'Set Array Elem'
+    in  execute -> K2Node_IfThenElse_3.else
+    in  TargetArray -> K2Node_VariableGet_8.DaysInMonths
+    in  Index = 1
+    in  Item = 28
+    out then -> K2Node_MacroInstance_0.Execute
+- K2Node_VariableGet_7 [K2Node_VariableGet] 'Get Month'
+    out Month = 0 -> K2Node_PromotableOperator_9.A
+- K2Node_PromotableOperator_9 [K2Node_PromotableOperator] 'int + int'
+    in  A -> K2Node_VariableGet_7.Month
+    in  B = 1
+    out ReturnValue -> K2Node_VariableSet_14.Month
+- K2Node_VariableGet_4 [K2Node_VariableGet] 'Get Year'
+    out Year = 0 -> K2Node_CallFunction_6.A
+- K2Node_CallFunction_6 [K2Node_CallFunction] '% (Integer)'
+    in  A = 0 -> K2Node_VariableGet_4.Year
+    in  B = 4
+    out ReturnValue = 0 -> K2Node_PromotableOperator_0.A
+- K2Node_PromotableOperator_0 [K2Node_PromotableOperator] 'Equal (Integer)'
+    in  A -> K2Node_CallFunction_6.ReturnValue
+    out ReturnValue -> K2Node_IfThenElse_3.Condition
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get DaysInMonths'
+    out DaysInMonths -> K2Node_GetArrayItem_0.Array
+- K2Node_PromotableOperator_2 [K2Node_PromotableOperator] 'integer > integer'
+    in  A -> K2Node_VariableGet_1.RemainingDays
+    in  B -> K2Node_GetArrayItem_0.Output
+    out ReturnValue -> K2Node_IfThenElse_0.Condition
+- K2Node_PromotableOperator_8 [K2Node_PromotableOperator] 'int - int'
+    in  A -> K2Node_VariableGet_1.RemainingDays
+    in  B -> K2Node_GetArrayItem_0.Output
+    out ReturnValue -> K2Node_VariableSet_3.RemainingDays
+- K2Node_GetArrayItem_0 [K2Node_GetArrayItem] 'Get (a ref)'
+    in  Array -> K2Node_VariableGet_0.DaysInMonths
+    in  Dimension 1 = 0 -> K2Node_MacroInstance_0.Index
+    out Output -> K2Node_PromotableOperator_2.B, K2Node_PromotableOperator_8.B
+- K2Node_VariableSet_1 [K2Node_VariableSet] 'Set Day'
+    in  execute -> K2Node_Knot_5.OutputPin
+    in  Day = 0 -> K2Node_VariableGet_3.RemainingDays
+- K2Node_Knot_5 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_MacroInstance_0.Completed
+    out OutputPin -> K2Node_VariableSet_1.execute
+- K2Node_VariableGet_3 [K2Node_VariableGet] 'Get RemainingDays'
+    out RemainingDays = 0 -> K2Node_VariableSet_1.Day
+
+## GRAPH SetNetTime
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'SetNetTime'
+    out then -> K2Node_VariableSet_0.execute
+    out Hour -> K2Node_CallFunction_2.X
+    out Day -> K2Node_CallFunction_0.InInt
+    out Year -> K2Node_CallFunction_1.InInt
+- K2Node_VariableSet_0 [K2Node_VariableSet] 'Set with Notify NetTime'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  NetTime = 0, 0, 0 -> K2Node_CallFunction_2.ReturnValue
+    out Output_Get = 0, 0, 0
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'To Float (Integer)'
+    in  InInt = 0 -> K2Node_FunctionEntry_0.Day
+    out ReturnValue = 0.0 -> K2Node_CallFunction_2.Y
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'MakeVector'
+    in  X = 0.0 -> K2Node_FunctionEntry_0.Hour
+    in  Y = 0.0 -> K2Node_CallFunction_0.ReturnValue
+    in  Z = 0.0 -> K2Node_CallFunction_1.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_VariableSet_0.NetTime
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'To Float (Integer)'
+    in  InInt = 0 -> K2Node_FunctionEntry_0.Year
+    out ReturnValue = 0.0 -> K2Node_CallFunction_2.Z
+
+## GRAPH UpdateDate
+- K2Node_CallFunction_6 [K2Node_CallFunction] 'UpdateDayOfYear'
+    in  execute -> K2Node_VariableSet_6.then
+    out then -> K2Node_CallFunction_8.execute
+- K2Node_CallFunction_8 [K2Node_CallFunction] 'MoonIndex'
+    in  execute -> K2Node_CallFunction_6.then
+- K2Node_FunctionEntry_1 [K2Node_FunctionEntry] 'UpdateDate'
+    out then -> K2Node_IfThenElse_1.execute
+- EdGraphNode_Comment_2 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_1 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_3 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- K2Node_IfThenElse_1 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_FunctionEntry_1.then
+    in  Condition = true -> K2Node_PromotableOperator_21.ReturnValue
+    out then -> K2Node_VariableSet_7.execute
+    out else -> K2Node_VariableSet_2.execute
+- K2Node_IfThenElse_4 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_VariableSet_7.then
+    in  Condition = true -> K2Node_PromotableOperator_18.ReturnValue
+    out then -> K2Node_VariableSet_1.execute
+    out else -> K2Node_VariableSet_5.execute
+- K2Node_VariableSet_7 [K2Node_VariableSet] 'Set Day'
+    in  execute -> K2Node_IfThenElse_1.then
+    in  Day = 1
+    out then -> K2Node_IfThenElse_4.execute
+- K2Node_VariableSet_1 [K2Node_VariableSet] 'Set Month'
+    in  execute -> K2Node_IfThenElse_4.then
+    in  Month = 1
+    out then -> K2Node_VariableSet_6.execute
+- K2Node_VariableSet_6 [K2Node_VariableSet] 'Set Year'
+    in  execute -> K2Node_VariableSet_1.then
+    in  Year = 0 -> K2Node_PromotableOperator_0.ReturnValue
+    out then -> K2Node_CallFunction_6.execute
+- K2Node_VariableGet_5 [K2Node_VariableGet] 'Get Month'
+    out Month = 0 -> K2Node_PromotableOperator_17.A
+- K2Node_PromotableOperator_17 [K2Node_PromotableOperator] 'int + int'
+    in  A -> K2Node_VariableGet_5.Month
+    in  B = 1
+    out ReturnValue -> K2Node_PromotableOperator_18.A, K2Node_Knot_2.InputPin
+- K2Node_PromotableOperator_18 [K2Node_PromotableOperator] 'integer > integer'
+    in  A -> K2Node_PromotableOperator_17.ReturnValue
+    in  B = 12
+    out ReturnValue -> K2Node_IfThenElse_4.Condition
+- K2Node_VariableGet_3 [K2Node_VariableGet] 'Get Year'
+    out Year = 0 -> K2Node_PromotableOperator_0.A
+- K2Node_PromotableOperator_0 [K2Node_PromotableOperator] 'int + int'
+    in  A -> K2Node_VariableGet_3.Year
+    in  B = 1
+    out ReturnValue -> K2Node_VariableSet_6.Year
+- K2Node_CallFunction_7 [K2Node_CallFunction] 'UpdateDayOfYear'
+    in  execute -> K2Node_VariableSet_5.then
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'MoonIndex'
+    in  execute -> K2Node_CallFunction_7.then
+- K2Node_VariableGet_6 [K2Node_VariableGet] 'Get Day'
+    out Day = 0 -> K2Node_PromotableOperator_20.A
+- K2Node_PromotableOperator_20 [K2Node_PromotableOperator] 'int + int'
+    in  A -> K2Node_VariableGet_6.Day
+    in  B = 1
+    out ReturnValue -> K2Node_PromotableOperator_21.A, K2Node_Knot_0.InputPin
+- K2Node_PromotableOperator_21 [K2Node_PromotableOperator] 'integer > integer'
+    in  A -> K2Node_PromotableOperator_20.ReturnValue
+    in  B -> K2Node_GetArrayItem_0.Output
+    out ReturnValue -> K2Node_IfThenElse_1.Condition
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'UpdateDayOfYear'
+    in  execute -> K2Node_VariableSet_2.then
+    out then -> K2Node_CallFunction_3.execute
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'MoonIndex'
+    in  execute -> K2Node_CallFunction_1.then
+- K2Node_VariableSet_5 [K2Node_VariableSet] 'Set Month'
+    in  execute -> K2Node_IfThenElse_4.else
+    in  Month = 0 -> K2Node_Knot_2.OutputPin
+    out then -> K2Node_CallFunction_7.execute
+- K2Node_VariableSet_2 [K2Node_VariableSet] 'Set Day'
+    in  execute -> K2Node_IfThenElse_1.else
+    in  Day = 0 -> K2Node_Knot_0.OutputPin
+    out then -> K2Node_CallFunction_1.execute
+- K2Node_Knot_2 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_PromotableOperator_17.ReturnValue
+    out OutputPin -> K2Node_VariableSet_5.Month
+- K2Node_Knot_0 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_PromotableOperator_20.ReturnValue
+    out OutputPin -> K2Node_VariableSet_2.Day
+- K2Node_VariableGet_4 [K2Node_VariableGet] 'Get DaysInMonths'
+    out DaysInMonths -> K2Node_GetArrayItem_0.Array
+- K2Node_GetArrayItem_0 [K2Node_GetArrayItem] 'Get (a ref)'
+    in  Array -> K2Node_VariableGet_4.DaysInMonths
+    in  Dimension 1 = 0 -> K2Node_PromotableOperator_1.ReturnValue
+    out Output -> K2Node_PromotableOperator_21.B
+- K2Node_VariableGet_9 [K2Node_VariableGet] 'Get Month'
+    out Month = 0 -> K2Node_PromotableOperator_1.A
+- K2Node_PromotableOperator_1 [K2Node_PromotableOperator] 'int - int'
+    in  A -> K2Node_VariableGet_9.Month
+    in  B = 1
+    out ReturnValue -> K2Node_GetArrayItem_0.Dimension 1
+
+## GRAPH UpdateDayNight
+- K2Node_VariableGet_15 [K2Node_VariableGet] 'Get WeatherDim'
+    out WeatherDim = 0.0 -> K2Node_CallFunction_12.Alpha
+- K2Node_VariableGet_30 [K2Node_VariableGet] 'Get SkyLight'
+    out SkyLight -> K2Node_CallFunction_18.self, K2Node_CallFunction_20.self, K2Node_CallFunction_21.self
+- K2Node_VariableGet_16 [K2Node_VariableGet] 'Get Elevation'
+    out Elevation = 0.0 -> K2Node_PromotableOperator_5.A, K2Node_PromotableOperator_9.A, K2Node_PromotableOperator_11.A
+- K2Node_VariableGet_33 [K2Node_VariableGet] 'Get LocalElevationAlpha'
+    out LocalElevationAlpha = 0.0 -> K2Node_CallFunction_17.Alpha
+- K2Node_VariableGet_31 [K2Node_VariableGet] 'Get NightColor'
+    out NightColor -> K2Node_CallFunction_17.A
+- K2Node_CallFunction_17 [K2Node_CallFunction] 'Lerp (LinearColor)'
+    in  A -> K2Node_VariableGet_31.NightColor
+    in  B -> K2Node_VariableGet_32.DayColor
+    in  Alpha = 0.0 -> K2Node_VariableGet_33.LocalElevationAlpha
+    out ReturnValue -> K2Node_PromotableOperator_10.A
+- K2Node_VariableGet_14 [K2Node_VariableGet] 'Get OvercastSkyColor'
+    out OvercastSkyColor -> K2Node_CallFunction_12.B
+- K2Node_MakeStruct_3 [K2Node_MakeStruct] 'Make Linear Color'
+    in  R = 1.0
+    in  G = 1.0
+    in  B = 1.0
+    in  A = 1.0
+    out LinearColor -> K2Node_CallFunction_12.A
+- K2Node_CallFunction_18 [K2Node_CallFunction] 'SetLightColor'
+    in  execute -> K2Node_IfThenElse_2.then
+    in  self -> K2Node_VariableGet_30.SkyLight
+    in  NewLightColor -> K2Node_PromotableOperator_10.ReturnValue
+- K2Node_PromotableOperator_5 [K2Node_PromotableOperator] 'float > float'
+    in  A -> K2Node_VariableGet_16.Elevation
+    in  B -> K2Node_CallFunction_15.ReturnValue
+    out ReturnValue -> K2Node_CommutativeAssociativeBinaryOperator_2.A
+- K2Node_CommutativeAssociativeBinaryOperator_2 [K2Node_CommutativeAssociativeBinaryOperator] 'AND Boolean'
+    in  A = false -> K2Node_PromotableOperator_5.ReturnValue
+    in  B = false -> K2Node_PromotableOperator_9.ReturnValue
+    out ReturnValue = false -> K2Node_IfThenElse_2.Condition
+- K2Node_VariableGet_32 [K2Node_VariableGet] 'Get DayColor'
+    out DayColor -> K2Node_CallFunction_17.B
+- K2Node_CallFunction_20 [K2Node_CallFunction] 'SetLightColor'
+    in  execute -> K2Node_IfThenElse_4.then
+    in  self -> K2Node_VariableGet_30.SkyLight
+    in  NewLightColor -> K2Node_PromotableOperator_12.ReturnValue
+- K2Node_PromotableOperator_9 [K2Node_PromotableOperator] 'float < float'
+    in  A -> K2Node_VariableGet_16.Elevation
+    in  B -> K2Node_CallFunction_16.ReturnValue
+    out ReturnValue -> K2Node_CommutativeAssociativeBinaryOperator_2.B
+- K2Node_IfThenElse_2 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  Condition = true -> K2Node_CommutativeAssociativeBinaryOperator_2.ReturnValue
+    out then -> K2Node_CallFunction_18.execute
+    out else -> K2Node_IfThenElse_4.execute
+- K2Node_CallFunction_15 [K2Node_CallFunction] 'Make Literal Float'
+    in  Value = 170.0
+    out ReturnValue = 0.0 -> K2Node_PromotableOperator_5.B
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'UpdateDayNight'
+    out then -> K2Node_IfThenElse_2.execute
+- K2Node_CallFunction_21 [K2Node_CallFunction] 'SetLightColor'
+    in  execute -> K2Node_IfThenElse_4.else
+    in  self -> K2Node_VariableGet_30.SkyLight
+    in  NewLightColor -> K2Node_PromotableOperator_13.ReturnValue
+- K2Node_CallFunction_12 [K2Node_CallFunction] 'Lerp (LinearColor)'
+    in  A -> K2Node_MakeStruct_3.LinearColor
+    in  B -> K2Node_VariableGet_14.OvercastSkyColor
+    in  Alpha = 0.0 -> K2Node_VariableGet_15.WeatherDim
+    out ReturnValue -> K2Node_PromotableOperator_10.B, K2Node_PromotableOperator_12.B, K2Node_PromotableOperator_13.B
+- K2Node_IfThenElse_4 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_IfThenElse_2.else
+    in  Condition = true -> K2Node_PromotableOperator_11.ReturnValue
+    out then -> K2Node_CallFunction_20.execute
+    out else -> K2Node_CallFunction_21.execute
+- K2Node_CallFunction_16 [K2Node_CallFunction] 'Make Literal Float'
+    in  Value = 190.0
+    out ReturnValue = 0.0 -> K2Node_PromotableOperator_9.B
+- K2Node_PromotableOperator_10 [K2Node_PromotableOperator] 'LinearColor * LinearColor'
+    in  A -> K2Node_CallFunction_17.ReturnValue
+    in  B -> K2Node_CallFunction_12.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_18.NewLightColor
+- K2Node_CallFunction_19 [K2Node_CallFunction] 'Make Literal Float'
+    in  Value = 190.0
+    out ReturnValue = 0.0 -> K2Node_PromotableOperator_11.B
+- K2Node_PromotableOperator_11 [K2Node_PromotableOperator] 'float > float'
+    in  A -> K2Node_VariableGet_16.Elevation
+    in  B -> K2Node_CallFunction_19.ReturnValue
+    out ReturnValue -> K2Node_IfThenElse_4.Condition
+- K2Node_PromotableOperator_12 [K2Node_PromotableOperator] 'LinearColor * LinearColor'
+    in  A -> K2Node_VariableGet_34.DayColor
+    in  B -> K2Node_CallFunction_12.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_20.NewLightColor
+- K2Node_VariableGet_34 [K2Node_VariableGet] 'Get DayColor'
+    out DayColor -> K2Node_PromotableOperator_12.A
+- K2Node_PromotableOperator_13 [K2Node_PromotableOperator] 'LinearColor * LinearColor'
+    in  A -> K2Node_VariableGet_35.NightColor
+    in  B -> K2Node_CallFunction_12.ReturnValue
+    out ReturnValue -> K2Node_CallFunction_21.NewLightColor
+- K2Node_VariableGet_35 [K2Node_VariableGet] 'Get NightColor'
+    out NightColor -> K2Node_PromotableOperator_13.A
+
+## GRAPH UpdateDayOfYear
+- K2Node_CallArrayFunction_3 [K2Node_CallArrayFunction] 'Set Array Elem'
+    in  execute -> K2Node_IfThenElse_2.then
+    in  TargetArray -> K2Node_VariableGet_8.DaysInMonths
+    in  Index = 1
+    in  Item = 29
+    out then -> K2Node_MacroInstance_1.execute
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'UpdateDayOfYear'
+    out then -> K2Node_VariableSet_9.execute
+- K2Node_IfThenElse_2 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_VariableSet_9.then
+    in  Condition = true -> K2Node_PromotableOperator_0.ReturnValue
+    out then -> K2Node_CallArrayFunction_3.execute
+    out else -> K2Node_CallArrayFunction_4.execute
+- K2Node_MacroInstance_1 [K2Node_MacroInstance] 'For Loop'
+    in  execute -> K2Node_CallArrayFunction_3.then, K2Node_CallArrayFunction_4.then
+    in  LastIndex -> K2Node_PromotableOperator_3.ReturnValue
+    out LoopBody -> K2Node_VariableSet_4.execute
+    out Index -> K2Node_GetArrayItem_1.Dimension 1
+    out Completed -> K2Node_VariableSet_8.execute
+- K2Node_VariableSet_9 [K2Node_VariableSet] 'Set TotalDays'
+    in  execute -> K2Node_FunctionEntry_0.then
+    out then -> K2Node_IfThenElse_2.execute
+- K2Node_VariableSet_4 [K2Node_VariableSet] 'Set TotalDays'
+    in  execute -> K2Node_MacroInstance_1.LoopBody
+    in  TotalDays = 0 -> K2Node_PromotableOperator_4.ReturnValue
+    out Output_Get = 0 -> K2Node_PromotableOperator_5.A
+- K2Node_VariableGet_8 [K2Node_VariableGet] 'Get DaysInMonths'
+    out DaysInMonths -> K2Node_CallArrayFunction_3.TargetArray, K2Node_CallArrayFunction_4.TargetArray
+- K2Node_VariableSet_8 [K2Node_VariableSet] 'Set DaysOfYear'
+    in  execute -> K2Node_MacroInstance_1.Completed
+    in  DaysOfYear = 0 -> K2Node_PromotableOperator_5.ReturnValue
+- K2Node_CallArrayFunction_4 [K2Node_CallArrayFunction] 'Set Array Elem'
+    in  execute -> K2Node_IfThenElse_2.else
+    in  TargetArray -> K2Node_VariableGet_8.DaysInMonths
+    in  Index = 1
+    in  Item = 28
+    out then -> K2Node_MacroInstance_1.execute
+- K2Node_VariableGet_4 [K2Node_VariableGet] 'Get Year'
+    out Year = 0 -> K2Node_CallFunction_6.A
+- K2Node_CallFunction_6 [K2Node_CallFunction] '% (Integer)'
+    in  A = 0 -> K2Node_VariableGet_4.Year
+    in  B = 4
+    out ReturnValue = 0 -> K2Node_PromotableOperator_0.A
+- K2Node_PromotableOperator_0 [K2Node_PromotableOperator] 'Equal (Integer)'
+    in  A -> K2Node_CallFunction_6.ReturnValue
+    out ReturnValue -> K2Node_IfThenElse_2.Condition
+- K2Node_VariableGet_13 [K2Node_VariableGet] 'Get DaysInMonths'
+    out DaysInMonths -> K2Node_GetArrayItem_1.Array
+- K2Node_GetArrayItem_1 [K2Node_GetArrayItem] 'Get (a ref)'
+    in  Array -> K2Node_VariableGet_13.DaysInMonths
+    in  Dimension 1 = 0 -> K2Node_MacroInstance_1.Index
+    out Output -> K2Node_PromotableOperator_4.A
+- K2Node_PromotableOperator_5 [K2Node_PromotableOperator] 'int + int'
+    in  A -> K2Node_VariableSet_4.Output_Get
+    in  B -> K2Node_VariableGet_15.Day
+    out ReturnValue -> K2Node_VariableSet_8.DaysOfYear
+- K2Node_PromotableOperator_4 [K2Node_PromotableOperator] 'int + int'
+    in  A -> K2Node_GetArrayItem_1.Output
+    in  B -> K2Node_VariableGet_14.TotalDays
+    out ReturnValue -> K2Node_VariableSet_4.TotalDays
+- K2Node_VariableGet_15 [K2Node_VariableGet] 'Get Day'
+    out Day = 0 -> K2Node_PromotableOperator_5.B
+- K2Node_VariableGet_14 [K2Node_VariableGet] 'Get TotalDays'
+    out TotalDays = 0 -> K2Node_PromotableOperator_4.B
+- K2Node_VariableGet_11 [K2Node_VariableGet] 'Get Month'
+    out Month = 0 -> K2Node_PromotableOperator_3.A
+- K2Node_PromotableOperator_3 [K2Node_PromotableOperator] 'int - int'
+    in  A -> K2Node_VariableGet_11.Month
+    in  B = 2
+    out ReturnValue -> K2Node_MacroInstance_1.LastIndex
+
+## GRAPH UpdateShadowCaster
+- K2Node_CallFunction_5 [K2Node_CallFunction] 'Make Literal Float'
+    in  Value = 0.97
+    out ReturnValue = 0.0 -> K2Node_PromotableOperator_1.B
+- EdGraphNode_Comment_0 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'UpdateShadowCaster'
+    out then -> K2Node_CallFunction_6.execute
+- K2Node_VariableGet_5 [K2Node_VariableGet] 'Get DirectionalLight'
+    out DirectionalLight -> K2Node_CallFunction_6.self
+- K2Node_VariableGet_4 [K2Node_VariableGet] 'Get WeatherOvercast'
+    out WeatherOvercast = 0.0 -> K2Node_PromotableOperator_1.A
+- K2Node_CallFunction_6 [K2Node_CallFunction] 'SetCastShadows'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  self -> K2Node_VariableGet_5.DirectionalLight
+    in  bNewValue = false -> K2Node_CommutativeAssociativeBinaryOperator_0.ReturnValue
+    out then -> K2Node_CallFunction_8.execute
+- K2Node_VariableGet_3 [K2Node_VariableGet] 'Get DirectionalLight'
+    out DirectionalLight -> K2Node_CallFunction_2.self
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'GetForwardVector'
+    in  self -> K2Node_VariableGet_3.DirectionalLight
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_3.InVec
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'BreakVector'
+    in  InVec = 0, 0, 0 -> K2Node_CallFunction_2.ReturnValue
+    out Z = 0.0 -> K2Node_PromotableOperator_0.A
+- K2Node_PromotableOperator_0 [K2Node_PromotableOperator] 'float < float'
+    in  A -> K2Node_CallFunction_3.Z
+    in  B -> K2Node_CallFunction_4.ReturnValue
+    out ReturnValue -> K2Node_CommutativeAssociativeBinaryOperator_0.A
+- K2Node_CommutativeAssociativeBinaryOperator_0 [K2Node_CommutativeAssociativeBinaryOperator] 'AND Boolean'
+    in  A = false -> K2Node_PromotableOperator_0.ReturnValue
+    in  B = false -> K2Node_PromotableOperator_1.ReturnValue
+    out ReturnValue = false -> K2Node_CallFunction_6.bNewValue
+- K2Node_PromotableOperator_1 [K2Node_PromotableOperator] 'float < float'
+    in  A -> K2Node_VariableGet_4.WeatherOvercast
+    in  B -> K2Node_CallFunction_5.ReturnValue
+    out ReturnValue -> K2Node_CommutativeAssociativeBinaryOperator_0.B
+- K2Node_CallFunction_8 [K2Node_CallFunction] 'SetCastShadows'
+    in  execute -> K2Node_CallFunction_6.then
+    in  self -> K2Node_VariableGet_6.Moon
+- K2Node_CallFunction_4 [K2Node_CallFunction] 'Make Literal Float'
+    out ReturnValue = 0.0 -> K2Node_PromotableOperator_0.B
+- K2Node_VariableGet_6 [K2Node_VariableGet] 'Get Moon'
+    out Moon -> K2Node_CallFunction_8.self
+
+## GRAPH UpdateSun
+- K2Node_VariableSet_0 [K2Node_VariableSet] 'Set Elevation'
+    in  Elevation = 0.0 -> K2Node_BreakStruct_0.Elevation
+    out then -> K2Node_VariableSet_1.execute
+- K2Node_BreakStruct_0 [K2Node_BreakStruct] 'Break Sun Position Data'
+    out Elevation -> K2Node_VariableSet_0.Elevation
+    out CorrectedElevation -> K2Node_VariableSet_1.CorrectedElevation
+    out Azimuth -> K2Node_VariableSet_6.Azimuth
+- K2Node_CallFunction_6 [K2Node_CallFunction] 'Set World Rotation'
+    in  execute -> K2Node_VariableSet_6.then
+    in  self -> K2Node_VariableGet_15.DirectionalLight
+    in  NewRotation = 0, 0, 0 -> K2Node_CallFunction_9.ReturnValue
+    out then -> K2Node_MacroInstance_1.exec
+- K2Node_CallFunction_8 [K2Node_CallFunction] 'Set World Rotation'
+    in  execute -> K2Node_MacroInstance_1.Is Valid
+    in  self -> K2Node_VariableGet_14.CompassMesh
+    in  NewRotation_Yaw = 0.0 -> K2Node_CommutativeAssociativeBinaryOperator_1.ReturnValue
+- K2Node_VariableSet_1 [K2Node_VariableSet] 'Set CorrectedElevation'
+    in  execute -> K2Node_VariableSet_0.then
+    in  CorrectedElevation = 0.0 -> K2Node_BreakStruct_0.CorrectedElevation
+    out then -> K2Node_VariableSet_6.execute
+    out Output_Get = 0.0 -> K2Node_Knot_0.InputPin
+- K2Node_MacroInstance_1 [K2Node_MacroInstance] 'Is Valid'
+    in  exec -> K2Node_CallFunction_6.then
+    in  InputObject -> K2Node_VariableGet_14.CompassMesh
+    out Is Valid -> K2Node_CallFunction_8.execute
+- K2Node_VariableSet_6 [K2Node_VariableSet] 'Set Azimuth'
+    in  execute -> K2Node_VariableSet_1.then
+    in  Azimuth = 0.0 -> K2Node_BreakStruct_0.Azimuth
+    out then -> K2Node_CallFunction_6.execute
+    out Output_Get = 0.0 -> K2Node_Knot_1.InputPin
+- K2Node_VariableGet_15 [K2Node_VariableGet] 'Get DirectionalLight'
+    out DirectionalLight -> K2Node_CallFunction_6.self
+- K2Node_CallFunction_9 [K2Node_CallFunction] 'MakeRotator'
+    in  Pitch = 0.0 -> K2Node_Knot_0.OutputPin
+    in  Yaw = 0.0 -> K2Node_CommutativeAssociativeBinaryOperator_0.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_6.NewRotation
+- K2Node_VariableGet_14 [K2Node_VariableGet] 'Get CompassMesh'
+    out CompassMesh -> K2Node_CallFunction_8.self, K2Node_MacroInstance_1.InputObject
+- K2Node_Knot_0 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_VariableSet_1.Output_Get
+    out OutputPin -> K2Node_CallFunction_9.Pitch
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'UpdateSun'
+    out then -> K2Node_MacroInstance_0.exec
+- K2Node_MacroInstance_0 [K2Node_MacroInstance] 'Is Valid'
+    in  exec -> K2Node_FunctionEntry_0.then
+    in  InputObject -> K2Node_VariableGet_0.DirectionalLight
+    out Is Valid -> K2Node_ExecutionSequence_0.execute
+- K2Node_ExecutionSequence_0 [K2Node_ExecutionSequence] 'Sequence'
+    in  execute -> K2Node_MacroInstance_0.Is Valid
+    out then_1 -> K2Node_CallFunction_7.execute
+- K2Node_VariableGet_1 [K2Node_VariableGet] 'Get NorthOffset'
+    out NorthOffset = 0.0 -> K2Node_CommutativeAssociativeBinaryOperator_1.A
+- K2Node_CommutativeAssociativeBinaryOperator_1 [K2Node_CommutativeAssociativeBinaryOperator] 'float + float'
+    in  A = 0.0 -> K2Node_VariableGet_1.NorthOffset
+    in  B = 90.000000
+    out ReturnValue = 0.0 -> K2Node_CallFunction_8.NewRotation_Yaw
+- K2Node_Knot_1 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_VariableSet_6.Output_Get
+    out OutputPin -> K2Node_CommutativeAssociativeBinaryOperator_0.A
+- K2Node_CommutativeAssociativeBinaryOperator_0 [K2Node_CommutativeAssociativeBinaryOperator] 'float + float'
+    in  A = 0.0 -> K2Node_Knot_1.OutputPin
+    in  B = 1.000000 -> K2Node_VariableGet_8.NorthOffset
+    out ReturnValue = 0.0 -> K2Node_CallFunction_9.Yaw
+- K2Node_VariableGet_8 [K2Node_VariableGet] 'Get NorthOffset'
+    out NorthOffset = 0.0 -> K2Node_CommutativeAssociativeBinaryOperator_0.B
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get DirectionalLight'
+    out DirectionalLight -> K2Node_MacroInstance_0.InputObject
+- K2Node_CallFunction_7 [K2Node_CallFunction] 'GetSunPosition'
+    in  execute -> K2Node_ExecutionSequence_0.then_1
+    in  Latitude = 0.0 -> K2Node_VariableGet_3.Latitude
+    in  Longitude = 0.0 -> K2Node_VariableGet_4.Longitude
+    in  TimeZone = 0.0 -> K2Node_VariableGet_11.TimeZone
+    in  bIsDaylightSavingTime = false -> K2Node_CallFunction_2.IsDST
+    in  Year = 0 -> K2Node_CallFunction_18.SunYear
+    in  Month = 0 -> K2Node_VariableGet_7.Month
+    in  Day = 0 -> K2Node_VariableGet_13.Day
+    in  Hours = 0 -> K2Node_CallFunction_1.ReturnValue_Hours
+    in  Minutes = 0 -> K2Node_CallFunction_1.ReturnValue_Minutes
+    in  Seconds = 0 -> K2Node_CallFunction_1.ReturnValue_Seconds
+    out then -> K2Node_VariableSet_3.execute
+    out SunPositionData -> K2Node_BreakStruct_1.SunPositionData
+- K2Node_VariableSet_3 [K2Node_VariableSet] 'Set Elevation'
+    in  execute -> K2Node_CallFunction_7.then
+    in  Elevation = 0.0 -> K2Node_BreakStruct_1.Elevation
+    out then -> K2Node_VariableSet_2.execute
+- K2Node_VariableGet_3 [K2Node_VariableGet] 'Get Latitude'
+    out Latitude = 0.0 -> K2Node_CallFunction_7.Latitude
+- K2Node_BreakStruct_1 [K2Node_BreakStruct] 'Break Sun Position Data'
+    in  SunPositionData -> K2Node_CallFunction_7.SunPositionData
+    out Elevation -> K2Node_VariableSet_3.Elevation
+    out CorrectedElevation -> K2Node_VariableSet_4.CorrectedElevation
+    out Azimuth -> K2Node_VariableSet_5.Azimuth
+- K2Node_CallFunction_11 [K2Node_CallFunction] 'Set World Rotation'
+    in  execute -> K2Node_VariableSet_5.then
+    in  self -> K2Node_VariableGet_24.DirectionalLight
+    in  NewRotation = 0, 0, 0 -> K2Node_CallFunction_12.ReturnValue
+    out then -> K2Node_CallFunction_22.execute
+- K2Node_CallFunction_10 [K2Node_CallFunction] 'Set World Rotation'
+    in  execute -> K2Node_MacroInstance_2.Is Valid
+    in  self -> K2Node_VariableGet_22.CompassMesh
+    in  NewRotation_Yaw = 0.0 -> K2Node_CommutativeAssociativeBinaryOperator_4.ReturnValue
+- K2Node_VariableSet_2 [K2Node_VariableSet] 'Set LocalElevationAlpha'
+    in  execute -> K2Node_VariableSet_3.then
+    in  LocalElevationAlpha = 0.0 -> K2Node_Composite_1.ReturnValue
+    out then -> K2Node_VariableSet_4.execute
+- K2Node_VariableSet_4 [K2Node_VariableSet] 'Set CorrectedElevation'
+    in  execute -> K2Node_VariableSet_2.then
+    in  CorrectedElevation = 0.0 -> K2Node_BreakStruct_1.CorrectedElevation
+    out then -> K2Node_VariableSet_5.execute
+    out Output_Get = 0.0 -> K2Node_Knot_2.InputPin
+- K2Node_MacroInstance_2 [K2Node_MacroInstance] 'Is Valid'
+    in  exec -> K2Node_CallFunction_22.then
+    in  InputObject -> K2Node_VariableGet_22.CompassMesh
+    out Is Valid -> K2Node_CallFunction_10.execute
+- K2Node_VariableGet_4 [K2Node_VariableGet] 'Get Longitude'
+    out Longitude = 0.0 -> K2Node_CallFunction_7.Longitude
+- K2Node_VariableSet_5 [K2Node_VariableSet] 'Set Azimuth'
+    in  execute -> K2Node_VariableSet_4.then
+    in  Azimuth = 0.0 -> K2Node_BreakStruct_1.Azimuth
+    out then -> K2Node_CallFunction_11.execute
+    out Output_Get = 0.0 -> K2Node_Knot_3.InputPin
+- K2Node_VariableGet_24 [K2Node_VariableGet] 'Get DirectionalLight'
+    out DirectionalLight -> K2Node_CallFunction_11.self
+- EdGraphNode_Comment_3 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_4 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_5 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_0 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_1 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- EdGraphNode_Comment_2 [EdGraphNode_Comment] '?'
+    (pins: 'EdGraphNode_Comment' object has no attribute 'list_all_pins')
+- K2Node_Composite_1 [K2Node_Composite] 'LocalElevationCalculation_2'
+    out ReturnValue -> K2Node_VariableSet_2.LocalElevationAlpha
+- K2Node_CallFunction_12 [K2Node_CallFunction] 'MakeRotator'
+    in  Pitch = 0.0 -> K2Node_Knot_2.OutputPin
+    in  Yaw = 0.0 -> K2Node_CommutativeAssociativeBinaryOperator_3.ReturnValue
+    out ReturnValue = 0, 0, 0 -> K2Node_CallFunction_11.NewRotation
+- K2Node_VariableGet_12 [K2Node_VariableGet] 'Get UseDaylightSavingTime'
+    out UseDaylightSavingTime = false -> K2Node_CallFunction_2.DSTEnable
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'IsDST'
+    in  DSTEnable = false -> K2Node_VariableGet_12.UseDaylightSavingTime
+    in  DSTStartMonth = 0 -> K2Node_VariableGet_20.DSTStartMonth
+    in  DSTStartDay = 0 -> K2Node_VariableGet_16.DSTStartDay
+    in  DSTEndMonth = 0 -> K2Node_VariableGet_17.DSTEndMonth
+    in  DSTEndDay = 0 -> K2Node_VariableGet_18.DSTEndDay
+    in  DSTSwitchHour = 0 -> K2Node_VariableGet_2.DSTSwitchHour
+    out IsDST = false -> K2Node_CallFunction_7.bIsDaylightSavingTime
+- K2Node_VariableGet_11 [K2Node_VariableGet] 'Get TimeZone'
+    out TimeZone = 0.0 -> K2Node_CallFunction_7.TimeZone
+- K2Node_VariableGet_21 [K2Node_VariableGet] 'Get SolarTime'
+    out SolarTime = 0.0 -> K2Node_CallFunction_1.Hours
+- K2Node_VariableGet_22 [K2Node_VariableGet] 'Get CompassMesh'
+    out CompassMesh -> K2Node_CallFunction_10.self, K2Node_MacroInstance_2.InputObject
+- K2Node_Knot_2 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_VariableSet_4.Output_Get
+    out OutputPin -> K2Node_CallFunction_12.Pitch
+- K2Node_VariableGet_20 [K2Node_VariableGet] 'Get DSTStartMonth'
+    out DSTStartMonth = 0 -> K2Node_CallFunction_2.DSTStartMonth
+- K2Node_VariableGet_23 [K2Node_VariableGet] 'Get NorthOffset'
+    out NorthOffset = 0.0 -> K2Node_CommutativeAssociativeBinaryOperator_4.A
+- K2Node_CommutativeAssociativeBinaryOperator_4 [K2Node_CommutativeAssociativeBinaryOperator] 'float + float'
+    in  A = 0.0 -> K2Node_VariableGet_23.NorthOffset
+    in  B = 90.000000
+    out ReturnValue = 0.0 -> K2Node_CallFunction_10.NewRotation_Yaw
+- K2Node_Knot_3 [K2Node_Knot] 'Reroute Node'
+    in  InputPin -> K2Node_VariableSet_5.Output_Get
+    out OutputPin -> K2Node_CommutativeAssociativeBinaryOperator_3.A
+- K2Node_CommutativeAssociativeBinaryOperator_3 [K2Node_CommutativeAssociativeBinaryOperator] 'float + float'
+    in  A = 0.0 -> K2Node_Knot_3.OutputPin
+    in  B = 1.000000 -> K2Node_VariableGet_19.NorthOffset
+    out ReturnValue = 0.0 -> K2Node_CallFunction_12.Yaw
+- K2Node_CallFunction_22 [K2Node_CallFunction] 'UpdateShadowCaster'
+    in  execute -> K2Node_CallFunction_11.then
+    out then -> K2Node_MacroInstance_2.exec
+- K2Node_VariableGet_16 [K2Node_VariableGet] 'Get DSTStartDay'
+    out DSTStartDay = 0 -> K2Node_CallFunction_2.DSTStartDay
+- K2Node_VariableGet_19 [K2Node_VariableGet] 'Get NorthOffset'
+    out NorthOffset = 0.0 -> K2Node_CommutativeAssociativeBinaryOperator_3.B
+- K2Node_VariableGet_7 [K2Node_VariableGet] 'Get Month'
+    out Month = 0 -> K2Node_CallFunction_7.Month
+- K2Node_VariableGet_17 [K2Node_VariableGet] 'Get DSTEndMonth'
+    out DSTEndMonth = 0 -> K2Node_CallFunction_2.DSTEndMonth
+- K2Node_VariableGet_13 [K2Node_VariableGet] 'Get Day'
+    out Day = 0 -> K2Node_CallFunction_7.Day
+- K2Node_VariableGet_18 [K2Node_VariableGet] 'Get DSTEndDay'
+    out DSTEndDay = 0 -> K2Node_CallFunction_2.DSTEndDay
+- K2Node_VariableGet_2 [K2Node_VariableGet] 'Get DSTSwitchHour'
+    out DSTSwitchHour = 0 -> K2Node_CallFunction_2.DSTSwitchHour
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'From Hours'
+    in  Hours = 0.0 -> K2Node_VariableGet_21.SolarTime
+    out ReturnValue_Hours = 0 -> K2Node_CallFunction_7.Hours
+    out ReturnValue_Minutes = 0 -> K2Node_CallFunction_7.Minutes
+    out ReturnValue_Seconds = 0 -> K2Node_CallFunction_7.Seconds
+- K2Node_CallFunction_18 [K2Node_CallFunction] 'GetSunYear'
+    out SunYear = 0 -> K2Node_CallFunction_7.Year
+
+## GRAPH LocalElevationCalculation_2
+- K2Node_Tunnel_0 [K2Node_Tunnel] 'Inputs'
+- K2Node_Tunnel_1 [K2Node_Tunnel] 'Outputs'
+    in  ReturnValue -> K2Node_PromotableOperator_5.ReturnValue
+- K2Node_VariableGet_52 [K2Node_VariableGet] 'Get Elevation'
+    out Elevation = 0.0 -> K2Node_PromotableOperator_4.A
+- K2Node_PromotableOperator_4 [K2Node_PromotableOperator] 'float - float'
+    in  A -> K2Node_VariableGet_52.Elevation
+    in  B = 180.000000
+    out ReturnValue -> K2Node_PromotableOperator_9.A
+- K2Node_PromotableOperator_9 [K2Node_PromotableOperator] 'float - float'
+    in  A -> K2Node_PromotableOperator_4.ReturnValue
+    in  B -> K2Node_PromotableOperator_32.ReturnValue
+    out ReturnValue -> K2Node_PromotableOperator_5.A
+- K2Node_PromotableOperator_5 [K2Node_PromotableOperator] 'float / float'
+    in  A -> K2Node_PromotableOperator_9.ReturnValue
+    in  B -> K2Node_PromotableOperator_1.ReturnValue
+    out ReturnValue -> K2Node_Tunnel_1.ReturnValue
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'Clamp (Float)'
+    in  Value = 0.0 -> K2Node_PromotableOperator_0.ReturnValue
+    in  Min = -1.000000
+    in  Max = 1.0
+- K2Node_PromotableOperator_6 [K2Node_PromotableOperator] 'float * float'
+    in  B = 2.000000
+    out ReturnValue -> K2Node_PromotableOperator_0.A
+- K2Node_PromotableOperator_0 [K2Node_PromotableOperator] 'float - float'
+    in  A -> K2Node_PromotableOperator_6.ReturnValue
+    in  B = 1.000000
+    out ReturnValue -> K2Node_CallFunction_3.Value
+- K2Node_PromotableOperator_2 [K2Node_PromotableOperator] 'float - float'
+    in  A = 190.000000
+    in  B = 180.000000
+    out ReturnValue -> K2Node_PromotableOperator_1.A
+- K2Node_PromotableOperator_1 [K2Node_PromotableOperator] 'float - float'
+    in  A -> K2Node_PromotableOperator_2.ReturnValue
+    in  B -> K2Node_PromotableOperator_32.ReturnValue
+    out ReturnValue -> K2Node_PromotableOperator_5.B
+- K2Node_PromotableOperator_32 [K2Node_PromotableOperator] 'float - float'
+    in  A = 170.000000
+    in  B = 180.000000
+    out ReturnValue -> K2Node_PromotableOperator_1.B, K2Node_PromotableOperator_9.B
+
+## GRAPH UserConstructionScript
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'SetPlaybackPosition'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  self -> K2Node_VariableGet_1.DayNightCycleTimeline
+    in  NewPosition = 0.0 -> K2Node_VariableGet_0.SolarTime
+    in  bFireUpdate = true
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'Construction Script'
+    out then -> K2Node_CallFunction_1.execute
+- K2Node_VariableGet_1 [K2Node_VariableGet] 'Get DayNightCycleTimeline'
+    out DayNightCycleTimeline -> K2Node_CallFunction_1.self
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get SolarTime'
+    out SolarTime = 0.0 -> K2Node_CallFunction_1.NewPosition
+
+## GRAPH GetTime
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'GetTime'
+    out then -> K2Node_SetVariableOnPersistentFrame_0.execute
+    out Hour = 0.0 -> K2Node_SetVariableOnPersistentFrame_0.K2Node_Event_Hour
+    out Day = 0 -> K2Node_SetVariableOnPersistentFrame_0.K2Node_Event_Day
+    out Year = 0 -> K2Node_SetVariableOnPersistentFrame_0.K2Node_Event_Year
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP Day Night Cycle'
+    in  execute -> K2Node_SetVariableOnPersistentFrame_0.then
+- K2Node_SetVariableOnPersistentFrame_0 [K2Node_SetVariableOnPersistentFrame] 'K2Node_SetVariableOnPersistentFrame'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  K2Node_Event_Hour -> K2Node_FunctionEntry_0.Hour
+    in  K2Node_Event_Day -> K2Node_FunctionEntry_0.Day
+    in  K2Node_Event_Year -> K2Node_FunctionEntry_0.Year
+    out then -> K2Node_CallFunction_0.execute
+
+## GRAPH SetTime
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'SetTime'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP Day Night Cycle'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH OnActivate
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'OnActivate'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP Day Night Cycle'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH ReceiveBeginPlay
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'BeginPlay'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP Day Night Cycle'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH DayNightCycleTimeline__DayEnded__EventFunc
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'DayNightCycleTimeline__DayEnded__EventFunc'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP Day Night Cycle'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH DayNightCycleTimeline__UpdateFunc
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'DayNightCycleTimeline__UpdateFunc'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP Day Night Cycle'
+    in  execute -> K2Node_FunctionEntry_0.then
+
+## GRAPH DayNightCycleTimeline__FinishedFunc
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] 'DayNightCycleTimeline__FinishedFunc'
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph BP Day Night Cycle'
+    in  execute -> K2Node_FunctionEntry_0.then

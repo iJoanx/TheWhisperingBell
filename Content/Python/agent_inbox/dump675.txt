@@ -1,0 +1,27 @@
+no play session running
+cvar r.RayTracing = 1.0
+cvar r.RayTracing.Enable = 1.0
+cvar r.RayTracing.UseReferenceBasedResidency = 1.0
+cvar r.RayTracing.NumAlwaysResidentLODs = 1.0
+cvar r.RayTracing.ResidentGeometryMemoryPoolSizeInMB = 400.0
+cvar r.RayTracing.OnDemandGeometryBuffersStreaming = 1.0
+cvar r.RayTracing.Geometry.StaticMeshes = 1.0
+cvar r.RayTracing.Geometry.InstancedStaticMeshes = 1.0
+cvar r.RayTracing.Geometry.HierarchicalInstancedStaticMeshes = 0.0
+cvar r.RayTracing.Nanite.Mode = 0.0
+cvar r.RayTracing.Geometry.NaniteProxies = 1.0
+cvar r.Lumen.HardwareRayTracing = 0.0
+cvar r.RayTracing.Culling = 0.0
+cvar r.RayTracing.Culling.Radius = 30000.0
+cvar r.RayTracing.Geometry.SupportSkeletalMeshes = 1.0
+cvar r.RayTracing.Geometry.Landscape = 1.0
+cvar r.HLOD = 0.0
+static mesh components loaded: 4576, unique meshes: 3305
+sewers         {'components': 603, 'rt_visible': 603, 'unique_meshes': 603, 'tris_lowest_lod_unique': 1277257, 'tris_lod0_unique': 1277257, 'nanite': 0}
+house blocks   {'components': 2045, 'rt_visible': 2045, 'unique_meshes': 2045, 'tris_lowest_lod_unique': 501338, 'tris_lod0_unique': 501338, 'nanite': 0}
+other          {'components': 1701, 'rt_visible': 1700, 'unique_meshes': 430, 'tris_lowest_lod_unique': 99154, 'tris_lod0_unique': 99560, 'nanite': 18}
+towers         {'components': 145, 'rt_visible': 145, 'unique_meshes': 145, 'tris_lowest_lod_unique': 19780, 'tris_lod0_unique': 19780, 'nanite': 0}
+docks          {'components': 16, 'rt_visible': 16, 'unique_meshes': 16, 'tris_lowest_lod_unique': 11823, 'tris_lod0_unique': 11823, 'nanite': 0}
+walls          {'components': 65, 'rt_visible': 65, 'unique_meshes': 65, 'tris_lowest_lod_unique': 6386, 'tris_lod0_unique': 6386, 'nanite': 0}
+terrain/mount  {'components': 1, 'rt_visible': 1, 'unique_meshes': 1, 'tris_lowest_lod_unique': 1480, 'tris_lod0_unique': 1480, 'nanite': 0}
+done

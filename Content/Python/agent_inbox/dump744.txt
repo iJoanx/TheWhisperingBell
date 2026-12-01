@@ -1,0 +1,74 @@
+== /Game/Menus/WB_Options graphs: [{'refPath': '/Game/Menus/WB_Options.WB_Options:Get_WindowModeText_Text'}, {'refPath': '/Game/Menus/WB_Options.WB_Options:Get_ResolutionText_Text'}, {'refPath': '/Game/Menus/WB_Options.WB_Options:EventGraph'}]
+== /Game/Menus/WB_MainMenu graphs: [{'refPath': '/Game/Menus/WB_MainMenu.WB_MainMenu:EventGraph'}]
+== /Game/Menus/SG_TWBSettings graphs: [{'refPath': '/Game/Menus/SG_TWBSettings.SG_TWBSettings:EventGraph'}]
+== DSL /Game/Menus/WB_Options EventGraph
+(event OnClicked(Button_Back)
+  (Widget|RemoveFromParent)
+  (Utilities|IsValid (Variables|Default|GetPause)
+    (:"Is Valid"
+      (UserInterface|Viewport|AddToViewport (Variables|Default|SetPause (UserInterface|CreateWidget "/Game/Menus/WB_Pause.WB_Pause_C"))))
+    (:"Is Not Valid"
+      (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Pause.WB_Pause_C"))
+      (bind _output_get (Variables|Default|SetPause _returnvalue)))))
+
+(event OnClicked(Button_WindowLeft)
+  (Variables|Default|SetWindowmode (Utilities|Enum|BytetoEnumEWindowMode (Math|Conversions|ToByte(Integer) (Math|Integer|Clamp(Integer) (- (Math|Conversions|ToInteger(Byte) (Variables|Default|GetWindowmode)) 1) 0 2)))))
+
+(event OnClicked(Button_WindowRigt)
+  (Variables|Default|SetWindowmode (Utilities|Enum|BytetoEnumEWindowMode (Math|Conversions|ToByte(Integer) (Math|Integer|Clamp(Integer) (+ (Math|Conversions|ToInteger(Byte) (Variables|Default|GetWindowmode)) 1) 0 2)))))
+
+(event OnClicked(Button_ResolutionRight)
+  (bind _output (Utilities|Array|Get(acopy) (Actor|GetAllActorsOfClassWithTag "/Script/Engine.PostProcessVolume" "Pixel")))
+  (bind _settings (Settings|GetSettings _output))
+  (bind _weightedblendables (Utilities|Struct|BreakPostProcessSettings _settings))
+  (bind _array (Utilities|Struct|BreakWeightedBlendables _weightedblendables))
+  (Variables|Default|SetWeight 0.0)
+  (bind _outactors (Actor|GetAllActorsOfClassWithTag "/Script/Engine.PostProcessVolume" "Pixel"))
+  (Utilities|Struct|SetmembersinWeightedBlendable (Utilities|Array|Get(aref) _array (Math|Integer|MakeLiteralInt (Variables|Default|GetResolutionindex))) (Variables|Default|GetWeight))
+  (if (!= (Variables|Default|GetResolutionindex) 2)
+    (Variables|Default|SetResolutionindex (+ (Variables|Default|GetResolutionindex) 1))
+    (else
+      (Variables|Default|SetResolutionindex 0)))
+  (Variables|Default|SetWeight 1.000000)
+  (Utilities|Struct|SetmembersinWeightedBlendable (Utilities|Array|Get(aref) _array (Math|Integer|MakeLiteralInt (Variables|Default|GetResolutionindex))) (Variables|Default|GetWeight)))
+
+(event OnClicked(Button_ResolutionLeft)
+  (bind _output (Utilities|Array|Get(acopy) (Actor|GetAllActorsOfClassWithTag "/Script/Engine.PostProcessVolume" "Pixel")))
+  (bind _settings (Settings|GetSettings _output))
+  (bind _weightedblendables (Utilities|Struct|BreakPostProcessSettings _settings))
+  (bind _array (Utilities|Struct|BreakWeightedBlendables _weightedblendables))
+  (Variables|Default|SetWeight 0.0)
+  (bind _outactors (Actor|GetAllActorsOfClassWithTag "/Script/Engine.PostProcessVolume" "Pixel"))
+  (Utilities|Struct|SetmembersinWeightedBlendable (Utilities|Array|Get(aref) _array (Math|Integer|MakeLiteralInt (Variables|Default|GetResolutionindex))) (Variables|Default|GetWeight))
+  (if (!= (Variables|Default|GetResolutionindex) 0)
+    (Variables|Default|SetResolutionindex (- (Variables|Default|GetResolutionindex) 1))
+    (else
+      (Variables|Default|SetResolutionindex 2)))
+  (Variables|Default|SetWeight 1.000000)
+  (Utilities|Struct|SetmembersinWeightedBlendable (Utilities|Array|Get(aref) _array (Math|Integer|MakeLiteralInt (Variables|Default|GetResolutionindex))) (Variables|Default|GetWeight)))
+
+(event OnClicked(Button_Apply)
+  (bind _returnvalue (Settings|GetGameUserSettings))
+  (Settings|SetFullscreenMode _returnvalue (Variables|Default|GetWindowmode))
+  (Settings|ApplyNonResolutionSettings _returnvalue)
+  (Settings|SaveSettings _returnvalue))
+
+(event UserInterface|EventConstruct
+  (bind _returnvalue (Settings|GetGameUserSettings))
+  (Settings|LoadSettings _returnvalue)
+  (Variables|Default|SetWindowmode (Settings|GetFullscreenMode _returnvalue))
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText)))
+
+(event OnClicked(Button_AnimLeft)
+  (TWB|AnimationStyle|CycleAnimStepRate -1)
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText)))
+
+(event OnClicked(Button_AnimRight)
+  (TWB|AnimationStyle|CycleAnimStepRate 1)
+  (Widget|SetText(Text) (Variables|WB_Options|GetAnimStyleText) (TWB|AnimationStyle|GetAnimStepRateText)))
+
+world /Game/Levels/PersistentLevel_WP.PersistentLevel_WP
+PPV PostProcessVolume_UAID_A6A3DCF46D8FA61203_1936813056 tags=[Name("CellTransformer_IgnoreActor")] unbound=True
+PPV PostProcessVolume_UAID_40C2BA88CCD6111203_1470164536 tags=[Name("Pixel"), Name("RDL_Sky")] unbound=True
+PPV PostProcessVolume_UAID_A6A3DCF46D8FA61203_1936757055 tags=[] unbound=True
+PPV PostProcessVolume_UAID_40C2BA88CCD6111203_1105450184 tags=[] unbound=False

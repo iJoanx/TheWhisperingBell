@@ -1,0 +1,47 @@
+inherited: ['Default__BP_Horse_C', 'CollisionCylinder', 'Arrow', 'CharacterMesh0', 'CharMoveComp']
+components added
+mesh rot <Struct 'Rotator' (0x000002E47EF36598) {pitch: 0.000000, yaw: -90.000000, roll: 0.000000}>
+var Mounted ok
+var Galloping ok
+var AnimState ok
+var WalkSpeed ok
+var TrotSpeed ok
+var GallopSpeed ok
+var MountRange ok
+var LookScale ok
+var RiderOffset ok
+Rider fail Character: add_variable: Unknown type "Character". Supported: bool, int, float, byte, name, string, text, Vector, Rotator, Transform, Vector2D, LinearColor.
+Rider fail /Script/Engine.Character: add_variable: Unknown type "/Script/Engine.Character". Supported: bool, int, float, byte, name, string, text, Vector, Rotator, Transform, Vector2D, Li
+Rider fail object:/Script/Engine.Character: add_variable: Unknown type "object:/Script/Engine.Character". Supported: bool, int, float, byte, name, string, text, Vector, Rotator, Transform, Vecto
+Rider fail Character Object Reference: add_variable: Unknown type "Character Object Reference". Supported: bool, int, float, byte, name, string, text, Vector, Rotator, Transform, Vector2D, 
+vars: ['Mounted', 'Galloping', 'AnimState', 'WalkSpeed', 'TrotSpeed', 'GallopSpeed', 'MountRange', 'LookScale', 'RiderOffset']
+IsInputKeyDown: ['Game|Player|IsInputKeyDown']
+GetInputMouseDelta: ['Game|Player|GetInputMouseDelta']
+AddControllerYawInput: ['Pawn|Input|AddControllerYawInput']
+AddControllerPitchInput: ['Pawn|Input|AddControllerPitchInput']
+AddMovementInput: ['Pawn|Input|AddMovementInput']
+GetControlRotation: ['Pawn|GetControlRotation', 'Pawn|GetControlRotation']
+SetControlRotation: ['Pawn|SetControlRotation', 'Class|AIController|GetSetControlRotationfromPawnOrientation', 'Class|AIController|SetSetControlRotationfromPawnOrientation', 'Class|GameplayCameraComponentBase|GetSetControlRotationwhenViewTarget', 'Class|GameplayCameraComponentBase|SetSetControlRotationwhenViewTarget']
+Possess: ['AddEvent|EventUnpossessed', 'AddEvent|EventPossessed', 'Pawn|UnPossess', 'Pawn|Possess', 'Pawn|BindEventtoOnPossessedPawnChanged', 'Pawn|AssignOnPossessedPawnChanged', 'Pawn|UnbindEventfromOnPossessedPawnChanged', 'Pawn|UnbindallEventsfromOnPossessedPawnChanged', 'Class|AIController|GetStartAILogiconPossess', 'Class|AIController|SetStartAILogiconPossess', 'Sequencer|Sequence|GetPossessedObjectClass', 'Sequencer|Sequence|GetChildPossessables']
+AttachActorToComponent: ['Transformation|AttachActorToComponent']
+DetachFromActor: ['Transformation|DetachFromActor']
+DisableMovement: ['Pawn|Components|CharacterMovement|DisableMovement']
+SetMovementMode: ['Pawn|Components|CharacterMovement|SetMovementMode']
+PlayAnimation: ['UserInterface|Animation|QueuePlayAnimationTimeRange', 'UserInterface|Animation|QueuePlayAnimationReverse', 'UserInterface|Animation|QueuePlayAnimationForward', 'UserInterface|Animation|QueuePlayAnimation', 'UserInterface|Animation|PlayAnimationTimeRange', 'UserInterface|Animation|PlayAnimationReverse', 'UserInterface|Animation|PlayAnimationForward', 'UserInterface|Animation|PlayAnimation', 'UserInterface|Animation|PlayAnimationwithFinishedevent(legacy)', 'UserInterface|Animation|PlayAnimationTimeRangewithFinishedevent(legacy)', 'UserInterface|Animation|PlayAnimationwithFinishedevent', 'UserInterface|Animation|PlayAnimationTimeRangewithFinishedevent']
+SingleNodeInstance: []
+BlendSpacePosition: ['Animation|SetBlendSpacePosition', 'TransformProviders|AnimSequence|SetBlendSpacePosition', 'TransformProviders|AnimSequence|GetBlendSpacePosition']
+SetAnimationMode: ['Components|Animation|SetAnimationMode']
+MaxWalkSpeed: ['Class|CharacterMovementComponent|GetMaxWalkSpeed', 'Class|CharacterMovementComponent|SetMaxWalkSpeed', 'Class|CharacterMovementComponent|GetMaxWalkSpeedCrouched', 'Class|CharacterMovementComponent|SetMaxWalkSpeedCrouched']
+IsFalling: ['Class|ABPPCHope|GetIsFalling', 'Class|ABPPCHope|SetIsFalling', 'Class|ABPPCHope|GetIsFalling', 'Class|ABPPCHope|SetIsFalling', 'Class|ABPPCGolKosh|GetIsFalling', 'Class|ABPPCGolKosh|SetIsFalling', 'Class|ABPBolita|GetIsFalling', 'Class|ABPBolita|SetIsFalling', 'Class|ABPGolKosh2|GetIsFalling', 'Class|ABPGolKosh2|SetIsFalling', 'Class|ABPManny|GetIsFalling', 'Class|ABPManny|SetIsFalling']
+GetVelocity: ['Transformation|GetVelocity', 'Class|ABPPCHope|GetVelocity', 'Class|ABPPCHope|GetVelocity', 'Class|ABPPCGolKosh|GetVelocity', 'Class|ABPGolKosh2|GetVelocity', 'Class|ABPManny|GetVelocity', 'Movement|GetVelocity', 'Movement|GetVelocity(Message)', 'Class|MovementComponent|GetVelocity', 'AI|Components|NavMovement|GetVelocityforNavMovement', 'AI|NavMovement|GetVelocityforNavMovement', 'AI|NavMovement|GetVelocityforNavMovement(Message)']
+VectorLengthXY: ['Math|Vector|VectorLengthXYSquared', 'Math|Vector|VectorLengthXY']
+KeyboardEvents|E: ['Input|KeyboardEvents|Enter', 'Input|KeyboardEvents|Escape', 'Input|KeyboardEvents|End', 'Input|KeyboardEvents|E', 'Input|KeyboardEvents|Equals', 'Input|KeyboardEvents|Exclamation']
+KeyboardEvents|Caps: ['Input|KeyboardEvents|CapsLock']
+KeyboardEvents|Space: ['Input|KeyboardEvents|SpaceBar']
+EnableInput: ['Input|EnableInput']
+GetPlayerCharacter: ['Game|GetPlayerCharacter']
+GetMesh: ['Variables|Character|GetMesh', 'Utilities|Struct|BreakGeometryScriptBakeTargetMeshOptions', 'Utilities|Struct|MakeGeometryScriptBakeTargetMeshOptions', 'Utilities|Struct|SetmembersinGeometryScriptBakeTargetMeshOptions', 'Utilities|Enum|BytetoEnumEOutputTargetMeshBones', 'Utilities|Enum|LiteralenumEOutputTargetMeshBones', 'Utilities|Enum|ForEachEOutputTargetMeshBones', 'Utilities|Enum|GetnumberofentriesinEOutputTargetMeshBones', 'Utilities|FlowControl|Switch|SwitchonEOutputTargetMeshBones', 'EngineSubsystems|GetMeshPaintingSubsystem', 'Components|SkinnedMesh|GetMeshDeformerInstance', 'Class|SkinnedMeshComponent|GetMeshDeformer']
+RotateVector: ['Utilities|Struct|BreakRotateVector', 'Utilities|Struct|BreakRotateVector', 'Utilities|Struct|MakeRotateVector', 'Utilities|Struct|MakeRotateVector', 'Utilities|Struct|SetmembersinRotateVector', 'Utilities|Struct|SetmembersinRotateVector', 'Math|Vector|RotateVectorAroundAxis', 'Math|Vector|UnrotateVector', 'Math|Vector|RotateVector', 'Math|Quat|UnrotateVector(Quat)', 'Math|Quat|RotateVector(Quat)']
+GetForwardVector: ['Transformation|GetForwardVector', 'Math|Vector|GetForwardVector']
+GetRightVector: ['Transformation|GetRightVector', 'Math|Vector|GetRightVector', 'Spline|GetRightVectoratTime', 'Spline|GetRightVectoratSplinePoint', 'Spline|GetRightVectoratSplineInputKey', 'Spline|GetRightVectoratDistanceAlongSpline']
+SetActorEnableCollision: ['Collision|SetActorEnableCollision']

@@ -1,0 +1,11 @@
+('SM_Houses_Block0629', 'StaticMeshActor', 'SM_Houses_Block0629', [-45725, 45539, -280], [3730, 3415, 1114])
+('SL_109_End', 'BP_SewerNode_C', '-', [-46471, 44778, -2420], [128, 128, 128])
+('SewerNetwork_GENERATED_-4_3', 'StaticMeshActor', '- Passage12EndDefo', [-44799, 44771, -1393], [6623, 6640, 1393])
+('Street_CastleWard_20', 'StaticMeshActor', 'Street_CastleWard_20', [-44145, 43210, -920], [12851, 5774, 360])
+('WS_GodCatcher_Orb', 'StaticMeshActor', 'WS_GodCatcher_Orb', [-43746, 43266, 1558], [226, 226, 227])
+('WS_GodCatcher', 'StaticMeshActor', 'WS_GodCatcher', [-43401, 43260, 136], [879, 643, 1271])
+('WS_GodCatcher_House2', 'StaticMeshActor', 'WS_GodCatcher_House2', [-43012, 43225, 247], [643, 299, 493])
+('WS_GodCatcher_Chimney', 'StaticMeshActor', 'WS_GodCatcher_Chimney', [-42883, 43207, 545], [322, 192, 86])
+('WS_GodCatcher_Stairs', 'StaticMeshActor', 'WS_GodCatcher_Stairs', [-43016, 42923, -239], [647, 601, 629])
+('WS_GodCatcher_House1', 'StaticMeshActor', 'WS_GodCatcher_House1', [-42966, 42834, -528], [411, 398, 369])
+n=10

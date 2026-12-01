@@ -1,0 +1,7 @@
+walk height 1080.0, walk centre y -0.0
+SM_Tower_Beacon square=True faces=None
+SM_Tower_Big_3 square=False faces=[11.5, 33.5, 56.0, 78.5, 101.0, 123.5, 146.0, 168.5, 191.0, 213.5, 236.0, 258.5, 281.5, 303.5, 326.5, 348.5]
+SM_Tower_None square=False faces=None
+SM_Tower_Round_3 square=False faces=[15.0, 45.0, 75.0, 105.0, 135.0, 165.0, 195.0, 225.0, 255.0, 285.0, 315.0, 345.0]
+SM_Tower_Square_3 square=True faces=None
+rebuilt in 15.7s

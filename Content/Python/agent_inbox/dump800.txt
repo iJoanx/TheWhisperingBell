@@ -1,0 +1,48 @@
+existing: ['Root', 'Black', 'Center', 'Bell', 'LoadingText', 'BarSize', 'Bar']
+bell wrapped in 572x272 SizeBox
+LD status <BlueprintStatus.BS_UP_TO_DATE: 3>
+MM status <BlueprintStatus.BS_UP_TO_DATE: 3>
+GM status <BlueprintStatus.BS_UP_TO_DATE: 3>
+(event UserInterface|EventPreConstruct (IsDesignTime))
+
+(event UserInterface|EventConstruct)
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind _elapsed (Variables|Default|GetElapsed))
+  (Variables|Default|SetElapsed (+ (Variables|Default|GetElapsed) InDeltaTime))
+  (Widget|SetRenderOpacity (Variables|WB_Loading|GetBell) (+ 0.7 (* 0.3 (Math|Trig|Sin(Radians) (* 2.5 _elapsed)))))
+  (Widget|SetText(Text) (Variables|WB_Loading|GetLoadingText) (Utilities|Text|ToText(String) (select (== (- (Math|Float|Truncate (* 2.0 _elapsed)) (* 4 (Math|Float|Truncate (* 0.5 _elapsed)))) 0) "Loading" (select (== (- (Math|Float|Truncate (* 2.0 _elapsed)) (* 4 (Math|Float|Truncate (* 0.5 _elapsed)))) 1) "Loading." (select (== (- (Math|Float|Truncate (* 2.0 _elapsed)) (* 4 (Math|Float|Truncate (* 0.5 _elapsed)))) 2) "Loading.." "Loading...")))))
+  (if (Variables|Default|GetIsTravel)
+    (Progress|SetPercent (Variables|WB_Loading|GetBar) 0.05)
+    (elif (Variables|Default|GetDone)
+      (Variables|Default|SetFadeT (+ (Variables|Default|GetFadeT) InDeltaTime))
+      (Progress|SetPercent (Variables|WB_Loading|GetBar) 1.0)
+      (Widget|SetRenderOpacity self (- 1.0 (Math|Float|Clamp(Float) (/ (Variables|Default|GetFadeT) 0.6))))
+      (if (> (Variables|Default|GetFadeT) 0.6)
+        (Widget|RemoveFromParent))
+      (else
+        (Progress|SetPercent (Variables|WB_Loading|GetBar) (* 0.9 (/ _elapsed (+ _elapsed 2.0))))
+        (bind _returnvalue (Streaming|IsAllStreamingCompleted (WorldSubsystems|GetWorldPartitionSubsystem)))
+        (if (and _returnvalue (> _elapsed 1.5))
+          (Variables|Default|SetDone true))))))
+
+(MyGeometry InDeltaTime)
+  (if (!= (Variables|Default|GetSettingsAlpha) (Variables|Default|GetSettingsTarget))
+    (Variables|Default|SetSettingsAlpha (Math|Interpolation|FInterpTo_Constant (Variables|Default|GetSettingsAlpha) (Variables|Default|GetSettingsTarget) InDeltaTime 2.0))
+    (CallFunction|ApplyMenuAnim)))
+
+(event AnyKey (Key))
+
+(event OnClicked(Button__Play)
+  (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Loading.WB_Loading_C"))
+  (Class|WBLoading|SetIsTravel true _returnvalue)
+  (UserInterface|Viewport|AddToViewport _returnvalue 100)
+  (Widget|SetVisibility (Variables|WB_MainMenu|GetButton__Play) "HitTestInvisible")
+  (Utilities|FlowControl|Delay 0.15)
+  (Game|OpenLevel(byObjectReference) "/Game/Levels/PersistentLevel_WP.PersistentLevel_WP"))
+
+(event OnClicked(Button_Quit)
+  (Game|QuitGame 0))
+
+(event OnClicked(Button_Settings)
+  (CallFunction|OpenSettings))

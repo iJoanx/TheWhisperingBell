@@ -1,0 +1,3 @@
+house UV5 exact 34.0 0.4919999837875366
+tower UV5 old exact 50.0 0.9262000322341919  (backup)
+tower UV5 now {(34.0, 0.4919999837875366)}  verts 474  uv channels 6

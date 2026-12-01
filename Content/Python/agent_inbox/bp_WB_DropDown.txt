@@ -1,0 +1,123 @@
+# /Game/Menus/WB_DropDown
+
+## GRAPH InpActEvt_Q_K2Node_InputDebugKeyEvent_0
+- K2Node_SetVariableOnPersistentFrame_0 [K2Node_SetVariableOnPersistentFrame] 'K2Node_SetVariableOnPersistentFrame'
+    in  execute -> K2Node_FunctionEntry_0.then
+    in  K2Node_InputDebugKeyEvent_Key -> K2Node_FunctionEntry_0.Key
+    in  K2Node_InputDebugKeyEvent_ActionValue -> K2Node_FunctionEntry_0.ActionValue
+    out then -> K2Node_CallFunction_0.execute
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] '$$ InpActEvt_Q_K2Node_InputDebugKeyEvent_0 $$'
+    out then -> K2Node_SetVariableOnPersistentFrame_0.execute
+    out Key -> K2Node_SetVariableOnPersistentFrame_0.K2Node_InputDebugKeyEvent_Key
+    out ActionValue -> K2Node_SetVariableOnPersistentFrame_0.K2Node_InputDebugKeyEvent_ActionValue
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'Execute Ubergraph WB Drop Down'
+    in  execute -> K2Node_SetVariableOnPersistentFrame_0.then
+
+## GRAPH ExecuteUbergraph_WB_DropDown
+- K2Node_FunctionEntry_0 [K2Node_FunctionEntry] '$$ ExecuteUbergraph_WB_DropDown $$'
+- K2Node_InputDebugKeyEvent_0 [K2Node_InputDebugKeyEvent] 'InpActEvt_Q_K2Node_InputDebugKeyEvent_0'
+    out then -> K2Node_TunnelBoundary_2.None
+- K2Node_AssignmentStatement_3 [K2Node_AssignmentStatement] 'Assign'
+    in  execute -> K2Node_TunnelBoundary_3.None2
+    in  Variable -> K2Node_TemporaryVariable_524.Variable
+    in  Value -> K2Node_CallFunction_485.ReturnValue
+    out then -> K2Node_IfThenElse_4.execute
+- K2Node_TunnelBoundary_3 [K2Node_TunnelBoundary] 'FlipFlop - Tunnel Input Site'
+    in  None -> K2Node_TunnelBoundary_2.None2
+    out None2 -> K2Node_AssignmentStatement_3.execute
+- K2Node_Tunnel_0 [K2Node_Tunnel] 'Inputs'
+- K2Node_IfThenElse_4 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_AssignmentStatement_3.then
+    in  Condition = true -> K2Node_TemporaryVariable_524.Variable
+    out then -> K2Node_TunnelBoundary_0.A
+    out else -> K2Node_TunnelBoundary_1.B
+- K2Node_TunnelBoundary_1 [K2Node_TunnelBoundary] 'FlipFlop - Tunnel Output Site'
+    in  B -> K2Node_IfThenElse_4.else
+    out B2 -> K2Node_CallFunction_1.execute
+- K2Node_TunnelBoundary_0 [K2Node_TunnelBoundary] 'FlipFlop - Tunnel Output Site'
+    in  A -> K2Node_IfThenElse_4.then
+    out A2 -> K2Node_CallFunction_0.execute
+- K2Node_Tunnel_1 [K2Node_Tunnel] 'Outputs'
+- K2Node_TemporaryVariable_524 [K2Node_TemporaryVariable] 'Local Boolean'
+    out Variable -> K2Node_IfThenElse_4.Condition, K2Node_CallFunction_485.A, K2Node_AssignmentStatement_3.Variable
+- K2Node_CallFunction_485 [K2Node_CallFunction] 'NOT Boolean'
+    in  A = false -> K2Node_TemporaryVariable_524.Variable
+    out ReturnValue = false -> K2Node_AssignmentStatement_3.Value
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'SetIsExpanded'
+    in  execute -> K2Node_TunnelBoundary_0.A2
+    in  self -> K2Node_VariableGet_0.ExpandableArea_0
+    out then -> K2Node_CallFunction_3.execute
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'SetRenderOpacity'
+    in  execute -> K2Node_CallFunction_0.then
+    in  self -> K2Node_VariableGet_0.ExpandableArea_0
+    in  InOpacity = 0.200000
+- K2Node_InputDebugKey_0 [K2Node_InputDebugKey] 'Debug Key Q'
+- K2Node_TunnelBoundary_2 [K2Node_TunnelBoundary] 'FlipFlop - Tunnel Entry Site'
+    in  None -> K2Node_InputDebugKeyEvent_0.then
+    out None2 -> K2Node_TunnelBoundary_3.None
+- K2Node_MacroInstance_0 [K2Node_MacroInstance] 'Flip Flop'
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get ExpandableArea_0'
+    out ExpandableArea_0 -> K2Node_CallFunction_0.self, K2Node_CallFunction_3.self, K2Node_CallFunction_2.self
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'SetIsExpanded'
+    in  execute -> K2Node_TunnelBoundary_1.B2
+    in  self -> K2Node_VariableGet_1.ExpandableArea_0
+    in  IsExpanded = true
+    out then -> K2Node_CallFunction_2.execute
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'SetRenderOpacity'
+    in  execute -> K2Node_CallFunction_1.then
+    in  self -> K2Node_VariableGet_0.ExpandableArea_0
+    in  InOpacity = 1.000000
+- K2Node_VariableGet_1 [K2Node_VariableGet] 'Get ExpandableArea_0'
+    out ExpandableArea_0 -> K2Node_CallFunction_1.self
+
+## GRAPH EdGraph_0
+- K2Node_AssignmentStatement_3 [K2Node_AssignmentStatement] 'Assign'
+    in  execute -> K2Node_Tunnel_0.None
+    in  Variable -> K2Node_TemporaryVariable_524.Variable
+    in  Value -> K2Node_CallFunction_485.ReturnValue
+    out then -> K2Node_IfThenElse_4.execute
+- K2Node_Tunnel_0 [K2Node_Tunnel] 'Inputs'
+    out None -> K2Node_AssignmentStatement_3.execute
+- K2Node_IfThenElse_4 [K2Node_IfThenElse] 'Branch'
+    in  execute -> K2Node_AssignmentStatement_3.then
+    in  Condition = true -> K2Node_TemporaryVariable_524.Variable
+    out then -> K2Node_Tunnel_1.A
+    out else -> K2Node_Tunnel_1.B
+- K2Node_Tunnel_1 [K2Node_Tunnel] 'Outputs'
+    in  A -> K2Node_IfThenElse_4.then
+    in  B -> K2Node_IfThenElse_4.else
+    in  IsA -> K2Node_TemporaryVariable_524.Variable
+- K2Node_TemporaryVariable_524 [K2Node_TemporaryVariable] 'Local Boolean'
+    out Variable -> K2Node_Tunnel_1.IsA, K2Node_IfThenElse_4.Condition, K2Node_CallFunction_485.A, K2Node_AssignmentStatement_3.Variable
+- K2Node_CallFunction_485 [K2Node_CallFunction] 'NOT Boolean'
+    in  A = false -> K2Node_TemporaryVariable_524.Variable
+    out ReturnValue = false -> K2Node_AssignmentStatement_3.Value
+
+## GRAPH EventGraph
+- K2Node_CallFunction_0 [K2Node_CallFunction] 'SetIsExpanded'
+    in  execute -> K2Node_MacroInstance_0.A
+    in  self -> K2Node_VariableGet_0.ExpandableArea_0
+    out then -> K2Node_CallFunction_3.execute
+- K2Node_CallFunction_3 [K2Node_CallFunction] 'SetRenderOpacity'
+    in  execute -> K2Node_CallFunction_0.then
+    in  self -> K2Node_VariableGet_0.ExpandableArea_0
+    in  InOpacity = 0.200000
+- K2Node_InputDebugKey_0 [K2Node_InputDebugKey] 'Debug Key Q'
+    out Released -> K2Node_MacroInstance_0.None
+- K2Node_MacroInstance_0 [K2Node_MacroInstance] 'Flip Flop'
+    in  None -> K2Node_InputDebugKey_0.Released
+    out A -> K2Node_CallFunction_0.execute
+    out B -> K2Node_CallFunction_1.execute
+- K2Node_VariableGet_0 [K2Node_VariableGet] 'Get ExpandableArea_0'
+    out ExpandableArea_0 -> K2Node_CallFunction_0.self, K2Node_CallFunction_3.self, K2Node_CallFunction_2.self
+- K2Node_CallFunction_1 [K2Node_CallFunction] 'SetIsExpanded'
+    in  execute -> K2Node_MacroInstance_0.B
+    in  self -> K2Node_VariableGet_1.ExpandableArea_0
+    in  IsExpanded = true
+    out then -> K2Node_CallFunction_2.execute
+- K2Node_CallFunction_2 [K2Node_CallFunction] 'SetRenderOpacity'
+    in  execute -> K2Node_CallFunction_1.then
+    in  self -> K2Node_VariableGet_0.ExpandableArea_0
+    in  InOpacity = 1.000000
+- K2Node_VariableGet_1 [K2Node_VariableGet] 'Get ExpandableArea_0'
+    out ExpandableArea_0 -> K2Node_CallFunction_1.self

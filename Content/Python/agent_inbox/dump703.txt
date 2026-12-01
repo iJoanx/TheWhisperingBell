@@ -1,0 +1,18 @@
+HLOD descs 569
+  guid = <Struct 'Guid' (0x000001E224AD70E0) {}>
+  name = PersistentLevel_HLODLayer_Instanced_44ab87372b8ba7b9
+  label = PersistentLevel_HLODLayer_Instanced/PersistentLevel_WP_MainPartition_L0_X-6_Y2_d4577A04E
+  native_class = <Object '/Script/Engine.WorldPartitionHLOD' (0x00007FF42BEBDAF0) Class 'Class'>
+  actor_package = /Game/__ExternalActors__/Levels/PersistentLevel_WP/0/07/GACQHQ0VJXQWVULRKSC9JF
+  actor_path = /Game/Levels/PersistentLevel_WP.PersistentLevel_WP:PersistentLevel.PersistentLevel_HLODLayer_Instanced_44ab87372b8ba7b9
+  is_spatially_loaded = True
+  runtime_grid = MainPartition:HLODLayer_Instanced
+  data_layers ? ActorDesc: Failed to find property 'data_layers' for attribute 'data_layers' on 'ActorDesc'
+  bounds = <Struct 'Box' (0x000001E224AD7138) {min: {x: -77332.179688, y: 24627.294922, z: -2069.336182}, max: {x: -64571.886719, y: 36570.980469, z: 659.711914}, is_valid: True}>
+HLOD-ish actors currently in the level list: 0 []
+try load_object /Game/Levels/PersistentLevel_WP.PersistentLevel_WP:PersistentLevel.PersistentLevel_HLODLayer_Instanced_44ab87372b8ba7b9
+  -> None
+  load_package + find_object -> <Object '/Game/Levels/PersistentLevel_WP.PersistentLevel_WP:PersistentLevel.PersistentLevel_HLODLayer_Instanced_44ab87372b8ba7b9' (0x000001EB6FA5A100) Class 'WorldPartitionHLOD'>
+  components 1
+   StaticMeshComponent mesh=/Game/__ExternalActors__/Levels/PersistentLevel_WP/0/07/GACQHQ0VJXQWVULRKSC9JF.StaticMesh_PersistentLevel_HLODLayer_Instanced_0
+     fullprec=False

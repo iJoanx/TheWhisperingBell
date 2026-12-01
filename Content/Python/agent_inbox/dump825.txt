@@ -1,0 +1,3 @@
+capture BP_WallSpline9
+capture BP_WallSpline
+capture BP_WallSpline16

@@ -1,0 +1,17 @@
+WPBL.get_actor_descs True
+WPBL.load_actors True
+WPBL.unload_actors True
+SMES.get_lod_build_settings True
+SMES.set_lod_build_settings True
+SMES.get_lod_count True
+MeshBuildSettings.use_full_precision_u_vs = False
+actor descs 16035
+  desc.native_class = <Object '/Script/Engine.StaticMeshActor' (0x00007FF4626114F0) Class 'Class'>
+  desc.actor_class ? ActorDesc: Failed to find property 'actor_class' for attribute 'actor_class' on 'ActorDesc'
+  desc.class_ = <Struct 'SoftObjectPath' (0x0000014C065F6918) {}>
+  desc.guid = <Struct 'Guid' (0x0000014C065F6900) {}>
+  desc.name = StaticMeshActor_UAID_700894262DF84E1903_1887552907
+  desc.label = SM_Houses_4582
+HLOD descs: 329
+sample mask textures missing: 0
+Texture2DArray has post_edit_change: False

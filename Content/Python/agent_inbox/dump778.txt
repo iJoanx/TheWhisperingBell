@@ -1,0 +1,20 @@
+cleared 147
+deleted event AddEvent|OnClicked(Button_MasterLeft)
+deleted event AddEvent|OnClicked(Button_MasterRight)
+deleted event AddEvent|OnClicked(Button_MusicLeft)
+deleted event AddEvent|OnClicked(Button_MusicRight)
+deleted event AddEvent|OnClicked(Button_EffectsLeft)
+deleted event AddEvent|OnClicked(Button_EffectsRight)
+Master slider ready
+Music slider ready
+Effects slider ready
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\165648_job778.py", line 212, in <module>
+    setfn(WO, "RefreshTexts", TEXTS2)
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\165648_job778.py", line 31, in setfn
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(bp, name), "code": code})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: RuntimeError: Could not connect pin MasterSlider to Value. The pins may be incompatible types.
+  in: (Class|Slider|SetValue (Variables|WB_Options|GetMasterSlider) (* 0.1 (Math|Co...
+  in: (fn RefreshTexts)

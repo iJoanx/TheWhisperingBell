@@ -1,0 +1,133 @@
+def write_graph_dsl(graph: unreal.EdGraph, code: str) -> None:
+        """Populates a Blueprint graph with nodes from a DSL script and compiles the Blueprint.
+
+        Call get_graph_dsl_docs() for the full syntax reference and examples.
+
+        Args:
+            graph: The graph to populate with nodes.
+            code: The S-expression DSL script to convert into Blueprint nodes.
+        """
+        with toolset_registry.tool_raising_exceptions():
+            blueprint_dsl.Transpiler(
+                graph,
+                BlueprintTools.create_node,
+                BlueprintTools.connect_pins,
+                BlueprintTools._get_node_info,
+                BlueprintTools.set_pin_value,
+                lambda g: BlueprintTools.find_nodes(g),
+                delete_node_fn=BlueprintTools.delete_node,
+                find_node_types_fn=lambda f: BlueprintTools.find_node_types(graph, f),
+            ).transpile(code)
+
+        blueprint = unreal.Blueprint.cast(graph.get_outer())
+        if blueprint:
+            BlueprintTools.compile_blueprint(blueprint)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def read_graph_dsl(graph: unreal.EdGraph) -> str:
+        """Reads a Blueprint graph and returns a DSL script.
+
+        The returned code uses the same syntax that write_graph_dsl accepts and can
+        be edited and passed back to write_graph_dsl to modify the graph.
+        Call get_graph_dsl_docs() for the full syntax reference.
+
+        Args:
+            graph: The graph to read.
+
+        Returns:
+            An S-expression DSL script representing the graph's logic.
+        """
+        decompiler = blueprint_dsl.Decompiler(
+            graph,
+            BlueprintTools._get_node_info,
+            lambda g: BlueprintTools.find_nodes(g),
+            get_node_type_pins_fn=BlueprintTools.get_node_type_pins,
+            find_node_types_fn=BlueprintTools.find_node_types,
+        )
+        with toolset_registry.tool_raising_exceptions():
+            return decompiler.decompile()
+
+    @staticmethod
+    def _ensure_delegate_connected(node: unreal.EdGraphNode) -> None:
+        """Raises RuntimeError if the node's OutputDelegate pin is not connected."""
+        output_pins = BlueprintTools._list_pins(node, unreal.EdGraphPinDirection.EGPD_OUTPUT)
+        delegate_pin = next((p for p in output_pins if p.get_pin_name() == 'OutputDelegate'), None)
+        if not delegate_pin or not delegate_pin.list_connected_pins():
+            raise RuntimeError(
+                'Connect the OutputDelegate pin to a delegate input pin first.')
+
+    @staticmethod
+    def _is_dispatcher_graph(graph: unreal.EdGraph) -> bool:
+        """Returns True if graph is an event dispatcher graph."""
+        blueprint = unreal.Blueprint.cast(graph.get_outer())
+        if not blueprint:
+            return False
+        dispatcher_names = [str(n) for n in unreal.BlueprintEditorLibrary.list_event_dispatchers(blueprint)]
+        return graph.get_name() in dispatcher_names
+
+    @staticmethod
+    def _assert_dispatcher_input_only(graph: unreal.EdGraph, input_param: bool) -> None:
+        if not input_param:
+            raise RuntimeError(
+                f'Event dispatcher "{graph.get_name()}" only supports input parameters.')
+
+    @staticmethod
+    def _add_dispatcher_param(
+            graph: unreal.EdGraph,
+            param_name: str,
+            pin_type: unreal.EdGraphPinType) -> PinID:
+        """Adds a parameter to an event dispatcher graph and returns its PinID."""
+    
+---- create_node @40098
+def create_node(
+            graph: unreal.EdGraph,
+            type_id: str,
+            pos: unreal.IntPoint,
+            declaring_class: unreal.Class | None = None) -> unreal.EdGraphNode:
+        """Adds a new node to the graph.
+
+        Args:
+            graph: The graph to add a node to
+            type_id: The type of the node to add. Eg 'Development|PrintString',
+                'Utilities|Operators|Add', a macro like 'Utilities|FlowControl|ForLoop', a
+                dispatcher event handler like 'Default|EventDispatcherOnDamaged', an event
+                like 'AddEvent|EventBeginPlay', or a named custom event with
+                'AddEvent|Custom|MyEventName'.
+            pos: The x, y position of the created node
+            declaring_class: The class that should own the created node. Only set this when you need
+                to disambiguate nodes that share the same type_id to ensure the correct one is used.
+
+        Returns:
+            Returns the new node
+        """
+        bp_editor = unreal.BlueprintGraphEditor.get_graph_editor(graph)
+        assert isinstance(bp_editor, unreal.BlueprintGraphEditor), 'Could not create graph editor'
+        if type_id.startswith(_DISPATCHER_PREFIX):
+            dispatcher_name = type_id[len(_DISPATCHER_PREFIX):]
+            node = bp_editor.add_dispatcher_event_node(unreal.Name(dispatcher_name), declaring_class) # type: ignore
+        elif type_id.startswith(_CUSTOM_EVENT_PREFIX):
+            event_name = type_id[len(_CUSTOM_EVENT_PREFIX):]
+            node = bp_editor.add_custom_event_node(event_name) # type: ignore
+        else:
+            type_id = _BlueprintCache.canonicalize(graph, type_id)
+            macro_path = _BlueprintCache.get_macros(graph).get(type_id)
+            if macro_path:
+                node = bp_editor.add_macro_node(macro_path) # type: ignore
+            else:
+                node = bp_editor.create_node_from_name(type_id, unreal.Vector2D(pos.x, pos.y), [], declaring_class) # type: ignore
+        assert isinstance(node, unreal.EdGraphNode), f'The node could not be created / {type_id} does not exist'
+        node.set_node_pos(pos)
+        return node
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def delete_node(node: unreal.EdGraphNode) -> None:
+        """
+        Deletes the node from its graph.
+
+        Args:
+            node: The node to be deleted
+        """
+        if not  isinstance(node, unreal.EdGraphNode):
+            raise RuntimeError(f'Node {node}: is not a

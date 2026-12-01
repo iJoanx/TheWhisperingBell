@@ -1,0 +1,30 @@
+vars ok
+fn LoadDither written
+fn SaveDither written
+fn ApplyRenderRes written
+fn ApplyAudio written
+fn RefreshTexts written
+fn ApplyAll written
+EventGraph cleared 74 body nodes
+EventGraph FAILED -> restoring old: write_graph_dsl: (bind) cannot rebind '_returnvalue' — it is already bound. Bindings are immutable aliases. Use a different variable name, or use Blueprint local variables for mutable state.
+  in: (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Pause.WB_Pause...
+  in: (event OnClicked(Button_Back))
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\155410_job774.py", line 164, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(WO, "EventGraph"), "code": NEW})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: (bind) cannot rebind '_returnvalue' — it is already bound. Bindings are immutable aliases. Use a different variable name, or use Blueprint local variables for mutable state.
+  in: (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Pause.WB_Pause...
+  in: (event OnClicked(Button_Back))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\155410_job774.py", line 169, in <module>
+    T.call(T.BT, "write_graph_dsl", {"graph": T.graph(WO, "EventGraph"), "code": OLD})
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: (bind) cannot rebind '_returnvalue' — it is already bound. Bindings are immutable aliases. Use a different variable name, or use Blueprint local variables for mutable state.
+  in: (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Pause.WB_Pause...
+  in: (event OnClicked(Button_Back))

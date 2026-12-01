@@ -1,0 +1,24 @@
+BP_WB_Sewer_Entry delayed line failed: write_graph_dsl: AssertionError: The node could not be created / Utilities|FlowControl|Delay does not exist
+  in: (Utilities|FlowControl|Delay 1.0)
+  in: (fn ApplySewerView)
+BP_WB_Sewer_Entry <BlueprintStatus.BS_UP_TO_DATE: 3>
+BP_WB_Sewer_Exit delayed line failed: write_graph_dsl: AssertionError: The node could not be created / Utilities|FlowControl|Delay does not exist
+  in: (Utilities|FlowControl|Delay 1.0)
+  in: (fn ApplySewerView)
+BP_WB_Sewer_Exit <BlueprintStatus.BS_UP_TO_DATE: 3>
+fn ToggleFly written
+fn ToggleCollision written
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\210823_job858.py", line 232, in <module>
+    L.append(wire_key(gobj, "Input|EnhancedActionEvents|EnhancedInputActionIA_Fly", "Started", "ToggleFly", 6600))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\210823_job858.py", line 205, in wire_key
+    pin = [p for p in BT_._get_node_info(ns[0]).output_pins if p.name == pin_name][0]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python\editor_toolset\toolsets\blueprint.py", line 612, in _get_node_info
+    node_info.type_id = _get_node_type_id(node)
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python\editor_toolset\toolsets\blueprint.py", line 19, in _get_node_type_id
+    node_title = ''.join(node.get_node_title().split())
+                         ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_node_title'

@@ -1,0 +1,29 @@
+DataLayerEditorSubsystem fns: ['add_actor_to_data_layer', 'add_actor_to_data_layers', 'add_actors_to_data_layer', 'add_actors_to_data_layers', 'add_selected_actors_to_data_layer', 'add_selected_actors_to_data_layers', 'add_to_actor_editor_context', 'append_actors_from_data_layer', 'append_actors_from_data_layers', 'create_data_layer_instance', 'delete_data_layer', 'delete_data_layers', 'get_actor_editor_context_current_external_data_layer', 'get_actors_from_data_layer', 'get_actors_from_data_layers', 'get_all_data_layers', 'get_data_layer_instance', 'get_data_layer_instances', 'is_actor_valid_for_data_layer_instances', 'make_all_data_layers_visible', 'remove_actor_from_all_data_layers', 'remove_actor_from_data_layer', 'remove_actor_from_data_layers', 'remove_actors_from_all_data_layers', 'remove_actors_from_data_layer', 'remove_actors_from_data_layers', 'remove_from_actor_editor_context', 'remove_selected_actors_from_data_layer', 'remove_selected_actors_from_data_layers', 'select_actors_in_data_layer', 'select_actors_in_data_layers', 'set_actor_editor_context_current_external_data_layer', 'set_data_layer_initial_runtime_state', 'set_data_layer_is_dynamically_loaded_in_editor', 'set_data_layer_is_initially_visible', 'set_data_layer_is_loaded_in_editor', 'set_data_layer_visibility', 'set_data_layers_is_dynamically_loaded_in_editor', 'set_data_layers_is_loaded_in_editor', 'set_data_layers_visibility', 'set_parent_data_layer', 'set_parent_data_layer_for_data_layers', 'toggle_data_layer_is_dynamically_loaded_in_editor', 'toggle_data_layer_is_loaded_in_editor', 'toggle_data_layer_visibility', 'toggle_data_layers_is_dynamically_loaded_in_editor', 'toggle_data_layers_is_loaded_in_editor', 'toggle_data_layers_visibility', 'update_actor_all_views_visibility', 'update_actor_visibility', 'update_all_actors_visibility', 'update_all_view_visibility']
+Mountain type now <DataLayerType.RUNTIME: 0>
+  instance type=<DataLayerType.RUNTIME: 0> initial=<DataLayerRuntimeState.ACTIVATED: 2>
+  rename -> /Game/Houses/DataLayers/DL_Mountain : True
+Sea type now <DataLayerType.RUNTIME: 0>
+  instance type=<DataLayerType.RUNTIME: 0> initial=<DataLayerRuntimeState.ACTIVATED: 2>
+  rename -> /Game/Houses/DataLayers/DL_Sea : True
+Sky type now <DataLayerType.RUNTIME: 0>
+  instance type=<DataLayerType.RUNTIME: 0> initial=<DataLayerRuntimeState.ACTIVATED: 2>
+  rename -> /Game/Houses/DataLayers/DL_Sky : True
+Streets type now <DataLayerType.RUNTIME: 0>
+  instance type=<DataLayerType.RUNTIME: 0> initial=<DataLayerRuntimeState.ACTIVATED: 2>
+  rename -> /Game/Houses/DataLayers/DL_Streets : True
+Walls type now <DataLayerType.RUNTIME: 0>
+  instance type=<DataLayerType.RUNTIME: 0> initial=<DataLayerRuntimeState.ACTIVATED: 2>
+  rename -> /Game/Houses/DataLayers/DL_Walls : True
+WalkingStatues type now <DataLayerType.RUNTIME: 0>
+  instance type=<DataLayerType.RUNTIME: 0> initial=<DataLayerRuntimeState.ACTIVATED: 2>
+  rename -> /Game/Houses/DataLayers/DL_WalkingStatues : True
+ReferenceMap type now <DataLayerType.RUNTIME: 0>
+  instance type=<DataLayerType.RUNTIME: 0> initial=<DataLayerRuntimeState.UNLOADED: 0>
+  rename -> /Game/Houses/DataLayers/DL_ReferenceMap : True
+Scene type now <DataLayerType.RUNTIME: 0>
+  instance type=<DataLayerType.RUNTIME: 0> initial=<DataLayerRuntimeState.ACTIVATED: 2>
+  rename -> /Game/Houses/DataLayers/DL_Scene : True
+EDL_Sewers used by 0 actor(s)
+  asset referencers: ["/Game/Levels/DataLayers/DL_Sewers"]
+EDL_TrollskullAlley used by 0 actor(s)
+  asset referencers: ["/Game/Levels/DataLayers/DL_TrollskullAlley"]

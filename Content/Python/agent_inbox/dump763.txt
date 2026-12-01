@@ -1,0 +1,41 @@
+WB_Options status: <BlueprintStatus.BS_DIRTY: 1>
+types FromMainMenu: []
+types LoadDither: []
+types ApplyDither: []
+types ScaleBoxLogo: []
+types Viewport|AddToViewport: ['UserInterface|Viewport|AddtoViewport']
+logo <Object '/Game/Menus/WB_MainMenu.WB_MainMenu:WidgetTree.ScaleBoxLogo' (0x00000212EF294280) Class 'ScaleBox'>
+  visibility=<SlateVisibility.SELF_HIT_TEST_INVISIBLE: 4>
+  is_variable err ScaleBox: Failed to find property 'is_variable' for attribute 'is_variable' on 'ScaleBox'
+  render_opacity=0.0
+GM: /Game/ThirdPerson/Blueprints/BP_ThirdPersonGameMode
+GM: /Game/Maps/Menus/BP_MainMenuGmamemode
+(event UserInterface|EventPreConstruct (IsDesignTime))
+
+(event UserInterface|EventConstruct)
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime))
+
+(event AnyKey (Key))
+
+(event OnClicked(Button__Play)
+  (Game|OpenLevel(byObjectReference) "/Game/Levels/PersistentLevel_WP.PersistentLevel_WP")
+  (Input|SetInputMode_GameOnly (Game|GetPlayerController 0) false))
+
+(event OnClicked(Button_Quit)
+  (Game|QuitGame 0))
+
+K2Node_Event_0 AddEvent|UserInterface|EventPreConstruct outs=[('OutputDelegate', 0), ('then', 0), ('IsDesignTime', 0)]
+K2Node_Event_1 AddEvent|UserInterface|EventConstruct outs=[('OutputDelegate', 0), ('then', 0)]
+K2Node_Event_2 AddEvent|UserInterface|EventTick outs=[('OutputDelegate', 0), ('then', 0), ('MyGeometry', 0), ('InDeltaTime', 0)]
+K2Node_InputKey_0 Input|KeyboardEvents|AnyKey outs=[('Pressed', 1), ('Released', 0), ('Key', 0)]
+K2Node_VariableSet_1 |SetBlinkEnd outs=[('then', 0), ('Output_Get', 0)]
+K2Node_CallFunction_0 UserInterface|Animation|PlayAnimation outs=[('then', 1), ('ReturnValue', 0)]
+K2Node_VariableGet_0 |GetAppear outs=[('Appear', 1)]
+K2Node_MacroInstance_0 Utilities|FlowControl|DoOnce outs=[('Completed', 1)]
+K2Node_ComponentBoundEvent_0 AddEvent|OnClicked(Button__Play) outs=[('OutputDelegate', 0), ('then', 1)]
+K2Node_CallFunction_2 Game|OpenLevel(byObjectReference) outs=[('then', 1)]
+K2Node_CallFunction_1 Input|SetInputMode_GameOnly outs=[('then', 0)]
+K2Node_CallFunction_3 Game|GetPlayerController outs=[('ReturnValue', 1)]
+K2Node_ComponentBoundEvent_1 AddEvent|OnClicked(Button_Quit) outs=[('OutputDelegate', 0), ('then', 1)]
+K2Node_CallFunction_4 Game|QuitGame outs=[('then', 0)]

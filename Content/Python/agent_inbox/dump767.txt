@@ -1,0 +1,48 @@
+ScaleBoxLogo visibility -> <SlateVisibility.HIDDEN: 2>
+RevealMenu:
+(fn RevealMenu ()
+  (Widget|SetVisibility (Widget|GetParent (Widget|GetParent (Variables|WB_MainMenu|GetUI_Logo))) "SelfHitTestInvisible"))
+
+RevealMenu call wired after Set BlinkEnd
+Settings written; nodes 15 -> 21
+MM status <BlueprintStatus.BS_UP_TO_DATE: 3>
+(event UserInterface|EventPreConstruct (IsDesignTime))
+
+(event UserInterface|EventConstruct)
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime))
+
+(event AnyKey (Key))
+
+(event OnClicked(Button__Play)
+  (Game|OpenLevel(byObjectReference) "/Game/Levels/PersistentLevel_WP.PersistentLevel_WP")
+  (Input|SetInputMode_GameOnly (Game|GetPlayerController 0) false))
+
+(event OnClicked(Button_Quit)
+  (Game|QuitGame 0))
+
+(event OnClicked(Button_Settings)
+  (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Options.WB_Options_C"))
+  (Class|WBOptions|SetFromMainMenu true _returnvalue)
+  (UserInterface|Viewport|AddToViewport _returnvalue)
+  (Widget|SetVisibility self "Collapsed"))
+
+BP_ThirdPersonGameMode before: ''
+BP_ThirdPersonGameMode status <BlueprintStatus.BS_UP_TO_DATE: 3>
+(event EventBeginPlay
+  (Utilities|FlowControl|Delay 0.5)
+  (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Options.WB_Options_C"))
+  (Class|WBOptions|LoadDither _returnvalue)
+  (Class|WBOptions|ApplyDither _returnvalue))
+
+BP_MainMenuGmamemode before: '(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n'
+BP_MainMenuGmamemode status <BlueprintStatus.BS_UP_TO_DATE: 3>
+(event EventBeginPlay
+  (Utilities|FlowControl|Delay 0.5)
+  (bind _returnvalue (UserInterface|CreateWidget "/Game/Menus/WB_Options.WB_Options_C"))
+  (Class|WBOptions|LoadDither _returnvalue)
+  (Class|WBOptions|ApplyDither _returnvalue))
+
+(event EventTick (DeltaSeconds))
+
+PPV weights now [0.0, 0.0, 1.0]

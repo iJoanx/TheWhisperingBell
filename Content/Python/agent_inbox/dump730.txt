@@ -1,0 +1,11 @@
+exists already
+param: {'direction': 'EGPD_Output', 'index_id': 1, 'node': {'refPath': '/Game/__AgentTemp/BP_DslTest.BP_DslTest:ZZ_Test.K2Node_FunctionEntry_0'}}
+ERROR Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\Unreal Projects\TheWhisperingBell\Content\Python\agent_inbox\done\145303_job730.py", line 24, in <module>
+    r = T.call(T.BT, "write_graph_dsl", {"graph": g, "code": code1})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/Admin/Documents/Unreal Projects/TheWhisperingBell/Content/Python\twbt2.py", line 29, in call
+    raise ToolError("%s: %s" % (tool, err))
+twbt2.ToolError: write_graph_dsl: WorldPartition|GetDataLayerManager received 1 positional arg(s) but has 0 data input pin(s). Available: []
+  in: (bind m (WorldPartition|GetDataLayerManager self))
+  in: (fn ZZ_Test)

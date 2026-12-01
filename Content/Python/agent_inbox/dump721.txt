@@ -1,0 +1,6 @@
+result type <class 'ToolCallAsyncResultString'> dir ['acquire_editor_element_handle', 'broadcast_on_completed_if_complete', 'call_method', 'cast', 'error', 'get_class', 'get_default_object', 'get_editor_property', 'get_fname', 'get_full_name', 'get_name', 'get_outer', 'get_outermost', 'get_package', 'get_path_name', 'get_typed_outer', 'get_value_as_json_string', 'get_world', 'is_complete', 'is_editor_property_overridden', 'is_package_external', 'modify', 'on_completed', 'rename', 'reset_editor_property', 'set_editor_properties', 'set_editor_property', 'set_error', 'set_value', 'static_class', 'value']
+value = 
+error = Unknown tool editor_toolset.toolsets.blueprint.BlueprintTools.get_graph_dsl_docs
+is_ready ? 'ToolCallAsyncResultString' object has no attribute 'is_ready'
+get_value ? 'ToolCallAsyncResultString' object has no attribute 'get_value'
+get_error ? 'ToolCallAsyncResultString' object has no attribute 'get_error'

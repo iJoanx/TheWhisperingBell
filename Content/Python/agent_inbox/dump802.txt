@@ -1,0 +1,502 @@
+candidates: ['/Game/Level/WhisperingBell/Blueprints/BP_WB_Cellardoor', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Secretdoor', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Gardendoor', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Maindoor', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Insidedoor', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Insidedoor_Less', '/Game/Level/WhisperingBell/Blueprints/BP_WB_OutsidedoorLess', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Outsidedoor', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Outsidedoor1', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Trapdoor', '/Game/Walls/BP_DoorPair', '/Game/ThirdPerson/Blueprints/AC_Teleport', '/Game/LevelPrototyping/Teleporter_Destination', '/Game/LevelPrototyping/Teleporter_Sender', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Gardendoor1', '/Game/Level/WhisperingBell/Blueprints/BP_WB_Ratdoor']
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_Cellardoor graphs ['UserConstructionScript', 'OnRep_bIsOpen', 'EventGraph'] vars ['bIsOpen']
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- OnRep_bIsOpen
+(fn OnRep_bIsOpen ()
+  (Class|BPWBKeg|ApplyOpenState))
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (Networking|SwitchHasAuthority
+    (:Authority
+      (|SetwithNotifybIsOpen (not (|GetbIsOpen))))))
+
+(event Custom|ApplyOpenState
+  (if (|GetbIsOpen)
+    _)
+  (bind _newtrack_0 (|TrapdoorTimeline 0.0)
+    (:Update
+      (Transformation|SetRelativeRotation (|GetOutside_Door) 0.0 0.0 (Math|Float|Lerp 0.0 90.000000 _newtrack_0)))))
+
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_Secretdoor graphs ['UserConstructionScript', 'OnRep_bIsOpen', 'EventGraph'] vars ['bIsOpen']
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- OnRep_bIsOpen
+(fn OnRep_bIsOpen ()
+  (Class|BPWBKeg|ApplyOpenState))
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (Networking|SwitchHasAuthority
+    (:Authority
+      (|SetwithNotifybIsOpen (not (|GetbIsOpen))))))
+
+(event Custom|ApplyOpenState
+  (if (|GetbIsOpen)
+    _)
+  (bind _newtrack_0 (|TrapdoorTimeline 0.0)
+    (:Update
+      (Transformation|SetRelativeRotation (|GetSecret_Door) 0.0 0.0 (Math|Float|Lerp 0.0 120.000000 _newtrack_0)))))
+
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_Gardendoor graphs ['UserConstructionScript', 'EventGraph'] vars []
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_Maindoor graphs ['UserConstructionScript', 'OnRep_bIsOpen', 'EventGraph'] vars ['bIsOpen']
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- OnRep_bIsOpen
+(fn OnRep_bIsOpen ()
+  (Class|BPWBKeg|ApplyOpenState))
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (Networking|SwitchHasAuthority
+    (:Authority
+      (|SetwithNotifybIsOpen (not (|GetbIsOpen))))))
+
+(event Custom|ApplyOpenState
+  (bind _returnvalue (Math|Float|Lerp 0.0 -100.000000 (|TrapdoorTimeline 0.0)))
+  (if (|GetbIsOpen)
+    _)
+  (bind _newtrack_0 (|TrapdoorTimeline 0.0)
+    (:Update
+      (Transformation|SetRelativeRotation (Variables|Default|GetMaindoor) 0.0 0.0 _returnvalue)
+      (Transformation|SetRelativeRotation (|GetMain_Door_R) 0.0 0.0 (* _returnvalue -1.000000)))))
+
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_Insidedoor graphs ['UserConstructionScript', 'OnRep_bIsOpen', 'EventGraph'] vars ['bIsOpen']
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- OnRep_bIsOpen
+(fn OnRep_bIsOpen ()
+  (Class|BPWBKeg|ApplyOpenState))
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (Networking|SwitchHasAuthority
+    (:Authority
+      (|SetwithNotifybIsOpen (not (|GetbIsOpen))))))
+
+(event Custom|ApplyOpenState
+  (if (|GetbIsOpen)
+    _)
+  (bind _newtrack_0 (|TrapdoorTimeline 0.0)
+    (:Update
+      (Transformation|SetRelativeRotation (|GetOutside_Door) 0.0 0.0 (Math|Float|Lerp 0.0 110.000000 _newtrack_0)))))
+
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_Insidedoor_Less graphs ['UserConstructionScript', 'OnRep_bIsOpen', 'EventGraph'] vars ['bIsOpen']
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- OnRep_bIsOpen
+(fn OnRep_bIsOpen ()
+  (Class|BPWBKeg|ApplyOpenState))
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (Networking|SwitchHasAuthority
+    (:Authority
+      (|SetwithNotifybIsOpen (not (|GetbIsOpen))))))
+
+(event Custom|ApplyOpenState
+  (if (|GetbIsOpen)
+    _)
+  (bind _newtrack_0 (|TrapdoorTimeline 0.0)
+    (:Update
+      (Transformation|SetRelativeRotation (|GetOutside_Door) 0.0 0.0 (Math|Float|Lerp 0.0 100.000000 _newtrack_0)))))
+
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_OutsidedoorLess graphs ['UserConstructionScript', 'OnRep_bIsOpen', 'EventGraph'] vars ['bIsOpen']
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- OnRep_bIsOpen
+(fn OnRep_bIsOpen ()
+  (Class|BPWBKeg|ApplyOpenState))
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (Networking|SwitchHasAuthority
+    (:Authority
+      (|SetwithNotifybIsOpen (not (|GetbIsOpen))))))
+
+(event Custom|ApplyOpenState
+  (if (|GetbIsOpen)
+    _)
+  (bind _newtrack_0 (|TrapdoorTimeline 0.0)
+    (:Update
+      (Transformation|SetRelativeRotation (|GetOutside_Door) 0.0 0.0 (Math|Float|Lerp 0.0 100.000000 _newtrack_0)))))
+
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_Outsidedoor graphs ['UserConstructionScript', 'OnRep_bIsOpen', 'EventGraph'] vars ['Angle', 'bIsOpen', 'bIsOpen_0']
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- OnRep_bIsOpen
+(fn OnRep_bIsOpen ()
+  (Class|BPWBKeg|ApplyOpenState))
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (Networking|SwitchHasAuthority
+    (:Authority
+      (|SetwithNotifybIsOpen (not (|GetbIsOpen))))))
+
+(event Custom|ApplyOpenState
+  (if (|GetbIsOpen)
+    _)
+  (bind _newtrack_0 (|Timeline 0.0)
+    (:Update
+      (Transformation|SetRelativeRotation (|GetOutside_Door) 0.0 0.0 (Math|Float|Lerp 0.0 110.000000 _newtrack_0)))))
+
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_Outsidedoor1 graphs ['UserConstructionScript', 'OnRep_bIsOpen', 'EventGraph'] vars ['bIsOpen']
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- OnRep_bIsOpen
+(fn OnRep_bIsOpen ()
+  (Class|BPWBKeg|ApplyOpenState))
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (Networking|SwitchHasAuthority
+    (:Authority
+      (|SetwithNotifybIsOpen (not (|GetbIsOpen))))))
+
+(event Custom|ApplyOpenState
+  (if (|GetbIsOpen)
+    _)
+  (bind _newtrack_0 (|TrapdoorTimeline 0.0)
+    (:Update
+      (Transformation|SetRelativeRotation (|GetTower_Door) 0.0 0.0 (Math|Float|Lerp 0.0 -110.000000 _newtrack_0)))))
+
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_Trapdoor graphs ['UserConstructionScript', 'OnRep_bIsOpen', 'EventGraph'] vars ['bIsOpen']
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- OnRep_bIsOpen
+(fn OnRep_bIsOpen ()
+  (Class|BPWBKeg|ApplyOpenState))
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (Networking|SwitchHasAuthority
+    (:Authority
+      (|SetwithNotifybIsOpen (not (|GetbIsOpen))))))
+
+(event Custom|ApplyOpenState
+  (if (|GetbIsOpen)
+    _)
+  (bind _newtrack_0 (|TrapdoorTimeline 0.0)
+    (:Update
+      (Transformation|SetRelativeRotation (Variables|Default|GetTrapdoor) 0.0 (Math|Float|Lerp 0.0 -180.000000 _newtrack_0) 0.0))))
+
+==== /Game/Walls/BP_DoorPair graphs ['UserConstructionScript', 'UseDoorNet', 'EventGraph'] vars []
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- UseDoorNet
+(fn UseDoorNet (Player)
+  (bind _returnvalue (Pawn|IsLocallyControlled (Utilities|Casting|CastToPawn Player)))
+  (bind _returnvalue_1 (Transformation|GetActorLocation Player))
+  (bind _doora (Variables|Default|GetDoorA))
+  (bind _returnvalue_2 (Transformation|GetWorldLocation _doora))
+  (bind _returnvalue_3 (Math|Vector|Distance(Vector) _returnvalue_1 _returnvalue_2))
+  (bind _doorb (Variables|Default|GetDoorB))
+  (bind _returnvalue_4 (Transformation|GetWorldLocation _doorb))
+  (bind _returnvalue_5 (Math|Vector|Distance(Vector) _returnvalue_1 _returnvalue_4))
+  (bind _returnvalue_6 (<= _returnvalue_3 _returnvalue_5))
+  (bind _returnvalue_7 (select _returnvalue_6 _doorb _doora))
+  (bind _returnvalue_8 (Transformation|GetWorldRotation _returnvalue_7))
+  (bind _aspawn (Utilities|Casting|CastToPawn Player))
+  (if (or (Networking|HasAuthority Player) _returnvalue)
+    (Transformation|Teleport Player (Math|Vector|vector+vector (Math|Vector|vector+vector (Transformation|GetWorldLocation _returnvalue_7) (Math|Vector|vector*vector (Transformation|GetForwardVector _returnvalue_7) 160.0)) (Math|Vector|MakeVector 0.0 0.0 100.0)) _returnvalue_8)
+    (if _returnvalue
+      (Pawn|SetControlRotation (Pawn|GetController _aspawn) _returnvalue_8))))
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (Class|BPWallSpline|UseDoorNet Player))
+
+==== /Game/ThirdPerson/Blueprints/AC_Teleport graphs ['Get Teleport Trace', 'Get Teleport Destination', 'Set Preview Rotation', 'EventGraph'] vars ['TP Preview', 'TP Trace', 'TP Range', 'Cast1', 'Cast2', 'CanCast', 'TP Curve', 'Player', 'TP Duration', 'TP Start Location', 'TP Start Time', 'Elapsed Time', 'TP Preview Location', 'Capsule Component', 'Capsule Radius', 'TP  Direction', 'Capsule Half Height', 'Camera Component', 'Lerp Alpha', 'Location', 'Field Of View', 'TP Destination']
+--- Get Teleport Trace
+(fn GetTeleportTrace ()
+  (bind _impactpoint (Collision|BreakHitResult (Collision|SphereTraceByChannel (Math|Vector|vector+vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Default|GetTPRange))) 5.000000)) (Math|Vector|vector*vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Default|GetTPRange))) 5.000000)) (Math|Vector|vector*vector (Variables|Default|GetCapsuleRadius) 1.200000))) (Math|Vector|vector+vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Default|GetTPRange))) 5.000000)) (Math|Vector|vector*vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Default|GetTPRange))) 5.000000)) (Math|Vector|vector*vector (Variables|Default|GetCapsuleRadius) 1.200000))) 46.900000)))
+  (bind _normal (Collision|BreakHitResult (Collision|SphereTraceByChannel (Math|Vector|vector+vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Default|GetTPRange))) 5.000000)) (Math|Vector|vector*vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Default|GetTPRange))) 5.000000)) (Math|Vector|vector*vector (Variables|Default|GetCapsuleRadius) 1.200000))) (Math|Vector|vector+vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Default|GetTPRange))) 5.000000)) (Math|Vector|vector*vector (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Default|GetTPRange))) 5.000000)) (Math|Vector|vector*vector (Variables|Default|GetCapsuleRadius) 1.200000))) 46.900000)))
+  (bind _normal_1 (Collision|BreakHitResult (Collision|SphereTraceByChannel (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector+vector (Transformation|GetActorLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Transformation|GetActorForwardVector (Game|GetPlayerCameraManager 0)) (Variables|Default|GetTPRange))) 5.000000)))
+  (bind _location (Collisio
+--- Get Teleport Destination
+(fn GetTeleportDestination ()
+  (bind (_outhit _returnvalue) (Collision|LineTraceByChannel (Variables|Default|GetTPTrace) (Math|Vector|vector-vector (Variables|Default|GetTPTrace) 0.0 0.0 (* (Variables|Default|GetCapsuleHalfHeight) 2.000000))))
+  (if _returnvalue
+    (Variables|Default|SetTPPreviewLocation (Collision|BreakHitResult _outhit))
+    (else
+      (Variables|Default|SetTPPreviewLocation (Collision|BreakHitResult _outhit)))))
+
+--- Set Preview Rotation
+(fn SetPreviewRotation ()
+  (Transformation|SetActorRotation (Variables|Default|GetTPPreview) 0.0 0.0 (Math|Interpolation|RInterpTo (Transformation|GetActorRotation (Variables|Default|GetTPPreview)) (Math|Rotator|FindLookAtRotation (Transformation|GetActorLocation (Variables|Default|GetTPPreview)) (Transformation|GetActorLocation (Variables|Default|GetPlayer))) (Utilities|Time|GetWorldDeltaSeconds))))
+
+--- EventGraph
+(event EnhancedInputActionIA_Aim (ActionValue ElapsedSeconds TriggeredSeconds InputAction))
+
+(event EventBeginPlay
+  (bind _capsulecomponent (Variables|Default|GetCapsuleComponent (Variables|Default|SetPlayer (Utilities|Casting|CastToCharacter (Components|GetOwner)))))
+  (bind _returnvalue (Game|SpawnActorPetals "/Game/Characters/Hope/Blueprints/Petals.Petals_C" "0, 0, 0" "0, 0, 0" "1.000000,1.000000,1.000000" "Undefined" "MultiplyWithRoot" 0 0))
+  (Variables|Default|SetTPPreview _returnvalue)
+  (bind _ascharacter (Utilities|Casting|CastToCharacter (Components|GetOwner)))
+  (bind _output_get (Variables|Default|SetPlayer _ascharacter))
+  (Variables|Default|SetCameraComponent (Actor|GetComponentByClass _output_get "/Script/Engine.CameraComponent"))
+  (Variables|Default|SetCapsuleComponent _capsulecomponent)
+  (Variables|Default|SetCapsuleRadius (Components|Capsule|GetUnscaledCapsuleRadius _capsulecomponent))
+  (Variables|Default|SetCapsuleHalfHeight (Components|Capsule|GetScaledCapsuleHalfHeight _capsulecomponent))
+  (Variables|Default|SetTPDuration (Math|Curves|GetTimeRange (Variables|Default|GetTPCurve))))
+
+(event Custom|GetTPDestination
+  (if (Variables|Default|GetCanCast)
+    (Default|GetTeleportTrace)
+    (Class|CBPPCHope|GetTeleportDestination)
+    (Transformation|SetActorLocation (Variables|Default|GetTPPreview) (Variables|Default|GetTPPreviewLocation))
+    (CallFunction|SetPreviewRotation)
+    (Variables|Default|SetTPDestination (Math|Vector|vector+vector (Variables|Default|GetTPPreviewLocation) 0.0 0.0 (Variables|Default|GetCapsuleHalfHeight)))))
+
+(event Custom|HandleTP
+  (bind _returnvalue (Game|GetPlayerCameraManager 0))
+  (bind _output_get (Variables|Default|SetCanCast (or (Variables|Default|GetCast1) (Variables|Default|GetCast2))))
+  (if _output_get
+    (Class|Petals|ActivatePetals (Variables|Default|GetTPPreview))
+    (Variables|Default|SetTPStartLocation (Transformation|GetActorLocation _returnvalue))
+    (Variables|Default|SetTPDirection (Transformation|GetActorForwardVector _returnvalue))
+    (Variables|Default|SetTPStartTime (Utilities|Time|GetTimeSeconds))
+    (Components|Tick|SetComponentTickEnabled true)
+    (Pawn|Components|CharacterMovement|SetMovementMode (Class|Character|GetCharacterMovement (Variables|Default|GetPlayer)) "MOVE_Flying")
+    (if (Variables|Default|GetCast1)
+      (Variables|Default|SetCast1 false)
+      (Utilities|FlowControl|Delay 0.000000)
+      (Variables|Default|SetCast1 true)
+      (else
+        (Variables|Default|SetCast2 false)
+        (Utilities|FlowControl|Delay 0.000000)
+        (Variables|Default|SetCast2 true)))))
+
+(event EventTick (DeltaSeconds)
+  (if (Variables|Default|GetCanCast)
+    (bind _output_get (Variables|Default|SetElapsedTime (- (Utilities|Time|GetTimeSeconds) (Variables|Default|GetTPStartTime))))
+    (Variables|Default|SetLerpAlpha (Math|Float|Clamp(Float) (/ _output_get (Variables|Default|GetTPDuration))))
+    (Variables|Default|SetLocation (Math|Vector|Lerp(Vector) (Variables|Default|GetTPStartLocation) (Variables|Default|GetTPDestination) (Math|Curves|GetFloatValue (Variables|Default|GetTPCurve) (Variables|Default|GetLerpAlpha))))
+    (Transformation|SetActorLocation (Variables|Default|GetPlayer) (Variables|Default|GetLocation))
+    (Variables|Default|SetFieldOfView (Variables|Default|GetFieldOfView (Variables|Default|GetCameraComponent)))
+    (Camera|SetFieldOfView (Variables|Default|GetCameraComponent) (Math|Float|Lerp (Variables|Default|GetFieldOfView) 150.000000 (Variables|Default|GetLerpAlpha)))
+    (if (>= (Variables|Default|GetLerpAlpha) 1.000000)
+      (CallFunction|DeactivateTP))))
+
+(event Custom|DeactivateTP
+  (Camera|SetFieldOfView (Variables|Default|GetCameraComponent) (Variables|Default|GetFieldOfView))
+  (Components|Tick|SetComponentTickEnabled false)
+  (Pawn|Components|CharacterMovement|SetMovementMode (Class|Character|GetCharacterMovement (Variables|Default|GetPlayer)) "MOVE_Walking"))
+
+(event Custom|TP_Over
+  (Class|Petals|DeactivatePetals (Var
+==== /Game/LevelPrototyping/Teleporter_Destination graphs ['UserConstructionScript', 'UpdateName', 'UpdateColor', 'UpdateScale', 'UpdateSenders', 'EventGraph'] vars ['DestinationName', 'Color', 'PlateScale']
+--- UserConstructionScript
+(fn ConstructionScript ()
+  (CallFunction|UpdateName)
+  (CallFunction|UpdateColor)
+  (Default|UpdateScale)
+  (CallFunction|UpdateSenders))
+
+--- UpdateName
+(fn UpdateName ()
+  (Rendering|Components|TextRender|SetText (Variables|Default|GetName) (Variables|Default|GetDestinationName)))
+
+--- UpdateColor
+(fn UpdateColor ()
+  (Rendering|Material|SetVectorParameterValueOnMaterials (Variables|Default|GetPlate) "Base Color" (Math|Conversions|ToVector(LinearColor) (Variables|Default|GetColor))))
+
+--- UpdateScale
+(fn UpdateScale ()
+  (Transformation|SetWorldScale3D (Variables|Default|GetPlate) (Variables|Default|GetPlateScale) (Variables|Default|GetPlateScale) 0.020000))
+
+--- UpdateSenders
+(fn UpdateSenders ()
+  (bind _outactors (Actor|GetAllActorsOfClass "/Game/LevelPrototyping/Teleporter_Sender.Teleporter_Sender_C"))
+  (for _array_element _outactors
+    (if (Utilities|Equal(Object) (Class|BPWBSewerEntry|GetDestination _array_element) self)
+      (CallFunction|UpdateName _array_element)
+      (CallFunction|UpdateColor _array_element)
+      (Class|TeleporterSender|UpdateRotation _array_element)
+      (Default|UpdateScale _array_element))))
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+==== /Game/LevelPrototyping/Teleporter_Sender graphs ['UserConstructionScript', 'UpdateName', 'UpdateColor', 'UpdateRotation', 'UpdateScale', 'EventGraph'] vars ['Destination']
+--- UserConstructionScript
+(fn ConstructionScript ()
+  (Class|TeleporterDestination|UpdateName)
+  (Class|TeleporterDestination|UpdateColor)
+  (CallFunction|UpdateRotation)
+  (Default|UpdateScale))
+
+--- UpdateName
+(fn UpdateName ()
+  (ToolMenus|Get
+    (:then
+      (Rendering|Components|TextRender|SetText (Variables|Default|GetDestinationName) (Utilities|Text|FormatText "NSLOCTEXT(\"[911DF8090E39A40863C91144B200B05D]\", \"8FC8746B444E4BA041E9F185FD61A9BC\", \"To\r\n{Desitnation}\")" (Variables|Default|GetDestinationName (Variables|Default|GetDestination)))))
+    (:else
+      (Rendering|Components|TextRender|SetText (Variables|Default|GetDestinationName) (Utilities|Text|MakeLiteralText "NSLOCTEXT(\"[911DF8090E39A40863C91144B200B05D]\", \"889CF27E48746A24ACAC559068A710BA\", \"No\r\nDestination\")")))))
+
+--- UpdateColor
+(fn UpdateColor ()
+  (bind _color (Class|DatasmithAreaLightActor|GetColor (ToolMenus|Get)))
+  (bind _returnvalue (Math|Conversions|ToVector(LinearColor) _color))
+  (bind _destination (ToolMenus|Get))
+  (Rendering|Material|SetVectorParameterValueOnMaterials (Variables|Default|GetPlate) "Base Color" _returnvalue)
+  (Rendering|Material|SetVectorParameterValueOnMaterials (Variables|Default|GetPointer) "Base Color" _returnvalue))
+
+--- UpdateRotation
+(fn UpdateRotation ()
+  (bind _destination (ToolMenus|Get))
+  (Transformation|SetActorRotation 0.0 0.0 (Math|Rotator|FindLookAtRotation (Transformation|GetActorLocation) (Transformation|GetActorLocation _destination))))
+
+--- UpdateScale
+(fn UpdateScale ()
+  (bind _destination (ToolMenus|Get))
+  (Transformation|SetWorldScale3D (Variables|Default|GetPlate) (Class|TeleporterDestination|GetPlateScale _destination) (Class|TeleporterDestination|GetPlateScale _destination) 0.020000))
+
+--- EventGraph
+(event OnComponentBeginOverlap(Trigger) (OverlappedComponent OtherActor OtherComp OtherBodyIndex bFromSweep SweepResult)
+  (Transformation|Teleport OtherActor (Transformation|GetWorldLocation (Class|TeleporterDestination|GetTeleportPoint (Variables|Default|GetDestination))) (Transformation|GetActorRotation OtherActor)))
+
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_Gardendoor1 graphs ['UserConstructionScript', 'EventGraph'] vars []
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+==== /Game/Level/WhisperingBell/Blueprints/BP_WB_Ratdoor graphs ['UserConstructionScript', 'EventGraph'] vars []
+--- UserConstructionScript
+(fn ConstructionScript ())
+
+--- EventGraph
+(event EventBeginPlay)
+
+(event Collision|EventActorBeginOverlap (OtherActor))
+
+(event EventTick (DeltaSeconds))
+
+(event EventOnInteract (Player)
+  (bind _rootcomponent (Variables|Transformation|GetRootComponent Player))
+  (Transformation|AttachComponentToComponent _rootcomponent (Variables|Default|GetRathole))
+  (Transformation|SetRelativeLocation _rootcomponent "43.000000,0.000000,14.000000"))
+
+ACTOR BP_Cellardoor (BP_WB_Cellardoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -484.283004, y: 1419.397212, z: -182.880000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Insidedoor4 (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -362.363004, y: 1266.997212, z: 975.360000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Maindoor (BP_WB_Maindoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -758.603004, y: 1983.277212, z: 60.960000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Outsidedoor1 (BP_WB_Outsidedoor1_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -971.963004, y: 626.917212, z: 106.680000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: -90.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Insidedoor5 (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B30BD3A30) {x: -301.403004, y: 1526.087212, z: 670.560000}> rot=<Struct 'Rotator' (0x0000013B30BD3A30) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Trapdoor (BP_WB_Trapdoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -133.763004, y: 1739.437212, z: 60.960000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: -90.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Insidedoor9 (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -804.323004, y: 1876.597212, z: 670.560000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Outsidedoor3 (BP_WB_OutsidedoorLess_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: 3.396996, y: 1891.837212, z: 60.960000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 180.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Insidedoor11 (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B30BD3A30) {x: -301.428004, y: 2135.677212, z: 670.560000}> rot=<Struct 'Rotator' (0x0000013B30BD3A30) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Insidedoor17 (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -469.043004, y: 1678.477212, z: 365.760000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_WB_Insidedoor_Less (BP_WB_Insidedoor_Less_C) loc=<Struct 'Vector' (0x0000013B485D0740) {x: -804.323004, y: 1571.817212, z: 365.760000}> rot=<Struct 'Rotator' (0x0000013B485D0740) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Outsidedoor7 (BP_WB_Outsidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -255.683004, y: 2638.597212, z: 60.960000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: -90.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Insidedoor8 (BP_WB_Insidedoor_Less_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -27.083004, y: 1739.437212, z: 670.560000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Insidedoor14 (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -804.323004, y: 1084.117212, z: 365.760000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_WB_Insidedoor (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B485D0740) {x: -347.123004, y: 1084.117212, z: 975.360000}> rot=<Struct 'Rotator' (0x0000013B485D0740) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Insidedoor18 (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -133.783004, y: 1876.597212, z: 365.760000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Outsidedoor11 (BP_WB_Outsidedoor_C) loc=<Struct 'Vector' (0x0000013B485D0740) {x: -514.783004, y: 779.337212, z: 60.940000}> rot=<Struct 'Rotator' (0x0000013B485D0740) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Insidedoor19 (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -133.783004, y: 1876.587212, z: 670.560000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Insidedoor6 (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -255.658004, y: 1114.587212, z: 670.560000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_WB_Insidedoor_Less2 (BP_WB_Insidedoor_Less_C) loc=<Struct 'Vector' (0x0000013B485D0740) {x: -850.043004, y: 825.037212, z: 670.560000}> rot=<Struct 'Rotator' (0x0000013B485D0740) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Outsidedoor6 (BP_WB_Outsidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -423.323004, y: 809.797212, z: 365.760000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Outsidedoor5 (BP_WB_Outsidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -1048.163004, y: 1084.117212, z: 365.760000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: -90.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Insidedoor7 (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -438.593004, y: 1267.027212, z: 670.560000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Trapdoor2 (BP_WB_Trapdoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -1032.923004, y: 916.477212, z: 975.360000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Outsidedoor4 (BP_WB_Outsidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: 3.396996, y: 1929.937212, z: 365.760000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Insidedoor10 (BP_WB_Insidedoor_Less_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -804.323004, y: 1388.917212, z: 670.560000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Outsidedoor (BP_WB_Outsidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -941.483004, y: 1358.437212, z: 60.960000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Secret_Door (BP_WB_Secretdoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: -568.103004, y: 1266.997212, z: 685.800000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Outsidedoor2 (BP_WB_OutsidedoorLess_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: 110.096996, y: 779.336712, z: 60.940000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
+ACTOR BP_Gardendoor (BP_WB_Gardendoor_C) loc=<Struct 'Vector' (0x0000013B30BD3A30) {x: 125.344996, y: 2623.337212, z: 60.800000}> rot=<Struct 'Rotator' (0x0000013B30BD3A30) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> dl=[]
+ACTOR BP_Insidedoor3 (BP_WB_Insidedoor_C) loc=<Struct 'Vector' (0x0000013B485D06A0) {x: 18.636996, y: 1266.997212, z: 60.960000}> rot=<Struct 'Rotator' (0x0000013B485D06A0) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}> dl=[]
